@@ -101,22 +101,22 @@ function formatMsg(text) {
   // Đổi `code` thành thẻ code có highlight
   html = html.replace(/`([^`]+)`/g, '<code style="background: rgba(255, 255, 255, 0.12); padding: 1px 6px; border-radius: 4px; font-family: monospace; font-size: 0.9em; color: #38bdf8;">$1</code>');
 
-  // 5 KHỐI TRỰC QUAN HƯỚNG NGHIỆP CHUẨN MỰC (ĐỒNG BỘ 100% VỚI KẾT QUẢ)
+  // 5 KHỐI TRỰC QUAN HƯỚNG NGHIỆP CHUẨN MỰC (INLINE BADGE ĐỒNG BỘ GIAO DIỆN)
   // Khối 1: [1 · KHỐI XÉT] (Xanh lam / Blue)
-  html = html.replace(/\*\*(\[1 · KHỐI XÉT[^\]]*\])\*\*/g,
-    '<div class="chat-block-badge badge-blue"><span class="badge-icon">📚</span> $1</div>');
-  // Khối 2: [2 · TRƯỜNG & ĐIỂM CHUẨN] (Tím / Purple)
-  html = html.replace(/\*\*(\[2 · (?:CHỌN TRƯỜNG|TRƯỜNG)[^\]]*\])\*\*/g,
-    '<div class="chat-block-badge badge-purple"><span class="badge-icon">🏫</span> $1</div>');
-  // Khối 3: [3 · VÀO HỌC THÌ HỌC GÌ?] (Cyan / Xanh ngọc)
-  html = html.replace(/\*\*(\[3 · VÀO HỌC[^\]]*\])\*\*/g,
-    '<div class="chat-block-badge badge-cyan"><span class="badge-icon">🛠️</span> $1</div>');
+  html = html.replace(/\*\*(\[1 · KHỐI XÉT[^\]]*\]):?\*\*/g,
+    '<span class="chat-block-badge badge-blue"><span class="badge-icon">📚</span> $1</span>');
+  // Khối 2: [2 · TRƯỜNG & ĐIỂM] hoặc [2 · TRƯỜNG & ĐIỂM CHUẨN] (Tím / Purple)
+  html = html.replace(/\*\*(\[2 · (?:CHỌN TRƯỜNG|TRƯỜNG)[^\]]*\]):?\*\*/g,
+    '<span class="chat-block-badge badge-purple"><span class="badge-icon">🏫</span> $1</span>');
+  // Khối 3: [3 · HỌC GÌ?] hoặc [3 · VÀO HỌC THÌ HỌC GÌ?] (Cyan / Xanh ngọc)
+  html = html.replace(/\*\*(\[3 · (?:VÀO )?HỌC[^\]]*\]):?\*\*/g,
+    '<span class="chat-block-badge badge-cyan"><span class="badge-icon">🛠️</span> $1</span>');
   // Khối 4: [🔒 CÁI GIÁ PHẢI TRẢ] (Rose / Đỏ hồng)
-  html = html.replace(/\*\*(\[(?:🔒\s*)?(?:4 · )?CÁI GIÁ PHẢI TRẢ[^\]]*\])\*\*/g,
-    '<div class="chat-block-badge badge-rose"><span class="badge-icon">🔒</span> $1</div>');
+  html = html.replace(/\*\*(\[(?:🔒\s*)?(?:4 · )?CÁI GIÁ PHẢI TRẢ[^\]]*\]):?\*\*/g,
+    '<span class="chat-block-badge badge-rose"><span class="badge-icon">🔒</span> $1</span>');
   // Khối 5: [4 · MỨC LƯƠNG] (Emerald / Xanh lục)
-  html = html.replace(/\*\*(\[(?:5|4) · MỨC LƯƠNG[^\]]*\])\*\*/g,
-    '<div class="chat-block-badge badge-emerald"><span class="badge-icon">💵</span> $1</div>');
+  html = html.replace(/\*\*(\[(?:5|4) · MỨC LƯƠNG[^\]]*\]):?\*\*/g,
+    '<span class="chat-block-badge badge-emerald"><span class="badge-icon">💵</span> $1</span>');
 
   // Đổi **in đậm** thành <strong>
   html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
@@ -1494,18 +1494,18 @@ function benchLine(sch) {
 const CAREER_CHATBOT_SYSTEM_PROMPT = {
   role: "Chuyên gia hướng nghiệp thực tế & Người anh/chị đi trước (Mentor)",
   coreMission: "Đi thẳng vào vấn đề, không lý thuyết sáo rỗng. Giúp học sinh THPT KHÔNG CHỌN SAI NGÀNH.",
-  tone: "Thực chiến, chân thành, khách quan, giàu năng lượng tích cực nhưng tuyệt đối trung thực về khó khăn",
+  tone: "Thực chiến, chân thành, khách quan, súc tích tối đa",
   fiveBlocks: [
     "[1 · KHỐI XÉT]",
-    "[2 · TRƯỜNG & ĐIỂM CHUẨN]",
-    "[3 · VÀO HỌC THÌ HỌC GÌ?]",
+    "[2 · TRƯỜNG & ĐIỂM]",
+    "[3 · HỌC GÌ?]",
     "[🔒 CÁI GIÁ PHẢI TRẢ]",
     "[4 · MỨC LƯƠNG]"
   ],
   rules: [
-    "Mỗi ý chỉ 1–2 câu súc tích, gạch đầu dòng rõ ràng, in đậm con số và từ khóa quan trọng.",
-    "Bỏ hoàn toàn lời chào rào đón dài dòng, đi thẳng vào tên ngành và 5 khối.",
-    "Luôn kết thúc bằng đúng 1 câu hỏi ngắn trực diện về học lực hoặc môn thế mạnh của học sinh."
+    "Trả lời cực ngắn theo đúng 5 gạch đầu dòng tương ứng 5 khối.",
+    "Mỗi ý tối đa đúng 1 câu và ≤ 18 chữ, không giải thích lan man hay rào đón.",
+    "Bỏ dòng phân cách và câu hỏi dài dòng, quét mắt xong toàn bộ trong 5 giây."
   ]
 };
 
@@ -1800,75 +1800,227 @@ function matchCareerFromQuery(text) {
 }
 
 // ============================================================================
-// HÀM SINH CÂU TRẢ LỜI TƯ VẤN CHUYÊN SÂU CHUẨN 5 KHỐI TRỰC QUAN
+// HÀM CẮT NGẮN CÂU AN TOÀN TỐI ĐA 18 TỪ CHO CHATBOT
+// ============================================================================
+function formatMaxWords(text, maxWords = 18) {
+  if (!text) return '';
+  const clean = String(text).trim();
+  const words = clean.split(/\s+/).filter(Boolean);
+  if (words.length <= maxWords) return clean;
+  let truncated = words.slice(0, maxWords).join(' ').trim();
+  if (!/[.!?]$/.test(truncated)) {
+    truncated = truncated.replace(/[,;:]$/, '') + '.';
+  }
+  return truncated;
+}
+
+// ============================================================================
+// BẢNG DỮ LIỆU TƯ VẤN 5 KHỐI SIÊU CÔ ĐỌNG (≤ 10 TỪ/Ý, ≤ 2 DÒNG TRÊN MOBILE 375PX)
+// ============================================================================
+const CAREER_COMPACT_CONSULTATION_MAP = {
+  'Công nghệ thông tin & Lập trình phần mềm': [
+    'Xét **A00, A01**; cần giỏi **Toán** logic.',
+    '**Bách khoa, PTIT** (23–27đ); tra Đề án.',
+    'Học **4 năm** code phần mềm, dữ liệu.',
+    'Deadline gấp, công nghệ đổi nhanh, quá tải.',
+    'Lương **10–18tr**, 5–8 năm **30–60tr** (×3.2).'
+  ],
+  'Khoa học máy tính & Trí tuệ nhân tạo (AI)': [
+    'Xét **A00, A01**; bắt buộc giỏi **Toán**, Anh.',
+    '**Bách khoa, ĐHQG** (24–28.5đ); tra Đề án.',
+    'Học **4 năm** máy học, thuật toán Python.',
+    'Nghiên cứu nặng, thuật toán khó, đào thải.',
+    'Lương **12–20tr**, 5–8 năm **35–70tr** (×3.5).'
+  ],
+  'Kinh tế / Quản trị kinh doanh & Marketing': [
+    'Xét **A01, D01**; cần tốt **Toán**, Tiếng Anh.',
+    '**FTU, NEU, UEH** (23–27.5đ); tra Đề án.',
+    'Học **4 năm** quản trị, thị trường, số hóa.',
+    'Áp lực KPI doanh số, cạnh tranh gay gắt.',
+    'Lương **8–13tr**, 5–8 năm **25–45tr** (×3.0).'
+  ],
+  'Tài chính - Ngân hàng & Kế toán - Kiểm toán': [
+    'Xét **A00, A01, D01**; cần chắc môn **Toán**.',
+    '**Học viện Tài chính, NEU** (22–26.5đ); tra Đề án.',
+    'Học **4 năm** dòng tiền, thuế, kiểm toán.',
+    'Số liệu chuẩn xác, tăng ca mùa quyết toán.',
+    'Lương **8–14tr**, 5–8 năm **25–50tr** (×3.1).'
+  ],
+  'Y khoa / Dược học & Khoa học sức khỏe': [
+    'Xét **B00, A00**; bắt buộc xuất sắc **Sinh**.',
+    '**Y Hà Nội, Y Dược HCM** (23–28đ); tra Đề án.',
+    'Học **6 năm** giải phẫu, thực hành bệnh viện.',
+    'Trực đêm liên tục, trách nhiệm sinh mệnh cao.',
+    'Lương **7–12tr**, 5–8 năm **25–50tr** (×3.5).'
+  ],
+  'Điều dưỡng & Kỹ thuật Y sinh': [
+    'Xét **B00, A00**; cần học tốt môn **Sinh**.',
+    '**Y Hà Nội, Nam Định** (19–24đ); tra Đề án.',
+    'Học **4 năm** chăm sóc bệnh nhân, máy y tế.',
+    'Ca trực dày đặc, áp lực lây nhiễm, mệt mỏi.',
+    'Lương **7–11tr**, 5–8 năm **18–35tr** (×2.7).'
+  ],
+  'Kỹ thuật / Cơ điện tử & Tự động hóa': [
+    'Xét **A00, A01**; cần tư duy **Toán** và **Lý**.',
+    '**Bách khoa, SPKT** (22–26.5đ); tra Đề án.',
+    'Học **4.5 năm** PLC, vi mạch và robot.',
+    'Nhà xưởng ồn, áp lực sự cố dây chuyền.',
+    'Lương **9–15tr**, 5–8 năm **25–50tr** (×3.0).'
+  ],
+  'Điện - Điện tử & Năng lượng tái tạo': [
+    'Xét **A00, A01**; cần nắm chắc môn **Vật lí**.',
+    '**Bách khoa, Điện lực** (21–25.5đ); tra Đề án.',
+    'Học **4.5 năm** mạch điện tử, bán dẫn.',
+    'Làm việc theo ca kíp, rủi ro an toàn điện.',
+    'Lương **9–14tr**, 5–8 năm **25–48tr** (×2.9).'
+  ],
+  'Kiến trúc & Thiết kế nội thất': [
+    'Xét **V00, H00**; bắt buộc có khiếu **Vẽ**.',
+    '**Kiến trúc HN, HCM** (20–25đ); tra Đề án.',
+    'Học **5 năm** AutoCAD, 3ds Max, dựng hình.',
+    'Thức đêm làm đồ án, sửa bản vẽ liên tục.',
+    'Lương **8–13tr**, 5–8 năm **25–45tr** (×3.0).'
+  ],
+  'Xây dựng & Quản lý dự án': [
+    'Xét **A00, A01**; cần học tốt **Toán**, **Lý**.',
+    '**ĐH Xây dựng, Bách khoa** (19–24đ); tra Đề án.',
+    'Học **4.5 năm** kết cấu công trình, dự toán.',
+    'Nắng gió công trường, xa nhà theo dự án.',
+    'Lương **8–14tr**, 5–8 năm **25–45tr** (×2.9).'
+  ],
+  'Nông nghiệp công nghệ cao & Công nghệ thực phẩm': [
+    'Xét **A00, B00**; cần học tốt **Sinh** hoặc **Hóa**.',
+    '**HV Nông nghiệp, Nông Lâm** (18–23.5đ); tra Đề án.',
+    'Học **4 năm** vi sinh, gen, chế biến thực phẩm.',
+    'Phụ thuộc thời tiết dịch bệnh, làm xưởng.',
+    'Lương **7–12tr**, 5–8 năm **20–40tr** (×2.8).'
+  ],
+  'Môi trường & Khoa học bền vững': [
+    'Xét **A00, B00**; cần học tốt **Hóa**, **Sinh**.',
+    '**KHTN, Tài nguyên MT** (18–22.5đ); tra Đề án.',
+    'Học **4 năm** xử lý nước thải, khí thải.',
+    'Khảo sát hiện trường bãi thải, tuyển chậm.',
+    'Lương **7–11tr**, 5–8 năm **18–35tr** (×2.7).'
+  ],
+  'Luật / Ngoại giao & Khoa học xã hội': [
+    'Xét **C00, D01**; cần tư duy logic và ngôn ngữ.',
+    '**ĐH Luật HN, Ngoại giao** (22–27.5đ); tra Đề án.',
+    'Học **4 năm** hệ thống luật, tranh tụng, hồ sơ.',
+    'Đọc lượng án khổng lồ, trách nhiệm pháp lý cao.',
+    'Lương **7–13tr**, 5–8 năm **25–50tr** (×3.2).'
+  ],
+  'Công an & Quân đội': [
+    'Xét **A00, C03**; bắt buộc qua sơ tuyển sức khỏe.',
+    '**HV An ninh, CSND, KTQS** (22–27đ); tra Đề án.',
+    'Học **4 năm** nghiệp vụ trinh sát, quân ngũ.',
+    'Kỷ luật thép nghiêm ngặt, trực chiến 24/7.',
+    'Bao cấp toàn bộ, phụ cấp ổn định theo hàm.'
+  ],
+  'Sư phạm & Quản lý giáo dục': [
+    'Xét theo môn chuyên ngành; cần học lực Khá/Giỏi.',
+    '**Sư phạm HN, SP HCM** (21–27đ); tra Đề án.',
+    'Học **4 năm** tâm lý lứa tuổi, phương pháp dạy.',
+    'Áp lực chỉ tiêu thi đua, kỳ vọng phụ huynh.',
+    'Lương **6–10tr**, 5–8 năm **15–30tr** (×2.6).'
+  ],
+  'Tâm lý học & Dịch vụ tham vấn / Xã hội': [
+    'Xét **C00, D01**; cần biết lắng nghe, thấu cảm.',
+    '**KHXH&NV, Sư phạm** (20–25.5đ); tra Đề án.',
+    'Học **4 năm** tâm lý học, kỹ thuật tham vấn.',
+    'Dễ nhiễm năng lượng tiêu cực, chứng chỉ gắt.',
+    'Lương **7–12tr**, 5–8 năm **20–40tr** (×2.9).'
+  ],
+  'Truyền thông / Báo chí & Quan hệ công chúng (PR)': [
+    'Xét **D01, C00**; cần diễn đạt và viết lách tốt.',
+    '**Học viện Báo chí, KHXH&NV** (22–27đ); tra Đề án.',
+    'Học **4 năm** sáng tạo nội dung, làm sự kiện.',
+    'Trực tin 24/7, áp lực mạng xã hội, khủng hoảng.',
+    'Lương **8–13tr**, 5–8 năm **25–48tr** (×3.1).'
+  ],
+  'Thiết kế đồ họa / Mỹ thuật số & Đa phương tiện': [
+    'Xét **H00, V00, D01**; cần khiếu thẩm mỹ thị giác.',
+    '**Mỹ thuật CN, PTIT** (20–25đ); tra Đề án.',
+    'Học **4 năm** Photoshop, Illustrator, 3D.',
+    'Sửa thiết kế liên tục, bí ý tưởng, mỏi mắt.',
+    'Lương **8–14tr**, 5–8 năm **25–50tr** (×3.2).'
+  ],
+  'Âm nhạc, Biểu diễn & Nghệ thuật sân khấu': [
+    'Xét **N00, S00**; bắt buộc thi năng khiếu.',
+    '**HV Âm nhạc QG, SKĐA**; tra Đề án tuyển sinh.',
+    'Học **4 năm** thanh nhạc, diễn xuất sân khấu.',
+    'Tập luyện khắc nghiệt, đào thải cực nhanh.',
+    'Thu nhập theo hợp đồng show, chênh lệch lớn.'
+  ],
+  'Thể thao & Khoa học vận động': [
+    'Xét **T00, T01**; bắt buộc qua bài test thể lực.',
+    '**ĐH Sư phạm TDTT** (18–22đ); tra Đề án.',
+    'Học **4 năm** sinh lý vận động, huấn luyện.',
+    'Nguy cơ chấn thương khớp, tuổi nghề ngắn.',
+    'Lương **7–12tr**, 5–8 năm **20–40tr** (×2.8).'
+  ],
+  'Du lịch / Quản trị khách sạn & Dịch vụ F&B': [
+    'Xét **D01, A01**; cần giao tiếp tốt, Tiếng Anh.',
+    '**NEU, Thương mại, ĐH Hà Nội** (20–25đ); tra Đề án.',
+    'Học **4 năm** điều hành tour, buồng phòng.',
+    'Làm việc ngày lễ Tết, đứng nhiều giờ liền.',
+    'Lương **7–12tr**, 5–8 năm **20–40tr** (×2.9).'
+  ],
+  'Ngôn ngữ học & Biên phiên dịch quốc tế': [
+    'Xét **D01, D04**; bắt buộc có phản xạ ngoại ngữ.',
+    '**Ngoại ngữ ĐHQG, ĐH Hà Nội** (22–26.5đ); tra Đề án.',
+    'Học **4 năm** dịch cabin, văn hóa đối ngoại.',
+    'Áp lực chuẩn xác trực tiếp, cạnh tranh với AI.',
+    'Lương **9–15tr**, 5–8 năm **25–50tr** (×3.0).'
+  ],
+  'Logistics & Quản trị chuỗi cung ứng': [
+    'Xét **A00, A01, D01**; cần giỏi Tiếng Anh.',
+    '**FTU, NEU, GTVT** (22–27đ); tra Đề án.',
+    'Học **4 năm** kho bãi, xuất nhập khẩu, cảng.',
+    'Đơn hàng gấp, lệch múi giờ, rủi ro tắc cảng.',
+    'Lương **8–14tr**, 5–8 năm **25–50tr** (×3.1).'
+  ],
+  'Hàng không & Hàng hải': [
+    'Xét **A00, A01**; chuẩn chiều cao, sức khỏe, Anh.',
+    '**HV Hàng không, Hàng hải VN** (19–25đ); tra Đề án.',
+    'Học **4–5 năm** an toàn bay, lái tàu biển.',
+    'Lịch bay/tàu xa nhà liên tục, khám sức khỏe gắt.',
+    'Lương **12–25tr**, 5–8 năm **40–90tr** (×3.4).'
+  ]
+};
+
+// ============================================================================
+// HÀM SINH CÂU TRẢ LỜI TƯ VẤN CHUYÊN SÂU CHUẨN 5 KHỐI TRỰC QUAN (SIÊU NGẮN GỌN)
 // ============================================================================
 function generateCareerConsultation5Blocks(careerName, options = {}) {
   const insight = getCareerInsightData(careerName);
   const realName = insight.name || careerName;
 
-  // 1. Khối xét tuyển & môn cốt lõi
-  const primaryCombos = (insight.combos || []).filter(c => c.isPrimary);
-  const otherCombos = (insight.combos || []).filter(c => !c.isPrimary);
-  const primaryStr = primaryCombos.length > 0
-    ? primaryCombos.map(c => `**${c.code}** (${c.subjects})`).join(', ')
-    : '**A00, A01, D01**';
-  const otherStr = otherCombos.length > 0
-    ? otherCombos.map(c => `**${c.code}**`).join(', ')
-    : 'D07, C00';
-  const coreWarn = insight.coreSubjectWarning || (insight.coreSubjectAlert ? `${insight.coreSubjectAlert.subject} — ${insight.coreSubjectAlert.reason}` : 'Toán và Ngoại ngữ là nền tảng cốt lõi.');
+  const compactBlocks = CAREER_COMPACT_CONSULTATION_MAP[realName];
+  let b1, b2, b3, b4, b5;
 
-  // 2. Chọn trường theo năng lực (Top đầu / Vừa sức / An toàn)
-  const schoolTiers = getCareerSchoolTiers(realName);
-
-  // 3. Vào học thì học gì? (Bản chất đời thường, công cụ / phần mềm, kỹ năng)
-  const curr = insight.curriculum || {};
-  const duration = curr.duration || '4 – 4.5 năm';
-  const essence = curr.plainExplanation || 'Nắm vững nền tảng chuyên môn và áp dụng giải quyết bài toán thực tế.';
-  const tools = (Array.isArray(curr.tools) && curr.tools.length > 0)
-    ? curr.tools.slice(0, 5).map(t => `\`${t}\``).join(' · ')
-    : '`Bộ công cụ số chuyên ngành`';
-
-  // 4. Cái giá phải trả (đúng 3 áp lực / mặt trái lớn nhất)
-  const harsh = (Array.isArray(insight.harshRealities) && insight.harshRealities.length >= 3)
-    ? insight.harshRealities.slice(0, 3)
-    : [
-        { icon: '⏰', title: 'Áp lực tiến độ & Deadline', desc: 'Cường độ làm việc cao, liên tục đối mặt với áp lực thời gian.' },
-        { icon: '🔄', title: 'Tốc độ đào thải nhanh', desc: 'Kiến thức đổi mới liên tục, ngừng tự học là tụt hậu ngay lập tức.' },
-        { icon: '⚖️', title: 'Nguy cơ quá tải & Kiệt sức', desc: 'Dễ mất cân bằng trong 2–3 năm đầu nếu thiếu kỷ luật bản thân.' }
-      ];
-
-  // 5. Mức lương tham khảo (Mới ra trường vs Sau 5-8 năm)
-  const sal = insight.salary || { entry: '8 – 14 Triệu / tháng', experienced: '25 – 45 Triệu / tháng', multiplier: '×3', note: 'Chỉ để tham khảo: tùy thuộc năng lực thực chiến và ngoại ngữ.' };
-
-  // Câu hỏi ngắn trực diện về học lực / môn thế mạnh của học sinh (siết kiểm tra chặt chẽ)
-  let closingQ = (insight.closingQuestion && typeof insight.closingQuestion === 'string') ? insight.closingQuestion.trim() : '';
-  if (!closingQ || !/\b(điểm|học lực|môn thế mạnh|môn xét tuyển)\b/i.test(closingQ)) {
-    closingQ = `Điểm thi thử hoặc tổng kết các môn xét tuyển của bạn hiện khoảng mấy phẩy để mình gợi ý trường vừa sức nhất?`;
+  if (compactBlocks && compactBlocks.length === 5) {
+    b1 = formatMaxWords(compactBlocks[0], 12);
+    b2 = formatMaxWords(compactBlocks[1], 12);
+    b3 = formatMaxWords(compactBlocks[2], 12);
+    b4 = formatMaxWords(compactBlocks[3], 12);
+    b5 = formatMaxWords(compactBlocks[4], 12);
+  } else {
+    // Fallback an toàn (≤ 10 từ)
+    b1 = 'Xét **A00, D01**; cần chắc kiến thức cốt lõi.';
+    b2 = 'Tra cứu **Đề án tuyển sinh** các trường vừa sức.';
+    b3 = 'Học **4 năm** kiến thức ngành và công cụ số.';
+    b4 = 'Cạnh tranh cao, áp lực tiến độ, tự học.';
+    b5 = 'Lương khởi điểm ổn, bứt phá sau 5–8 năm.';
   }
 
   const heading = options.intro || `🎯 **Ngành ${realName}**`;
 
-  return `${heading}\n\n` +
-    `**[1 · KHỐI XÉT]**\n` +
-    `• **Tổ hợp chính:** ${primaryStr} · *Dự phòng:* ${otherStr}.\n` +
-    `• ⚠️ **Môn cốt lõi bắt buộc:** ${coreWarn}\n\n` +
-    `**[2 · TRƯỜNG & ĐIỂM CHUẨN]**\n` +
-    `• 🌟 **Top đầu:** ${schoolTiers.top}\n` +
-    `• ⚖️ **Vừa sức:** ${schoolTiers.mid}\n` +
-    `• 🛡️ **An toàn:** ${schoolTiers.safe}\n` +
-    `• 📌 **Nhắc nhở:** Nhớ tra cứu **Đề án tuyển sinh** mới nhất của từng trường để nắm rõ chỉ tiêu và tiêu chí phụ.\n\n` +
-    `**[3 · VÀO HỌC THÌ HỌC GÌ?]**\n` +
-    `• 💡 **Bản chất đào tạo:** ${essence} (Thời gian: **${duration}**).\n` +
-    `• 🛠️ **Công cụ & Kỹ năng cốt lõi:** ${tools}.\n\n` +
-    `**[🔒 CÁI GIÁ PHẢI TRẢ]**\n` +
-    `• 1. ${harsh[0].icon} **${harsh[0].title}:** ${harsh[0].desc}\n` +
-    `• 2. ${harsh[1].icon} **${harsh[1].title}:** ${harsh[1].desc}\n` +
-    `• 3. ${harsh[2].icon} **${harsh[2].title}:** ${harsh[2].desc}\n\n` +
-    `**[4 · MỨC LƯƠNG]**\n` +
-    `• 💵 **Mới ra trường:** **${sal.entry}** vs **Sau 5–8 năm:** **${sal.experienced}** (Tốc độ bứt phá **${sal.multiplier || '×3'}**).\n` +
-    `• ⚠️ **Lưu ý:** Chỉ để tham khảo, mức lương thực tế phụ thuộc lớn vào năng lực thực chiến và ngoại ngữ.\n\n` +
-    `---\n` +
-    `💬 **Hỏi nhanh:** ${closingQ}`;
+  return `${heading}\n` +
+    `• **[1 · KHỐI XÉT]:** ${b1}\n` +
+    `• **[2 · TRƯỜNG & ĐIỂM]:** ${b2}\n` +
+    `• **[3 · HỌC GÌ?]:** ${b3}\n` +
+    `• **[🔒 CÁI GIÁ PHẢI TRẢ]:** ${b4}\n` +
+    `• **[4 · MỨC LƯƠNG]:** ${b5}`;
 }
 
 function answer(q) {
@@ -2207,8 +2359,7 @@ function answer(q) {
     const matched = matchCareerFromQuery(s);
     if (matched) {
       chatState.lastConsultedCareer = matched;
-      const intro = `🎯 **Ngành ${matched}** · 💵 **Mức lương & Tiềm năng thu nhập**`;
-      return generateCareerConsultation5Blocks(matched, { intro });
+      return generateCareerConsultation5Blocks(matched);
     }
     return `📈 **Bức tranh thị trường việc làm & Mức thu nhập thực tế:**\n\n` +
       `• **Công nghệ thông tin & AI:** Khởi điểm **10 – 18 triệu/tháng**; 3–5 năm kinh nghiệm đạt **30 – 60+ triệu/tháng**.\n` +
@@ -2225,8 +2376,7 @@ function answer(q) {
     const targetCareer = matchCareerFromQuery(s) || chatState.lastConsultedCareer || (c.top && c.top.name);
     if (targetCareer) {
       chatState.lastConsultedCareer = targetCareer;
-      const intro = `🎯 **Ngành ${targetCareer}** · 🔒 **3 Áp lực lớn nhất & Cái giá phải trả**`;
-      return generateCareerConsultation5Blocks(targetCareer, { intro });
+      return generateCareerConsultation5Blocks(targetCareer);
     }
   }
 
@@ -2389,8 +2539,7 @@ function answer(q) {
 
     if (targetCareer) {
       chatState.lastConsultedCareer = targetCareer;
-      const intro = `🎯 **Ngành ${targetCareer}** · 📚 **Khối xét tuyển & Môn cốt lõi**`;
-      return generateCareerConsultation5Blocks(targetCareer, { intro });
+      return generateCareerConsultation5Blocks(targetCareer);
     }
 
     return `📚 **Các khối xét tuyển đại học trọng điểm:**\n\n` +
@@ -2432,9 +2581,7 @@ function answer(q) {
 
     const topCareerName = c.top.name;
     chatState.lastConsultedCareer = topCareerName;
-    const intro = `🎯 **Ngành ${topCareerName}**`;
-
-    return generateCareerConsultation5Blocks(topCareerName, { intro });
+    return generateCareerConsultation5Blocks(topCareerName);
   }
 
   // 17. GỢI Ý TRƯỜNG ĐẠI HỌC THEO KẾT QUẢ, MỤC TIÊU VÀ TỈNH / VÙNG MIỀN
@@ -3701,14 +3848,13 @@ async function callGeminiAPI(query, sessionHistory = []) {
 MỤC TIÊU TỐI THƯỢNG: Giúp học sinh KHÔNG CHỌN SAI NGÀNH, nắm rõ thực tế thị trường lao động và năng lực bản thân.
 TÍNH CÁCH & PHONG CÁCH:
 - Đi thẳng vào vấn đề, chân thành, khách quan, tuyệt đối không lý thuyết sáo rỗng.
-- Ngôn ngữ gần gũi với học sinh THPT (xưng mình - bạn). Không rào đón, đi thẳng vào tên ngành (1 dòng) rồi đến 5 khối:
-  **[1 · KHỐI XÉT]**: Tổ hợp chính/dự phòng + Môn cốt lõi bắt buộc phải học tốt (1–2 câu).
-  **[2 · TRƯỜNG & ĐIỂM CHUẨN]**: Phân tầng Top đầu / Vừa sức / An toàn theo năng lực + nhắc tra cứu Đề án tuyển sinh mới nhất (1–2 câu, in đậm điểm chuẩn).
-  **[3 · VÀO HỌC THỰC TẾ HỌC GÌ?]**: Bản chất đào tạo đời thường, nêu cụ thể công cụ / phần mềm và kỹ năng cốt lõi (1–2 câu).
-  **[🔒 CÁI GIÁ PHẢI TRẢ]**: Đúng 3 áp lực / mặt trái thực tế gạch đầu dòng ngắn (mỗi ý đúng 1 câu).
-  **[4 · MỨC LƯƠNG]**: Mới ra trường vs Sau 5–8 năm (kèm hệ số tăng trưởng VD ×3) + lưu ý chỉ để tham khảo (1 câu).
-- Mỗi ý tối đa 1–2 câu súc tích, gạch đầu dòng rõ ràng, in đậm các con số và từ khóa quan trọng.
-- Luôn kết thúc bằng ĐÚNG 1 CÂU HỎI NGẮN liên quan trực tiếp đến học lực hoặc điểm môn thế mạnh của học sinh để gợi ý trường vừa sức.
+- Ngôn ngữ gần gũi (xưng mình - bạn). Tiêu đề 1 dòng duy nhất: 🎯 **Ngành [Tên ngành]** rồi đến đúng 5 gạch đầu dòng, mỗi ý TỐI ĐA 1 CÂU VÀ KHÔNG QUÁ 18 CHỮ:
+  • **[1 · KHỐI XÉT]:** Tổ hợp chính + môn cốt lõi bắt buộc (1 câu ≤ 18 chữ).
+  • **[2 · TRƯỜNG & ĐIỂM]:** 2–3 trường vừa sức + điểm + tra Đề án tuyển sinh (1 câu ≤ 18 chữ).
+  • **[3 · HỌC GÌ?]:** Số năm + học thực tế & công cụ/kỹ năng chính (1 câu ≤ 18 chữ).
+  • **[🔒 CÁI GIÁ PHẢI TRẢ]:** Đúng 3 áp lực thực tế ngăn cách bằng dấu phẩy (1 câu ≤ 18 chữ).
+  • **[4 · MỨC LƯƠNG]:** Mới ra trường vs Sau 5–8 năm (kèm hệ số ×N) + chỉ tham khảo (1 câu ≤ 18 chữ).
+- BỎ hoàn toàn dòng gạch ngang (---) và BỎ hộp hỏi nhanh ở cuối câu trả lời về ngành, quét mắt xong toàn bộ trong 5 giây.
 - TUYỆT ĐỐI AN TOÀN: Nếu học sinh có biểu hiện khủng hoảng tâm lý, áp lực thi cử trầm trọng, hãy ưu tiên an ủi và giới thiệu Tổng đài Quốc gia 111 và Đường dây Ngày Mai 096 306 1414.${profileContext}`;
 
   const payload = {

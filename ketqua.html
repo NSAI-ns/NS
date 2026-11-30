@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -3480,42 +3480,38 @@ if (r.isDefaultOverview) {
 } else if (topCareer) {
     heroAndDashboardHtml = `
         <!-- 🌟 HERO CAREER RECOMMENDATION (ABOVE THE FOLD) -->
-        <div class="hero-career-card best-match-banner" style="margin: 12px 0 16px; padding: 22px 24px; border-radius: 20px; background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.92)); border: 1.5px solid rgba(129, 140, 248, 0.5); box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35); position: relative; overflow: hidden;">
+        <div class="hero-career-card best-match-banner" style="margin: 10px 0 14px; padding: 16px 20px; border-radius: 16px; background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.92)); border: 1.5px solid rgba(129, 140, 248, 0.5); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); position: relative; overflow: hidden;">
             <div style="position: absolute; top: -60px; right: -60px; width: 180px; height: 180px; background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, transparent 70%); border-radius: 50%; pointer-events: none;"></div>
 
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; position: relative; z-index: 2;">
-                <div class="banner-title" style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.8px; color: #a5b4fc; text-transform: uppercase;">
-                    🌟 KẾT QUẢ ĐỊNH HƯỚNG NGHỀ NGHIỆP TRỌNG TÂM
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; position: relative; z-index: 2;">
+                <div class="banner-title" style="margin: 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.8px; color: #a5b4fc; text-transform: uppercase;">
+                    🌟 KẾT QUẢ ĐỊNH HƯỚNG TRỌNG TÂM
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                    <span style="display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.55); color: #6ee7b7;">
+                    <span style="display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.55); color: #6ee7b7;">
                         ${topCareer.fitLevel || '🌟 Phù hợp nhất'}
                     </span>
-                    <span style="display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.55); color: #7dd3fc;">
+                    <span style="display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.55); color: #7dd3fc;">
                         Tổ hợp: ${topCareer.bestCombo || 'A00'}
                     </span>
                 </div>
             </div>
 
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; position: relative; z-index: 2;">
-                <div style="flex: 1 1 320px;">
-                    <div style="font-size: 13px; color: #94a3b8; margin-bottom: 4px;">Ngành có độ tương thích cao nhất dành cho bạn:</div>
-                    <h2 style="margin: 0 0 10px; font-size: 26px; font-weight: 900; line-height: 1.3;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; position: relative; z-index: 2;">
+                <div style="flex: 1 1 280px;">
+                    <h2 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.3;">
                         <span style="background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
                             ${topCareer.name}
                         </span>
                     </h2>
-                    <p style="font-size: 14px; color: #cbd5e1; margin: 0; line-height: 1.5;">
-                        💡 <strong>Căn cứ cốt lõi:</strong> Hội tụ năng lực GDPT 2018 (tổ hợp <strong>${topCareer.bestCombo}</strong>), đặc trưng tính cách [<strong>${p.mbti ? p.mbti.type : 'thiên hướng'}</strong>] và sở thích tự nhiên.
-                    </p>
                 </div>
 
-                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 130px; padding: 14px 20px; background: rgba(15, 23, 42, 0.85); border: 1.5px solid rgba(99, 102, 241, 0.4); border-radius: 16px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
-                    <div style="font-size: 34px; font-weight: 900; line-height: 1; background: linear-gradient(135deg, #34d399, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 110px; padding: 10px 16px; background: rgba(15, 23, 42, 0.85); border: 1.5px solid rgba(99, 102, 241, 0.4); border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                    <div style="font-size: 30px; font-weight: 900; line-height: 1; background: linear-gradient(135deg, #34d399, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
                         ${topCareer.score || 95}%
                     </div>
-                    <div style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px;">
-                        Độ tương thích
+                    <div style="font-size: 10.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 3px;">
+                        Tương thích
                     </div>
                 </div>
             </div>
@@ -3601,125 +3597,34 @@ if (r.isDefaultOverview) {
 
 document.getElementById("summary").innerHTML = heroAndDashboardHtml;
 
-// Render 4 reasoning pillars and NLP personal imprint in Tab 1
+// Render compact reasoning chips and NLP imprint in Tab 1
 const reasoningContainer = document.getElementById("careerReasoningContainer");
 if (reasoningContainer && topCareer && !r.isDefaultOverview) {
     reasoningContainer.innerHTML = `
-        <!-- KHUNG MINH BẠCH LẬP LUẬN: DỰA VÀO ĐÂU ĐỂ ĐƯA RA KẾT QUẢ RỒI MỚI GỢI Ý TRƯỜNG -->
-        <div class="reasoning-container">
-            <div class="reasoning-head">
-                <span class="reasoning-badge">🔬 MINH BẠCH CƠ SỞ ĐÁNH GIÁ</span>
-                <div class="reasoning-title">Căn cứ nhận định ngành ${topCareer.name} phù hợp với bạn:</div>
-                <p class="reasoning-subtitle">
-                    Đối chiếu 4 trụ cột thực tế của bạn trước khi đưa ra gợi ý trường học:
-                </p>
+        <div class="reasoning-container-compact" style="margin: 10px 0 14px; padding: 10px 14px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(129, 140, 248, 0.25); border-radius: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                <span style="font-size: 11px; font-weight: 800; color: #a5b4fc; text-transform: uppercase; letter-spacing: 0.5px;">🔬 CĂN CỨ:</span>
+                <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 999px; font-size: 12px; color: #7dd3fc; font-weight: 600;">📊 Điểm: ${topCareer.bestCombo || 'Tổ hợp'}</span>
+                <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 999px; font-size: 12px; color: #c084fc; font-weight: 600;">🧠 MBTI: ${p.mbti ? p.mbti.type : 'Tính cách'}</span>
+                <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.35); border-radius: 999px; font-size: 12px; color: #f472b6; font-weight: 600;">❤️ Sở thích: ${p.riasecTopCode || 'Tương thích'}</span>
             </div>
-
-            <div class="reasoning-grid">
-                <!-- Căn cứ 1: Năng lực học tập & Điểm số -->
-                <div class="reasoning-card">
-                    <div class="reasoning-card-top">
-                        <div class="reasoning-icon">📊</div>
-                        <div class="reasoning-card-title">1. Năng lực học tập &amp; Điểm số</div>
-                    </div>
-                    <div class="reasoning-card-detail">
-                        ${topCareer.evidence ? topCareer.evidence.academic : `Điểm phù hợp dựa trên năng lực các môn và tổ hợp ${topCareer.bestCombo}.`}
-                    </div>
-                </div>
-
-                <!-- Căn cứ 2: Tính cách & MBTI -->
-                <div class="reasoning-card">
-                    <div class="reasoning-card-top">
-                        <div class="reasoning-icon">🧠</div>
-                        <div class="reasoning-card-title">2. Xu hướng tính cách (tham khảo)</div>
-                    </div>
-                    <div class="reasoning-card-detail">
-                        ${topCareer.evidence ? topCareer.evidence.mbti : `Phong cách tư duy tương thích đặc thù ngành ${topCareer.name}.`}
-                    </div>
-                </div>
-
-                <!-- Căn cứ 3: Đam mê & Sở thích -->
-                <div class="reasoning-card">
-                    <div class="reasoning-card-top">
-                        <div class="reasoning-icon">❤️</div>
-                        <div class="reasoning-card-title">3. Đam mê &amp; Sở thích cá nhân</div>
-                    </div>
-                    <div class="reasoning-card-detail">
-                        ${topCareer.evidence ? topCareer.evidence.hobby : `Đam mê tự nhiên mang lại hứng thú học tập lâu dài.`}
-                    </div>
-                </div>
-
-                <!-- Căn cứ 4: Tiếng nói tự thân (Câu hỏi tự trả lời) -->
-                <div class="reasoning-card">
-                    <div class="reasoning-card-top">
-                        <div class="reasoning-icon">✍️</div>
-                        <div class="reasoning-card-title">4. Tiếng nói tự thân (Câu tự trả lời)</div>
-                    </div>
-                    <div class="reasoning-card-detail">
-                        ${topCareer.evidence ? topCareer.evidence.selfReflect : `Bổ sung câu trả lời tự luận tại bước Khám phá tính cách để AI phân tích sâu hơn.`}
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tổng kết lập luận -->
-            <div class="reasoning-conclusion-box">
-                <div class="reasoning-conclusion-icon">✅</div>
-                <p class="reasoning-conclusion-text">
-                    <strong>Tổng kết:</strong> Sự hội tụ giữa điểm số, tư duy [${p.mbti ? p.mbti.type : 'xu hướng'}] và sở thích cho thấy đây là ngành phù hợp cao nhất để bạn tự tin theo đuổi.
-                </p>
-            </div>
-
-            <!-- CẦU NỐI CHUYỂN TIẾP: RỒI MỚI ĐƯA RA CÁC TRƯỜNG -->
-            <div class="reasoning-transition-to-schools">
-                <div class="reasoning-transition-text">
-                    🏫 Các trường đại học đào tạo thế mạnh dành cho bạn:
-                </div>
-                <div class="banner-schools" style="margin-top: 10px; width: 100%;">
-                    ${bannerTopSchools.map(s => `
-                        <a href="${s.website || ('https://www.google.com/search?q=' + encodeURIComponent('cổng tuyển sinh ' + (s.name || '')))}" target="_blank" rel="noopener" class="banner-school-tag" title="Tra cứu cổng tuyển sinh chính thức / Website trường">
-                            🌐 ${s.name} (${s.isDirectLocal ? '📍 Địa phương' : s.province}) ↗
-                        </a>
-                    `).join('')}
-                </div>
-            </div>
+            <span style="font-size: 11.5px; color: #94a3b8; font-weight: 600;">Hội tụ 4 trụ cột</span>
         </div>
 
         ${(customImprintList.length > 0 ? `
-            <div class="personal-imprint-card" style="margin: 20px 0 24px; padding: 18px 20px; background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(168, 85, 247, 0.12)); border: 1.5px solid rgba(236, 72, 153, 0.35); border-radius: 16px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-                    <div style="font-size: 15px; font-weight: 700; color: #f472b6; display: flex; align-items: center; gap: 8px;">
-                        <span>✨</span> Dấu ấn cá nhân (Phản xạ tình huống tự luận qua mô hình NLP)
-                    </div>
-                    <span style="font-size: 11.5px; padding: 2px 10px; background: rgba(236, 72, 153, 0.2); border: 1px solid rgba(236, 72, 153, 0.4); border-radius: 999px; color: #fbcfe8; font-weight: 600;">
-                        ${customImprintList.length} phản xạ độc lập
+            <div class="personal-imprint-card" style="margin: 10px 0 14px; padding: 10px 14px; background: rgba(236, 72, 153, 0.08); border: 1px solid rgba(236, 72, 153, 0.25); border-radius: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <span style="font-size: 11.5px; font-weight: 700; color: #f472b6; display: flex; align-items: center; gap: 4px;">
+                    <span>✨</span> Dấu ấn NLP (${customImprintList.length}):
+                </span>
+                ${customImprintList.slice(0, 3).map(ca => `
+                    <span style="padding: 2px 8px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(244, 114, 182, 0.3); border-radius: 6px; font-size: 11.5px; color: #fbcfe8;">
+                        ${ca.matchedGroup || 'Tự luận'}: "${(ca.userAnswer || '').replace(/"/g, '&quot;').slice(0, 30)}..."
                     </span>
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 10px;">
-                    ${customImprintList.map(ca => `
-                        <div style="padding: 12px 16px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.1); border-left: 4px solid #f472b6; border-radius: 10px;">
-                            <div style="font-size: 12px; color: #94a3b8; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                                <span style="font-weight: 600; color: #e2e8f0;">${ca.contextLabel || `Câu ${ca.questionNumber || (ca.questionIndex + 1)}`}</span>
-                                <span>•</span>
-                                <span style="color: #67e8f9; font-weight: 600;">🎯 Quy đổi NLP: ${ca.matchedGroup || 'Kỹ thuật - Logic (Nhóm A)'}</span>
-                            </div>
-                            <div style="font-size: 13.5px; color: #ffffff; font-style: italic; line-height: 1.55;">
-                                "${(ca.userAnswer || '').replace(/"/g, '&quot;')}"
-                            </div>
-                        </div>
-                    `).join('')}
-                </div>
+                `).join('')}
             </div>
         ` : '')}
     `;
-} else if (reasoningContainer) {
-    reasoningContainer.innerHTML = '';
 }
-
-
-// 2. RENDER TỪNG CARD NGÀNH THEO CHUẨN 5 KHỐI THÔNG TIN HIỆN ĐẠI
-// ==========================================================================
-// 5-BLOCK CAREER RECOMMENDATION CARDS GENERATOR (RESPONSIVE V2)
-// ==========================================================================
 
 function getCareer5BlocksData(careerName, bestCombo, scores, userProvince, allSchools) {
     const cNorm = (careerName || '').toLowerCase().trim();
@@ -3894,6 +3799,30 @@ function getCareer5BlocksData(careerName, bestCombo, scores, userProvince, allSc
 }
 
 // RENDER CHÍNH CHO TỪNG CARD NGÀNH (CHUẨN 5 KHỐI ĐỒNG BỘ DARK MODE & RESPONSIVE)
+function shortenSchoolName(name) {
+    if (!name) return '';
+    return name
+        .replace(/^Trường\s+Đại\s+học\s+/i, 'ĐH ')
+        .replace(/^Đại\s+học\s+/i, 'ĐH ')
+        .replace(/^Học\s+viện\s+Công\s+Nghệ\s+Bưu\s+Chính\s+Viễn\s+Thông/i, 'HV Bưu chính (PTIT)')
+        .replace(/^Học\s+viện\s+Tài\s+Chính/i, 'HV Tài chính (AOF)')
+        .replace(/^Học\s+viện\s+Ngân\s+Hàng/i, 'HV Ngân hàng (BA)')
+        .replace(/^Học\s+viện\s+Quân\s+Y/i, 'HV Quân y')
+        .replace(/^Học\s+viện\s+Ngoại\s+Giao/i, 'HV Ngoại giao (DAV)')
+        .replace(/^Học\s+viện\s+Báo\s+chí\s+và\s+Tuyên\s+truyền/i, 'HV Báo chí (AJC)')
+        .replace(/^Học\s+viện\s+Hàng\s+không\s+Việt\s+Nam/i, 'HV Hàng không')
+        .replace(/Bách\s+Khoa\s+Hà\s+Nội/i, 'Bách khoa HN')
+        .replace(/Kinh\s+Tế\s+Quốc\s+Dân/i, 'Kinh tế Quốc dân (NEU)')
+        .replace(/Ngoại\s+Thương/i, 'Ngoại thương (FTU)')
+        .replace(/Công\s+Nghệ\s+-\s+ĐHQGHN/i, 'Công nghệ (UET)')
+        .replace(/Giao\s+Thông\s+Vận\s+Tải/i, 'Giao thông Vận tải')
+        .replace(/Công\s+Nghiệp\s+Hà\s+Nội/i, 'Công nghiệp HN')
+        .replace(/Y\s+Hà\s+Nội/i, 'Y Hà Nội (HMU)')
+        .replace(/Kiến\s+Trúc\s+Hà\s+Nội/i, 'Kiến trúc HN')
+        .replace(/Mỹ\s+Thuật\s+Công\s+Nghiệp/i, 'Mỹ thuật Công nghiệp')
+        .trim();
+}
+
 function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
     const scores = (p && p.scores) || {};
     const bestCombo = String(x.bestCombo || (x.combinations && x.combinations[0]) || 'A00').split(' ')[0].toUpperCase();
@@ -3916,7 +3845,7 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
                             ${fitLevel}
                         </span>
                         <span class="career-v2-combo-badge">
-                            Tổ hợp chính: <strong style="color: #67e8f9;">${bestCombo}</strong>
+                            Tổ hợp: <strong style="color: #67e8f9;">${bestCombo}</strong>
                         </span>
                     </div>
                     <h2 class="career-v2-title">
@@ -3932,14 +3861,11 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
 
             <!-- EVIDENCE SUMMARY BAR -->
             <div class="career-v2-evidence-bar">
-                <div class="evidence-title">
-                    🔍 Căn cứ đề xuất cốt lõi:
-                </div>
-                <div class="evidence-desc">
-                    ${x.evidence && x.evidence.academic ? `• <strong>Điểm số:</strong> ${x.evidence.academic} ` : ''}
-                    ${x.evidence && x.evidence.mbti ? `• <strong>Bản sắc:</strong> ${x.evidence.mbti} ` : ''}
-                    ${x.evidence && x.evidence.hobby ? `• <strong>Sở thích:</strong> ${x.evidence.hobby}` : (x.reason || '')}
-                </div>
+                <span class="evidence-title">🔍 Căn cứ:</span>
+                <span class="evidence-desc">
+                    ${x.evidence && x.evidence.academic ? `<strong>Điểm:</strong> ${x.evidence.academic}` : ''}
+                    ${x.evidence && x.evidence.mbti ? ` · <strong>Tính cách:</strong> ${x.evidence.mbti}` : ''}
+                </span>
             </div>
 
             <!-- ========================================================
@@ -3948,7 +3874,6 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
             <div class="career-block-wrapper">
                 <div class="block-section-header">
                     <span class="block-section-badge block-badge-blue">1 · KHỐI XÉT</span>
-                    <h3 class="block-section-title">Tổ hợp Môn Xét tuyển &amp; Cảnh báo Môn Cốt lõi</h3>
                 </div>
 
                 <div class="combo-cards-grid">
@@ -3965,13 +3890,9 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
                     `).join('')}
                 </div>
 
-                <!-- Cảnh báo môn cốt lõi bắt buộc -->
+                <!-- Cảnh báo môn cốt lõi bắt buộc: đúng 1 dòng cảnh báo <= 10 chữ -->
                 <div class="core-warning-banner">
-                    <span class="warning-icon" aria-hidden="true">⚠️</span>
-                    <div class="warning-body">
-                        <strong class="warning-title">MÔN CỐT LÕI BẮT BUỘC:</strong>
-                        <span class="warning-text">${data.coreWarning}</span>
-                    </div>
+                    <span class="warning-text">${data.coreWarning}</span>
                 </div>
             </div>
 
@@ -3982,10 +3903,9 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
                 <div class="block-section-header header-between">
                     <div class="header-left-group">
                         <span class="block-section-badge block-badge-purple">2 · TRƯỜNG &amp; ĐIỂM CHUẨN</span>
-                        <h3 class="block-section-title">Top 5 Trường Tiêu biểu (Điểm chuẩn từ Cao đến Thấp)</h3>
                     </div>
                     <div class="cutoff-diff-badge">
-                        🔥 CHÊNH ${data.cutoffDiffText} ĐIỂM (${data.minCut}đ – ${data.maxCut}đ)
+                        Chênh ${data.cutoffDiffText}đ (${data.minCut}đ – ${data.maxCut}đ)
                     </div>
                 </div>
 
@@ -3995,96 +3915,50 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
                             <div class="school-cutoff-top">
                                 <div class="school-cutoff-left">
                                     <span class="school-rank-num">#${s.rank}</span>
-                                    <span class="school-row-name">${s.name} ${s.code ? `<span class="school-row-code">[${s.code}]</span>` : ''}</span>
+                                    <span class="school-row-name">${s.name}</span>
                                 </div>
                                 <div class="school-score-display">${s.score}đ</div>
                             </div>
-                            <div class="school-progress-wrap" title="Tỷ lệ: ${s.pct}% (Thang 30đ)">
+                            <div class="school-progress-wrap" title="Tỷ lệ: ${s.pct}%">
                                 <div class="school-progress-bar" style="width: ${s.pct}%;"></div>
                             </div>
                         </div>
                     `).join('')}
                 </div>
 
-                <!-- 2 Ghi chú chiến thuật -->
+                <!-- 2 Ghi chú chiến thuật: mỗi dòng <= 8 chữ -->
                 <div class="school-notes-grid">
                     <div class="school-note-box note-box-green">
-                        <span class="note-icon" aria-hidden="true">💡</span>
-                        <div class="note-body">
-                            <strong class="note-title">Chọn trường VỪA SỨC MÌNH:</strong>
-                            <span class="note-desc">${data.schoolAdviceAbilityFit}</span>
-                        </div>
+                        <span class="note-desc">${data.schoolAdviceAbilityFit}</span>
                     </div>
                     <div class="school-note-box note-box-amber">
-                        <span class="note-icon" aria-hidden="true">📌</span>
-                        <div class="note-body">
-                            <strong class="note-title">Tra ĐỀ ÁN TUYỂN SINH: mỗi trường mỗi khác:</strong>
-                            <span class="note-desc">${data.schoolAdviceAdmissionNotice}</span>
-                        </div>
+                        <span class="note-desc">${data.schoolAdviceAdmissionNotice}</span>
                     </div>
                 </div>
             </div>
 
             <!-- ========================================================
-                 KHỐI 3 — [3 · VÀO HỌC THÌ HỌC GÌ?]
+                 KHỐI 3 — [3 · HỌC GÌ?]
                  ======================================================== -->
             <div class="career-block-wrapper">
                 <div class="block-section-header header-between">
-                    <div class="header-left-group">
-                        <span class="block-section-badge block-badge-cyan">3 · VÀO HỌC THÌ HỌC GÌ?</span>
-                        <h3 class="block-section-title">Hành trình Đào tạo, Bản chất Môn học &amp; Công cụ Thực tế</h3>
-                    </div>
-                    <span class="duration-pill">
-                        ⏱️ ${data.duration}
-                    </span>
-                </div>
-
-                <!-- Thanh tiến độ theo từng năm (Annual Progress & Curriculum Timeline) -->
-                <div class="curriculum-timeline-wrapper">
-                    <div class="curriculum-timeline-bar" aria-hidden="true">
-                        <div class="curriculum-timeline-fill"></div>
-                        <div class="timeline-step-dot dot-1" title="Năm 1: 25%"></div>
-                        <div class="timeline-step-dot dot-2" title="Năm 2: 50%"></div>
-                        <div class="timeline-step-dot dot-3" title="Năm 3: 75%"></div>
-                        <div class="timeline-step-dot dot-4" title="Năm 4-5: 100%"></div>
-                    </div>
-                    <div class="curriculum-timeline-grid">
-                        ${data.timeline.map((item, idx) => `
-                            <div class="timeline-year-card">
-                                <div class="year-header">
-                                    <span class="year-num">${item.year}</span>
-                                    <span class="year-pct">${(idx + 1) * 25}%</span>
-                                </div>
-                                <div class="year-title">${item.stage}</div>
-                                <div class="year-desc">${item.desc}</div>
-                            </div>
-                        `).join('')}
+                    <div class="header-left-group" style="display: flex; align-items: center; gap: 8px;">
+                        <span class="block-section-badge block-badge-cyan">3 · HỌC GÌ?</span>
+                        <span class="duration-pill">⏱️ ${data.duration}</span>
                     </div>
                 </div>
 
-                <!-- Bản chất môn học & công cụ thực tế -->
-                <div class="curriculum-essence-box">
-                    <div class="essence-line">
-                        <strong class="essence-label">Bản chất môn học cốt lõi:</strong>
-                        <span class="essence-text">${data.essence}</span>
-                    </div>
-                    <div class="tools-line">
-                        <strong class="tools-label">🛠️ Công cụ &amp; Phần mềm thực tế:</strong>
-                        <div class="tools-pills-row">
-                            ${data.tools.map(tool => `<span class="tool-pill">${tool}</span>`).join('')}
-                        </div>
-                    </div>
+                <!-- 1 câu tóm tắt <= 15 chữ lồng công cụ thực tế -->
+                <div class="curriculum-summary-line">
+                    <p class="essence-text">${data.essence}</p>
                 </div>
 
-                <!-- 3–4 Thẻ kỹ năng trọng tâm -->
-                <div class="skills-grid">
+                <!-- 3–4 Thẻ tag kỹ năng (2–4 chữ/tag) -->
+                <div class="skills-tags-grid">
                     ${data.skills.map(sk => `
-                        <div class="skill-card">
+                        <div class="skill-tag-pill">
                             <span class="skill-icon" aria-hidden="true">${sk.icon || '✨'}</span>
-                            <div class="skill-info">
-                                <div class="skill-name">${sk.name || sk.title}</div>
-                                ${sk.desc ? `<div class="skill-desc">${sk.desc}</div>` : ''}
-                            </div>
+                            <span class="skill-tag-name">${sk.name || sk.title}</span>
                         </div>
                     `).join('')}
                 </div>
@@ -4096,19 +3970,14 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
             <div class="career-block-wrapper block-tradeoffs-wrapper">
                 <div class="block-section-header">
                     <span class="block-section-badge block-badge-rose">🔒 CÁI GIÁ PHẢI TRẢ</span>
-                    <h3 class="block-section-title" style="color: #fca5a5;">Nhìn Thẳng Vào Sự Thật: 3 Áp lực &amp; Khó khăn Lớn nhất</h3>
                 </div>
 
-                <div class="tradeoffs-cards-grid">
+                <!-- Đúng 3 gạch đầu dòng icon + <= 12 chữ/dòng -->
+                <div class="tradeoffs-list-compact">
                     ${data.tradeoffs.map(t => `
-                        <div class="tradeoff-card">
-                            <div class="tradeoff-icon-col">
-                                <span class="tradeoff-icon" aria-hidden="true">${t.icon || '⚠️'}</span>
-                            </div>
-                            <div class="tradeoff-content-col">
-                                <h4 class="tradeoff-title">${t.title}</h4>
-                                <p class="tradeoff-desc">${t.desc}</p>
-                            </div>
+                        <div class="tradeoff-compact-row">
+                            <span class="tradeoff-icon" aria-hidden="true">${t.icon || '⚠️'}</span>
+                            <span class="tradeoff-text">${t.title || t.desc}</span>
                         </div>
                     `).join('')}
                 </div>
@@ -4120,7 +3989,6 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
             <div class="career-block-wrapper">
                 <div class="block-section-header">
                     <span class="block-section-badge block-badge-emerald">4 · MỨC LƯƠNG</span>
-                    <h3 class="block-section-title">So sánh Mức Lương: Khởi điểm vs Sau 5–8 Năm</h3>
                 </div>
 
                 <div class="salary-visual-comparison">
@@ -4132,14 +4000,12 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
                                 <span class="salary-bar-val">${data.salaryFresh}</span>
                             </div>
                         </div>
-                        <div class="salary-col-sub">Giai đoạn 1–2 năm đầu (Học việc &amp; Tích lũy)</div>
                     </div>
 
                     <!-- Giữa: Multiplier Growth -->
                     <div class="salary-multiplier-box">
                         <div class="salary-multiplier-icon" aria-hidden="true">🚀</div>
                         <div class="salary-multiplier-val">${data.growthMultiplier}</div>
-                        <div class="salary-multiplier-lbl">Tốc độ thăng tiến</div>
                     </div>
 
                     <!-- Cột 2: Sau 5-8 năm -->
@@ -4150,32 +4016,17 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
                                 <span class="salary-bar-val">${data.salaryExperienced}</span>
                             </div>
                         </div>
-                        <div class="salary-col-sub">Vị trí Senior / Quản lý / Chuyên gia</div>
                     </div>
                 </div>
 
-                <!-- Ghi chú lương màu vàng -->
+                <!-- Đúng 1 dòng chú thích vàng <= 10 chữ -->
                 <div class="salary-disclaimer-box">
-                    <span class="disclaimer-icon" aria-hidden="true">⚠️</span>
-                    <div class="disclaimer-text">
-                        <strong>Chỉ để tham khảo: tùy công ty và kỹ năng:</strong> ${data.salaryNote}
-                    </div>
+                    <span class="disclaimer-text">${data.salaryNote}</span>
                 </div>
             </div>
-
-            ${data.closingQuestion ? `
-                <div class="career-closing-question">
-                    <span class="closing-icon" aria-hidden="true">🤔</span>
-                    <div class="closing-body">
-                        <strong class="closing-title">Câu hỏi tự vấn trước khi chọn ngành:</strong>
-                        <p class="closing-text">${data.closingQuestion}</p>
-                    </div>
-                </div>
-            ` : ''}
         </div>
     `;
 }
-
 
 const resultsContainer = document.getElementById("results");
 if (resultsContainer && r.results && r.results.length) {

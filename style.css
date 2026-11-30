@@ -7323,9 +7323,13 @@ input[type="reset"] {
 
   /* 8. Tối ưu giao diện 5 khối kết quả ngành nghề trên Mobile (< 768px) */
   .career-v2-card {
-    padding: 14px !important;
-    margin-bottom: 20px !important;
+    padding: 12px !important;
+    margin-bottom: 16px !important;
     border-radius: 16px !important;
+  }
+  .career-block-wrapper {
+    margin-bottom: 10px !important;
+    padding-bottom: 10px !important;
   }
   .career-v2-header {
     flex-direction: column !important;
@@ -7424,4 +7428,97 @@ input[type="reset"] {
     max-width: 1080px !important;
     margin: 0 auto !important;
   }
+  .career-v2-card {
+    max-width: 1080px !important;
+    margin: 0 auto 20px !important;
+  }
 }
+
+/* ==========================================================================
+   COMPACT 5-BLOCK RESULT OVERHAUL & TAG STYLING
+   ========================================================================== */
+.career-v2-card {
+  padding: 16px;
+  margin: 0 auto 20px;
+  max-width: 1080px;
+}
+.career-block-wrapper {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+}
+.curriculum-summary-line {
+  margin: 6px 0 10px;
+}
+.curriculum-summary-line .essence-text {
+  font-size: 13.5px;
+  color: #e2e8f0;
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 500;
+}
+.skills-tags-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.skill-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  min-height: 44px;
+  background: rgba(30, 41, 59, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1f5f9;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.skill-tag-pill:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  background: rgba(30, 41, 59, 0.95);
+}
+.skill-tag-pill .skill-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+.skill-tag-pill .skill-tag-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e0f2fe;
+  white-space: nowrap;
+}
+.tradeoffs-list-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+.tradeoff-compact-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  min-height: 44px;
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.28);
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fecdd3;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+.tradeoff-compact-row .tradeoff-icon {
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.tradeoff-compact-row .tradeoff-text {
+  flex: 1;
+  word-break: break-word;
+}
+

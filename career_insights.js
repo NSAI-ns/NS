@@ -21,25 +21,25 @@
             id: "cntt",
             name: "Công nghệ thông tin & Lập trình phần mềm",
             combos: [
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến nhất (70% chỉ tiêu)", isPrimary: true },
-                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên xét tuyển quốc tế", isPrimary: false },
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Một số trường ĐH mở rộng", isPrimary: false },
-                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Tổ hợp dự phòng", isPrimary: false }
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPrimary: true },
+                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPrimary: false },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Mở rộng", isPrimary: false },
+                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Dự phòng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến nhất", isPopular: true },
-                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên xét tuyển quốc tế", isPopular: true },
-                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Một số trường", isPopular: false },
-                { combo: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Tổ hợp dự phòng", isPopular: false }
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPopular: true },
+                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPopular: true },
+                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Mở rộng", isPopular: false },
+                { combo: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Dự phòng", isPopular: false }
             ],
-            coreSubjectWarning: "Toán học & Tư duy logic — Học sâu Toán cao cấp, Giải thuật và Cấu trúc dữ liệu. Cần rèn tư duy logic mỗi ngày.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Toán & tư duy logic",
             coreSubjectAlert: {
                 subject: "Toán học (Tư duy logic & Giải thuật)",
                 reason: "Nền tảng Toán rời rạc và Giải thuật rất nặng. Học yếu Toán sẽ khó tiếp cận lập trình nâng cao và tối ưu hệ thống."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: Ưu tiên trường có điểm chuẩn thấp hơn điểm thi thử 1.0 – 1.5 điểm để an toàn nguyện vọng.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Chú ý quy đổi IELTS, tiêu chí phụ môn Toán và phân bổ chỉ tiêu ĐGNL/ĐGTD của từng trường."
+                abilityFit: "💡 Chọn trường VỪA SỨC (-1.5đ)",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 – 4.5 NĂM",
@@ -49,25 +49,25 @@
                     { year: "Năm 3", stage: "Chuyên sâu & Đồ án", desc: "Phát triển Web/Mobile, Kiến trúc phần mềm, DevOps, Đồ án nhóm." },
                     { year: "Năm 4-5", stage: "Thực tập & Khóa luận", desc: "Thực tập doanh nghiệp (OJT 6 tháng), Khóa luận tốt nghiệp và đi làm." }
                 ],
-                plainExplanation: "Xây dựng giải pháp công nghệ số: lập trình web/app, quản trị dữ liệu lớn, bảo mật hệ thống và tự động hóa quy trình.",
+                plainExplanation: "Lập trình web, app, dữ liệu lớn bằng Python, JS, SQL, Git.",
                 tools: ["VS Code", "Git/GitHub", "Python", "JavaScript/TypeScript", "Docker", "PostgreSQL", "React/Node.js", "Postman"],
                 skills: [
-                    { icon: "🧩", name: "Tư duy giải thuật & Tối ưu", desc: "Phân tích và biến bài toán đời thực thành các thuật toán xử lý tối ưu" },
-                    { icon: "💻", name: "Lập trình & Clean Code", desc: "Viết mã nguồn chuẩn mực, dễ đọc, dễ bảo trì và mở rộng" },
-                    { icon: "🤝", name: "Làm việc nhóm Agile/Scrum", desc: "Phối hợp nhịp nhàng theo sprint, quản lý task trên Jira và review code" },
-                    { icon: "🌐", name: "Tiếng Anh chuyên ngành", desc: "Đọc hiểu tài liệu kỹ thuật tiếng Anh, tự cập nhật công nghệ mới trên GitHub." }
+                    { icon: "🧩", name: "Tư duy giải thuật" },
+                    { icon: "💻", name: "Clean Code" },
+                    { icon: "🤝", name: "Làm việc nhóm" },
+                    { icon: "🌐", name: "Tiếng Anh IT" }
                 ]
             },
             harshRealities: [
-                { icon: "⏰", title: "OT cày đêm fix bug & chạy dự án", desc: "Áp lực OT cày đêm sửa lỗi khi hệ thống gặp sự cố server hoặc sắp đến hạn release." },
-                { icon: "🔄", title: "Tốc độ đào thải cao — Tự học suốt đời", desc: "Công nghệ đổi mới sau 2–3 năm. Ngừng tự học 1 năm là tụt hậu so với thị trường." },
-                { icon: "🩺", title: "Bệnh văn phòng & Căng thẳng tinh thần", desc: "Ngồi máy tính 8–12 tiếng/ngày dễ mắc bệnh cột sống, cận thị và kiệt sức tinh thần." }
+                { icon: "⏰", title: "Cày đêm sửa lỗi và trực dự án gấp.", desc: "Cày đêm sửa lỗi và trực dự án gấp." },
+                { icon: "🔄", title: "Công nghệ đổi mới nhanh, phải tự học liên tục.", desc: "Công nghệ đổi mới nhanh, phải tự học liên tục." },
+                { icon: "🩺", title: "Ngồi máy tính nhiều, dễ đau lưng mỏi mắt.", desc: "Ngồi máy tính nhiều, dễ đau lưng mỏi mắt." }
             ],
             salary: {
                 entry: "9 – 15 Triệu / tháng",
                 experienced: "30 – 50 Triệu / tháng",
                 multiplier: "×3.2",
-                note: "Tham khảo: Lương kỹ sư làm remote cho doanh nghiệp nước ngoài có thể đạt $2,000 – $3,500/tháng.",
+                note: "⚠️ Chỉ tham khảo: tùy công ty và kỹ năng",
                 entryBarPercent: 35,
                 expBarPercent: 90
             },
@@ -78,23 +78,23 @@
             id: "cs_ai",
             name: "Khoa học máy tính & Trí tuệ nhân tạo (AI)",
             combos: [
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến nhất (70% chỉ tiêu)", isPrimary: true },
-                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên xét tuyển quốc tế", isPrimary: false },
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Một số trường ĐH mở rộng", isPrimary: false }
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPrimary: true },
+                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPrimary: false },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến nhất", isPopular: true },
-                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên xét tuyển quốc tế", isPopular: true },
-                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Một số trường", isPopular: false }
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPopular: true },
+                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPopular: true },
+                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Toán cao cấp & Đại số tuyến tính — Trọng tâm là Xác suất thống kê, Đại số ma trận và Giải tích đa biến.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Điểm Toán trên 8.0",
             coreSubjectAlert: {
                 subject: "Toán cao cấp (Đại số tuyến tính & Xác suất)",
                 reason: "Mô hình Machine Learning và Deep Learning xây dựng trên ma trận. Hổng Toán chỉ dừng ở mức cài thư viện có sẵn."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: Ngành AI trường top lấy điểm rất cao (27–29đ); nên đặt nguyện vọng dự phòng ngành CNTT.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Ưu tiên điểm thi ĐGNL ĐHQG và chứng chỉ tiếng Anh (IELTS từ 6.5 trở lên) được quy đổi hệ số cao."
+                abilityFit: "💡 Điểm chuẩn rất cao, cần dự phòng",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 – 5 NĂM",
@@ -104,25 +104,25 @@
                     { year: "Năm 3", stage: "Chuyên sâu AI & Học máy", desc: "Machine Learning, Deep Learning, Xử lý ảnh số (CV), Xử lý ngôn ngữ tự nhiên (NLP)." },
                     { year: "Năm 4-5", stage: "Nghiên cứu & Khóa luận", desc: "Huấn luyện mô hình LLM/GenAI, Nghiên cứu R&D, Viết bài báo khoa học và thực tập." }
                 ],
-                plainExplanation: "Nghiên cứu dạy máy tính tự học: thị giác máy tính, xử lý ngôn ngữ tự nhiên (NLP) và mô hình AI tạo sinh.",
+                plainExplanation: "Nghiên cứu mô hình học máy, dữ liệu lớn bằng PyTorch, TensorFlow.",
                 tools: ["Python", "PyTorch", "TensorFlow", "Jupyter", "Scikit-Learn", "HuggingFace", "CUDA", "Pandas/NumPy"],
                 skills: [
-                    { icon: "🧠", name: "Toán mô hình & Đại số ma trận", desc: "Hiểu sâu bản chất toán học đằng sau các thuật toán tối ưu Gradient Descent" },
-                    { icon: "🤖", name: "Huấn luyện mô hình Deep Learning", desc: "Thiết kế, tinh chỉnh (fine-tuning) và đánh giá các mô hình nơ-ron nhân tạo" },
-                    { icon: "📊", name: "Khai phá dữ liệu lớn (Big Data)", desc: "Thu thập, làm sạch và trích xuất đặc trưng từ hàng triệu bản ghi dữ liệu" },
-                    { icon: "🔬", name: "Tư duy nghiên cứu khoa học R&D", desc: "Đọc hiểu các bài báo ArXiv, thử nghiệm thuật toán mới và viết báo cáo khoa học" }
+                    { icon: "🤖", name: "Mô hình AI" },
+                    { icon: "📊", name: "Toán giải thuật" },
+                    { icon: "🧠", name: "Học sâu" },
+                    { icon: "🔬", name: "Thị giác máy" }
                 ]
             },
             harshRealities: [
-                { icon: "📈", title: "Nền tảng Toán học cực nặng & trừu tượng", desc: "Khối lượng lý thuyết Toán giải tích, ma trận không gian đa chiều cực khó và trừu tượng." },
-                { icon: "⚔️", title: "Cạnh tranh khốc liệt bằng công bố & năng lực R&D", desc: "Thị trường AI tuyển chọn khắt khe; cử nhân cần có bài báo hoặc sản phẩm thực chiến nổi bật." },
-                { icon: "💥", title: "Rủi ro dự án R&D thất bại cao", desc: "Dự án R&D huấn luyện mô hình tốn hàng trăm giờ GPU nhưng vẫn có thể không đạt độ chính xác." }
+                { icon: "🧮", title: "Toán cao cấp và giải thuật cực kỳ nặng.", desc: "Toán cao cấp và giải thuật cực kỳ nặng." },
+                { icon: "💸", title: "Thiếu tài nguyên GPU mạnh để thử nghiệm mô hình.", desc: "Thiếu tài nguyên GPU mạnh để thử nghiệm mô hình." },
+                { icon: "⚡", title: "Cạnh tranh toàn cầu từ nhân tài quốc tế.", desc: "Cạnh tranh toàn cầu từ nhân tài quốc tế." }
             ],
             salary: {
                 entry: "12 – 20 Triệu / tháng",
                 experienced: "45 – 80 Triệu / tháng",
                 multiplier: "×3.8",
-                note: "Tham khảo: Kỹ sư AI / MLOps giỏi có thể nhận mức đãi ngộ trên 60–80 triệu/tháng tại các tập đoàn lớn.",
+                note: "⚠️ Chỉ tham khảo: tùy năng lực và dự án",
                 entryBarPercent: 40,
                 expBarPercent: 95
             },
@@ -133,24 +133,24 @@
             id: "qtkd_mkt",
             name: "Kinh tế / Quản trị kinh doanh & Marketing",
             combos: [
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến nhất (75% chỉ tiêu)", isPrimary: true },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPrimary: true },
                 { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Nhiều trường ĐH Kinh tế", isPrimary: false },
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Khối truyền thống", isPrimary: false },
-                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Tổ hợp mở rộng", isPrimary: false }
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPrimary: false },
+                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến nhất", isPopular: true },
-                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên khối Kinh tế", isPopular: true },
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Một số trường", isPopular: false }
+                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPopular: true },
+                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPopular: true },
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Tiếng Anh & Toán tư duy số liệu — Kinh doanh hiện đại vận hành bằng phân tích dữ liệu và tài liệu quốc tế.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Nhạy thị trường & giỏi Tiếng Anh",
             coreSubjectAlert: {
                 subject: "Tiếng Anh & Tư duy phân tích số liệu",
                 reason: "Chiến dịch tiếp thị số và case study quốc tế đều bằng tiếng Anh; thiếu ngoại ngữ sẽ rất khó thăng tiến quản lý."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: Trường top 1 (FTU, NEU, UEH) lấy 26.5–28đ; cân nhắc thêm Thương mại, HV Ngân hàng.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Chú ý phương thức xét tuyển kết hợp chứng chỉ IELTS với điểm học bạ hoặc điểm tốt nghiệp THPT."
+                abilityFit: "💡 Chọn trường có đối tác doanh nghiệp",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 NĂM",
@@ -160,25 +160,25 @@
                     { year: "Năm 3", stage: "Chuyên sâu & Chiến dịch", desc: "Digital Marketing, Quản trị chuỗi giá trị, Brand Management, Chạy chiến dịch giả lập." },
                     { year: "Năm 4", stage: "Thực tập & Khóa luận", desc: "Thực tập tại phòng Marketing/Sales doanh nghiệp, Đồ án kinh doanh tốt nghiệp." }
                 ],
-                plainExplanation: "Nghiên cứu thị trường, phát triển sản phẩm giải quyết nhu cầu khách hàng, chạy tiếp thị và vận hành sinh lời.",
+                plainExplanation: "Quản trị doanh nghiệp, chạy quảng cáo số qua Meta Ads, Google Ads.",
                 tools: ["Excel nâng cao", "PowerBI", "Google Analytics", "Meta Ads Manager", "Canva", "HubSpot CRM", "TikTok Ads"],
                 skills: [
-                    { icon: "📊", name: "Phân tích số liệu thị trường", desc: "Đọc hiểu báo cáo nghiên cứu thị trường và đo lường chỉ số ROI chiến dịch" },
-                    { icon: "🗣️", name: "Giao tiếp, thuyết phục & Bán hàng", desc: "Trình bày ý tưởng mạch lạc, đàm phán hợp đồng và xây dựng quan hệ đối tác" },
-                    { icon: "🎯", name: "Hoạch định chiến lược đa kênh", desc: "Lập kế hoạch tiếp thị tổng thể từ kênh Online đến Offline (Omnichannel)" },
-                    { icon: "📈", name: "Tư duy nhạy bén thương mại", desc: "Nhanh nhạy nắm bắt xu hướng thị trường và tâm lý tiêu dùng mới" }
+                    { icon: "📈", name: "Quảng cáo Ads" },
+                    { icon: "📊", name: "Phân tích Data" },
+                    { icon: "🤝", name: "Chốt hợp đồng" },
+                    { icon: "✍️", name: "Nội dung viral" }
                 ]
             },
             harshRealities: [
-                { icon: "🌊", title: "Bằng cấp dễ bão hòa nếu thiếu kinh nghiệm thực chiến", desc: "Cử nhân kinh tế tốt nghiệp rất đông; nhà tuyển dụng chỉ ưu tiên ứng viên có kinh nghiệm thực chiến." },
-                { icon: "🎯", title: "Áp lực chỉ tiêu doanh số (KPI) đè nặng mỗi tháng", desc: "Áp lực chỉ tiêu doanh số (KPI) đè nặng; mỗi tháng đều bắt đầu lại từ con số 0 với mục tiêu mới." },
-                { icon: "⚡", title: "Môi trường biến động, đào thải nhanh", desc: "Thuật toán quảng cáo đổi liên tục; chiến dịch thành công hôm nay có thể lỗi thời ngay ngày mai." }
+                { icon: "🎯", title: "Áp lực doanh số KPI hàng tuần căng thẳng.", desc: "Áp lực doanh số KPI hàng tuần căng thẳng." },
+                { icon: "📉", title: "Chi phí quảng cáo tăng, tài khoản dễ bị khóa.", desc: "Chi phí quảng cáo tăng, tài khoản dễ bị khóa." },
+                { icon: "🌪️", title: "Thị hiếu khách hàng thay đổi nhanh chóng mặt.", desc: "Thị hiếu khách hàng thay đổi nhanh chóng mặt." }
             ],
             salary: {
                 entry: "7 – 12 Triệu / tháng",
                 experienced: "25 – 45 Triệu / tháng",
                 multiplier: "×3.5",
-                note: "Tham khảo: Trưởng phòng Marketing (CMO) hoặc Giám đốc Kinh doanh có hoa hồng doanh số không giới hạn.",
+                note: "⚠️ Chỉ tham khảo: hoa hồng theo doanh số bán",
                 entryBarPercent: 30,
                 expBarPercent: 85
             },
@@ -189,24 +189,24 @@
             id: "tc_kt",
             name: "Tài chính - Ngân hàng & Kế toán - Kiểm toán",
             combos: [
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến nhất (60% chỉ tiêu)", isPrimary: true },
-                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên khối Tài chính", isPrimary: false },
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPrimary: true },
+                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPrimary: false },
                 { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Nhiều trường xét tuyển", isPrimary: false },
-                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Tổ hợp mở rộng", isPrimary: false }
+                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến nhất", isPopular: true },
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPopular: true },
                 { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Khối kinh tế ưu tiên", isPopular: true },
-                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Một số trường", isPopular: false }
+                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Toán học & Tư duy số liệu chuẩn xác — Đòi hỏi sự tỉ mỉ tuyệt đối với số liệu, phòng ngừa rủi ro pháp lý.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Toán & cẩn trọng số",
             coreSubjectAlert: {
                 subject: "Toán học & Tính cẩn trọng với số liệu",
                 reason: "Báo cáo tài chính yêu cầu chính xác 100%. Tính cách hấp tấp, sợ bảng tính Excel sẽ rất áp lực khi làm việc."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: HV Tài chính, HV Ngân hàng, NEU là top đầu; cân nhắc ĐH Thương mại mức điểm an toàn hơn.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Nhiều trường xét chứng chỉ nghề quốc tế (ACCA, CFA) hoặc IELTS để cộng điểm ưu tiên."
+                abilityFit: "💡 Chọn trường có chứng chỉ ACCA",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 NĂM",
@@ -216,25 +216,25 @@
                     { year: "Năm 3", stage: "Chuyên sâu & Kiểm toán", desc: "Kiểm toán căn bản, Thẩm định giá, Định giá chứng khoán, Phần mềm kế toán MISA/SAP." },
                     { year: "Năm 4", stage: "Thực tập & Khóa luận", desc: "Thực tập tại công ty kiểm toán Big 4 hoặc ngân hàng, Hoàn thiện khóa luận." }
                 ],
-                plainExplanation: "Quản trị sức khỏe tiền tệ doanh nghiệp: ghi nhận dòng tiền, lập báo cáo tài chính và thẩm định rủi ro đầu tư.",
+                plainExplanation: "Phân tích tài chính, báo cáo thuế bằng Excel, SAP, Python tài chính.",
                 tools: ["Excel Advanced", "MISA", "SAP ERP", "PowerBI", "Bloomberg Terminal", "SPSS", "Python tài chính"],
                 skills: [
-                    { icon: "🔢", name: "Đọc hiểu Báo cáo tài chính", desc: "Phân tích cấu trúc bảng cân đối kế toán, báo cáo lãi lỗ và lưu chuyển tiền tệ" },
-                    { icon: "⚖️", name: "Am hiểu chuẩn mực & Luật thuế", desc: "Nắm vững hệ thống chuẩn mực kế toán VAS/IFRS và chính sách thuế hiện hành" },
-                    { icon: "🛡️", name: "Quản trị rủi ro dòng tiền", desc: "Đánh giá khả năng thanh khoản, đo lường rủi ro tín dụng và phòng ngừa tỷ giá" },
-                    { icon: "📈", name: "Mô hình hóa tài chính (Financial Modeling)", desc: "Xây dựng kịch bản tài chính dự báo doanh thu và dòng tiền chiết khấu (DCF)" }
+                    { icon: "📊", name: "Báo cáo thuế" },
+                    { icon: "⚖️", name: "Kiểm soát vốn" },
+                    { icon: "💻", name: "Phần mềm ERP" },
+                    { icon: "💹", name: "Định giá vốn" }
                 ]
             },
             harshRealities: [
-                { icon: "📅", title: "Mùa kiểm toán & Báo cáo cuối năm làm việc 14–16 tiếng/ngày", desc: "Mùa kiểm toán và báo cáo tài chính cuối năm (tháng 12–4) thường xuyên làm việc 12–15 tiếng/ngày." },
-                { icon: "⚖️", title: "Rủi ro pháp lý & Trách nhiệm bồi hoàn lớn", desc: "Ký duyệt sai chứng từ hoặc báo cáo kiểm toán có thể bị truy cứu trách nhiệm pháp lý và bồi thường." },
-                { icon: "🔁", title: "Công việc dễ đơn điệu, áp lực chính xác 100%", desc: "Hàng ngày phải đối chiếu từng dòng chứng từ, hóa đơn; tính chất công việc lặp đi lặp lại đòi hỏi tính kiên nhẫn cao độ." }
+                { icon: "⚖️", title: "Trách nhiệm pháp lý lớn, một số sai đền nặng.", desc: "Trách nhiệm pháp lý lớn, một số sai đền nặng." },
+                { icon: "⏳", title: "Mùa quyết toán thuế làm việc kiệt sức xuyên đêm.", desc: "Mùa quyết toán thuế làm việc kiệt sức xuyên đêm." },
+                { icon: "🤖", title: "AI tự động hóa dần các tác vụ cơ bản.", desc: "AI tự động hóa dần các tác vụ cơ bản." }
             ],
             salary: {
                 entry: "8 – 13 Triệu / tháng",
                 experienced: "28 – 45 Triệu / tháng",
                 multiplier: "×3.2",
-                note: "Tham khảo: Chuyên gia có chứng chỉ CFA/ACCA làm tại các quỹ đầu tư quốc tế nhận mức lương hàng nghìn USD.",
+                note: "⚠️ Chỉ tham khảo: tăng mạnh khi có CFA",
                 entryBarPercent: 32,
                 expBarPercent: 88
             },
@@ -247,22 +247,22 @@
             combos: [
                 { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Tổ hợp truyền thống số 1", isPrimary: true },
                 { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Xét tuyển ngành Dược / Y sinh", isPrimary: false },
-                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Một số trường công lập", isPrimary: false },
+                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPrimary: false },
                 { code: "B08", subjects: "Toán · Sinh học · Tiếng Anh", tag: "Chương trình tiên tiến", isPrimary: false }
             ],
             admissionCombos: [
                 { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Tổ hợp cốt lõi", isPopular: true },
                 { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Ngành Dược / Y sinh", isPopular: false },
-                { combo: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Một số trường", isPopular: false }
+                { combo: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Sinh học & Hóa học — Khối lượng kiến thức bệnh học, giải phẫu khổng lồ. Cần khả năng tự học bền bỉ nhiều năm.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Học lực Sinh - Hóa giỏi",
             coreSubjectAlert: {
                 subject: "Sinh học & Hóa học (Giải phẫu & Dược lý)",
                 reason: "Hàng nghìn trang giáo trình giải phẫu, dược lý và sinh lý bệnh. Bắt buộc có trí nhớ tốt và sự kiên trì phi thường."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: ĐH Y Hà Nội, Y Dược TPHCM lấy 27.5–28.5đ; Y Hải Phòng, Y Thái Bình vừa tầm hơn.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Một số trường ưu tiên xét tuyển chứng chỉ tiếng Anh (IELTS từ 6.5 trở lên) kết hợp điểm khối B00."
+                abilityFit: "💡 Điểm chuẩn cực cao từ 26–28.5đ",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "6 NĂM (Bác sĩ) / 5 NĂM (Dược sĩ)",
@@ -272,25 +272,25 @@
                     { year: "Năm 4-5", stage: "Lâm sàng chuyên khoa", desc: "Nội khoa, Ngoại khoa, Sản khoa, Nhi khoa; Trực đêm cấp cứu tại bệnh viện." },
                     { year: "Năm 6", stage: "Thực tập tốt nghiệp", desc: "Thực tập toàn diện tại các viện tuyến đầu, Thi tốt nghiệp lâm sàng & Lý thuyết quốc gia." }
                 ],
-                plainExplanation: "Đào tạo thầy thuốc chữa bệnh: giải phẫu cơ thể, chẩn đoán triệu chứng, xét nghiệm và lên phác đồ điều trị.",
+                plainExplanation: "Khám bệnh lâm sàng, giải phẫu người và kê đơn qua bệnh án số.",
                 tools: ["Ống nghe y tế", "Hệ thống Bệnh án điện tử (EMR)", "Mô hình phẫu thuật 3D", "Dược thư Quốc gia", "Máy đo điện tim ECG", "Phần mềm chẩn đoán PACS"],
                 skills: [
-                    { icon: "🩺", name: "Khám lâm sàng & Chẩn đoán", desc: "Quan sát, thăm khám tỉ mỉ và tổng hợp triệu chứng để đưa ra kết luận bệnh chính xác" },
-                    { icon: "🧠", name: "Trí nhớ siêu đẳng & Xử lý áp lực", desc: "Ghi nhớ hàng chục nghìn thuật ngữ y khoa và giữ bình tĩnh tuyệt đối trong phòng cấp cứu" },
-                    { icon: "❤️", name: "Y đức & Giao tiếp người bệnh", desc: "Lắng nghe, thấu cảm và giải thích nhẹ nhàng, rõ ràng cho bệnh nhân và thân nhân" },
-                    { icon: "🔬", name: "Cập nhật Y học thực chứng (EBM)", desc: "Liên tục đọc các thử nghiệm lâm sàng và phác đồ mới của Bộ Y tế và WHO" }
+                    { icon: "🩺", name: "Khám lâm sàng" },
+                    { icon: "🔬", name: "Đọc xét nghiệm" },
+                    { icon: "🩹", name: "Sơ cấp cứu" },
+                    { icon: "❤️", name: "Giao tiếp y đức" }
                 ]
             },
             harshRealities: [
-                { icon: "⏳", title: "Thời gian đào tạo dài nhất & Khởi đầu muộn", desc: "Đào tạo dài nhất: 6 năm đại học + 18 tháng thực hành lấy CCHN + 3 năm nội trú trước khi có thu nhập tốt." },
-                { icon: "🩸", title: "Áp lực trực đêm thâu đêm & Sinh mạng con người", desc: "Trực cấp cứu 24/7 thâu đêm, đối diện ranh giới sinh tử và áp lực nặng nề từ phía người nhà bệnh nhân." },
-                { icon: "📉", title: "Thu nhập khởi điểm thấp so với công sức bỏ ra", desc: "Lương bác sĩ mới ra trường tại viện công chỉ 6–9 triệu; cần 8–10 năm phấn đấu để có thu nhập vững vàng." }
+                { icon: "📚", title: "Học 6 năm đại học cộng 18 tháng thực hành.", desc: "Học 6 năm đại học cộng 18 tháng thực hành." },
+                { icon: "🌙", title: "Trực đêm bệnh viện dày đặc và áp lực sinh mạng.", desc: "Trực đêm bệnh viện dày đặc và áp lực sinh mạng." },
+                { icon: "⏳", title: "Thu nhập những năm đầu nội trú khá khiêm tốn.", desc: "Thu nhập những năm đầu nội trú khá khiêm tốn." }
             ],
             salary: {
                 entry: "7 – 11 Triệu / tháng",
                 experienced: "35 – 70 Triệu / tháng",
                 multiplier: "×4.5",
-                note: "Tham khảo: Bác sĩ có CCHN làm viện quốc tế hoặc mở phòng khám riêng có thể đạt 50–90+ triệu/tháng.",
+                note: "⚠️ Chỉ tham khảo: tăng cao khi mở phòng khám",
                 entryBarPercent: 28,
                 expBarPercent: 92
             },
@@ -301,23 +301,23 @@
             id: "dieu_duong",
             name: "Điều dưỡng & Kỹ thuật Y sinh",
             combos: [
-                { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Phổ biến nhất", isPrimary: true },
+                { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Phổ biến", isPrimary: true },
                 { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Kỹ thuật y sinh", isPrimary: false },
-                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Một số trường", isPrimary: false },
+                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPrimary: false },
                 { code: "B08", subjects: "Toán · Sinh học · Tiếng Anh", tag: "Điều dưỡng quốc tế", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Phổ biến nhất", isPopular: true },
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Một số trường", isPopular: false }
+                { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Phổ biến", isPopular: true },
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Sinh học & Tinh thần kiên nhẫn — Công việc gắn liền trực tiếp với bệnh nhân và hệ thống máy theo dõi sinh hiệu.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Thể lực tốt & giàu nhân ái",
             coreSubjectAlert: {
                 subject: "Sinh học & Tinh thần phụng sự",
                 reason: "Chăm sóc bệnh nhân cần nền tảng sinh lý tốt cùng đức tính cẩn trọng, kiên nhẫn và chịu khó trước mọi ca bệnh."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: Điểm chuẩn ngành Điều dưỡng từ 19 – 23.5 điểm, dễ tiếp cận hơn nhiều so với Bác sĩ.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Nhiều chương trình Điều dưỡng liên kết làm việc tại Nhật Bản, Đức có học bổng ngoại ngữ."
+                abilityFit: "💡 Điểm chuẩn vừa sức, từ 19–23đ",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 NĂM",
@@ -327,25 +327,25 @@
                     { year: "Năm 3", stage: "Chăm sóc chuyên khoa", desc: "Điều dưỡng Nội - Ngoại - Sản - Nhi, Vận hành máy theo dõi bệnh nhân (Monitor)." },
                     { year: "Năm 4", stage: "Thực tập toàn diện", desc: "Thực tập trực ca tại các bệnh viện lớn, Hoàn thành báo cáo tốt nghiệp." }
                 ],
-                plainExplanation: "Trụ cột chăm sóc y tế: thực hiện y lệnh, theo dõi chỉ số sinh hiệu (mạch, huyết áp) và hỗ trợ hồi phục sức khỏe.",
+                plainExplanation: "Chăm sóc bệnh nhân, theo dõi máy thở và lấy mẫu xét nghiệm.",
                 tools: ["Máy Monitor theo dõi sinh hiệu", "Bơm tiêm điện", "Máy thở", "Hệ thống quản lý điều dưỡng EMR", "Dụng cụ chăm sóc vết thương"],
                 skills: [
-                    { icon: "💉", name: "Thành thạo kỹ thuật tiêm truyền & sơ cứu", desc: "Thực hiện chính xác kỹ thuật điều dưỡng an toàn, không gây đau đớn cho bệnh nhân" },
-                    { icon: "⏱️", name: "Nhạy bén nhận diện biến chứng", desc: "Phát hiện ngay lập tức các dấu hiệu suy hô hấp, sốc phản vệ để báo bác sĩ can thiệp" },
-                    { icon: "🤝", name: "Tâm lý tiếp xúc & An ủi người bệnh", desc: "Giúp người bệnh và gia đình an tâm, hợp tác tích cực trong quá trình điều trị" },
-                    { icon: "🌐", name: "Tiếng Đức / Tiếng Nhật (nếu đi xuất khẩu)", desc: "Mở ra cơ hội làm việc tại các nước phát triển với mức thu nhập hấp dẫn" }
+                    { icon: "💉", name: "Tiêm truyền" },
+                    { icon: "🫀", name: "Chỉ số sinh tồn" },
+                    { icon: "🤝", name: "Chăm sóc bệnh" },
+                    { icon: "📋", name: "Hồ sơ bệnh án" }
                 ]
             },
             harshRealities: [
-                { icon: "🏃", title: "Áp lực thể lực rất lớn (Trực ca kíp 24/7)", desc: "Trực ca kíp 24/7, đi lại liên tục và nâng đỡ bệnh nhân nặng gây quá tải thể lực và đảo lộn giấc ngủ." },
-                { icon: "☣️", title: "Nguy cơ lây nhiễm chéo & Phơi nhiễm nghề nghiệp", desc: "Tiếp xúc trực tiếp với dịch tiết, máu và nguồn lây nhiễm đòi hỏi kỷ luật phòng hộ y tế nghiêm ngặt." },
-                { icon: "💬", title: "Áp lực tâm lý từ phía người nhà bệnh nhân", desc: "Thường xuyên chịu áp lực, bức xúc từ người nhà bệnh nhân trong phòng bệnh mà vẫn phải hòa nhã." }
+                { icon: "🏃", title: "Chạy ca đêm liên tục, áp lực thể lực nặng nề.", desc: "Chạy ca đêm liên tục, áp lực thể lực nặng nề." },
+                { icon: "🩹", title: "Nguy cơ phơi nhiễm bệnh truyền nhiễm tại viện.", desc: "Nguy cơ phơi nhiễm bệnh truyền nhiễm tại viện." },
+                { icon: "😢", title: "Thường xuyên đối mặt nỗi đau mất mát người bệnh.", desc: "Thường xuyên đối mặt nỗi đau mất mát người bệnh." }
             ],
             salary: {
                 entry: "7 – 10 Triệu / tháng",
                 experienced: "18 – 30 Triệu / tháng",
                 multiplier: "×2.5",
-                note: "Tham khảo: Điều dưỡng làm việc tại Nhật Bản hoặc Đức theo hợp đồng có thể đạt 40–65 triệu/tháng.",
+                note: "⚠️ Chỉ tham khảo: làm việc nước ngoài lương cao",
                 entryBarPercent: 28,
                 expBarPercent: 75
             },
@@ -356,24 +356,24 @@
             id: "cd_tdh",
             name: "Kỹ thuật / Cơ điện tử & Tự động hóa",
             combos: [
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến nhất (70% chỉ tiêu)", isPrimary: true },
-                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên khối Kỹ thuật", isPrimary: false },
-                { code: "C01", subjects: "Toán · Vật lí · Ngữ văn", tag: "Một số trường kỹ thuật", isPrimary: false },
-                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Tổ hợp mở rộng", isPrimary: false }
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPrimary: true },
+                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPrimary: false },
+                { code: "C01", subjects: "Toán · Vật lí · Ngữ văn", tag: "Mở rộng", isPrimary: false },
+                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
                 { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Cốt lõi khối Kỹ thuật", isPopular: true },
-                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên xét tuyển", isPopular: true },
-                { combo: "C01", subjects: "Toán · Vật lí · Ngữ văn", tag: "Một số trường", isPopular: false }
+                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPopular: true },
+                { combo: "C01", subjects: "Toán · Vật lí · Ngữ văn", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Vật lý & Toán ứng dụng — Môn học cốt lõi gồm Cơ học, Sức bền vật liệu, Lý thuyết điều khiển và Vi điều khiển.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Toán, Lý & lập trình",
             coreSubjectAlert: {
                 subject: "Vật lý (Cơ học & Điện học) & Toán",
                 reason: "Chế tạo robot và dây chuyền cần hiểu sâu về cân bằng lực, truyền động cơ khí và giải thuật lập trình PLC."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: ĐH Bách Khoa lấy 26–27.5đ; Giao thông Vận tải, ĐH Công nghiệp điểm vừa tầm hơn.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Ưu tiên điểm thi Đánh giá tư duy (ĐHBK) hoặc ĐGNL ĐHQG với trọng số cao môn Toán - Lý."
+                abilityFit: "💡 Ưu tiên trường có xưởng thực hành",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4.5 – 5 NĂM (Kỹ sư)",
@@ -383,25 +383,25 @@
                     { year: "Năm 3", stage: "Tự động hóa & Khí nén", desc: "Lập trình PLC, Hệ thống khí nén thủy lực, Cảm biến công nghiệp, Robot học." },
                     { year: "Năm 4-5", stage: "Đồ án & Thực tập nhà máy", desc: "Thiết kế dây chuyền SCADA/MES, Chế tạo tay máy robot, Thực tập tại nhà máy FDI." }
                 ],
-                plainExplanation: "Kết hợp cơ khí, điện tử và lập trình để chế tạo robot hàn tự động, băng chuyền và hệ thống nhà máy thông minh.",
+                plainExplanation: "Thiết kế robot, lập trình PLC và dây chuyền qua AutoCAD, SolidWorks.",
                 tools: ["AutoCAD", "SolidWorks", "Siemens TIA Portal", "MATLAB/Simulink", "Altium Designer", "LabVIEW", "Arduino/STM32"],
                 skills: [
-                    { icon: "⚙️", name: "Thiết kế mô hình 3D cơ khí", desc: "Mô phỏng động lực học và thiết kế chi tiết máy trên phần mềm SolidWorks" },
-                    { icon: "⚡", name: "Lập trình PLC & Hệ thống SCADA", desc: "Viết logic điều khiển cho các bộ điều khiển công nghiệp Siemens, Mitsubishi, Omron" },
-                    { icon: "🤖", name: "Tích hợp Robot công nghiệp", desc: "Lập trình đường đi và phối hợp hoạt động cho cánh tay robot trong dây chuyền" },
-                    { icon: "🔧", name: "Chẩn đoán & Bảo trì sự cố", desc: "Đọc sơ đồ mạch điện và xử lý nhanh chóng các lỗi dừng máy trong nhà xưởng" }
+                    { icon: "🤖", name: "Lập trình PLC" },
+                    { icon: "📐", name: "Bản vẽ 3D" },
+                    { icon: "⚡", name: "Lắp mạch điện" },
+                    { icon: "🏭", name: "Vận hành máy" }
                 ]
             },
             harshRealities: [
-                { icon: "🏭", title: "Môi trường làm việc tại nhà máy ồn ào, bụi bặm", desc: "Làm việc tại phân xưởng sản xuất tiếp xúc với tiếng ồn máy dập, dầu mỡ cơ khí và nhiệt độ cao." },
-                { icon: "🚗", title: "Thường xuyên công tác xa hoặc làm việc ở KCN ngoại ô", desc: "Nhà máy lớn thường đặt ở KCN xa trung tâm thành phố (Bắc Ninh, Bình Dương, Hải Phòng, Đồng Nai)." },
-                { icon: "⚠️", title: "Áp lực an toàn lao động & Rủi ro dừng dây chuyền", desc: "Sự cố dừng dây chuyền gây thiệt hại hàng trăm triệu mỗi giờ, tạo áp lực sửa chữa rất căng thẳng." }
+                { icon: "🏭", title: "Môi trường nhà máy nhiều tiếng ồn và dầu mỡ.", desc: "Môi trường nhà máy nhiều tiếng ồn và dầu mỡ." },
+                { icon: "🔧", title: "Sửa chữa máy móc khẩn cấp khi dây chuyền dừng.", desc: "Sửa chữa máy móc khẩn cấp khi dây chuyền dừng." },
+                { icon: "📚", title: "Phải nắm vững cả cơ khí, điện tử và phần mềm.", desc: "Phải nắm vững cả cơ khí, điện tử và phần mềm." }
             ],
             salary: {
                 entry: "8 – 14 Triệu / tháng",
                 experienced: "25 – 45 Triệu / tháng",
                 multiplier: "×3.0",
-                note: "Tham khảo: Kỹ sư tự động hóa làm tại các tập đoàn FDI (Samsung, LG, VinFast) có chế độ đãi ngộ rất tốt.",
+                note: "⚠️ Chỉ tham khảo: kỹ sư lành nghề lương tốt",
                 entryBarPercent: 32,
                 expBarPercent: 86
             },
@@ -412,22 +412,22 @@
             id: "dien_dt",
             name: "Điện - Điện tử & Năng lượng tái tạo",
             combos: [
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến nhất", isPrimary: true },
-                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên khối Kỹ thuật", isPrimary: false },
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Một số trường xét tuyển", isPrimary: false }
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPrimary: true },
+                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPrimary: false },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến nhất", isPopular: true },
-                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên khối Kỹ thuật", isPopular: true }
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPopular: true },
+                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPopular: true }
             ],
-            coreSubjectWarning: "Vật lý (Điện học) & Toán giải tích — Môn cốt lõi gồm Mạch điện, Trường điện từ, Bán dẫn và Lưới điện thông minh.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Toán & Vật lý điện",
             coreSubjectAlert: {
                 subject: "Vật lý (Điện học & Mạch điện) & Toán",
                 reason: "Khái niệm dòng điện xoay chiều và sóng điện từ trừu tượng, đòi hỏi tư duy giải tích và tích phân vi phân tốt."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: Bách Khoa, Điện lực, Sư phạm Kỹ thuật đào tạo mạnh với dải điểm rộng từ 20–26đ.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Lĩnh vực thiết kế vi mạch bán dẫn và năng lượng sạch đang có nhiều học bổng doanh nghiệp."
+                abilityFit: "💡 Ngành vi mạch cạnh tranh điểm cao",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4.5 – 5 NĂM (Kỹ sư)",
@@ -437,25 +437,25 @@
                     { year: "Năm 3", stage: "Hệ thống điện & Năng lượng xanh", desc: "Điện tử công suất, Hệ thống điện pin mặt trời & điện gió, Trạm biến áp, Lưới điện thông minh." },
                     { year: "Năm 4-5", stage: "Thiết kế & Tốt nghiệp", desc: "Thiết kế trạm điện/hệ thống điện công nghiệp, Thực tập tại EVN/doanh nghiệp năng lượng." }
                 ],
-                plainExplanation: "Làm chủ năng lượng: thiết kế trạm biến áp, truyền tải lưới điện, chế tạo vi mạch và phát triển điện mặt trời, gió.",
+                plainExplanation: "Thiết kế chip bán dẫn, vi mạch điện tử bằng Cadence, MATLAB, Verilog.",
                 tools: ["MATLAB", "ETAP", "Altium Designer", "PSCAD", "AutoCAD Electrical", "PVsyst (Năng lượng mặt trời)", "Multisim"],
                 skills: [
-                    { icon: "⚡", name: "Tính toán & Thiết kế lưới điện", desc: "Phân tích trào lưu công suất, ngắn mạch và bảo vệ rơ-le cho trạm biến áp" },
-                    { icon: "☀️", name: "Thiết kế hệ thống Năng lượng xanh", desc: "Mô phỏng và tối ưu hiệu suất tấm pin năng lượng mặt trời và turbine gió" },
-                    { icon: "🔌", name: "Thiết kế mạch in PCB & Bán dẫn", desc: "Vẽ và layout mạch điện tử công suất phục vụ thiết bị IoT và biến tần" },
-                    { icon: "🛡️", name: "Quy chuẩn an toàn điện cao áp", desc: "Tuân thủ nghiêm ngặt quy trình cô lập nguồn và an toàn vận hành lưới điện" }
+                    { icon: "💻", name: "Thiết kế VLSI" },
+                    { icon: "📡", name: "Xử lý tín hiệu" },
+                    { icon: "🔌", name: "Đo kiểm mạch" },
+                    { icon: "🔬", name: "Bán dẫn FPGA" }
                 ]
             },
             harshRealities: [
-                { icon: "📚", title: "Khối lượng lý thuyết mạch cực kỳ trừu tượng", desc: "Lý thuyết giải tích mạch điện và trường điện từ rất trừu tượng, đòi hỏi tính toán toán học phức tạp." },
-                { icon: "⚡", title: "Môi trường công trường trạm điện nhiều hiểm nguy", desc: "Làm việc tại công trường trạm điện cao áp hoặc cánh đồng điện gió ngoài trời nắng gió khắc nghiệt." },
-                { icon: "⚠️", title: "Áp lực an toàn điện sinh mạng ở mức tối cao", desc: "Làm việc với lưới điện cao thế đòi hỏi kỷ luật an toàn tuyệt đối; sơ suất nhỏ có thể gây tai nạn." }
+                { icon: "🔬", title: "Quy trình thiết kế vi mạch cực kỳ tỉ mỉ khắt khe.", desc: "Quy trình thiết kế vi mạch cực kỳ tỉ mỉ khắt khe." },
+                { icon: "💰", title: "Một lỗi thiết kế chip trả giá hàng triệu đô la.", desc: "Một lỗi thiết kế chip trả giá hàng triệu đô la." },
+                { icon: "🌐", title: "Đòi hỏi tiếng Anh chuyên ngành để đọc tài liệu chuẩn.", desc: "Đòi hỏi tiếng Anh chuyên ngành để đọc tài liệu chuẩn." }
             ],
             salary: {
                 entry: "8 – 14 Triệu / tháng",
                 experienced: "26 – 45 Triệu / tháng",
                 multiplier: "×3.0",
-                note: "Tham khảo: Kỹ sư thiết kế vi mạch bán dẫn hoặc dự án điện gió ngoài khơi có thể đạt 40–70 triệu/tháng.",
+                note: "⚠️ Chỉ tham khảo: kỹ sư vi mạch lương cao",
                 entryBarPercent: 32,
                 expBarPercent: 86
             },
@@ -468,22 +468,22 @@
             combos: [
                 { code: "V00", subjects: "Toán · Vật lí · Vẽ mỹ thuật", tag: "Xét tuyển khối Kiến trúc", isPrimary: true },
                 { code: "H00", subjects: "Ngữ văn · Hình họa · Bố cục màu", tag: "Khối năng khiếu mỹ thuật", isPrimary: false },
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Một số trường xét tuyển", isPrimary: false },
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Mở rộng", isPrimary: false },
                 { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Thiết kế nội thất mở rộng", isPrimary: false }
             ],
             admissionCombos: [
                 { combo: "V00", subjects: "Toán · Vật lí · Vẽ mỹ thuật", tag: "Khối tuyển sinh chính", isPopular: true },
                 { combo: "H00", subjects: "Ngữ văn · Hình họa · Bố cục màu", tag: "Khối năng khiếu", isPopular: true },
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Một số trường", isPopular: false }
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Năng khiếu Hình họa & Vẽ mỹ thuật — Môn Vẽ thường nhân hệ số 2 và bắt buộc phải đạt điểm sàn năng khiếu >= 5.0.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Năng khiếu Vẽ & tư duy khối",
             coreSubjectAlert: {
                 subject: "Vẽ mỹ thuật & Cảm nhận không gian 3D",
                 reason: "Cần luyện thi vẽ chì tĩnh vật và bố cục không gian tại các lớp mỹ thuật chuyên nghiệp từ 6–12 tháng trước kỳ thi."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: ĐH Kiến trúc, ĐH Xây dựng top 1; cân nhắc Mỹ thuật Công nghiệp, Văn Lang vừa sức hơn.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Theo dõi kỹ lịch thi môn Năng khiếu Vẽ do chính trường tổ chức vào tháng 6 hoặc tháng 7."
+                abilityFit: "💡 Cần luyện thi Vẽ mỹ thuật sớm",
+                admissionNotice: "📌 Tra môn thi năng khiếu từng trường"
             },
             curriculum: {
                 duration: "5 NĂM (Kiến trúc sư) / 4 NĂM (Nội thất)",
@@ -493,25 +493,25 @@
                     { year: "Năm 3", stage: "Công trình công cộng & Nội thất", desc: "Thiết kế trường học, bảo tàng, Chiếu sáng nội thất, Dựng hình 3Ds Max & Render V-Ray." },
                     { year: "Năm 4-5", stage: "Đô thị & Đồ án tốt nghiệp", desc: "Quy hoạch đô thị, Cấu tạo kiến trúc chuyên sâu, Bảo vệ đồ án tốt nghiệp trước hội đồng." }
                 ],
-                plainExplanation: "Kiến tạo không gian sống: phối hợp tư duy thẩm mỹ và kết cấu kỹ thuật để thiết kế nhà ở, cao ốc và nội thất.",
+                plainExplanation: "Thiết kế không gian sống, dựng phối cảnh 3D qua Revit, SketchUp.",
                 tools: ["AutoCAD", "SketchUp", "3Ds Max", "Revit BIM", "Photoshop", "Lumion / Enscape", "Corona Render"],
                 skills: [
-                    { icon: "✏️", name: "Tư duy không gian 3D & Phác thảo", desc: "Biến ý tưởng trong đầu thành các bản phác tay và mô hình hình khối nhanh chóng" },
-                    { icon: "🏛️", name: "Bố cục mặt bằng công năng", desc: "Sắp xếp luồng di chuyển, thông gió tự nhiên và đón ánh sáng hợp lý cho ngôi nhà" },
-                    { icon: "🖥️", name: "Làm chủ phần mềm đồ họa 3D", desc: "Render hình ảnh phối cảnh chân thực (Photorealistic) để khách hàng hình dung" },
-                    { icon: "🪵", name: "Am hiểu vật liệu & Biện pháp thi công", desc: "Hiểu rõ tính chất gỗ, kính, bê tông, kim loại để bản vẽ có thể thi công thực tế" }
+                    { icon: "✏️", name: "Phác thảo ý tưởng" },
+                    { icon: "🏛️", name: "Phối cảnh 3D" },
+                    { icon: "📐", name: "Bổ kỹ thuật" },
+                    { icon: "🎨", name: "Phối màu nội thất" }
                 ]
             },
             harshRealities: [
-                { icon: "🌙", title: "Triền miên thức trắng đêm sửa đồ án", desc: "Triền miên thức trắng đêm tại xưởng trường để kịp tiến độ nộp và bảo vệ đồ án kiến trúc." },
-                { icon: "🔄", title: "Khách hàng & Chủ đầu tư yêu cầu sửa đổi bản vẽ nhiều lần", desc: "Khách hàng yêu cầu sửa đổi phương án thiết kế nhiều lần vì sở thích cá nhân hoặc phong thủy." },
-                { icon: "🤖", title: "Cạnh tranh gay gắt từ công cụ AI tạo sinh ảnh", desc: "Công cụ AI tạo ảnh (Midjourney) rất nhanh; kiến trúc sư phải am hiểu sâu cấu tạo và vật liệu." }
+                { icon: "🌙", title: "Cày đêm làm đồ án kiến trúc và nộp bài thi.", desc: "Cày đêm làm đồ án kiến trúc và nộp bài thi." },
+                { icon: "😤", title: "Áp lực sửa bản vẽ liên tục theo ý khách hàng.", desc: "Áp lực sửa bản vẽ liên tục theo ý khách hàng." },
+                { icon: "🏗️", title: "Phải trực tiếp ra giám sát hiện trường bụi bặm.", desc: "Phải trực tiếp ra giám sát hiện trường bụi bặm." }
             ],
             salary: {
                 entry: "8 – 13 Triệu / tháng",
                 experienced: "28 – 55 Triệu / tháng",
                 multiplier: "×3.5",
-                note: "Tham khảo: Kiến trúc sư nhận thiết kế biệt thự, căn hộ hoặc làm công ty đa quốc gia có thu nhập rất cao.",
+                note: "⚠️ Chỉ tham khảo: dự án ngoài thu nhập tốt",
                 entryBarPercent: 30,
                 expBarPercent: 90
             },
@@ -522,22 +522,22 @@
             id: "xd_da",
             name: "Xây dựng & Quản lý dự án",
             combos: [
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến nhất (75% chỉ tiêu)", isPrimary: true },
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPrimary: true },
                 { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Xét tuyển kỹ thuật", isPrimary: false },
-                { code: "C01", subjects: "Toán · Vật lí · Ngữ văn", tag: "Một số trường xét tuyển", isPrimary: false }
+                { code: "C01", subjects: "Toán · Vật lí · Ngữ văn", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Khối xét tuyển trọng tâm", isPopular: true },
-                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Một số trường", isPopular: false }
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPopular: true },
+                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Toán & Vật lý cơ học — Nền tảng tính toán chịu lực: Sức bền vật liệu, Kết cấu bê tông cốt thép và Nền móng.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Toán & Vật lý cơ",
             coreSubjectAlert: {
                 subject: "Toán & Vật lý cơ học (Kết cấu công trình)",
                 reason: "Mọi công trình cao tầng đều phải tính toán chính xác tải trọng gió, động đất để đảm bảo an toàn tuyệt đối."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: ĐH Xây dựng, Giao thông Vận tải điểm chuẩn từ 19–24 điểm, mức độ cạnh tranh vừa tầm.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Nhiều trường xét học bạ kết hợp phỏng vấn hoặc điểm thi ĐGNL với cơ hội trúng tuyển cao."
+                abilityFit: "💡 Điểm chuẩn vừa sức, từ 18–23đ",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4.5 – 5 NĂM (Kỹ sư)",
@@ -547,25 +547,25 @@
                     { year: "Năm 3", stage: "Kết cấu Bê tông & Thép", desc: "Kết cấu bê tông cốt thép, Kết cấu thép, Nền móng công trình, Dự toán chi phí." },
                     { year: "Năm 4-5", stage: "Quản lý thi công & Tốt nghiệp", desc: "Tổ chức thi công, An toàn lao động, Quản lý dự án Primavera/MS Project, Bảo vệ đồ án." }
                 ],
-                plainExplanation: "Biến bản vẽ thành công trình thực: tính toán kết cấu thép bê tông, quản lý máy móc, nhân lực và tiến độ dự án.",
+                plainExplanation: "Tính kết cấu bê tông, bóc tách dự toán qua AutoCAD, SAP2000, BIM.",
                 tools: ["AutoCAD", "ETABS (Tính kết cấu)", "SAP2000", "Revit Structure", "MS Project", "Safe", "Phần mềm Dự toán G8"],
                 skills: [
-                    { icon: "🏗️", name: "Tính toán & Thẩm tra kết cấu", desc: "Mô hình hóa tải trọng và phân tích nội lực bằng phần mềm ETABS/SAP2000" },
-                    { icon: "📋", name: "Bóc tách khối lượng & Lập dự toán", desc: "Tính toán chính xác số lượng thép, xi măng, nhân công và chi phí dự án" },
-                    { icon: "👷", name: "Giám sát & Quản lý thi công hiện trường", desc: "Kiểm tra chất lượng cốt thép, đổ bê tông và đôn đốc công nhân đúng quy chuẩn" },
-                    { icon: "📅", name: "Kiểm soát tiến độ & An toàn lao động (HSE)", desc: "Lập tiến độ thi công đường găng và đảm bảo không xảy ra tai nạn công trường" }
+                    { icon: "🏢", name: "Tính kết cấu" },
+                    { icon: "📊", name: "Lập dự toán" },
+                    { icon: "📐", name: "Giám sát xây dựng" },
+                    { icon: "🏗️", name: "Tiến độ dự án" }
                 ]
             },
             harshRealities: [
-                { icon: "☀️", title: "Phơi nắng mưa theo chân công trình, xa gia đình", desc: "Phơi nắng mưa tại công trường xây dựng từ sớm đến tối, thường xuyên ăn ở tại lán trại xa nhà." },
-                { icon: "💸", title: "Nợ đọng vốn, áp lực tiến độ bàn giao công trình", desc: "Áp lực chạy đua tiến độ bàn giao trước mùa mưa bão cùng rủi ro chủ đầu tư chậm giải ngân vốn." },
-                { icon: "⚠️", title: "Rủi ro an toàn lao động tại công trường", desc: "Môi trường giàn giáo trên cao tiềm ẩn nguy cơ tai nạn nếu thiếu kỷ luật an toàn lao động." }
+                { icon: "☀️", title: "Phơi nắng mưa tại công trường xây dựng khắc nghiệt.", desc: "Phơi nắng mưa tại công trường xây dựng khắc nghiệt." },
+                { icon: "🚗", title: "Thường xuyên đi công tác xa nhà theo công trình.", desc: "Thường xuyên đi công tác xa nhà theo công trình." },
+                { icon: "💸", title: "Rủi ro chậm thanh toán công nợ từ chủ đầu tư.", desc: "Rủi ro chậm thanh toán công nợ từ chủ đầu tư." }
             ],
             salary: {
                 entry: "8 – 13 Triệu / tháng",
                 experienced: "25 – 45 Triệu / tháng",
                 multiplier: "×3.0",
-                note: "Tham khảo: Chỉ huy trưởng công trường tại các tổng thầu lớn (Coteccons, VinGroup) có thu nhập rất cao.",
+                note: "⚠️ Chỉ tham khảo: chỉ huy trưởng lương cao",
                 entryBarPercent: 30,
                 expBarPercent: 86
             },
@@ -576,23 +576,23 @@
             id: "nn_tp",
             name: "Nông nghiệp công nghệ cao & Công nghệ thực phẩm",
             combos: [
-                { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Phổ biến nhất (70% chỉ tiêu)", isPrimary: true },
+                { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Phổ biến", isPrimary: true },
                 { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Khối kỹ thuật thực phẩm", isPrimary: false },
-                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Tổ hợp mở rộng", isPrimary: false },
-                { code: "B08", subjects: "Toán · Sinh học · Tiếng Anh", tag: "Một số trường xét tuyển", isPrimary: false }
+                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPrimary: false },
+                { code: "B08", subjects: "Toán · Sinh học · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
                 { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Khối xét tuyển chính", isPopular: true },
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Một số trường", isPopular: false }
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Hóa học & Sinh học — Hai môn nền tảng nghiên cứu vi sinh thực phẩm, công nghệ lên men và di truyền cây trồng.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Hóa & Sinh thực nghiệm",
             coreSubjectAlert: {
                 subject: "Hóa học & Sinh học vi sinh",
                 reason: "Chế biến và bảo quản thực phẩm dựa hoàn toàn vào phản ứng sinh hóa và kiểm soát vi sinh vật gây hại."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: Học viện Nông nghiệp, ĐH Bách Khoa, Nông Lâm TPHCM điểm chuẩn từ 18–24đ vừa sức.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Nhu cầu kỹ sư thực phẩm tại các tập đoàn lớn (Vinamilk, Masan, CP, Nestlé) luôn rất cao."
+                abilityFit: "💡 Chọn trường có phòng vi sinh chuẩn",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 NĂM",
@@ -602,25 +602,25 @@
                     { year: "Năm 3", stage: "Công nghệ chế biến chuyên sâu", desc: "Công nghệ chế biến sữa, thịt, đồ hộp, đồ uống lên men, Hệ thống quản lý chất lượng HACCP/ISO 22000." },
                     { year: "Năm 4", stage: "R&D sản phẩm & Khóa luận", desc: "Phát triển sản phẩm mới (R&D), Đánh giá cảm quan thực phẩm, Thực tập tại nhà máy chế biến." }
                 ],
-                plainExplanation: "Sản xuất thực phẩm an toàn: từ canh tác nhà kính IoT đến đóng gói, chế biến đồ hộp và kiểm định xuất khẩu.",
+                plainExplanation: "Nghiên cứu công thức thực phẩm, kiểm định chất lượng qua ISO, HACCP.",
                 tools: ["Máy sắc ký lỏng HPLC", "Máy đo pH/độ nhớt", "Phần mềm quản lý chất lượng QA/QC", "Hệ thống tưới tự động IoT", "Thiết bị thanh trùng UHT"],
                 skills: [
-                    { icon: "🧪", name: "Kiểm nghiệm & Đảm bảo chất lượng (QA/QC)", desc: "Phân tích dư lượng thuốc bảo vệ thực vật, vi khuẩn E.coli và độc tố trong sản phẩm" },
-                    { icon: "🍃", name: "Vận hành canh tác nhà kính IoT", desc: "Cài đặt thông số nhiệt độ, độ ẩm và dinh dưỡng thủy canh tự động bằng cảm biến" },
-                    { icon: "🔬", name: "Nghiên cứu & Phát triển sản phẩm mới (R&D)", desc: "Sáng tạo công thức đồ uống, snack mới phù hợp với thị hiếu người tiêu dùng" },
-                    { icon: "📜", name: "Am hiểu tiêu chuẩn an toàn quốc tế", desc: "Xây dựng quy trình đạt chuẩn VietGAP, GlobalGAP, HACCP để xuất khẩu sang EU, Mỹ" }
+                    { icon: "🧪", name: "Phân tích hóa lý" },
+                    { icon: "🍞", name: "Công thức mới" },
+                    { icon: "📋", name: "An toàn HACCP" },
+                    { icon: "🏭", name: "Máy chế biến" }
                 ]
             },
             harshRealities: [
-                { icon: "🧪", title: "Thời gian dài làm việc tại phòng thí nghiệm hoặc nhà kính", desc: "Làm việc nhiều giờ trong phòng thí nghiệm mùi hóa chất hoặc trong nhà kính nông nghiệp nhiệt độ cao." },
-                { icon: "🌦️", title: "Phụ thuộc vào yếu tố thời tiết, dịch bệnh và mùa vụ", desc: "Các dự án trồng trọt có rủi ro bị bão lũ, thời tiết thất thường hoặc dịch hại gây thiệt hại mùa vụ." },
-                { icon: "💬", title: "Định kiến xã hội về ngành nông nghiệp còn nặng", desc: "Nhiều người vẫn lầm tưởng học nông nghiệp là làm ruộng, dù thực tế làm việc với công nghệ cao." }
+                { icon: "🥽", title: "Làm việc phòng lạnh và tiếp xúc hóa chất kiểm nghiệm.", desc: "Làm việc phòng lạnh và tiếp xúc hóa chất kiểm nghiệm." },
+                { icon: "🌾", title: "Môi trường làm việc xa trung tâm các thành phố lớn.", desc: "Môi trường làm việc xa trung tâm các thành phố lớn." },
+                { icon: "⏱️", title: "Áp lực hạn sử dụng và hư hỏng nguyên liệu tươi.", desc: "Áp lực hạn sử dụng và hư hỏng nguyên liệu tươi." }
             ],
             salary: {
                 entry: "7 – 11 Triệu / tháng",
                 experienced: "22 – 38 Triệu / tháng",
                 multiplier: "×2.8",
-                note: "Tham khảo: Chuyên viên R&D hoặc Quản lý chất lượng tại tập đoàn đa quốc gia đạt 30–45 triệu/tháng.",
+                note: "⚠️ Chỉ tham khảo: chuyên gia R&D lương rất tốt",
                 entryBarPercent: 28,
                 expBarPercent: 78
             },
@@ -631,23 +631,23 @@
             id: "mt_bn",
             name: "Môi trường & Khoa học bền vững",
             combos: [
-                { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Phổ biến nhất", isPrimary: true },
+                { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Phổ biến", isPrimary: true },
                 { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Kỹ thuật môi trường", isPrimary: false },
                 { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Quản lý môi trường", isPrimary: false },
-                { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Một số trường xét tuyển", isPrimary: false }
+                { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
                 { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Khối xét tuyển chính", isPopular: true },
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Một số trường", isPopular: false }
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Sinh học & Địa lý — Nền tảng đánh giá tác động sinh thái, biến đổi khí hậu và công nghệ xử lý chất thải.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Sinh, Hóa & quan trắc",
             coreSubjectAlert: {
                 subject: "Sinh học sinh thái & Hóa học môi trường",
                 reason: "Hiểu rõ vòng tuần hoàn vật chất và quy chuẩn xả thải để thiết kế hệ thống xử lý nước và kiểm kê carbon."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: ĐH Khoa học Tự nhiên, ĐH Bách Khoa, Tài nguyên Môi trường điểm chuẩn từ 17–23đ.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Doanh nghiệp xuất khẩu bắt buộc tuân thủ tiêu chuẩn xanh (ESG), mở ra nhiều việc làm."
+                abilityFit: "💡 Chọn trường có ngành môi trường tốt",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 NĂM",
@@ -657,25 +657,25 @@
                     { year: "Năm 3", stage: "Công nghệ xử lý chất thải", desc: "Kỹ thuật xử lý nước thải, Xử lý khí thải, Quản lý chất thải rắn, Báo cáo ĐTM (Đánh giá tác động)." },
                     { year: "Năm 4", stage: "Kinh tế tuần hoàn & Khóa luận", desc: "Tín chỉ carbon, Kiểm kê khí nhà kính, Tiêu chuẩn ESG, Thực tập tại các sở ban ngành hoặc doanh nghiệp." }
                 ],
-                plainExplanation: "Bác sĩ môi trường: thiết kế trạm xử lý nước thải, kiểm kê khí nhà kính và tư vấn giải pháp sản xuất xanh.",
+                plainExplanation: "Đánh giá tác động môi trường, xử lý nước thải qua GIS, trắc địa.",
                 tools: ["ArcGIS / QGIS", "Máy đo khí đa chỉ tiêu", "Máy quang phổ hấp thụ nguyên tử AAS", "AutoCAD môi trường", "Phần mềm tính toán phát thải GHG"],
                 skills: [
-                    { icon: "💧", name: "Thiết kế trạm xử lý nước thải", desc: "Tính toán bể vi sinh hiếu khí - kỵ khí và quy trình lắng bùn hoạt tính" },
-                    { icon: "🗺️", name: "Ứng dụng GIS lập bản đồ ô nhiễm", desc: "Mô phỏng sự lan truyền chất ô nhiễm trong không khí và nguồn nước ngầm" },
-                    { icon: "📋", name: "Đánh giá tác động môi trường (ĐTM)", desc: "Khảo sát hiện trạng và viết báo cáo thẩm định môi trường cho các dự án xây dựng" },
-                    { icon: "🌱", name: "Kiểm kê khí nhà kính & Báo cáo ESG", desc: "Đo lường dấu chân carbon (Carbon Footprint) để doanh nghiệp đạt chứng chỉ xuất khẩu xanh" }
+                    { icon: "💧", name: "Trạm xử lý nước" },
+                    { icon: "🌍", name: "Báo cáo môi trường" },
+                    { icon: "🧪", name: "Quan trắc khí" },
+                    { icon: "☀️", name: "Năng lượng xanh" }
                 ]
             },
             harshRealities: [
-                { icon: "📉", title: "Thị trường việc làm trong nước chưa rộng mở bằng khối kinh tế", desc: "Một số doanh nghiệp vừa và nhỏ chưa ưu tiên đầu tư ngân sách lớn cho xử lý môi trường." },
-                { icon: "☣️", title: "Thường xuyên lấy mẫu hiện trường ở các khu vực ô nhiễm", desc: "Kỹ sư phải trực tiếp đi lấy mẫu tại các cống xả thải, bãi rác và kênh rạch ô nhiễm." },
-                { icon: "✂️", title: "Rào cản ngân sách khi doanh nghiệp khó khăn", desc: "Khi kinh tế gặp khó khăn, chi phí dành cho các hoạt động môi trường dễ bị cắt giảm đầu tiên." }
+                { icon: "🏭", title: "Lấy mẫu nước thải, rác thải tại hiện trường ô nhiễm.", desc: "Lấy mẫu nước thải, rác thải tại hiện trường ô nhiễm." },
+                { icon: "📜", title: "Hồ sơ pháp lý môi trường rất phức tạp rườm rà.", desc: "Hồ sơ pháp lý môi trường rất phức tạp rườm rà." },
+                { icon: "📉", title: "Một số doanh nghiệp còn xem nhẹ đầu tư xử lý thải.", desc: "Một số doanh nghiệp còn xem nhẹ đầu tư xử lý thải." }
             ],
             salary: {
                 entry: "7 – 11 Triệu / tháng",
                 experienced: "20 – 35 Triệu / tháng",
                 multiplier: "×2.8",
-                note: "Tham khảo: Chuyên gia tư vấn tín chỉ Carbon và quản lý ESG cho tập đoàn lớn nhận lương 35–55 triệu/tháng.",
+                note: "⚠️ Chỉ tham khảo: chứng chỉ ESG tăng mạnh",
                 entryBarPercent: 28,
                 expBarPercent: 76
             },
@@ -686,24 +686,24 @@
             id: "luat_ng",
             name: "Luật / Ngoại giao & Khoa học xã hội",
             combos: [
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến nhất (70% chỉ tiêu)", isPrimary: true },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPrimary: true },
                 { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Khối xét tuyển truyền thống", isPrimary: false },
                 { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Luật thương mại quốc tế", isPrimary: false },
-                { code: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Tổ hợp mở rộng", isPrimary: false }
+                { code: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến nhất", isPopular: true },
-                { combo: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Khối truyền thống", isPopular: true },
-                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Một số trường", isPopular: false }
+                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPopular: true },
+                { combo: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Phổ biến", isPopular: true },
+                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Ngữ văn & Tư duy phản biện — Đòi hỏi khả năng đọc hiểu văn bản luật đồ sộ, diễn đạt logic không có kẽ hở.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Văn & tư duy phản biện",
             coreSubjectAlert: {
                 subject: "Ngữ văn & Tư duy ngôn ngữ logic",
                 reason: "Một từ ngữ mơ hồ trong hợp đồng có thể gây tranh chấp kéo dài và thiệt hại tài chính rất lớn cho thân chủ."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: ĐH Luật Hà Nội, HV Ngoại giao điểm cao (26–28.5đ); Khoa Luật ĐHQG, ĐH Mở an toàn hơn.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Chú ý xét tuyển IELTS từ 6.5+ kết hợp học bạ trường chuyên."
+                abilityFit: "💡 Chọn trường luật mở rộng cơ hội",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 NĂM",
@@ -713,25 +713,25 @@
                     { year: "Năm 3", stage: "Luật kinh tế & Tố tụng", desc: "Luật Doanh nghiệp, Luật Thương mại quốc tế, Luật Tố tụng dân sự/hình sự, Kỹ năng soạn thảo hợp đồng." },
                     { year: "Năm 4", stage: "Thực hành phiên tòa & Thực tập", desc: "Tham gia diễn án phiên tòa giả định (Moot Court), Thực tập tại văn phòng luật sư hoặc tòa án." }
                 ],
-                plainExplanation: "Lá chắn pháp lý: am hiểu pháp luật, tư vấn phòng ngừa rủi ro hợp đồng và bảo vệ quyền lợi thân chủ trước tòa.",
+                plainExplanation: "Nghiên cứu văn bản pháp luật, soạn hợp đồng thương mại và tranh tụng.",
                 tools: ["Cơ sở dữ liệu Văn bản Pháp luật (Thư viện Pháp luật)", "Hệ thống Quản lý án điện tử", "Phần mềm so sánh hợp đồng", "LexisNexis"],
                 skills: [
-                    { icon: "⚖️", name: "Tư duy phản biện & Lập luận sắc bén", desc: "Phát hiện kẽ hở logic trong lời khai đối phương và viện dẫn điều luật chuẩn xác" },
-                    { icon: "📝", name: "Kỹ năng soạn thảo hợp đồng & văn bản", desc: "Viết các điều khoản pháp lý chặt chẽ, lường trước mọi tình huống tranh chấp" },
-                    { icon: "🗣️", name: "Tranh tụng & Hùng biện trước công chúng", desc: "Trình bày luận điểm tự tin, đĩnh đạc và thuyết phục hội đồng xét xử" },
-                    { icon: "🔍", name: "Tra cứu & Giải thích áp dụng pháp luật", desc: "Cập nhật nhanh chóng hàng trăm nghị định, thông tư mới ban hành để tư vấn đúng" }
+                    { icon: "📜", name: "Soạn hợp đồng" },
+                    { icon: "⚖️", name: "Tranh tụng tòa án" },
+                    { icon: "🔍", name: "Thẩm định luật" },
+                    { icon: "🗣️", name: "Hòa giải tranh chấp" }
                 ]
             },
             harshRealities: [
-                { icon: "📖", title: "Học thuộc và cập nhật hàng trăm bộ luật biến đổi liên tục", desc: "Hệ thống văn bản luật pháp sửa đổi liên tục; ngừng đọc vài tháng là có thể áp dụng luật hết hiệu lực." },
-                { icon: "⏳", title: "Cần thêm ít nhất 2 năm đào tạo tư pháp để có chứng chỉ hành nghề", desc: "Muốn làm luật sư cần thêm 1 năm học nghiệp vụ tư pháp + 1 năm tập sự + thi đỗ kỳ thi quốc gia." },
-                { icon: "🧠", title: "Áp lực tâm lý nặng nề khi đối diện tranh chấp", desc: "Áp lực tâm lý nặng nề khi đối diện các vụ tranh chấp tài sản gay gắt hoặc án hình sự phức tạp." }
+                { icon: "📖", title: "Phải đọc và học thuộc lượng điều luật khổng lồ.", desc: "Phải đọc và học thuộc lượng điều luật khổng lồ." },
+                { icon: "⚖️", title: "Sai sót một câu từ trong hợp đồng gây thiệt hại lớn.", desc: "Sai sót một câu từ trong hợp đồng gây thiệt hại lớn." },
+                { icon: "⏳", title: "Cần nhiều năm tích lũy uy tín để có khách hàng lớn.", desc: "Cần nhiều năm tích lũy uy tín để có khách hàng lớn." }
             ],
             salary: {
                 entry: "7 – 12 Triệu / tháng",
                 experienced: "25 – 50 Triệu / tháng",
                 multiplier: "×3.5",
-                note: "Tham khảo: Luật sư chuyên ngành M&A hoặc Trọng tài quốc tế tính phí tư vấn hàng trăm USD/giờ làm việc.",
+                note: "⚠️ Chỉ tham khảo: luật sư giỏi thu nhập cao",
                 entryBarPercent: 30,
                 expBarPercent: 88
             },
@@ -752,14 +752,14 @@
                 { combo: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Nghiệp vụ Cảnh sát", isPopular: true },
                 { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Một số ngành", isPopular: false }
             ],
-            coreSubjectWarning: "Thể lực chuẩn & Kỷ luật tự giác — Yêu cầu chiều cao, thị lực, sức bền và vượt qua vòng thẩm tra lý lịch.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Chuẩn lý lịch & thể lực",
             coreSubjectAlert: {
                 subject: "Sức khỏe loại 1 & Kỷ luật thép",
                 reason: "Kiểm tra thể lực khắt khe (chạy, co tay xà đơn) và thẩm tra lý lịch gia đình 3 đời đạt chuẩn chính trị."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: HV An ninh, HV Cảnh sát chỉ tiêu ít và điểm chuẩn top đầu cả nước (25–28đ).",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Bắt buộc đăng ký sơ tuyển tại Công an hoặc Ban Chỉ huy Quân sự huyện từ tháng 3–4."
+                abilityFit: "💡 Cần qua sơ tuyển tại địa phương",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 – 5 NĂM",
@@ -769,25 +769,25 @@
                     { year: "Năm 3", stage: "Nghiệp vụ chuyên ngành", desc: "Trinh sát điều tra tội phạm, Kỹ thuật hình sự, Quản lý hành chính về trật tự xã hội." },
                     { year: "Năm 4-5", stage: "Thực tập đơn vị chiến đấu", desc: "Thực tập tại Công an các tỉnh/thành phố hoặc các quân đoàn, Hoàn thành đồ án tốt nghiệp." }
                 ],
-                plainExplanation: "Bảo vệ bình yên Tổ quốc: giữ vững trật tự an ninh xã hội, điều tra phá án tội phạm và sẵn sàng chiến đấu.",
+                plainExplanation: "Huấn luyện quân sự, điều lệnh, nghiệp vụ điều tra và bảo vệ an ninh.",
                 tools: ["Vũ khí quân dụng tiêu chuẩn", "Thiết bị giám sát an ninh", "Hệ thống trích xuất dữ liệu camera", "Phương tiện thông tin tác chiến liên lạc"],
                 skills: [
-                    { icon: "🥋", name: "Võ thuật tác chiến & Bắn súng chuẩn xác", desc: "Thành thạo các đòn thế khống chế đối tượng nguy hiểm và sử dụng vũ khí an toàn" },
-                    { icon: "🧠", name: "Tư duy trinh sát & Phân tích tâm lý tội phạm", desc: "Thu thập manh mối, xâu chuỗi sự kiện và phán đoán hướng tẩu thoát của tội phạm" },
-                    { icon: "🛡️", name: "Tuyệt đối phục tùng mệnh lệnh chỉ huy", desc: "Kỷ luật sắt đá, sẵn sàng lên đường nhận nhiệm vụ bất kể ngày đêm hay địa bàn nguy hiểm" },
-                    { icon: "🤝", name: "Công tác dân vận & Gắn bó nhân dân", desc: "Thấu hiểu đời sống nhân dân, xây dựng phong trào toàn dân bảo vệ an ninh Tổ quốc" }
+                    { icon: "🎯", name: "Bắn súng võ thuật" },
+                    { icon: "🛡️", name: "Chỉ huy tác chiến" },
+                    { icon: "🔍", name: "Nghiệp vụ trinh sát" },
+                    { icon: "⚖️", name: "Thực thi pháp luật" }
                 ]
             },
             harshRealities: [
-                { icon: "🎖️", title: "Kỷ luật quân ngũ nghiêm ngặt 24/7, hạn chế xuất cảnh", desc: "Sống trong môi trường doanh trại quân ngũ 24/7; phát ngôn và đi lại theo điều lệnh, hạn chế xuất cảnh." },
-                { icon: "🎒", title: "Thường xuyên điều động công tác xa nhà theo lệnh phân công", desc: "Sau tốt nghiệp được phân công công tác theo nhu cầu của ngành, không được tự ý chọn nơi làm việc." },
-                { icon: "⚠️", title: "Hiểm nguy, rủi ro trực tiếp khi thực hiện nhiệm vụ", desc: "Đối mặt trực tiếp với tội phạm nguy hiểm và tham gia cứu hộ bão lũ bất chấp hiểm nguy sinh mạng." }
+                { icon: "🎖️", title: "Kỷ luật thép, tuyệt đối chấp hành mệnh lệnh cấp trên.", desc: "Kỷ luật thép, tuyệt đối chấp hành mệnh lệnh cấp trên." },
+                { icon: "🏕️", title: "Trực đơn vị dài ngày, ít thời gian bên gia đình.", desc: "Trực đơn vị dài ngày, ít thời gian bên gia đình." },
+                { icon: "⚠️", title: "Đối mặt hiểm nguy và tội phạm nguy hiểm tuyến đầu.", desc: "Đối mặt hiểm nguy và tội phạm nguy hiểm tuyến đầu." }
             ],
             salary: {
                 entry: "8 – 12 Triệu / tháng",
                 experienced: "20 – 35 Triệu / tháng",
                 multiplier: "×2.5",
-                note: "Tham khảo: Lương chi trả theo cấp bậc hàm, thâm niên và phụ cấp trách nhiệm đặc thù lực lượng vũ trang.",
+                note: "⚠️ Chỉ tham khảo: được bao cấp toàn diện",
                 entryBarPercent: 30,
                 expBarPercent: 80
             },
@@ -804,18 +804,18 @@
                 { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Sư phạm Hóa - Sinh", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến nhất", isPopular: true },
+                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPopular: true },
                 { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Sư phạm Tự nhiên", isPopular: true },
                 { combo: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Sư phạm Xã hội", isPopular: false }
             ],
-            coreSubjectWarning: "Môn chuyên ngành & Ngữ văn — Kiến thức môn học phải thật vững kết hợp khả năng truyền đạt lôi cuốn, dễ hiểu.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Giỏi chuyên môn & tâm huyết dạy",
             coreSubjectAlert: {
                 subject: "Môn chuyên ngành & Kỹ năng sư phạm",
                 reason: "Không chỉ giỏi chuyên môn mà cần am hiểu tâm lý học đường để dẫn dắt và tạo cảm hứng học tập cho học sinh."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: ĐH Sư phạm Hà Nội/TPHCM lấy 25–28đ; Sư phạm Huế, Thái Nguyên điểm chuẩn vừa sức hơn.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Sinh viên sư phạm được miễn học phí và hỗ trợ sinh hoạt phí 3.63 triệu/tháng (NĐ 116)."
+                abilityFit: "💡 Miễn 100% học phí sư phạm",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 NĂM",
@@ -825,25 +825,25 @@
                     { year: "Năm 3", stage: "Phương pháp giảng dạy & Thực hành", desc: "Lý luận dạy học bộ môn, Thiết kế giáo án (Kế hoạch bài dạy), Tập giảng dạy thử nghiệm." },
                     { year: "Năm 4", stage: "Thực tập sư phạm tại trường phổ thông", desc: "Thực tập chủ nhiệm và giảng dạy thực tế tại trường THPT/THCS, Khóa luận tốt nghiệp." }
                 ],
-                plainExplanation: "Kỹ sư tâm hồn: trang bị kiến thức bộ môn, phương pháp giáo dục hiện đại và đồng hành phát triển nhân cách học trò.",
+                plainExplanation: "Thiết kế giáo án, giảng dạy tích cực bằng PowerPoint, Canva, công cụ số.",
                 tools: ["Canva for Education", "Kahoot! / Quizizz", "Google Classroom", "MS PowerPoint nâng cao", "Phần mềm mô phỏng thí nghiệm ảo"],
                 skills: [
-                    { icon: "🗣️", name: "Năng lực thuyết trình & Truyền cảm hứng", desc: "Truyền đạt kiến thức sinh động, hấp dẫn, thu hút sự tập trung của học trò" },
-                    { icon: "📝", name: "Thiết kế giáo án đổi mới sáng tạo", desc: "Biến các bài học khô khan thành các hoạt động dự án, trò chơi tương tác thú vị" },
-                    { icon: "❤️", name: "Thấu hiểu tâm lý lứa tuổi học sinh", desc: "Lắng nghe tâm tư, nhận diện sớm các vấn đề tâm lý học đường để kịp thời hỗ trợ" },
-                    { icon: "💻", name: "Ứng dụng công nghệ số dạy học (EdTech)", desc: "Tích hợp công cụ trực tuyến, video bài giảng để mở rộng không gian học tập" }
+                    { icon: "📚", name: "Thiết kế giáo án" },
+                    { icon: "🗣️", name: "Kỹ năng giảng dạy" },
+                    { icon: "🧠", name: "Tâm lý học sinh" },
+                    { icon: "💻", name: "Công nghệ dạy học" }
                 ]
             },
             harshRealities: [
-                { icon: "📑", title: "Áp lực lớn từ phụ huynh, nhà trường và thi cử", desc: "Gánh vác kỳ vọng điểm số từ phụ huynh, thành tích thi đua nhà trường và đổi mới chương trình học." },
-                { icon: "📉", title: "Mức lương ngạch viên chức khởi điểm khiêm tốn", desc: "Lương ngạch viên chức mới ra trường theo hệ số nhà nước chỉ khoảng 6–8 triệu/tháng." },
-                { icon: "👁️", title: "Trách nhiệm mô phạm, hành vi bị soi xét khắt khe", desc: "Người thầy luôn phải chuẩn mực trong lời nói, tác phong và ứng xử cả trên mạng xã hội." }
+                { icon: "📋", title: "Áp lực hồ sơ sổ sách, thi đua và chấm thi.", desc: "Áp lực hồ sơ sổ sách, thi đua và chấm thi." },
+                { icon: "🗣️", title: "Áp lực lớn từ phụ huynh và kỳ vọng xã hội.", desc: "Áp lực lớn từ phụ huynh và kỳ vọng xã hội." },
+                { icon: "💰", title: "Lương khởi điểm theo ngạch nhà nước còn khá khiêm tốn.", desc: "Lương khởi điểm theo ngạch nhà nước còn khá khiêm tốn." }
             ],
             salary: {
                 entry: "6 – 9 Triệu / tháng",
                 experienced: "18 – 35 Triệu / tháng",
                 multiplier: "×2.5",
-                note: "Tham khảo: Giáo viên dạy trường quốc tế, tư thục chất lượng cao có thể đạt mức lương 25–40 triệu/tháng.",
+                note: "⚠️ Chỉ tham khảo: dạy trường quốc tế lương cao",
                 entryBarPercent: 25,
                 expBarPercent: 75
             },
@@ -854,24 +854,24 @@
             id: "tl_xh",
             name: "Tâm lý học & Dịch vụ tham vấn / Xã hội",
             combos: [
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến nhất (70% chỉ tiêu)", isPrimary: true },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPrimary: true },
                 { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Tâm lý lâm sàng", isPrimary: false },
-                { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Một số trường xét tuyển", isPrimary: false },
-                { code: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Tổ hợp mở rộng", isPrimary: false }
+                { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Mở rộng", isPrimary: false },
+                { code: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến nhất", isPopular: true },
+                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPopular: true },
                 { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Tâm lý học đường", isPopular: false },
-                { combo: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Một số trường", isPopular: false }
+                { combo: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Ngữ văn & Sinh học thần kinh — Cần khả năng thấu cảm cảm xúc kết hợp hiểu biết cơ chế dẫn truyền thần kinh não.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Giàu thấu cảm & biết lắng nghe",
             coreSubjectAlert: {
                 subject: "Ngữ văn (Thấu cảm) & Sinh học thần kinh",
                 reason: "Lắng nghe không phán xét và phân tích các triệu chứng rối loạn lo âu, trầm cảm dựa trên cơ sở khoa học."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: ĐH KHXH&NV Hà Nội/TPHCM, ĐH Sư phạm điểm chuẩn dao động từ 24–27 điểm.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Nhu cầu chuyên viên tư vấn tâm lý học đường theo quy định Bộ GD&ĐT đang tăng cao."
+                abilityFit: "💡 Chọn trường đào tạo sâu lâm sàng",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 NĂM",
@@ -881,25 +881,25 @@
                     { year: "Năm 3", stage: "Chẩn đoán & Trắc nghiệm tâm lý", desc: "Tâm bệnh học, Kỹ thuật trắc nghiệm tâm lý (WISC, WAIS, MMPI), Kỹ năng tham vấn cơ bản." },
                     { year: "Năm 4", stage: "Thực hành trị liệu & Khóa luận", desc: "Tham vấn tâm lý học đường/lâm sàng, Thực tập tại bệnh viện tâm thần hoặc trung tâm trị liệu." }
                 ],
-                plainExplanation: "Chữa lành tâm hồn: lắng nghe không phán xét, đánh giá sang chấn tâm lý và hỗ trợ thân chủ tìm lại cân bằng.",
+                plainExplanation: "Tham vấn tâm lý, đánh giá hành vi qua thang đo DSM-5 chuẩn hóa.",
                 tools: ["Bộ trắc nghiệm WISC/WAIS", "Thang đo trầm cảm Beck/DASS-21", "Bộ bài trị liệu cảm xúc", "SPSS", "Mô hình phòng trị liệu cát"],
                 skills: [
-                    { icon: "👂", name: "Lắng nghe tích cực & Không phán xét", desc: "Tạo không gian an toàn tuyệt đối để thân chủ thoải mái bộc bạch mọi nỗi đau thầm kín" },
-                    { icon: "🧠", name: "Đánh giá & Chẩn đoán tâm lý", desc: "Sử dụng các công cụ thang đo chuẩn quốc tế để nhận diện mức độ lo âu, trầm cảm" },
-                    { icon: "💡", name: "Kỹ năng tham vấn & Liệu pháp CBT", desc: "Dẫn dắt thân chủ nhận diện nhận thức sai lệch và thay đổi hành vi tích cực hơn" },
-                    { icon: "🛡️", name: "Kỷ luật bảo mật thông tin thân chủ", desc: "Tuân thủ nghiêm ngặt nguyên tắc đạo đức nghề nghiệp về giữ kín danh tính thân chủ" }
+                    { icon: "👂", name: "Lắng nghe thấu cảm" },
+                    { icon: "🧠", name: "Trắc nghiệm tâm lý" },
+                    { icon: "🤝", name: "Trị liệu hành vi" },
+                    { icon: "🧘", name: "Tư vấn tâm lý" }
                 ]
             },
             harshRealities: [
-                { icon: "🌪️", title: "Ô nhiễm cảm xúc thứ cấp (Secondary Trauma)", desc: "Lắng nghe nhiều câu chuyện bi thương, trầm cảm của người khác dễ gây quá tải cảm xúc tiêu cực." },
-                { icon: "📜", title: "Khung pháp lý cấp chứng chỉ hành nghề tại VN chưa hoàn thiện", desc: "Khung pháp lý cấp chứng chỉ hành nghề tâm lý trị liệu tại Việt Nam vẫn đang trong quá trình hoàn thiện." },
-                { icon: "📉", title: "Khó xây dựng tệp khách hàng trả phí cao lúc mới ra trường", desc: "Cần thời gian dài tích lũy giờ thực hành có giám sát trước khi có tệp khách hàng trả phí ổn định." }
+                { icon: "🌧️", title: "Dễ bị lây nhiễm cảm xúc tiêu cực từ thân chủ.", desc: "Dễ bị lây nhiễm cảm xúc tiêu cực từ thân chủ." },
+                { icon: "📜", title: "Đòi hỏi bằng thạc sĩ và số giờ thực hành giám sát.", desc: "Đòi hỏi bằng thạc sĩ và số giờ thực hành giám sát." },
+                { icon: "⏳", title: "Thị trường tư vấn tâm lý tại Việt Nam còn non trẻ.", desc: "Thị trường tư vấn tâm lý tại Việt Nam còn non trẻ." }
             ],
             salary: {
                 entry: "7 – 11 Triệu / tháng",
                 experienced: "22 – 40 Triệu / tháng",
                 multiplier: "×2.8",
-                note: "Tham khảo: Chuyên gia tư vấn tâm lý độc lập uy tín tính phí từ 500,000 – 1,500,000 đ/giờ tham vấn.",
+                note: "⚠️ Chỉ tham khảo: chuyên gia tư vấn lương cao",
                 entryBarPercent: 28,
                 expBarPercent: 78
             },
@@ -910,23 +910,23 @@
             id: "tt_pr",
             name: "Truyền thông / Báo chí & Quan hệ công chúng (PR)",
             combos: [
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến nhất (75% chỉ tiêu)", isPrimary: true },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPrimary: true },
                 { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Khối xét tuyển truyền thống", isPrimary: false },
                 { code: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Nhiều trường KHXH&NV", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến nhất", isPopular: true },
-                { combo: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Khối truyền thống", isPopular: true },
-                { combo: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Một số trường", isPopular: false }
+                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPopular: true },
+                { combo: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Phổ biến", isPopular: true },
+                { combo: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Ngữ văn & Tiếng Anh — Sáng tạo ngôn từ sắc sảo, tư duy kể chuyện (Storytelling) và nhạy bén tin tức thời sự.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Văn, Anh & nhạy tin",
             coreSubjectAlert: {
                 subject: "Ngữ văn (Viết lách) & Tiếng Anh",
                 reason: "Soạn thảo thông cáo báo chí và xử lý khủng hoảng truyền thông đòi hỏi khả năng làm chủ ngôn ngữ tinh tế."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: Học viện Báo chí, ĐH KHXH&NV lấy 26–28.5đ; ĐH Thăng Long, FPT là phương án dự phòng.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Một số chuyên ngành Báo chí có tổ hợp thi năng khiếu Báo chí hoặc phỏng vấn portfolio sáng tạo."
+                abilityFit: "💡 Báo chí và Nhân văn điểm cao",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 NĂM",
@@ -936,25 +936,25 @@
                     { year: "Năm 3", stage: "Chiến dịch PR & Quản trị khủng hoảng", desc: "Lập kế hoạch chiến dịch PR, Quan hệ với báo giới, Quản trị khủng hoảng truyền thông mạng xã hội." },
                     { year: "Năm 4", stage: "Thực tập Agency & Khóa luận", desc: "Thực tập tại cơ quan báo chí hoặc PR Agency, Hoàn thành đồ án chiến dịch truyền thông." }
                 ],
-                plainExplanation: "Định hình dòng chảy thông tin: kể câu chuyện truyền cảm hứng, xây dựng thương hiệu và quản trị khủng hoảng.",
+                plainExplanation: "Sản xuất tin tức, viết bài PR, tổ chức sự kiện qua Premiere, TikTok.",
                 tools: ["CapCut / Premiere Pro", "Canva", "Social Listening Tools (Buzzmetrics, Younet)", "Mailchimp", "WordPress CMS"],
                 skills: [
-                    { icon: "✍️", name: "Sáng tạo nội dung & Copywriting", desc: "Viết thông điệp sắc sảo, bắt trúng tâm lý độc giả và tạo hiệu ứng lan truyền (viral)" },
-                    { icon: "🎙️", name: "Quan hệ báo giới & Phát ngôn", desc: "Xây dựng mạng lưới quan hệ bền chặt với các nhà báo và cơ quan truyền thông" },
-                    { icon: "🚨", name: "Quản trị khủng hoảng truyền thông", desc: "Bình tĩnh phản ứng nhanh, soạn thảo thông cáo chính xác để bảo vệ danh tiếng" },
-                    { icon: "📊", name: "Đo lường dư luận (Social Listening)", desc: "Theo dõi chỉ số cảm xúc người dùng (Sentiment) và phân tích luồng thảo luận mạng xã hội" }
+                    { icon: "✍️", name: "Viết bài PR" },
+                    { icon: "🎤", name: "Tổ chức sự kiện" },
+                    { icon: "🛡️", name: "Xử lý khủng hoảng" },
+                    { icon: "🎬", name: "Sản xuất video" }
                 ]
             },
             harshRealities: [
-                { icon: "⚡", title: "Áp lực 'cháy bài', chạy sự kiện bất kể ngày đêm hay lễ tết", desc: "Sự kiện và tin tức diễn ra 24/7; người làm PR thường phải trực và chạy bài bất kể đêm muộn hay ngày lễ." },
-                { icon: "🚨", title: "Khủng hoảng truyền thông ập đến bất ngờ, căng thẳng tinh thần", desc: "Một bài đăng sai sót có thể thổi bùng làn sóng tẩy chay dữ dội từ cộng đồng mạng chỉ sau vài giờ." },
-                { icon: "🔄", title: "Xu hướng mạng xã hội đổi theo tuần, đòi hỏi liên tục đổi mới", desc: "Xu hướng mạng xã hội thay đổi liên tục; nếu ngừng sáng tạo sẽ rất nhanh chóng bị khán giả lãng quên." }
+                { icon: "🏃", title: "Săn tin tức chạy deadline cả ngày lẫn đêm không ngừng.", desc: "Săn tin tức chạy deadline cả ngày lẫn đêm không ngừng." },
+                { icon: "🔥", title: "Áp lực khủng hoảng truyền thông bùng nổ bất cứ lúc nào.", desc: "Áp lực khủng hoảng truyền thông bùng nổ bất cứ lúc nào." },
+                { icon: "💸", title: "Nhuận bút báo chí truyền thống hiện nay đang giảm sút.", desc: "Nhuận bút báo chí truyền thống hiện nay đang giảm sút." }
             ],
             salary: {
                 entry: "8 – 13 Triệu / tháng",
                 experienced: "25 – 48 Triệu / tháng",
                 multiplier: "×3.2",
-                note: "Tham khảo: Giám đốc truyền thông (PR Director) tại các tập đoàn lớn có mức đãi ngộ trên 50 triệu/tháng.",
+                note: "⚠️ Chỉ tham khảo: PR Manager doanh nghiệp lương cao",
                 entryBarPercent: 30,
                 expBarPercent: 88
             },
@@ -971,18 +971,18 @@
                 { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Multimedia / UI-UX", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến nhất", isPopular: true },
+                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPopular: true },
                 { combo: "H00", subjects: "Ngữ văn · Hình họa · Bố cục màu", tag: "Khối năng khiếu", isPopular: true },
-                { combo: "V00", subjects: "Toán · Vật lí · Vẽ mỹ thuật", tag: "Một số trường", isPopular: false }
+                { combo: "V00", subjects: "Toán · Vật lí · Vẽ mỹ thuật", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Tư duy thị giác & Thẩm mỹ — Cảm thụ cái đẹp, nguyên lý cân bằng bố cục, phối màu và nghệ thuật chữ Typography.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Thẩm mỹ & gu thị giác",
             coreSubjectAlert: {
                 subject: "Tư duy thẩm mỹ & Bộ công cụ thiết kế số",
                 reason: "Biến yêu cầu trừu tượng của khách hàng thành sản phẩm hình ảnh có giá trị thẩm mỹ và tính ứng dụng cao."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: Mỹ thuật Công nghiệp, Kiến trúc, RMIT, FPT, Hoa Sen đều là cái nôi đào tạo uy tín.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Nhiều trường xét tuyển kết hợp điểm thi D01/A01 với Portfolio tự vẽ."
+                abilityFit: "💡 Chuẩn bị Portfolio tác phẩm tự vẽ",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 NĂM",
@@ -992,25 +992,25 @@
                     { year: "Năm 3", stage: "Giao diện số UI/UX & Đa phương tiện", desc: "Thiết kế ứng dụng di động trên Figma, Kỹ xảo chuyển động After Effects, Dựng video." },
                     { year: "Năm 4", stage: "Xây dựng Portfolio & Tốt nghiệp", desc: "Xây dựng đồ án thương hiệu hoàn chỉnh, Thực tập tại Design Agency, Bảo vệ Portfolio." }
                 ],
-                plainExplanation: "Truyền tải thông điệp bằng hình ảnh: thiết kế logo nhận diện, bao bì, giao diện ứng dụng app và đồ họa 3D.",
+                plainExplanation: "Thiết kế thương hiệu, giao diện số bằng Figma, Photoshop, Illustrator.",
                 tools: ["Adobe Photoshop", "Adobe Illustrator", "Figma", "After Effects", "Premiere Pro", "Blender 3D", "Wacom"],
                 skills: [
-                    { icon: "🎨", name: "Cảm thụ màu sắc & Typography", desc: "Phối hợp màu sắc hài hòa và phân cấp thị giác kiểu chữ dẫn dắt ánh nhìn" },
-                    { icon: "📱", name: "Thiết kế giao diện UI/UX", desc: "Xây dựng trải nghiệm ứng dụng thông minh, thân thiện và đẹp mắt trên Figma" },
-                    { icon: "🎬", name: "Đồ họa động (Motion Graphics)", desc: "Tạo chuyển động sinh động cho các yếu tố đồ họa trong video quảng cáo" },
-                    { icon: "💡", name: "Xây dựng câu chuyện thương hiệu", desc: "Biến giá trị cốt lõi của doanh nghiệp thành bộ nhận diện hình ảnh độc bản" }
+                    { icon: "🎨", name: "Thiết kế UI/UX" },
+                    { icon: "✨", name: "Đồ họa Motion" },
+                    { icon: "🖌️", name: "Nhận diện thương hiệu" },
+                    { icon: "📦", name: "Thiết kế bao bì" }
                 ]
             },
             harshRealities: [
-                { icon: "🔄", title: "Vòng lặp sửa file 'lần cuối n' đến kiệt sức", desc: "Rèn luyện sự kiên nhẫn khi ý tưởng tâm huyết bị khách hàng yêu cầu chỉnh sửa nhiều lần vì cảm tính." },
-                { icon: "🔥", title: "Khủng hoảng cạn kiệt ý tưởng (Creative Burnout)", desc: "Sáng tạo liên tục theo hạn chót (deadline) khiến đầu óc dễ bị căng thẳng và cạn kiệt ý tưởng." },
-                { icon: "🤖", title: "Áp lực cạnh tranh từ các công cụ AI tạo ảnh", desc: "Công cụ AI vẽ ảnh rất nhanh; nhà thiết kế phải nâng tầm tư duy chiến lược thương hiệu khác biệt." }
+                { icon: "😤", title: "Bị yêu cầu chỉnh sửa bản thiết kế hàng chục lần.", desc: "Bị yêu cầu chỉnh sửa bản thiết kế hàng chục lần." },
+                { icon: "🤖", title: "Áp lực cạnh tranh lớn từ các công cụ AI vẽ ảnh.", desc: "Áp lực cạnh tranh lớn từ các công cụ AI vẽ ảnh." },
+                { icon: "🌙", title: "Thường xuyên thức đêm render video và hoàn thiện đồ án.", desc: "Thường xuyên thức đêm render video và hoàn thiện đồ án." }
             ],
             salary: {
                 entry: "8 – 14 Triệu / tháng",
                 experienced: "25 – 45 Triệu / tháng",
                 multiplier: "×3.0",
-                note: "Tham khảo: Designer làm Freelance quốc tế hoặc Senior UI/UX Designer có thu nhập từ 35–55 triệu/tháng.",
+                note: "⚠️ Chỉ tham khảo: dự án ngoài thu nhập tốt",
                 entryBarPercent: 32,
                 expBarPercent: 86
             },
@@ -1029,14 +1029,14 @@
                 { combo: "N00", subjects: "Ngữ văn · Năng khiếu Âm nhạc 1 · Năng khiếu Âm nhạc 2", tag: "Khối Nhạc viện", isPopular: true },
                 { combo: "S00", subjects: "Ngữ văn · Năng khiếu Sân khấu 1 · Năng khiếu Sân khấu 2", tag: "Khối Sân khấu Điện ảnh", isPopular: true }
             ],
-            coreSubjectWarning: "Năng khiếu chuyên biệt & Cảm thụ — Đòi hỏi năng khiếu bẩm sinh kết hợp khổ luyện thanh nhạc hoặc diễn xuất.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Năng khiếu âm nhạc & nhạc cảm",
             coreSubjectAlert: {
                 subject: "Năng khiếu thẩm âm & Biểu cảm sân khấu",
                 reason: "Môn thi năng khiếu có barem chấm điểm rất khắt khe, đòi hỏi kỹ thuật vững vàng và bản lĩnh sân khấu tốt."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: Học viện Âm nhạc Quốc gia, ĐH Sân khấu Điện ảnh là cái nôi nghệ thuật hàng đầu.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Cần nộp hồ sơ đăng ký thi tuyển các vòng năng khiếu trực tiếp sớm từ tháng 4–5."
+                abilityFit: "💡 Thi môn năng khiếu trực tiếp",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 – 5 NĂM",
@@ -1046,25 +1046,25 @@
                     { year: "Năm 3", stage: "Phong cách chuyên sâu & Sáng tác", desc: "Xử lý tác phẩm kinh điển, Sản xuất âm nhạc số (DAW), Diễn xuất trước ống kính." },
                     { year: "Năm 4-5", stage: "Chương trình báo cáo & Tốt nghiệp", desc: "Dựng vở diễn tốt nghiệp hoặc tổ chức Recital hòa nhạc độc tấu trước hội đồng giám khảo." }
                 ],
-                plainExplanation: "Thắp sáng cảm xúc con người: làm chủ kỹ thuật biểu diễn, sáng tác tác phẩm lay động và tỏa sáng trên sân khấu.",
+                plainExplanation: "Xướng âm, hòa thanh, phối khí và dựng phim qua Cubase, Logic Pro.",
                 tools: ["FL Studio / Logic Pro", "Micro thu âm condenser", "Đàn Piano / Nhạc cụ chuyên ngành", "Bàn mixer âm thanh", "Ableton Live"],
                 skills: [
-                    { icon: "🎵", name: "Cảm âm tuyệt đối & Xử lý giai điệu", desc: "Thẩm âm chuẩn xác cao độ, nhịp phách và hòa thanh phức tạp" },
-                    { icon: "🎭", name: "Biểu cảm thấu cảm & Nhập vai", desc: "Biến hóa nội tâm, hóa thân trọn vẹn vào tính cách nhân vật trên sân khấu" },
-                    { icon: "🎛️", name: "Sản xuất âm nhạc số hiện đại", desc: "Phối khí, làm beat và thu âm chuyên nghiệp trên các phần mềm DAW" },
-                    { icon: "✨", name: "Bản lĩnh sân khấu & Tự tin trước đám đông", desc: "Tỏa ra năng lượng cuốn hút và làm chủ tình huống trực tiếp trước hàng nghìn khán giả" }
+                    { icon: "🎹", name: "Hòa âm phối khí" },
+                    { icon: "🎤", name: "Thanh nhạc sân khấu" },
+                    { icon: "🎬", name: "Chỉ đạo diễn xuất" },
+                    { icon: "🎧", name: "Thu âm sản xuất" }
                 ]
             },
             harshRealities: [
-                { icon: "🎲", title: "Xác suất đào thải khốc liệt, chỉ tỷ lệ nhỏ đạt đỉnh vinh quang", desc: "Độ cạnh tranh khốc liệt; hàng nghìn sinh viên tốt nghiệp nhưng chỉ số ít nghệ sĩ tạo dựng được tên tuổi." },
-                { icon: "📉", title: "Thu nhập bấp bênh theo mùa show và hợp đồng", desc: "Thu nhập phụ thuộc vào hợp đồng biểu diễn ngắn hạn, mùa lễ hội nhiều show và mùa vắng show bấp bênh." },
-                { icon: "🤕", title: "Tập luyện thể chất/thanh nhạc khắc nghiệt, nguy cơ chấn thương nghề", desc: "Luyện giọng dễ gây hạt xơ dây thanh; diễn viên và vũ công đối diện chấn thương khớp và dây chằng." }
+                { icon: "🎭", title: "Thu nhập bấp bênh khi chưa tạo dựng được tên tuổi.", desc: "Thu nhập bấp bênh khi chưa tạo dựng được tên tuổi." },
+                { icon: "⏳", title: "Cạnh tranh vị trí diễn xuất khốc liệt từng vai diễn nhỏ.", desc: "Cạnh tranh vị trí diễn xuất khốc liệt từng vai diễn nhỏ." },
+                { icon: "💸", title: "Chi phí đầu tư nhạc cụ và trang phục rất tốn kém.", desc: "Chi phí đầu tư nhạc cụ và trang phục rất tốn kém." }
             ],
             salary: {
                 entry: "5 – 10 Triệu / tháng (Không cố định)",
                 experienced: "20 – 60+ Triệu / tháng",
                 multiplier: "×3.5",
-                note: "Tham khảo: Thu nhập dao động lớn, từ vài triệu khi mới vào nghề đến hàng chục triệu mỗi show diễn.",
+                note: "⚠️ Chỉ tham khảo: thu nhập theo cát-xê biểu diễn",
                 entryBarPercent: 25,
                 expBarPercent: 85
             },
@@ -1081,16 +1081,16 @@
             ],
             admissionCombos: [
                 { combo: "T00", subjects: "Toán · Ngữ văn · Năng khiếu TDTT", tag: "Khối tuyển sinh chính", isPopular: true },
-                { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Một số trường", isPopular: false }
+                { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Sinh học & Thể chất bền bỉ — Đòi hỏi tố chất thể lực tốt, sức bền tim mạch và tiếp thu kỹ thuật nhanh nhẹn.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Thể lực vượt trội & bền bỉ",
             coreSubjectAlert: {
                 subject: "Thể lực đỉnh cao & Sinh lý vận động",
                 reason: "Kiểm tra năng khiếu thể thao gồm chạy cự ly, bật cao và các bài test phản xạ vận động chuyên biệt."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: ĐH TDTT Bắc Ninh, ĐH Sư phạm TDTT Hà Nội/TPHCM là trung tâm đào tạo hàng đầu.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Thí sinh đoạt huy chương giải quốc gia hoặc Hội khỏe Phù Đổng được ưu tiên tuyển thẳng."
+                abilityFit: "💡 Thi năng khiếu chạy và bật xa",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 NĂM",
@@ -1100,25 +1100,25 @@
                     { year: "Năm 3", stage: "Chuyên sâu môn thể thao & Y học phục hồi", desc: "Huấn luyện chuyên sâu (Bóng đá/Bóng rổ/Cầu lông/Fitness), Phục hồi chức năng vận động." },
                     { year: "Năm 4", stage: "Thực tập huấn luyện & Tốt nghiệp", desc: "Thực tập huấn luyện tại các CLB thể thao hoặc trường học, Bảo vệ khóa luận tốt nghiệp." }
                 ],
-                plainExplanation: "Tối ưu hóa cơ thể: huấn luyện thể lực đỉnh cao, phục hồi chức năng và quản lý trung tâm thể thao.",
+                plainExplanation: "Huấn luyện thể chất, phục hồi chấn thương qua máy đo InBody, Polar.",
                 tools: ["Đồng hồ bấm giờ thể thao", "Máy đo nhịp tim Polar", "Thiết bị phân tích cơ thể InBody", "Dây kháng lực & Tạ chuẩn Olympic", "Dụng cụ vật lý trị liệu"],
                 skills: [
-                    { icon: "🏋️", name: "Thiết kế giáo án huấn luyện thể lực", desc: "Xây dựng chu kỳ tập luyện khoa học (Periodization) giúp học viên tăng cơ, giảm mỡ" },
-                    { icon: "🩹", name: "Xử lý & Phục hồi chấn thương thể thao", desc: "Băng bó ép cơ, chườm lạnh sơ cứu R.I.C.E và hướng dẫn bài tập phục hồi khớp" },
-                    { icon: "🥗", name: "Tư vấn dinh dưỡng vận động", desc: "Tính toán lượng calo, macro (protein, carb, fat) phù hợp với cường độ tập luyện" },
-                    { icon: "🏆", name: "Tâm lý học thể thao & Động viên thi đấu", desc: "Xây dựng ý chí thép và giải tỏa căng thẳng tâm lý cho vận động viên trước giờ thi" }
+                    { icon: "🏋️", name: "Giáo án thể lực" },
+                    { icon: "🩹", name: "Sơ cứu thể thao" },
+                    { icon: "🥗", name: "Dinh dưỡng vận động" },
+                    { icon: "🏆", name: "Chiến thuật thi đấu" }
                 ]
             },
             harshRealities: [
-                { icon: "⏳", title: "Tuổi thọ nghề thi đấu ngắn (Thường giải nghệ trước tuổi 32)", desc: "Đỉnh cao phong độ thể thao chỉ kéo dài khoảng 8–10 năm; sau đó vận động viên phải sớm chuyển hướng sang làm huấn luyện viên hoặc kinh doanh." },
-                { icon: "🩹", title: "Nguy cơ chấn thương mãn tính đeo bám suốt đời", desc: "Đứt dây chằng chéo, thoái hóa khớp gối hoặc thoát vị đĩa đệm do cường độ tập luyện quá tải là nỗi ám ảnh thường trực." },
-                { icon: "🥇", title: "Thu nhập phụ thuộc trực tiếp vào thành tích huy chương", desc: "Chỉ những VĐV đạt huy chương quốc tế mới có tiền thưởng và tài trợ lớn; phần đông VĐV phong trào có thu nhập khiêm tốn." }
+                { icon: "⏳", title: "Tuổi nghề vận động viên đỉnh cao kết thúc khá sớm.", desc: "Tuổi nghề vận động viên đỉnh cao kết thúc khá sớm." },
+                { icon: "🩹", title: "Nguy cơ chấn thương khớp và dây chằng đeo bám.", desc: "Nguy cơ chấn thương khớp và dây chằng đeo bám." },
+                { icon: "🥇", title: "Thu nhập phụ thuộc nhiều vào huy chương thi đấu đạt được.", desc: "Thu nhập phụ thuộc nhiều vào huy chương thi đấu đạt được." }
             ],
             salary: {
                 entry: "7 – 10 Triệu / tháng",
                 experienced: "20 – 40 Triệu / tháng",
                 multiplier: "×2.5",
-                note: "Chỉ để tham khảo: tùy phòng tập. PT thể hình kèm 1:1 uy tín có thể đạt 30–50 triệu/tháng.",
+                note: "⚠️ Chỉ tham khảo: PT dạy kèm thu nhập tốt",
                 entryBarPercent: 26,
                 expBarPercent: 78
             },
@@ -1129,24 +1129,24 @@
             id: "dl_ks",
             name: "Du lịch / Quản trị khách sạn & Dịch vụ F&B",
             combos: [
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến nhất (75% chỉ tiêu)", isPrimary: true },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPrimary: true },
                 { code: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Du lịch văn hóa", isPrimary: false },
                 { code: "D15", subjects: "Ngữ văn · Địa lí · Tiếng Anh", tag: "Địa lý du lịch", isPrimary: false },
                 { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Hướng dẫn viên du lịch", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến nhất", isPopular: true },
-                { combo: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Một số trường", isPopular: false },
-                { combo: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Khối truyền thống", isPopular: false }
+                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPopular: true },
+                { combo: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Mở rộng", isPopular: false },
+                { combo: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Phổ biến", isPopular: false }
             ],
-            coreSubjectWarning: "Tiếng Anh giao tiếp & Ngoại hình — Giao tiếp trôi chảy và phong thái mến khách là chìa khóa cốt lõi.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Tiếng Anh & mến khách",
             coreSubjectAlert: {
                 subject: "Tiếng Anh giao tiếp & Sự mến khách (Hospitality)",
                 reason: "Đòi hỏi phản xạ tiếng Anh tự nhiên và kỹ năng ứng biến khéo léo trước mọi tình huống của khách."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: NEU, HANU (25–26đ); ĐH Mở, ĐH Văn hóa (20–23đ) phù hợp nhiều mức điểm.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Ưu tiên trường có khách sạn thực hành 5 sao và thực tập hưởng lương quốc tế."
+                abilityFit: "💡 Chọn trường thực tập 5 sao",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 NĂM",
@@ -1156,25 +1156,25 @@
                     { year: "Năm 3", stage: "Quản trị lữ hành & Sự kiện", desc: "Thiết kế tour du lịch, Điều hành tour lữ hành, Tổ chức sự kiện MICE, Quản trị doanh thu khách sạn." },
                     { year: "Năm 4", stage: "Thực tập quản trị khách sạn", desc: "Thực tập quản lý tại các resort/khách sạn 4-5 sao quốc tế, Hoàn thành báo cáo tốt nghiệp." }
                 ],
-                plainExplanation: "Tạo trải nghiệm nghỉ dưỡng hoàn hảo, quản trị khách sạn 5 sao và điều hành tour du lịch lữ hành.",
+                plainExplanation: "Quản trị tiền sảnh, điều hành tour và buồng phòng bằng Opera PMS, Amadeus.",
                 tools: ["Hệ thống đặt phòng Opera PMS / Fidelio", "Amadeus / Sabre (Hệ thống vé máy bay)", "POS nhà hàng", "MS Excel doanh thu", "TripAdvisor / OTA Platforms"],
                 skills: [
-                    { icon: "🛎️", name: "Nghiệp vụ lễ tân & Quản trị tiền sảnh", desc: "Thực hiện thủ tục check-in/out chuyên nghiệp và giải quyết khiếu nại khách hàng khéo léo" },
-                    { icon: "🗺️", name: "Thiết kế & Thuyết minh tour du lịch", desc: "Xây dựng lịch trình tour hấp dẫn và thuyết minh truyền cảm về văn hóa lịch sử" },
-                    { icon: "🍷", name: "Nghệ thuật ẩm thực & Rượu vang (Sommelier)", desc: "Am hiểu cách phối hợp món ăn với rượu vang và quy chuẩn phục vụ bàn tiệc quốc tế" },
-                    { icon: "🌐", name: "Giao tiếp liên văn hóa & Ngoại ngữ 2", desc: "Tự tin giao tiếp bằng tiếng Anh, tiếng Trung hoặc tiếng Hàn với du khách quốc tế" }
+                    { icon: "🛎️", name: "Lễ tân khách sạn" },
+                    { icon: "🗺️", name: "Hướng dẫn tour" },
+                    { icon: "🍷", name: "Quản trị ẩm thực" },
+                    { icon: "🌐", name: "Giao tiếp quốc tế" }
                 ]
             },
             harshRealities: [
-                { icon: "🎉", title: "Đi làm khi người khác đi chơi (Lễ, Tết, cuối tuần)", desc: "Mùa cao điểm du lịch chính là lúc bạn phải làm việc cường độ cao nhất; hầu như không có ngày nghỉ lễ bên gia đình." },
-                { icon: "🏃", title: "Đứng liên tục 8–10 tiếng & Áp lực chiều lòng khách khó tính", desc: "Áp lực thể lực lớn khi phải đứng suốt ca làm việc và luôn phải giữ nụ cười trên môi dù gặp khách hàng vô lý." },
-                { icon: "🌊", title: "Dễ bị ảnh hưởng bởi biến động vĩ mô (Dịch bệnh, thiên tai)", desc: "Ngành du lịch là ngành đầu tiên chịu thiệt hại nặng nề khi có dịch bệnh, chiến tranh hoặc suy thoái kinh tế toàn cầu." }
+                { icon: "🎉", title: "Làm việc ngày lễ Tết khi mọi người đi chơi.", desc: "Làm việc ngày lễ Tết khi mọi người đi chơi." },
+                { icon: "🏃", title: "Đứng liên tục 8 tiếng và chịu áp lực khách phàn nàn.", desc: "Đứng liên tục 8 tiếng và chịu áp lực khách phàn nàn." },
+                { icon: "🌊", title: "Dễ bị ảnh hưởng tiêu cực trước biến động kinh tế.", desc: "Dễ bị ảnh hưởng tiêu cực trước biến động kinh tế." }
             ],
             salary: {
                 entry: "7 – 11 Triệu / tháng",
                 experienced: "22 – 40 Triệu / tháng",
                 multiplier: "×3.0",
-                note: "Chỉ để tham khảo: Chưa tính tiền Tip/phí dịch vụ. Tổng quản lý 5 sao đạt 60–100 triệu/tháng.",
+                note: "⚠️ Chỉ tham khảo: chưa tính tiền tip dịch vụ",
                 entryBarPercent: 28,
                 expBarPercent: 82
             },
@@ -1185,24 +1185,24 @@
             id: "nn_pd",
             name: "Ngôn ngữ học & Biên phiên dịch quốc tế",
             combos: [
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến nhất (Môn Anh x2)", isPrimary: true },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPrimary: true },
                 { code: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Nhiều trường ngoại ngữ", isPrimary: false },
-                { code: "D15", subjects: "Ngữ văn · Địa lí · Tiếng Anh", tag: "Một số trường xét tuyển", isPrimary: false },
+                { code: "D15", subjects: "Ngữ văn · Địa lí · Tiếng Anh", tag: "Mở rộng", isPrimary: false },
                 { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Khối xét tuyển mở rộng", isPrimary: false }
             ],
             admissionCombos: [
                 { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Môn Ngoại ngữ nhân hệ số 2", isPopular: true },
-                { combo: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Một số trường", isPopular: false },
-                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Một số trường", isPopular: false }
+                { combo: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Mở rộng", isPopular: false },
+                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Ngoại ngữ chuyên ngành — Môn Anh thường nhân hệ số 2, cần đầu vào tương đương IELTS 6.0+.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Ngoại ngữ xuất sắc IELTS 6.5+",
             coreSubjectAlert: {
                 subject: "Ngoại ngữ chuyên sâu & Vốn tiếng Việt giàu có",
                 reason: "Phải giỏi cả ngoại ngữ lẫn tiếng mẹ đẻ, am hiểu sâu thành ngữ và văn cảnh văn hóa bản địa."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: ULIS, HANU điểm rất cao (26–28đ); ĐH Mở, Ngoại ngữ Đà Nẵng (22–24đ).",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Hầu hết các trường ưu tiên xét tuyển thẳng thí sinh có chứng chỉ IELTS từ 6.5 – 7.5 trở lên."
+                abilityFit: "💡 Xét tuyển chứng chỉ ngoại ngữ",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 NĂM",
@@ -1212,25 +1212,25 @@
                     { year: "Năm 3", stage: "Lý thuyết & Kỹ hành dịch thuật", desc: "Lý thuyết dịch thuật, Dịch văn bản kinh tế - thương mại, Dịch đuổi (Consecutive Interpreting)." },
                     { year: "Năm 4", stage: "Dịch cabin & Thực tập dịch thuật", desc: "Dịch song song (Simultaneous/Cabin), Dịch hội nghị quốc tế, Thực tập tại cơ quan ngoại giao/doanh nghiệp." }
                 ],
-                plainExplanation: "Cầu nối văn hóa toàn cầu: chuyển tải tư tưởng, dịch tài liệu chuyên sâu và dịch cabin hội nghị.",
+                plainExplanation: "Dịch cabin song song, hiệu đính văn bản chuyên ngành qua Trados, DeepL.",
                 tools: ["Trados Studio (CAT Tool)", "MemoQ", "Grammarly Business", "DeepL Pro", "Tai nghe chống ồn chuyên dụng dịch Cabin"],
                 skills: [
-                    { icon: "🗣️", name: "Dịch cabin (Dịch song song) thần tốc", desc: "Dịch trực tiếp lời diễn giả nói trong cabin với độ trễ chỉ 2–3 giây" },
-                    { icon: "📚", name: "Biên dịch tài liệu chuyên ngành sâu", desc: "Dịch chính xác thuật ngữ y tế, pháp lý, hàng hải mà không làm mất đi hàm ý gốc" },
-                    { icon: "🌍", name: "Am hiểu sâu sắc văn hóa bản địa", desc: "Hiểu đúng tiếng lóng, lối nói ẩn dụ và sự khác biệt văn hóa để tránh dịch ngô nghê" },
-                    { icon: "💻", name: "Ứng dụng công cụ CAT Tool & Hậu kiểm AI", desc: "Làm chủ bộ nhớ dịch thuật (Translation Memory) và chỉnh sửa bản dịch máy (MTPE)" }
+                    { icon: "🗣️", name: "Dịch cabin song song" },
+                    { icon: "📚", name: "Biên dịch chuyên ngành" },
+                    { icon: "🌍", name: "Hiệu đính bản dịch" },
+                    { icon: "💻", name: "Công cụ Trados" }
                 ]
             },
             harshRealities: [
-                { icon: "🎧", title: "Áp lực dịch trực tiếp (Cabin) căng thẳng đến nghẹt thở", desc: "Bộ não phải nghe, xử lý ngôn ngữ và nói ra liên tục trong vài giây; một lỗi dịch sai có thể gây hiểu lầm ngoại giao nghiêm trọng." },
-                { icon: "🤖", title: "Công cụ dịch máy (AI, DeepL, ChatGPT) đe dọa phân khúc cơ bản", desc: "Các công việc dịch tài liệu ngắn đơn giản đang bị AI thay thế; biên dịch viên buộc phải nâng cao chuyên môn y khoa, luật mới có việc làm giá trị cao." },
-                { icon: "📖", title: "Bắt buộc am hiểu kiến thức chuyên ngành sâu", desc: "Muốn có thu nhập cao phải am hiểu tường tận kiến thức ngành hẹp (hợp đồng dầu khí, sở hữu trí tuệ, cơ khí chế tạo) chứ không chỉ biết từ vựng chung chung." }
+                { icon: "🎧", title: "Áp lực dịch cabin tức thì căng thẳng đến nghẹt thở.", desc: "Áp lực dịch cabin tức thì căng thẳng đến nghẹt thở." },
+                { icon: "🤖", title: "AI dịch thuật thay thế phân khúc dịch tài liệu đơn giản.", desc: "AI dịch thuật thay thế phân khúc dịch tài liệu đơn giản." },
+                { icon: "📖", title: "Phải học liên tục từ vựng chuyên ngành kỹ thuật sâu.", desc: "Phải học liên tục từ vựng chuyên ngành kỹ thuật sâu." }
             ],
             salary: {
                 entry: "8 – 13 Triệu / tháng",
                 experienced: "25 – 45 Triệu / tháng",
                 multiplier: "×3.0",
-                note: "Chỉ để tham khảo: tùy hội nghị. Phiên dịch viên cabin nhận thù lao từ $200 – $500 / ngày.",
+                note: "⚠️ Chỉ tham khảo: thù lao dịch cabin theo ngày",
                 entryBarPercent: 30,
                 expBarPercent: 86
             },
@@ -1241,24 +1241,24 @@
             id: "logistics",
             name: "Logistics & Quản trị chuỗi cung ứng",
             combos: [
-                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Phổ biến nhất (70% chỉ tiêu)", isPrimary: true },
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Khối xét tuyển trọng tâm", isPrimary: false },
+                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Phổ biến", isPrimary: true },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPrimary: false },
                 { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Nhiều trường kỹ thuật", isPrimary: false },
-                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Tổ hợp mở rộng", isPrimary: false }
+                { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Phổ biến nhất", isPopular: true },
-                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Ưu tiên khối Kinh tế", isPopular: true },
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Một số trường", isPopular: false }
+                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Phổ biến", isPopular: true },
+                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Ưu tiên", isPopular: true },
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Tiếng Anh & Toán tư duy — Bắt buộc nắm thuật ngữ Incoterms, chứng từ vận tải và thuật toán tuyến đường.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Tiếng Anh & tư duy",
             coreSubjectAlert: {
                 subject: "Tiếng Anh thương mại & Toán tối ưu hóa",
                 reason: "Giao dịch hãng tàu quốc tế bằng tiếng Anh; tư duy số học giúp tối ưu chi phí kho vận toàn cầu."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: FTU, NEU (26–27.5đ); ĐH Giao thông Vận tải, ĐH Hàng hải (22–25đ).",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Ưu tiên chứng chỉ ngoại ngữ IELTS và điểm thi ĐGNL ĐHQG để xét tuyển sớm."
+                abilityFit: "💡 Chọn trường kinh tế hoặc hàng hải",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 NĂM",
@@ -1268,25 +1268,25 @@
                     { year: "Năm 3", stage: "Chuỗi cung ứng & Hải quan", desc: "Thủ tục khai báo Hải quan điện tử, Thu mua (Procurement), Quản trị chuỗi cung ứng toàn cầu, Phần mềm ERP." },
                     { year: "Năm 4", stage: "Thực tập hãng tàu & Cảng biển", desc: "Thực tập tại công ty Forwarder / Hãng tàu / Cảng biển ICD, Đồ án giải pháp chuỗi cung ứng." }
                 ],
-                plainExplanation: "Điều phối chuỗi cung ứng toàn cầu: quản trị kho bãi, thông quan và vận chuyển hàng hóa tối ưu.",
+                plainExplanation: "Quản trị kho vận, làm thủ tục hải quan qua ECUS5-VNACCS, SAP ERP.",
                 tools: ["Phần mềm Khai hải quan ECUS5-VNACCS", "Hệ thống quản lý kho WMS", "Hệ thống quản lý vận tải TMS", "SAP ERP", "Excel Solver"],
                 skills: [
-                    { icon: "🚢", name: "Nghiệp vụ xuất nhập khẩu & Chứng từ", desc: "Soạn thảo và kiểm tra Vận đơn (Bill of Lading), Hóa đơn thương mại, C/O xuất xứ" },
-                    { icon: "📦", name: "Quản trị tồn kho & Vận hành kho bãi", desc: "Tối ưu hóa diện tích xếp hàng trong kho và tính toán điểm đặt hàng lại (ROP)" },
-                    { icon: "🤝", name: "Đàm phán cước tàu & Hãng vận chuyển", desc: "Thương lượng giá cước container với các hãng tàu Maersk, MSC, ONE để tối ưu chi phí" },
-                    { icon: "🌐", name: "Xử lý sự cố logistics quốc tế", desc: "Giải quyết nhanh chóng các tình huống nghẽn cảng, thất lạc hàng hoặc trễ chuyến bay" }
+                    { icon: "🚢", name: "Khai báo hải quan" },
+                    { icon: "📦", name: "Kho bãi WMS" },
+                    { icon: "🤝", name: "Đàm phán cước tàu" },
+                    { icon: "🌐", name: "Xử lý đơn hàng" }
                 ]
             },
             harshRealities: [
-                { icon: "🚢", title: "Áp lực tắc cảng, lệch tàu, hàng trễ giờ và khách khiếu nại", desc: "Chuỗi cung ứng toàn cầu rất dễ đứt gãy; tàu hoãn chuyến hoặc hải quan kiểm tra đột xuất khiến hàng bị chậm trễ gây stress tột độ." },
-                { icon: "🌙", title: "Trực theo dõi đơn hàng xuyên đêm do lệch múi giờ quốc tế", desc: "Khi làm việc với đối tác châu Âu hoặc Mỹ, nhân viên xuất nhập khẩu thường xuyên phải kiểm tra email và giải quyết sự cố lúc nửa đêm." },
-                { icon: "🏭", title: "Môi trường làm việc kho bãi/cảng nhiều áp lực thực tế", desc: "Vị trí hiện trường tại cảng biển hoặc kho ngoại quan đòi hỏi phơi nắng gió, kiểm tra container bụi bặm và đối mặt nhiều áp lực kiểm kê." }
+                { icon: "🚢", title: "Áp lực trễ chuyến tàu, tắc cảng và đền bù hư hỏng.", desc: "Áp lực trễ chuyến tàu, tắc cảng và đền bù hư hỏng." },
+                { icon: "🌙", title: "Trực theo dõi tàu lệch múi giờ quốc tế lúc nửa đêm.", desc: "Trực theo dõi tàu lệch múi giờ quốc tế lúc nửa đêm." },
+                { icon: "🏭", title: "Làm việc tại kho bãi và bến cảng nhiều khói bụi.", desc: "Làm việc tại kho bãi và bến cảng nhiều khói bụi." }
             ],
             salary: {
                 entry: "8 – 14 Triệu / tháng",
                 experienced: "28 – 50 Triệu / tháng",
                 multiplier: "×3.2",
-                note: "Chỉ để tham khảo: tùy tập đoàn. Quản lý chuỗi cung ứng (Supply Chain Manager) đạt 60–100 triệu/tháng.",
+                note: "⚠️ Chỉ tham khảo: giám đốc cung ứng lương cao",
                 entryBarPercent: 32,
                 expBarPercent: 88
             },
@@ -1298,22 +1298,22 @@
             name: "Hàng không & Hàng hải",
             combos: [
                 { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Kỹ thuật Hàng không/Hàng hải", isPrimary: true },
-                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên khối Hàng không", isPrimary: false },
+                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPrimary: false },
                 { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Quản lý hoạt động bay/Cảng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Khối Kỹ thuật trọng tâm", isPopular: true },
-                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên Hàng không", isPopular: true },
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPopular: true },
+                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPopular: true },
                 { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Một số ngành", isPopular: false }
             ],
-            coreSubjectWarning: "Sức khỏe loại 1 & Tiếng Anh ICAO — Đòi hỏi thị lực hoàn hảo, thể lực tim mạch và phản xạ tiếng Anh nhanh.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Sức khỏe loại 1 & ICAO",
             coreSubjectAlert: {
                 subject: "Sức khỏe loại 1 & Tiếng Anh chuẩn ICAO",
                 reason: "Tiêu chuẩn sức khỏe phi công/thuyền trưởng rất khắt khe; tiếng Anh bắt buộc để đàm thoại vô tuyến."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: Học viện Hàng không, ĐH Hàng hải, ĐH Bách Khoa là các trường trọng điểm.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Đào tạo bay phi công cần chuẩn bị tài chính lớn hoặc ứng tuyển gói cadet hãng."
+                abilityFit: "💡 Cần chuẩn bị chi phí bay lớn",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 – 5 NĂM",
@@ -1323,25 +1323,25 @@
                     { year: "Năm 3", stage: "Quản lý bay & Buồng lái giả lập", desc: "Huấn luyện buồng lái mô phỏng (Simulator), Quy trình kiểm soát không lưu (ATC), Xử lý khẩn nguy." },
                     { year: "Năm 4-5", stage: "Thực hành bay/Đi biển & Bằng lái", desc: "Huấn luyện thực hành bay lấy chứng chỉ CPL/ATPL hoặc đi thực tập thực tế trên các tàu viễn dương." }
                 ],
-                plainExplanation: "Điều khiển tàu bay thương mại và tàu biển viễn dương kết nối giao thương các châu lục an toàn.",
+                plainExplanation: "Điều khiển máy bay, hoa tiêu hàng hải qua buồng lái mô phỏng Simulator.",
                 tools: ["Buồng lái mô phỏng bay (Full Flight Simulator)", "Hệ thống radar kiểm soát không lưu ATC", "Bản đồ hàng hải điện tử ECDIS", "Hệ thống định vị GPS/GLONASS"],
                 skills: [
-                    { icon: "✈️", name: "Làm chủ kỹ thuật bay & Điều hướng", desc: "Thao tác chính xác các hệ thống điện tử buồng lái và điều khiển máy bay trong mọi thời tiết" },
-                    { icon: "🧠", name: "Bình tĩnh xử lý tình huống khẩn nguy", desc: "Xử lý chuẩn xác quy trình khi gặp sự cố động cơ, thời tiết xấu hoặc hỏng hóc thiết bị" },
-                    { icon: "📻", name: "Liên lạc đối thoại chuẩn ICAO/IMO", desc: "Giao tiếp vô tuyến bằng tiếng Anh chuẩn xác, ngắn gọn, không gây hiểu lầm với đài kiểm soát" },
-                    { icon: "🧭", name: "Định vị thiên văn & Khí tượng học", desc: "Đọc hiểu bản đồ mây radar thời tiết để chọn đường bay/tuyến hải trình êm ái, an toàn nhất" }
+                    { icon: "✈️", name: "Buồng lái bay" },
+                    { icon: "🧠", name: "Xử lý khẩn nguy" },
+                    { icon: "📻", name: "Vô tuyến ICAO" },
+                    { icon: "🧭", name: "Định vị hải trình" }
                 ]
             },
             harshRealities: [
-                { icon: "💰", title: "Chi phí đào tạo phi công rất cao (Hàng tỷ đồng)", desc: "Khóa học đào tạo thực hành bay lấy bằng phi công thương mại (CPL) đòi hỏi ngân sách đầu tư rất lớn từ phía gia đình." },
-                { icon: "✈️", title: "Xa nhà dài ngày, lệch múi giờ, ảnh hưởng nhịp sinh học", desc: "Phi công và thuyền viên thường xuyên bay xuyên múi giờ, lênh đênh trên biển nhiều tháng liền xa cách gia đình và bạn bè." },
-                { icon: "🩺", title: "Kiểm tra sức khỏe và thi sát hạch định kỳ cực kỳ nghiêm ngặt", desc: "Cứ mỗi 6–12 tháng đều phải kiểm tra lại sức khỏe và thi sát hạch buồng lái mô phỏng; nếu không đạt chuẩn sẽ bị đình chỉ bay ngay lập tức." }
+                { icon: "💰", title: "Chi phí đào tạo phi công tốn kém hàng tỷ đồng.", desc: "Chi phí đào tạo phi công tốn kém hàng tỷ đồng." },
+                { icon: "✈️", title: "Xa nhà dài ngày, lệch múi giờ liên tục mệt mỏi.", desc: "Xa nhà dài ngày, lệch múi giờ liên tục mệt mỏi." },
+                { icon: "🩺", title: "Kiểm tra sức khỏe định kỳ nghiêm ngặt hàng năm.", desc: "Kiểm tra sức khỏe định kỳ nghiêm ngặt hàng năm." }
             ],
             salary: {
                 entry: "15 – 30 Triệu / tháng",
                 experienced: "60 – 120+ Triệu / tháng",
                 multiplier: "×3.5",
-                note: "Chỉ để tham khảo: tùy hãng bay. Cơ trưởng bay thân rộng (A350/B787) có mức thu nhập 150–250+ triệu/tháng.",
+                note: "⚠️ Chỉ tham khảo: cơ trưởng thu nhập rất cao",
                 entryBarPercent: 45,
                 expBarPercent: 98
             },
@@ -1470,14 +1470,14 @@
                 { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên xét tuyển", isPopular: true },
                 { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Tổ hợp mở rộng", isPopular: false }
             ],
-            coreSubjectWarning: "Toán học & Ngoại ngữ — Nền tảng tư duy logic và công cụ hội nhập then chốt trong mọi ngành nghề.",
+            coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Toán & Ngoại ngữ nền",
             coreSubjectAlert: {
                 subject: "Toán học & Tiếng Anh",
                 reason: "Cần nắm vững kiến thức căn bản của các môn thế mạnh để đáp ứng yêu cầu đào tạo chuyên môn tại giảng đường đại học."
             },
             schoolAdvice: {
-                abilityFit: "Chọn trường VỪA SỨC MÌNH: Ưu tiên chọn trường có điểm chuẩn năm trước thấp hơn điểm thi thử 1.0–1.5đ.",
-                admissionNotice: "Tra ĐỀ ÁN TUYỂN SINH: Mỗi trường mỗi khác về quy đổi ngoại ngữ, tiêu chí phụ và phân bổ phương thức xét."
+                abilityFit: "💡 Chọn trường có điểm chuẩn an toàn",
+                admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
                 duration: "4 – 5 NĂM",
@@ -1487,25 +1487,25 @@
                     { year: "Năm 3", stage: "Chuyên sâu & Đồ án thực chiến", desc: "Nghiên cứu ứng dụng bài toán thực tế, Thực hành đồ án môn học theo nhóm." },
                     { year: "Năm 4-5", stage: "Thực tập & Tốt nghiệp", desc: "Thực tập tại doanh nghiệp đối tác, Khóa luận tốt nghiệp và đi làm." }
                 ],
-                plainExplanation: "Trang bị kiến thức khoa học nền tảng, kỹ năng chuyên môn thực chiến và tham gia kỳ thực tập tại doanh nghiệp.",
+                plainExplanation: "Học kiến thức nền tảng, kỹ năng số thực chiến và thực tập doanh nghiệp.",
                 tools: ["Bộ công cụ số chuyên ngành", "Phần mềm mô phỏng", "Nền tảng quản lý dự án số"],
                 skills: [
-                    { icon: "🧩", name: "Tư duy phản biện & Giải quyết vấn đề", desc: "Phân tích và tìm kiếm giải pháp tối ưu cho các thách thức thực tế" },
-                    { icon: "💻", name: "Ứng dụng công nghệ vào chuyên môn", desc: "Thành thạo công cụ số và phần mềm chuyên môn trong công việc" },
-                    { icon: "🤝", name: "Kỹ năng làm việc nhóm & Thuyết trình", desc: "Giao tiếp rõ ràng, phối hợp hiệu quả và trình bày ý tưởng tự tin" },
-                    { icon: "🌐", name: "Ngoại ngữ chuyên ngành vững vàng", desc: "Tự tin đọc hiểu tài liệu và giao tiếp trong môi trường quốc tế" }
+                    { icon: "🧩", name: "Tư duy logic" },
+                    { icon: "💻", name: "Kỹ năng số" },
+                    { icon: "🤝", name: "Làm việc nhóm" },
+                    { icon: "🌐", name: "Tiếng Anh tốt" }
                 ]
             },
             harshRealities: [
-                { icon: "⏰", title: "Áp lực chỉ tiêu & Tiến độ công việc", desc: "Phải làm quen với cường độ công việc cao và kỹ năng xử lý các sự cố phát sinh bất ngờ." },
-                { icon: "📚", title: "Yêu cầu không ngừng tự học nâng cao tay nghề", desc: "Sự phát triển của công nghệ và AI đòi hỏi người đi làm phải liên tục cập nhật năng lực để không bị đào thải." },
-                { icon: "⚖️", title: "Cân bằng giữa công việc và cuộc sống cá nhân", desc: "Đòi hỏi kỷ luật cá nhân cao để tránh bị kiệt sức (burnout) trong những năm đầu khởi nghiệp." }
+                { icon: "⏰", title: "Áp lực tiến độ công việc và hạn chót dự án.", desc: "Áp lực tiến độ công việc và hạn chót dự án." },
+                { icon: "🔄", title: "Yêu cầu tự học liên tục để không bị tụt hậu.", desc: "Yêu cầu tự học liên tục để không bị tụt hậu." },
+                { icon: "⚖️", title: "Cân bằng thời gian giữa công việc và đời sống.", desc: "Cân bằng thời gian giữa công việc và đời sống." }
             ],
             salary: {
                 entry: "8 – 13 Triệu / tháng",
                 experienced: "25 – 45 Triệu / tháng",
                 multiplier: "×3.0",
-                note: "Chỉ để tham khảo: tùy công ty và kỹ năng. Phụ thuộc vào năng lực thực chiến, ngoại ngữ và quy mô doanh nghiệp.",
+                note: "⚠️ Chỉ tham khảo: tùy năng lực và công ty",
                 entryBarPercent: 30,
                 expBarPercent: 85
             },
