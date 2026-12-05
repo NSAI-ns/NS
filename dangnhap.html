@@ -72,10 +72,10 @@
                     📊 Xem kết quả phân tích
                 </a>
                 <div style="display: flex; gap: 10px; width: 100%;">
-                    <a class="btn secondary" href="thongtin.html" style="flex: 1; text-align: center;">
+                    <a class="btn secondary" href="thongtin.html" style="flex: 1; text-align: center; min-height: 44px;">
                         ✏️ Cập nhật hồ sơ
                     </a>
-                    <button class="btn secondary" onclick="logoutUser()" style="flex: 1; text-align: center; color: #ff9d9d; border-color: rgba(255,100,100,0.3);">
+                    <button type="button" class="btn secondary" onclick="if (typeof logoutUser === 'function') logoutUser();" style="flex: 1; text-align: center; min-height: 44px; color: #ff9d9d; border-color: rgba(255,100,100,0.3);">
                         🚪 Đăng xuất
                     </button>
                 </div>
@@ -98,10 +98,10 @@
             <p class="muted" style="font-size: 13px;">Lưu hồ sơ điểm số, tính cách và nguyện vọng ngay trên máy này.</p>
 
             <div class="auth-tabs">
-                <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">
+                <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')" style="min-height: 44px;">
                     Đăng nhập
                 </button>
-                <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">
+                <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')" style="min-height: 44px;">
                     Đăng ký tài khoản
                 </button>
             </div>
@@ -113,18 +113,18 @@
             <form id="formLogin" class="auth-form" onsubmit="handleLoginSubmit(event)">
                 <div class="form-group">
                     <label for="loginUser">Tên đăng nhập</label>
-                    <input type="text" id="loginUser" placeholder="Nhập tên đăng nhập của bạn" autocomplete="username" required>
+                    <input type="text" id="loginUser" value="" placeholder="Nhập tên đăng nhập" autocomplete="username" required>
                 </div>
 
                 <div class="form-group">
                     <label for="loginPass">Mật khẩu</label>
                     <div class="pass-wrap">
-                        <input type="password" id="loginPass" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+                        <input type="password" id="loginPass" value="" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
                         <button type="button" class="pass-toggle" data-target="loginPass" title="Hiện / ẩn mật khẩu" aria-label="Hiện hoặc ẩn mật khẩu">👁️</button>
                     </div>
                 </div>
 
-                <button type="submit" class="btn primary auth-btn-full">
+                <button type="submit" class="btn primary auth-btn-full" style="min-height: 44px;">
                     🚀 Đăng nhập
                 </button>
             </form>
@@ -133,25 +133,36 @@
             <form id="formRegister" class="auth-form" style="display: none;" onsubmit="handleRegisterSubmit(event)">
                 <div class="form-group">
                     <label for="regUser">Tên đăng nhập</label>
-                    <input type="text" id="regUser" placeholder="Chọn tên đăng nhập (tối thiểu 3 ký tự)" autocomplete="username" required>
+                    <input type="text" id="regUser" value="" placeholder="Tên đăng nhập (tối thiểu 3 ký tự)" autocomplete="username" required>
                 </div>
 
                 <div class="form-group">
                     <label for="regPass">Mật khẩu</label>
                     <div class="pass-wrap">
-                        <input type="password" id="regPass" placeholder="Nhập mật khẩu (tối thiểu 3 ký tự)" autocomplete="new-password" required>
+                        <input type="password" id="regPass" value="" placeholder="Mật khẩu (tối thiểu 3 ký tự)" autocomplete="new-password" required>
                         <button type="button" class="pass-toggle" data-target="regPass" title="Hiện / ẩn mật khẩu" aria-label="Hiện hoặc ẩn mật khẩu">👁️</button>
                     </div>
                 </div>
 
                 <div class="auth-hint">
-                    ✨ Chỉ cần tên đăng nhập &amp; mật khẩu — dữ liệu đã nhập sẽ được lưu tự động.
+                    ✨ Chỉ cần tên đăng nhập &amp; mật khẩu — không cần email hay số điện thoại.
                 </div>
 
-                <button type="submit" class="btn primary auth-btn-full">
-                    ✨ Đăng ký & Lưu hồ sơ
+                <button type="submit" class="btn primary auth-btn-full" style="min-height: 44px;">
+                    ✨ Đăng ký &amp; Lưu hồ sơ
                 </button>
             </form>
+
+            <!-- DÙNG THỬ CHẾ ĐỘ KHÁCH -->
+            <div class="auth-guest-wrap" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center;">
+                <button type="button" id="btnGuestTrial" class="auth-guest-btn"
+                    onclick="if (typeof startGuestTrial === 'function') startGuestTrial('thongtin.html'); else location.href='thongtin.html';">
+                    🧭 Dùng thử chế độ Khách (không cần tài khoản)
+                </button>
+                <p class="muted" style="font-size: 12px; margin: 8px 0 0; line-height: 1.4;">
+                    Dữ liệu Khách chỉ dùng tạm trên trình duyệt này, tách biệt với tài khoản khác.
+                </p>
+            </div>
         </section>
     </div>
 </main>
@@ -253,14 +264,13 @@ function handleRegisterSubmit(e) {
 }
 
 function checkUserSession() {
-    const current = getCurrentUser();
+    let current = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+    if (current && typeof getAccount === 'function' && !getAccount(current)) {
+        current = null;
+    }
+
     const loggedInSec = document.getElementById('loggedInSection');
     const authFormSec = document.getElementById('authFormSection');
-    const urlParams = new URLSearchParams(window.location.search);
-
-    if (urlParams.get('requireAuth') === '1' && !current) {
-        showAlert('🔒 Bạn cần đăng nhập hoặc đăng ký tài khoản trước khi vào hệ thống NS AI.', 'info');
-    }
 
     if (current) {
         if (authFormSec) authFormSec.style.display = 'none';
@@ -290,12 +300,17 @@ function checkUserSession() {
             scoresEl.textContent = vals.length ? `${vals.length} môn (Điểm TB: ${avg})` : 'Chưa nhập điểm môn học';
         }
 
-        // Tính cách MBTI & Câu tự trả lời
+        // Tính cách MBTI & Holland RIASEC
         const personalityEl = document.getElementById('statPersonality');
         if (personalityEl) {
             const hasOpenQ = p.selfReflect && (p.selfReflect.strengths || p.selfReflect.idealEnv || p.selfReflect.vision);
             const openTag = hasOpenQ ? ' • ✍️ Đã có câu tự trả lời' : '';
-            if (p.mbti) {
+            const parts = [];
+            if (p.mbti4) parts.push(`MBTI: ${p.mbti4}`);
+            if (p.riasecTopCode) parts.push(`RIASEC: ${p.riasecTopCode}`);
+            if (parts.length) {
+                personalityEl.textContent = `${parts.join(' • ')}${openTag}`;
+            } else if (p.mbti) {
                 personalityEl.textContent = `[${p.mbti.type}] ${p.mbti.title || ''}${openTag}`;
             } else if (p.answers && p.answers.length) {
                 personalityEl.textContent = `${p.personality || 'Đã làm trắc nghiệm'}${openTag}`;
@@ -319,6 +334,13 @@ function checkUserSession() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const tabParam = (urlParams.get('tab') || '').toLowerCase();
+    if (tabParam === 'register' || tabParam === 'signup') {
+        switchAuthTab('register');
+    } else if (tabParam === 'login') {
+        switchAuthTab('login');
+    }
     checkUserSession();
 });
 

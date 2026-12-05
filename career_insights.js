@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ============================================================================
  * NS AI — BỘ DỮ LIỆU TRI THỨC NGHỀ NGHIỆP DÙNG CHUNG (CAREER INSIGHTS DATA)
  * Cung cấp thông tin chuẩn hóa 5 khối cho 24 nhóm ngành đào tạo chính quy:
@@ -60,7 +60,7 @@
             },
             harshRealities: [
                 { icon: "⏰", title: "Cày đêm sửa lỗi và trực dự án gấp.", desc: "Cày đêm sửa lỗi và trực dự án gấp." },
-                { icon: "🔄", title: "Công nghệ đổi mới nhanh, phải tự học liên tục.", desc: "Công nghệ đổi mới nhanh, phải tự học liên tục." },
+                { icon: "🔄", title: "Công nghệ đổi nhanh, tự học liên tục.", desc: "Công nghệ đổi nhanh, tự học liên tục." },
                 { icon: "🩺", title: "Ngồi máy tính nhiều, dễ đau lưng mỏi mắt.", desc: "Ngồi máy tính nhiều, dễ đau lưng mỏi mắt." }
             ],
             salary: {
@@ -115,7 +115,7 @@
             },
             harshRealities: [
                 { icon: "🧮", title: "Toán cao cấp và giải thuật cực kỳ nặng.", desc: "Toán cao cấp và giải thuật cực kỳ nặng." },
-                { icon: "💸", title: "Thiếu tài nguyên GPU mạnh để thử nghiệm mô hình.", desc: "Thiếu tài nguyên GPU mạnh để thử nghiệm mô hình." },
+                { icon: "💸", title: "Thiếu GPU mạnh để thử nghiệm mô hình.", desc: "Thiếu GPU mạnh để thử nghiệm mô hình." },
                 { icon: "⚡", title: "Cạnh tranh toàn cầu từ nhân tài quốc tế.", desc: "Cạnh tranh toàn cầu từ nhân tài quốc tế." }
             ],
             salary: {
@@ -134,7 +134,7 @@
             name: "Kinh tế / Quản trị kinh doanh & Marketing",
             combos: [
                 { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPrimary: true },
-                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Nhiều trường ĐH Kinh tế", isPrimary: false },
+                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPrimary: false },
                 { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPrimary: false },
                 { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
@@ -191,12 +191,12 @@
             combos: [
                 { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPrimary: true },
                 { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPrimary: false },
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Nhiều trường xét tuyển", isPrimary: false },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Ưu tiên", isPrimary: false },
                 { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
                 { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPopular: true },
-                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Khối kinh tế ưu tiên", isPopular: true },
+                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPopular: true },
                 { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Mở rộng", isPopular: false }
             ],
             coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Toán & cẩn trọng số",
@@ -227,7 +227,7 @@
             },
             harshRealities: [
                 { icon: "⚖️", title: "Trách nhiệm pháp lý lớn, một số sai đền nặng.", desc: "Trách nhiệm pháp lý lớn, một số sai đền nặng." },
-                { icon: "⏳", title: "Mùa quyết toán thuế làm việc kiệt sức xuyên đêm.", desc: "Mùa quyết toán thuế làm việc kiệt sức xuyên đêm." },
+                { icon: "⏳", title: "Mùa quyết toán thuế làm xuyên đêm.", desc: "Mùa quyết toán thuế làm xuyên đêm." },
                 { icon: "🤖", title: "AI tự động hóa dần các tác vụ cơ bản.", desc: "AI tự động hóa dần các tác vụ cơ bản." }
             ],
             salary: {
@@ -245,14 +245,14 @@
             id: "y_duoc",
             name: "Y khoa / Dược học & Khoa học sức khỏe",
             combos: [
-                { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Tổ hợp truyền thống số 1", isPrimary: true },
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Xét tuyển ngành Dược / Y sinh", isPrimary: false },
+                { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Phổ biến", isPrimary: true },
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Y sinh", isPrimary: false },
                 { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPrimary: false },
-                { code: "B08", subjects: "Toán · Sinh học · Tiếng Anh", tag: "Chương trình tiên tiến", isPrimary: false }
+                { code: "B08", subjects: "Toán · Sinh học · Tiếng Anh", tag: "Tiên tiến", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Tổ hợp cốt lõi", isPopular: true },
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Ngành Dược / Y sinh", isPopular: false },
+                { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Cốt lõi", isPopular: true },
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Y sinh", isPopular: false },
                 { combo: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPopular: false }
             ],
             coreSubjectWarning: "⚠️ Bắt buộc: Học lực Sinh - Hóa giỏi",
@@ -265,7 +265,7 @@
                 admissionNotice: "📌 Tra ĐỀ ÁN TUYỂN SINH từng trường"
             },
             curriculum: {
-                duration: "6 NĂM (Bác sĩ) / 5 NĂM (Dược sĩ)",
+                duration: "5 – 6 NĂM",
                 timeline: [
                     { year: "Năm 1-2", stage: "Đại cương & Giải phẫu cơ bản", desc: "Giải phẫu học thực hành, Sinh lý học, Hóa sinh, Vi sinh - Ký sinh trùng." },
                     { year: "Năm 3", stage: "Tiền lâm sàng & Bệnh học", desc: "Triệu chứng học, Dược lý học, Đi lâm sàng bệnh viện buổi sáng, học lý thuyết buổi chiều." },
@@ -283,7 +283,7 @@
             },
             harshRealities: [
                 { icon: "📚", title: "Học 6 năm đại học cộng 18 tháng thực hành.", desc: "Học 6 năm đại học cộng 18 tháng thực hành." },
-                { icon: "🌙", title: "Trực đêm bệnh viện dày đặc và áp lực sinh mạng.", desc: "Trực đêm bệnh viện dày đặc và áp lực sinh mạng." },
+                { icon: "🌙", title: "Trực đêm viện dày, áp lực sinh mạng.", desc: "Trực đêm viện dày, áp lực sinh mạng." },
                 { icon: "⏳", title: "Thu nhập những năm đầu nội trú khá khiêm tốn.", desc: "Thu nhập những năm đầu nội trú khá khiêm tốn." }
             ],
             salary: {
@@ -302,9 +302,9 @@
             name: "Điều dưỡng & Kỹ thuật Y sinh",
             combos: [
                 { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Phổ biến", isPrimary: true },
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Kỹ thuật y sinh", isPrimary: false },
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Y sinh", isPrimary: false },
                 { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPrimary: false },
-                { code: "B08", subjects: "Toán · Sinh học · Tiếng Anh", tag: "Điều dưỡng quốc tế", isPrimary: false }
+                { code: "B08", subjects: "Toán · Sinh học · Tiếng Anh", tag: "Quốc tế", isPrimary: false }
             ],
             admissionCombos: [
                 { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Phổ biến", isPopular: true },
@@ -339,7 +339,7 @@
             harshRealities: [
                 { icon: "🏃", title: "Chạy ca đêm liên tục, áp lực thể lực nặng nề.", desc: "Chạy ca đêm liên tục, áp lực thể lực nặng nề." },
                 { icon: "🩹", title: "Nguy cơ phơi nhiễm bệnh truyền nhiễm tại viện.", desc: "Nguy cơ phơi nhiễm bệnh truyền nhiễm tại viện." },
-                { icon: "😢", title: "Thường xuyên đối mặt nỗi đau mất mát người bệnh.", desc: "Thường xuyên đối mặt nỗi đau mất mát người bệnh." }
+                { icon: "😢", title: "Đối mặt nỗi đau mất mát người bệnh.", desc: "Đối mặt nỗi đau mất mát người bệnh." }
             ],
             salary: {
                 entry: "7 – 10 Triệu / tháng",
@@ -362,7 +362,7 @@
                 { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Cốt lõi khối Kỹ thuật", isPopular: true },
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPopular: true },
                 { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPopular: true },
                 { combo: "C01", subjects: "Toán · Vật lí · Ngữ văn", tag: "Mở rộng", isPopular: false }
             ],
@@ -447,9 +447,9 @@
                 ]
             },
             harshRealities: [
-                { icon: "🔬", title: "Quy trình thiết kế vi mạch cực kỳ tỉ mỉ khắt khe.", desc: "Quy trình thiết kế vi mạch cực kỳ tỉ mỉ khắt khe." },
-                { icon: "💰", title: "Một lỗi thiết kế chip trả giá hàng triệu đô la.", desc: "Một lỗi thiết kế chip trả giá hàng triệu đô la." },
-                { icon: "🌐", title: "Đòi hỏi tiếng Anh chuyên ngành để đọc tài liệu chuẩn.", desc: "Đòi hỏi tiếng Anh chuyên ngành để đọc tài liệu chuẩn." }
+                { icon: "🔬", title: "Thiết kế vi mạch cực kỳ khắt khe.", desc: "Thiết kế vi mạch cực kỳ khắt khe." },
+                { icon: "💰", title: "Một lỗi chip trả giá hàng triệu đô.", desc: "Một lỗi chip trả giá hàng triệu đô." },
+                { icon: "🌐", title: "Cần giỏi tiếng Anh đọc tài liệu chuẩn.", desc: "Cần giỏi tiếng Anh đọc tài liệu chuẩn." }
             ],
             salary: {
                 entry: "8 – 14 Triệu / tháng",
@@ -466,14 +466,14 @@
             id: "kt_nt",
             name: "Kiến trúc & Thiết kế nội thất",
             combos: [
-                { code: "V00", subjects: "Toán · Vật lí · Vẽ mỹ thuật", tag: "Xét tuyển khối Kiến trúc", isPrimary: true },
-                { code: "H00", subjects: "Ngữ văn · Hình họa · Bố cục màu", tag: "Khối năng khiếu mỹ thuật", isPrimary: false },
+                { code: "V00", subjects: "Toán · Vật lí · Vẽ mỹ thuật", tag: "Năng khiếu", isPrimary: true },
+                { code: "H00", subjects: "Ngữ văn · Hình họa · Bố cục màu", tag: "Năng khiếu", isPrimary: false },
                 { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Mở rộng", isPrimary: false },
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Thiết kế nội thất mở rộng", isPrimary: false }
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "V00", subjects: "Toán · Vật lí · Vẽ mỹ thuật", tag: "Khối tuyển sinh chính", isPopular: true },
-                { combo: "H00", subjects: "Ngữ văn · Hình họa · Bố cục màu", tag: "Khối năng khiếu", isPopular: true },
+                { combo: "V00", subjects: "Toán · Vật lí · Vẽ mỹ thuật", tag: "Phổ biến", isPopular: true },
+                { combo: "H00", subjects: "Ngữ văn · Hình họa · Bố cục màu", tag: "Năng khiếu", isPopular: true },
                 { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Mở rộng", isPopular: false }
             ],
             coreSubjectWarning: "⚠️ Bắt buộc: Năng khiếu Vẽ & tư duy khối",
@@ -486,7 +486,7 @@
                 admissionNotice: "📌 Tra môn thi năng khiếu từng trường"
             },
             curriculum: {
-                duration: "5 NĂM (Kiến trúc sư) / 4 NĂM (Nội thất)",
+                duration: "4 – 5 NĂM",
                 timeline: [
                     { year: "Năm 1", stage: "Mỹ thuật cơ bản & Hình khối", desc: "Hình họa vẽ chì, Bố cục tạo hình, Lịch sử kiến trúc thế giới, Cơ sở tạo hình kiến trúc." },
                     { year: "Năm 2", stage: "Đồ án kiến trúc nhà ở", desc: "Nguyên lý thiết kế nhà ở, Vật liệu xây dựng, Vẽ phối cảnh trên AutoCAD & SketchUp." },
@@ -505,7 +505,7 @@
             harshRealities: [
                 { icon: "🌙", title: "Cày đêm làm đồ án kiến trúc và nộp bài thi.", desc: "Cày đêm làm đồ án kiến trúc và nộp bài thi." },
                 { icon: "😤", title: "Áp lực sửa bản vẽ liên tục theo ý khách hàng.", desc: "Áp lực sửa bản vẽ liên tục theo ý khách hàng." },
-                { icon: "🏗️", title: "Phải trực tiếp ra giám sát hiện trường bụi bặm.", desc: "Phải trực tiếp ra giám sát hiện trường bụi bặm." }
+                { icon: "🏗️", title: "Trực tiếp giám sát hiện trường bụi bặm.", desc: "Trực tiếp giám sát hiện trường bụi bặm." }
             ],
             salary: {
                 entry: "8 – 13 Triệu / tháng",
@@ -523,7 +523,7 @@
             name: "Xây dựng & Quản lý dự án",
             combos: [
                 { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPrimary: true },
-                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Xét tuyển kỹ thuật", isPrimary: false },
+                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Kỹ thuật", isPrimary: false },
                 { code: "C01", subjects: "Toán · Vật lí · Ngữ văn", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
@@ -557,8 +557,8 @@
                 ]
             },
             harshRealities: [
-                { icon: "☀️", title: "Phơi nắng mưa tại công trường xây dựng khắc nghiệt.", desc: "Phơi nắng mưa tại công trường xây dựng khắc nghiệt." },
-                { icon: "🚗", title: "Thường xuyên đi công tác xa nhà theo công trình.", desc: "Thường xuyên đi công tác xa nhà theo công trình." },
+                { icon: "☀️", title: "Phơi nắng mưa tại công trường xây dựng.", desc: "Phơi nắng mưa tại công trường xây dựng." },
+                { icon: "🚗", title: "Thường đi công tác xa theo công trình.", desc: "Thường đi công tác xa theo công trình." },
                 { icon: "💸", title: "Rủi ro chậm thanh toán công nợ từ chủ đầu tư.", desc: "Rủi ro chậm thanh toán công nợ từ chủ đầu tư." }
             ],
             salary: {
@@ -577,12 +577,12 @@
             name: "Nông nghiệp công nghệ cao & Công nghệ thực phẩm",
             combos: [
                 { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Phổ biến", isPrimary: true },
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Khối kỹ thuật thực phẩm", isPrimary: false },
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Kỹ thuật", isPrimary: false },
                 { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPrimary: false },
                 { code: "B08", subjects: "Toán · Sinh học · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Khối xét tuyển chính", isPopular: true },
+                { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Phổ biến", isPopular: true },
                 { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Mở rộng", isPopular: false }
             ],
             coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Hóa & Sinh thực nghiệm",
@@ -612,9 +612,9 @@
                 ]
             },
             harshRealities: [
-                { icon: "🥽", title: "Làm việc phòng lạnh và tiếp xúc hóa chất kiểm nghiệm.", desc: "Làm việc phòng lạnh và tiếp xúc hóa chất kiểm nghiệm." },
-                { icon: "🌾", title: "Môi trường làm việc xa trung tâm các thành phố lớn.", desc: "Môi trường làm việc xa trung tâm các thành phố lớn." },
-                { icon: "⏱️", title: "Áp lực hạn sử dụng và hư hỏng nguyên liệu tươi.", desc: "Áp lực hạn sử dụng và hư hỏng nguyên liệu tươi." }
+                { icon: "🥽", title: "Làm phòng lạnh, tiếp xúc hóa chất.", desc: "Làm phòng lạnh, tiếp xúc hóa chất." },
+                { icon: "🌾", title: "Làm việc xa trung tâm thành phố lớn.", desc: "Làm việc xa trung tâm thành phố lớn." },
+                { icon: "⏱️", title: "Áp lực hạn dùng và hỏng nguyên liệu.", desc: "Áp lực hạn dùng và hỏng nguyên liệu." }
             ],
             salary: {
                 entry: "7 – 11 Triệu / tháng",
@@ -632,12 +632,12 @@
             name: "Môi trường & Khoa học bền vững",
             combos: [
                 { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Phổ biến", isPrimary: true },
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Kỹ thuật môi trường", isPrimary: false },
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Quản lý môi trường", isPrimary: false },
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Kỹ thuật", isPrimary: false },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Quản lý", isPrimary: false },
                 { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Khối xét tuyển chính", isPopular: true },
+                { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Phổ biến", isPopular: true },
                 { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Mở rộng", isPopular: false }
             ],
             coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Sinh, Hóa & quan trắc",
@@ -667,9 +667,9 @@
                 ]
             },
             harshRealities: [
-                { icon: "🏭", title: "Lấy mẫu nước thải, rác thải tại hiện trường ô nhiễm.", desc: "Lấy mẫu nước thải, rác thải tại hiện trường ô nhiễm." },
+                { icon: "🏭", title: "Lấy mẫu thải tại hiện trường ô nhiễm.", desc: "Lấy mẫu thải tại hiện trường ô nhiễm." },
                 { icon: "📜", title: "Hồ sơ pháp lý môi trường rất phức tạp rườm rà.", desc: "Hồ sơ pháp lý môi trường rất phức tạp rườm rà." },
-                { icon: "📉", title: "Một số doanh nghiệp còn xem nhẹ đầu tư xử lý thải.", desc: "Một số doanh nghiệp còn xem nhẹ đầu tư xử lý thải." }
+                { icon: "📉", title: "Doanh nghiệp hay xem nhẹ xử lý thải.", desc: "Doanh nghiệp hay xem nhẹ xử lý thải." }
             ],
             salary: {
                 entry: "7 – 11 Triệu / tháng",
@@ -687,8 +687,8 @@
             name: "Luật / Ngoại giao & Khoa học xã hội",
             combos: [
                 { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPrimary: true },
-                { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Khối xét tuyển truyền thống", isPrimary: false },
-                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Luật thương mại quốc tế", isPrimary: false },
+                { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Phổ biến", isPrimary: false },
+                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Thương mại", isPrimary: false },
                 { code: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
@@ -723,9 +723,9 @@
                 ]
             },
             harshRealities: [
-                { icon: "📖", title: "Phải đọc và học thuộc lượng điều luật khổng lồ.", desc: "Phải đọc và học thuộc lượng điều luật khổng lồ." },
-                { icon: "⚖️", title: "Sai sót một câu từ trong hợp đồng gây thiệt hại lớn.", desc: "Sai sót một câu từ trong hợp đồng gây thiệt hại lớn." },
-                { icon: "⏳", title: "Cần nhiều năm tích lũy uy tín để có khách hàng lớn.", desc: "Cần nhiều năm tích lũy uy tín để có khách hàng lớn." }
+                { icon: "📖", title: "Đọc thuộc lượng điều luật khổng lồ.", desc: "Đọc thuộc lượng điều luật khổng lồ." },
+                { icon: "⚖️", title: "Sai một từ hợp đồng gây thiệt hại lớn.", desc: "Sai một từ hợp đồng gây thiệt hại lớn." },
+                { icon: "⏳", title: "Cần nhiều năm xây uy tín tìm khách.", desc: "Cần nhiều năm xây uy tín tìm khách." }
             ],
             salary: {
                 entry: "7 – 12 Triệu / tháng",
@@ -742,15 +742,15 @@
             id: "ca_qd",
             name: "Công an & Quân đội",
             combos: [
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Khối Kỹ thuật nghiệp vụ", isPrimary: true },
-                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Xét tuyển rộng rãi", isPrimary: false },
-                { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Nghiệp vụ An ninh - Cảnh sát", isPrimary: false },
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Một số ngành đào tạo", isPrimary: false }
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Kỹ thuật", isPrimary: true },
+                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPrimary: false },
+                { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Nghiệp vụ", isPrimary: false },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Khối Kỹ thuật nghiệp vụ", isPopular: true },
-                { combo: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Nghiệp vụ Cảnh sát", isPopular: true },
-                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Một số ngành", isPopular: false }
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Kỹ thuật", isPopular: true },
+                { combo: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Nghiệp vụ", isPopular: true },
+                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Mở rộng", isPopular: false }
             ],
             coreSubjectWarning: "⚠️ Bắt buộc: Chuẩn lý lịch & thể lực",
             coreSubjectAlert: {
@@ -779,9 +779,9 @@
                 ]
             },
             harshRealities: [
-                { icon: "🎖️", title: "Kỷ luật thép, tuyệt đối chấp hành mệnh lệnh cấp trên.", desc: "Kỷ luật thép, tuyệt đối chấp hành mệnh lệnh cấp trên." },
-                { icon: "🏕️", title: "Trực đơn vị dài ngày, ít thời gian bên gia đình.", desc: "Trực đơn vị dài ngày, ít thời gian bên gia đình." },
-                { icon: "⚠️", title: "Đối mặt hiểm nguy và tội phạm nguy hiểm tuyến đầu.", desc: "Đối mặt hiểm nguy và tội phạm nguy hiểm tuyến đầu." }
+                { icon: "🎖️", title: "Kỷ luật thép, tuân thủ mệnh lệnh.", desc: "Kỷ luật thép, tuân thủ mệnh lệnh." },
+                { icon: "🏕️", title: "Trực đơn vị dài ngày, ít về nhà.", desc: "Trực đơn vị dài ngày, ít về nhà." },
+                { icon: "⚠️", title: "Đối mặt tội phạm nguy hiểm tuyến đầu.", desc: "Đối mặt tội phạm nguy hiểm tuyến đầu." }
             ],
             salary: {
                 entry: "8 – 12 Triệu / tháng",
@@ -798,15 +798,15 @@
             id: "sp_gd",
             name: "Sư phạm & Quản lý giáo dục",
             combos: [
-                { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Sư phạm Xã hội", isPrimary: true },
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Sư phạm Tự nhiên", isPrimary: false },
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Sư phạm Ngoại ngữ / Tiểu học", isPrimary: false },
-                { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Sư phạm Hóa - Sinh", isPrimary: false }
+                { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Xã hội", isPrimary: true },
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Tự nhiên", isPrimary: false },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Ngoại ngữ", isPrimary: false },
+                { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Hóa Sinh", isPrimary: false }
             ],
             admissionCombos: [
                 { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPopular: true },
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Sư phạm Tự nhiên", isPopular: true },
-                { combo: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Sư phạm Xã hội", isPopular: false }
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Tự nhiên", isPopular: true },
+                { combo: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Xã hội", isPopular: false }
             ],
             coreSubjectWarning: "⚠️ Bắt buộc: Giỏi chuyên môn & tâm huyết dạy",
             coreSubjectAlert: {
@@ -837,7 +837,7 @@
             harshRealities: [
                 { icon: "📋", title: "Áp lực hồ sơ sổ sách, thi đua và chấm thi.", desc: "Áp lực hồ sơ sổ sách, thi đua và chấm thi." },
                 { icon: "🗣️", title: "Áp lực lớn từ phụ huynh và kỳ vọng xã hội.", desc: "Áp lực lớn từ phụ huynh và kỳ vọng xã hội." },
-                { icon: "💰", title: "Lương khởi điểm theo ngạch nhà nước còn khá khiêm tốn.", desc: "Lương khởi điểm theo ngạch nhà nước còn khá khiêm tốn." }
+                { icon: "💰", title: "Lương khởi điểm nhà nước khiêm tốn.", desc: "Lương khởi điểm nhà nước khiêm tốn." }
             ],
             salary: {
                 entry: "6 – 9 Triệu / tháng",
@@ -855,13 +855,13 @@
             name: "Tâm lý học & Dịch vụ tham vấn / Xã hội",
             combos: [
                 { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPrimary: true },
-                { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Tâm lý lâm sàng", isPrimary: false },
+                { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Lâm sàng", isPrimary: false },
                 { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Mở rộng", isPrimary: false },
                 { code: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
                 { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPopular: true },
-                { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Tâm lý học đường", isPopular: false },
+                { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Học đường", isPopular: false },
                 { combo: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Mở rộng", isPopular: false }
             ],
             coreSubjectWarning: "⚠️ Bắt buộc: Giàu thấu cảm & biết lắng nghe",
@@ -892,8 +892,8 @@
             },
             harshRealities: [
                 { icon: "🌧️", title: "Dễ bị lây nhiễm cảm xúc tiêu cực từ thân chủ.", desc: "Dễ bị lây nhiễm cảm xúc tiêu cực từ thân chủ." },
-                { icon: "📜", title: "Đòi hỏi bằng thạc sĩ và số giờ thực hành giám sát.", desc: "Đòi hỏi bằng thạc sĩ và số giờ thực hành giám sát." },
-                { icon: "⏳", title: "Thị trường tư vấn tâm lý tại Việt Nam còn non trẻ.", desc: "Thị trường tư vấn tâm lý tại Việt Nam còn non trẻ." }
+                { icon: "📜", title: "Cần bằng thạc sĩ và giờ thực hành.", desc: "Cần bằng thạc sĩ và giờ thực hành." },
+                { icon: "⏳", title: "Thị trường tham vấn Việt Nam non trẻ.", desc: "Thị trường tham vấn Việt Nam non trẻ." }
             ],
             salary: {
                 entry: "7 – 11 Triệu / tháng",
@@ -911,8 +911,8 @@
             name: "Truyền thông / Báo chí & Quan hệ công chúng (PR)",
             combos: [
                 { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPrimary: true },
-                { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Khối xét tuyển truyền thống", isPrimary: false },
-                { code: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Nhiều trường KHXH&NV", isPrimary: false }
+                { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Phổ biến", isPrimary: false },
+                { code: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Ưu tiên", isPrimary: false }
             ],
             admissionCombos: [
                 { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPopular: true },
@@ -946,9 +946,9 @@
                 ]
             },
             harshRealities: [
-                { icon: "🏃", title: "Săn tin tức chạy deadline cả ngày lẫn đêm không ngừng.", desc: "Săn tin tức chạy deadline cả ngày lẫn đêm không ngừng." },
-                { icon: "🔥", title: "Áp lực khủng hoảng truyền thông bùng nổ bất cứ lúc nào.", desc: "Áp lực khủng hoảng truyền thông bùng nổ bất cứ lúc nào." },
-                { icon: "💸", title: "Nhuận bút báo chí truyền thống hiện nay đang giảm sút.", desc: "Nhuận bút báo chí truyền thống hiện nay đang giảm sút." }
+                { icon: "🏃", title: "Săn tin chạy deadline ngày đêm.", desc: "Săn tin chạy deadline ngày đêm." },
+                { icon: "🔥", title: "Khủng hoảng truyền thông nổ ra bất ngờ.", desc: "Khủng hoảng truyền thông nổ ra bất ngờ." },
+                { icon: "💸", title: "Nhuận bút báo chí truyền thống giảm mạnh.", desc: "Nhuận bút báo chí truyền thống giảm mạnh." }
             ],
             salary: {
                 entry: "8 – 13 Triệu / tháng",
@@ -965,14 +965,14 @@
             id: "tk_dh",
             name: "Thiết kế đồ họa / Mỹ thuật số & Đa phương tiện",
             combos: [
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Thiết kế đồ họa số", isPrimary: true },
-                { code: "V00", subjects: "Toán · Vật lí · Vẽ mỹ thuật", tag: "Xét tuyển năng khiếu", isPrimary: false },
-                { code: "H00", subjects: "Ngữ văn · Hình họa · Bố cục màu", tag: "Khối mỹ thuật", isPrimary: false },
-                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Multimedia / UI-UX", isPrimary: false }
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPrimary: true },
+                { code: "V00", subjects: "Toán · Vật lí · Vẽ mỹ thuật", tag: "Năng khiếu", isPrimary: false },
+                { code: "H00", subjects: "Ngữ văn · Hình họa · Bố cục màu", tag: "Năng khiếu", isPrimary: false },
+                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "UI/UX", isPrimary: false }
             ],
             admissionCombos: [
                 { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPopular: true },
-                { combo: "H00", subjects: "Ngữ văn · Hình họa · Bố cục màu", tag: "Khối năng khiếu", isPopular: true },
+                { combo: "H00", subjects: "Ngữ văn · Hình họa · Bố cục màu", tag: "Năng khiếu", isPopular: true },
                 { combo: "V00", subjects: "Toán · Vật lí · Vẽ mỹ thuật", tag: "Mở rộng", isPopular: false }
             ],
             coreSubjectWarning: "⚠️ Bắt buộc: Thẩm mỹ & gu thị giác",
@@ -1002,9 +1002,9 @@
                 ]
             },
             harshRealities: [
-                { icon: "😤", title: "Bị yêu cầu chỉnh sửa bản thiết kế hàng chục lần.", desc: "Bị yêu cầu chỉnh sửa bản thiết kế hàng chục lần." },
-                { icon: "🤖", title: "Áp lực cạnh tranh lớn từ các công cụ AI vẽ ảnh.", desc: "Áp lực cạnh tranh lớn từ các công cụ AI vẽ ảnh." },
-                { icon: "🌙", title: "Thường xuyên thức đêm render video và hoàn thiện đồ án.", desc: "Thường xuyên thức đêm render video và hoàn thiện đồ án." }
+                { icon: "😤", title: "Phải sửa bản thiết kế hàng chục lần.", desc: "Phải sửa bản thiết kế hàng chục lần." },
+                { icon: "🤖", title: "Cạnh tranh lớn từ công cụ AI vẽ.", desc: "Cạnh tranh lớn từ công cụ AI vẽ." },
+                { icon: "🌙", title: "Thường xuyên thức đêm render và sửa đồ án.", desc: "Thường xuyên thức đêm render và sửa đồ án." }
             ],
             salary: {
                 entry: "8 – 14 Triệu / tháng",
@@ -1021,13 +1021,13 @@
             id: "am_nhac",
             name: "Âm nhạc, Biểu diễn & Nghệ thuật sân khấu",
             combos: [
-                { code: "N00", subjects: "Ngữ văn · Năng khiếu Âm nhạc 1 · Năng khiếu Âm nhạc 2", tag: "Xét tuyển Nhạc viện", isPrimary: true },
-                { code: "S00", subjects: "Ngữ văn · Năng khiếu Sân khấu 1 · Năng khiếu Sân khấu 2", tag: "Sân khấu Điện ảnh", isPrimary: false },
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Quản lý văn hóa nghệ thuật", isPrimary: false }
+                { code: "N00", subjects: "Ngữ văn · NK Âm nhạc 1 · NK Âm nhạc 2", tag: "Năng khiếu", isPrimary: true },
+                { code: "S00", subjects: "Ngữ văn · NK Sân khấu 1 · NK Sân khấu 2", tag: "Năng khiếu", isPrimary: false },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Quản lý", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "N00", subjects: "Ngữ văn · Năng khiếu Âm nhạc 1 · Năng khiếu Âm nhạc 2", tag: "Khối Nhạc viện", isPopular: true },
-                { combo: "S00", subjects: "Ngữ văn · Năng khiếu Sân khấu 1 · Năng khiếu Sân khấu 2", tag: "Khối Sân khấu Điện ảnh", isPopular: true }
+                { combo: "N00", subjects: "Ngữ văn · NK Âm nhạc 1 · NK Âm nhạc 2", tag: "Năng khiếu", isPopular: true },
+                { combo: "S00", subjects: "Ngữ văn · NK Sân khấu 1 · NK Sân khấu 2", tag: "Năng khiếu", isPopular: true }
             ],
             coreSubjectWarning: "⚠️ Bắt buộc: Năng khiếu âm nhạc & nhạc cảm",
             coreSubjectAlert: {
@@ -1056,12 +1056,12 @@
                 ]
             },
             harshRealities: [
-                { icon: "🎭", title: "Thu nhập bấp bênh khi chưa tạo dựng được tên tuổi.", desc: "Thu nhập bấp bênh khi chưa tạo dựng được tên tuổi." },
-                { icon: "⏳", title: "Cạnh tranh vị trí diễn xuất khốc liệt từng vai diễn nhỏ.", desc: "Cạnh tranh vị trí diễn xuất khốc liệt từng vai diễn nhỏ." },
-                { icon: "💸", title: "Chi phí đầu tư nhạc cụ và trang phục rất tốn kém.", desc: "Chi phí đầu tư nhạc cụ và trang phục rất tốn kém." }
+                { icon: "🎭", title: "Thu nhập bấp bênh khi chưa có tên tuổi.", desc: "Thu nhập bấp bênh khi chưa có tên tuổi." },
+                { icon: "⏳", title: "Cạnh tranh khốc liệt từng vai diễn nhỏ.", desc: "Cạnh tranh khốc liệt từng vai diễn nhỏ." },
+                { icon: "💸", title: "Chi phí mua nhạc cụ, phục trang cao.", desc: "Chi phí mua nhạc cụ, phục trang cao." }
             ],
             salary: {
-                entry: "5 – 10 Triệu / tháng (Không cố định)",
+                entry: "5 – 10 Triệu / tháng",
                 experienced: "20 – 60+ Triệu / tháng",
                 multiplier: "×3.5",
                 note: "⚠️ Chỉ tham khảo: thu nhập theo cát-xê biểu diễn",
@@ -1075,12 +1075,12 @@
             id: "tt_vd",
             name: "Thể thao & Khoa học vận động",
             combos: [
-                { code: "T00", subjects: "Toán · Ngữ văn · Năng khiếu TDTT", tag: "Xét tuyển trường Thể thao", isPrimary: true },
-                { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Y học thể thao", isPrimary: false },
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Quản lý kinh doanh thể thao", isPrimary: false }
+                { code: "T00", subjects: "Toán · Ngữ văn · Năng khiếu TDTT", tag: "Năng khiếu", isPrimary: true },
+                { code: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Y học", isPrimary: false },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Quản lý", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "T00", subjects: "Toán · Ngữ văn · Năng khiếu TDTT", tag: "Khối tuyển sinh chính", isPopular: true },
+                { combo: "T00", subjects: "Toán · Ngữ văn · Năng khiếu TDTT", tag: "Phổ biến", isPopular: true },
                 { combo: "B00", subjects: "Toán · Hóa học · Sinh học", tag: "Mở rộng", isPopular: false }
             ],
             coreSubjectWarning: "⚠️ Bắt buộc: Thể lực vượt trội & bền bỉ",
@@ -1110,9 +1110,9 @@
                 ]
             },
             harshRealities: [
-                { icon: "⏳", title: "Tuổi nghề vận động viên đỉnh cao kết thúc khá sớm.", desc: "Tuổi nghề vận động viên đỉnh cao kết thúc khá sớm." },
+                { icon: "⏳", title: "Tuổi nghề đỉnh cao kết thúc rất sớm.", desc: "Tuổi nghề đỉnh cao kết thúc rất sớm." },
                 { icon: "🩹", title: "Nguy cơ chấn thương khớp và dây chằng đeo bám.", desc: "Nguy cơ chấn thương khớp và dây chằng đeo bám." },
-                { icon: "🥇", title: "Thu nhập phụ thuộc nhiều vào huy chương thi đấu đạt được.", desc: "Thu nhập phụ thuộc nhiều vào huy chương thi đấu đạt được." }
+                { icon: "🥇", title: "Thu nhập phụ thuộc lớn vào huy chương.", desc: "Thu nhập phụ thuộc lớn vào huy chương." }
             ],
             salary: {
                 entry: "7 – 10 Triệu / tháng",
@@ -1130,9 +1130,9 @@
             name: "Du lịch / Quản trị khách sạn & Dịch vụ F&B",
             combos: [
                 { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPrimary: true },
-                { code: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Du lịch văn hóa", isPrimary: false },
-                { code: "D15", subjects: "Ngữ văn · Địa lí · Tiếng Anh", tag: "Địa lý du lịch", isPrimary: false },
-                { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Hướng dẫn viên du lịch", isPrimary: false }
+                { code: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Văn hóa", isPrimary: false },
+                { code: "D15", subjects: "Ngữ văn · Địa lí · Tiếng Anh", tag: "Mở rộng", isPrimary: false },
+                { code: "C00", subjects: "Ngữ văn · Lịch sử · Địa lí", tag: "Lữ hành", isPrimary: false }
             ],
             admissionCombos: [
                 { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPopular: true },
@@ -1167,8 +1167,8 @@
             },
             harshRealities: [
                 { icon: "🎉", title: "Làm việc ngày lễ Tết khi mọi người đi chơi.", desc: "Làm việc ngày lễ Tết khi mọi người đi chơi." },
-                { icon: "🏃", title: "Đứng liên tục 8 tiếng và chịu áp lực khách phàn nàn.", desc: "Đứng liên tục 8 tiếng và chịu áp lực khách phàn nàn." },
-                { icon: "🌊", title: "Dễ bị ảnh hưởng tiêu cực trước biến động kinh tế.", desc: "Dễ bị ảnh hưởng tiêu cực trước biến động kinh tế." }
+                { icon: "🏃", title: "Đứng 8 tiếng, chịu áp lực khách khó.", desc: "Đứng 8 tiếng, chịu áp lực khách khó." },
+                { icon: "🌊", title: "Dễ ảnh hưởng khi kinh tế biến động.", desc: "Dễ ảnh hưởng khi kinh tế biến động." }
             ],
             salary: {
                 entry: "7 – 11 Triệu / tháng",
@@ -1186,12 +1186,12 @@
             name: "Ngôn ngữ học & Biên phiên dịch quốc tế",
             combos: [
                 { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPrimary: true },
-                { code: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Nhiều trường ngoại ngữ", isPrimary: false },
+                { code: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Ưu tiên", isPrimary: false },
                 { code: "D15", subjects: "Ngữ văn · Địa lí · Tiếng Anh", tag: "Mở rộng", isPrimary: false },
-                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Khối xét tuyển mở rộng", isPrimary: false }
+                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Môn Ngoại ngữ nhân hệ số 2", isPopular: true },
+                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPopular: true },
                 { combo: "D14", subjects: "Ngữ văn · Lịch sử · Tiếng Anh", tag: "Mở rộng", isPopular: false },
                 { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Mở rộng", isPopular: false }
             ],
@@ -1222,9 +1222,9 @@
                 ]
             },
             harshRealities: [
-                { icon: "🎧", title: "Áp lực dịch cabin tức thì căng thẳng đến nghẹt thở.", desc: "Áp lực dịch cabin tức thì căng thẳng đến nghẹt thở." },
-                { icon: "🤖", title: "AI dịch thuật thay thế phân khúc dịch tài liệu đơn giản.", desc: "AI dịch thuật thay thế phân khúc dịch tài liệu đơn giản." },
-                { icon: "📖", title: "Phải học liên tục từ vựng chuyên ngành kỹ thuật sâu.", desc: "Phải học liên tục từ vựng chuyên ngành kỹ thuật sâu." }
+                { icon: "🎧", title: "Dịch cabin tức thì cực kỳ căng thẳng.", desc: "Dịch cabin tức thì cực kỳ căng thẳng." },
+                { icon: "🤖", title: "AI thay thế dần dịch tài liệu cơ bản.", desc: "AI thay thế dần dịch tài liệu cơ bản." },
+                { icon: "📖", title: "Liên tục học từ vựng chuyên ngành sâu.", desc: "Liên tục học từ vựng chuyên ngành sâu." }
             ],
             salary: {
                 entry: "8 – 13 Triệu / tháng",
@@ -1243,7 +1243,7 @@
             combos: [
                 { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Phổ biến", isPrimary: true },
                 { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Phổ biến", isPrimary: false },
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Nhiều trường kỹ thuật", isPrimary: false },
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Ưu tiên", isPrimary: false },
                 { code: "D07", subjects: "Toán · Hóa học · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
@@ -1278,9 +1278,9 @@
                 ]
             },
             harshRealities: [
-                { icon: "🚢", title: "Áp lực trễ chuyến tàu, tắc cảng và đền bù hư hỏng.", desc: "Áp lực trễ chuyến tàu, tắc cảng và đền bù hư hỏng." },
-                { icon: "🌙", title: "Trực theo dõi tàu lệch múi giờ quốc tế lúc nửa đêm.", desc: "Trực theo dõi tàu lệch múi giờ quốc tế lúc nửa đêm." },
-                { icon: "🏭", title: "Làm việc tại kho bãi và bến cảng nhiều khói bụi.", desc: "Làm việc tại kho bãi và bến cảng nhiều khói bụi." }
+                { icon: "🚢", title: "Áp lực trễ tàu, tắc cảng, đền bù.", desc: "Áp lực trễ tàu, tắc cảng, đền bù." },
+                { icon: "🌙", title: "Trực tàu lệch múi giờ lúc nửa đêm.", desc: "Trực tàu lệch múi giờ lúc nửa đêm." },
+                { icon: "🏭", title: "Làm tại kho bãi, bến cảng nhiều bụi.", desc: "Làm tại kho bãi, bến cảng nhiều bụi." }
             ],
             salary: {
                 entry: "8 – 14 Triệu / tháng",
@@ -1297,14 +1297,14 @@
             id: "hk_hh",
             name: "Hàng không & Hàng hải",
             combos: [
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Kỹ thuật Hàng không/Hàng hải", isPrimary: true },
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Kỹ thuật", isPrimary: true },
                 { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPrimary: false },
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Quản lý hoạt động bay/Cảng", isPrimary: false }
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Quản lý", isPrimary: false }
             ],
             admissionCombos: [
                 { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPopular: true },
                 { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPopular: true },
-                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Một số ngành", isPopular: false }
+                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Mở rộng", isPopular: false }
             ],
             coreSubjectWarning: "⚠️ Bắt buộc: Sức khỏe loại 1 & ICAO",
             coreSubjectAlert: {
@@ -1334,8 +1334,8 @@
             },
             harshRealities: [
                 { icon: "💰", title: "Chi phí đào tạo phi công tốn kém hàng tỷ đồng.", desc: "Chi phí đào tạo phi công tốn kém hàng tỷ đồng." },
-                { icon: "✈️", title: "Xa nhà dài ngày, lệch múi giờ liên tục mệt mỏi.", desc: "Xa nhà dài ngày, lệch múi giờ liên tục mệt mỏi." },
-                { icon: "🩺", title: "Kiểm tra sức khỏe định kỳ nghiêm ngặt hàng năm.", desc: "Kiểm tra sức khỏe định kỳ nghiêm ngặt hàng năm." }
+                { icon: "✈️", title: "Xa nhà dài ngày, lệch múi giờ.", desc: "Xa nhà dài ngày, lệch múi giờ." },
+                { icon: "🩺", title: "Khám sức khỏe định kỳ rất nghiêm ngặt.", desc: "Khám sức khỏe định kỳ rất nghiêm ngặt." }
             ],
             salary: {
                 entry: "15 – 30 Triệu / tháng",
@@ -1461,14 +1461,14 @@
             id: "general",
             name: name || "Ngành đào tạo chuyên môn",
             combos: [
-                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến nhất", isPrimary: true },
-                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên khối Kỹ thuật - Kinh tế", isPrimary: false },
-                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Tổ hợp mở rộng", isPrimary: false }
+                { code: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPrimary: true },
+                { code: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPrimary: false },
+                { code: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Mở rộng", isPrimary: false }
             ],
             admissionCombos: [
-                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến nhất", isPopular: true },
-                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên xét tuyển", isPopular: true },
-                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Tổ hợp mở rộng", isPopular: false }
+                { combo: "A00", subjects: "Toán · Vật lí · Hóa học", tag: "Phổ biến", isPopular: true },
+                { combo: "A01", subjects: "Toán · Vật lí · Tiếng Anh", tag: "Ưu tiên", isPopular: true },
+                { combo: "D01", subjects: "Toán · Ngữ văn · Tiếng Anh", tag: "Mở rộng", isPopular: false }
             ],
             coreSubjectWarning: "⚠️ Bắt buộc: Giỏi Toán & Ngoại ngữ nền",
             coreSubjectAlert: {
@@ -1499,7 +1499,7 @@
             harshRealities: [
                 { icon: "⏰", title: "Áp lực tiến độ công việc và hạn chót dự án.", desc: "Áp lực tiến độ công việc và hạn chót dự án." },
                 { icon: "🔄", title: "Yêu cầu tự học liên tục để không bị tụt hậu.", desc: "Yêu cầu tự học liên tục để không bị tụt hậu." },
-                { icon: "⚖️", title: "Cân bằng thời gian giữa công việc và đời sống.", desc: "Cân bằng thời gian giữa công việc và đời sống." }
+                { icon: "⚖️", title: "Cân bằng giữa công việc và đời sống.", desc: "Cân bằng giữa công việc và đời sống." }
             ],
             salary: {
                 entry: "8 – 13 Triệu / tháng",
@@ -1513,11 +1513,103 @@
         };
     }
 
+    // ============================================================================
+    // DỮ LIỆU CHUẨN HÓA 16 TRƯỜNG ĐẠI HỌC QUỐC TẾ TIÊU BIỂU (DU HỌC 8 QUỐC GIA)
+    // ============================================================================
+    const INTERNATIONAL_UNIVERSITIES_DATA = [
+        { name: "Arizona State University (ASU)", country: "Mỹ", minGpa: 7.8, minIelts: 6.5, minSat: null, tuitionRef: "~$32,000/năm", majors: ["Công nghệ thông tin", "Khoa học máy tính", "Kinh doanh", "Kỹ thuật", "Tài chính"] },
+        { name: "University of Illinois Urbana-Champaign (UIUC)", country: "Mỹ", minGpa: 8.6, minIelts: 7.0, minSat: 1400, tuitionRef: "~$36,000/năm", majors: ["Khoa học máy tính", "Trí tuệ nhân tạo", "Kỹ thuật", "Tài chính", "Kiến trúc"] },
+        { name: "University of Melbourne", country: "Úc", minGpa: 8.5, minIelts: 6.5, minSat: null, tuitionRef: "~A$45,000/năm", majors: ["Kinh tế", "Công nghệ", "Y sinh", "Luật", "Giáo dục", "Tâm lý"] },
+        { name: "Monash University", country: "Úc", minGpa: 8.0, minIelts: 6.5, minSat: null, tuitionRef: "~A$38,000/năm", majors: ["Dược học", "Công nghệ thông tin", "Kỹ thuật", "Tài chính", "Truyền thông", "Điều dưỡng"] },
+        { name: "University of Manchester", country: "Anh", minGpa: 8.4, minIelts: 6.5, minSat: null, tuitionRef: "~£28,000/năm", majors: ["Khoa học máy tính", "Kỹ thuật", "Kinh tế", "Tài chính", "Dược", "Luật"] },
+        { name: "University of Leeds", country: "Anh", minGpa: 8.0, minIelts: 6.5, minSat: null, tuitionRef: "~£24,500/năm", majors: ["Truyền thông", "Thiết kế đồ họa", "Logistics", "Kinh doanh", "Ngôn ngữ", "Du lịch"] },
+        { name: "University of Toronto", country: "Canada", minGpa: 8.5, minIelts: 6.5, minSat: null, tuitionRef: "~C$58,000/năm", majors: ["Trí tuệ nhân tạo", "Khoa học máy tính", "Quản trị kinh doanh", "Y khoa", "Tâm lý học"] },
+        { name: "University of British Columbia (UBC)", country: "Canada", minGpa: 8.2, minIelts: 6.5, minSat: null, tuitionRef: "~C$46,000/năm", majors: ["Công nghệ thông tin", "Môi trường", "Nông nghiệp", "Kinh tế", "Kiến trúc"] },
+        { name: "National University of Singapore (NUS)", country: "Singapore", minGpa: 8.8, minIelts: 6.5, minSat: 1400, tuitionRef: "~S$32,000/năm", majors: ["Khoa học máy tính", "Trí tuệ nhân tạo", "Kinh doanh", "Kỹ thuật", "Kiến trúc", "Luật"] },
+        { name: "Nanyang Technological University (NTU)", country: "Singapore", minGpa: 8.5, minIelts: 6.5, minSat: 1350, tuitionRef: "~S$30,000/năm", majors: ["Công nghệ thông tin", "Điện - Điện tử", "Cơ điện tử", "Truyền thông", "Kinh tế"] },
+        { name: "Technical University of Munich (TUM)", country: "Đức", minGpa: 8.2, minIelts: 6.5, minSat: null, tuitionRef: "Miễn học phí (~300€/kỳ)", majors: ["Kỹ thuật", "Cơ điện tử", "Khoa học máy tính", "Điện - Điện tử", "Xây dựng"] },
+        { name: "RWTH Aachen University", country: "Đức", minGpa: 7.8, minIelts: 6.0, minSat: null, tuitionRef: "Miễn học phí (~300€/kỳ)", majors: ["Cơ điện tử", "Xây dựng", "Kỹ thuật", "Môi trường", "Kiến trúc", "Logistics"] },
+        { name: "The University of Tokyo (PEAK)", country: "Nhật Bản", minGpa: 8.5, minIelts: 6.5, minSat: 1380, tuitionRef: "~¥535,800/năm (~90tr)", majors: ["Khoa học máy tính", "Kỹ thuật", "Môi trường", "Kinh tế", "Khoa học xã hội"] },
+        { name: "Ritsumeikan Asia Pacific University (APU)", country: "Nhật Bản", minGpa: 7.5, minIelts: 6.0, minSat: null, tuitionRef: "~¥1,400,000/năm (HB 30–100%)", majors: ["Quản trị kinh doanh", "Du lịch", "Truyền thông", "Ngôn ngữ", "Kinh tế"] },
+        { name: "KAIST (Viện KH&CN Hàn Quốc)", country: "Hàn Quốc", minGpa: 8.6, minIelts: 6.5, minSat: 1400, tuitionRef: "Học bổng 100% (nếu đỗ)", majors: ["Khoa học máy tính", "Trí tuệ nhân tạo", "Điện - Điện tử", "Cơ điện tử", "Hàng không"] },
+        { name: "Yonsei University (Underwood IC)", country: "Hàn Quốc", minGpa: 8.0, minIelts: 6.5, minSat: null, tuitionRef: "~$12,000/năm", majors: ["Kinh tế", "Truyền thông", "Luật", "Tâm lý học", "Ngôn ngữ", "Y khoa"] }
+    ];
+
+    // ============================================================================
+    // ÁNH XẠ LÝ DO TƯƠNG THÍCH MBTI 4 CHỮ CÁI (4 TRỤC I/E, S/N, T/F, J/P) × NGÀNH
+    // ============================================================================
+    function getMbtiCareerReason(mbti4, careerName) {
+        if (!mbti4 || !/^[EI][SN][TF][JP]$/i.test(String(mbti4).trim())) return '';
+        const code = String(mbti4).trim().toUpperCase();
+        const isE = code[0] === 'E';
+        const isN = code[1] === 'N';
+        const isT = code[2] === 'T';
+        const isJ = code[3] === 'J';
+        const isP = !isJ;
+        const c = normalizeStr(careerName || '');
+
+        let domainKey = 'general';
+        if (c.includes('tin') || c.includes('phan mem') || c.includes('may tinh') || c.includes('ai')) domainKey = 'tech';
+        else if (c.includes('kinh') || c.includes('marketing') || c.includes('tai chinh') || c.includes('ke toan') || c.includes('logistics')) domainKey = 'biz';
+        else if (c.includes('y khoa') || c.includes('duoc') || c.includes('dieu duong') || c.includes('suc khoe')) domainKey = 'med';
+        else if (c.includes('co dien') || c.includes('dien') || c.includes('xay dung') || c.includes('hang khong') || c.includes('hang hai')) domainKey = 'eng';
+        else if (c.includes('kien truc') || c.includes('thiet ke') || c.includes('am nhac') || c.includes('truyen thong') || c.includes('bao chi')) domainKey = 'creative';
+        else if (c.includes('luat') || c.includes('cong an') || c.includes('quan doi') || c.includes('su pham') || c.includes('tam ly') || c.includes('ngon ngu') || c.includes('du lich')) domainKey = 'social';
+        else if (c.includes('nong') || c.includes('moi truong')) domainKey = 'bio';
+
+        const temp = (isN && isT) ? 'NT' : (isN && !isT) ? 'NF' : (!isN && isJ) ? 'SJ' : 'SP';
+        const map = {
+            NT: {
+                tech: isJ ? 'Tư duy hệ thống sắc bén, hợp kiến trúc code.' : 'Phân tích logic sâu, hợp giải thuật & AI.',
+                biz: isE ? 'Tầm nhìn chiến lược, hợp quản trị & đầu tư.' : 'Phân tích dữ liệu chuẩn, hợp tài chính số.',
+                med: 'Tư duy khoa học chặt, hợp nghiên cứu y sinh.',
+                eng: 'Giải mã nguyên lý tốt, hợp thiết kế hệ thống.',
+                creative: 'Ý tưởng đột phá, hợp chiến lược nội dung.',
+                social: isT ? 'Lập luận sắc bén, hợp luật & phân tích chính sách.' : 'Tầm nhìn rộng, hợp ngoại giao & truyền thông.',
+                bio: 'Tư duy nghiên cứu tốt, hợp công nghệ sinh học.',
+                general: 'Phân tích logic hệ thống, làm chủ chuyên môn.'
+            },
+            NF: {
+                tech: 'Giàu sáng tạo nhân văn, hợp UI/UX & sản phẩm.',
+                biz: isE ? 'Giỏi kết nối & truyền cảm hứng, hợp marketing.' : 'Nhạy insight người dùng, hợp thương hiệu.',
+                med: 'Giàu thấu cảm tận tâm, hợp chăm sóc bệnh nhân.',
+                eng: 'Sáng tạo giải pháp xanh vì cộng đồng.',
+                creative: isP ? 'Thẩm mỹ bay bổng, hợp sáng tác & đa phương tiện.' : 'Giàu thông điệp sâu sắc, hợp thiết kế PR.',
+                social: isE ? 'Truyền cảm hứng giỏi, hợp sư phạm & tham vấn.' : 'Lắng nghe thấu cảm sâu, hợp tâm lý & ngôn ngữ.',
+                bio: 'Đam mê bảo vệ hệ sinh thái bền vững.',
+                general: 'Thấu cảm và sáng tạo tạo giá trị khác biệt.'
+            },
+            SJ: {
+                tech: 'Kỷ luật, tỉ mỉ, hợp kiểm thử & an toàn dữ liệu.',
+                biz: isT ? 'Chuẩn xác số liệu, hợp kế toán & chuỗi cung ứng.' : 'Chu toàn quy trình, hợp quản trị nhân sự.',
+                med: 'Cẩn trọng chuẩn y khoa, hợp điều dưỡng & dược.',
+                eng: isJ ? 'Tuân thủ chuẩn kỹ thuật, hợp giám sát & vận hành.' : 'Thực tế vững vàng, hợp quy trình công nghiệp.',
+                creative: 'Quản lý tiến độ chặt, hợp tổ chức sản xuất.',
+                social: isT ? 'Nguyên tắc vững vàng, hợp luật & an ninh.' : 'Tận tụy chuẩn mực, hợp sư phạm & dịch vụ.',
+                bio: 'Kiên trì quy trình kiểm định chất lượng.',
+                general: 'Kỷ luật, đáng tin cậy và chuẩn từng chi tiết.'
+            },
+            SP: {
+                tech: 'Thực hành nhanh nhạy, hợp lập trình ứng dụng.',
+                biz: isE ? 'Nhạy bén thị trường, hợp kinh doanh thực chiến.' : 'Linh hoạt xử lý tình huống vận hành kho.',
+                med: 'Phản xạ bình tĩnh, hợp cấp cứu & kỹ thuật y.',
+                eng: 'Khéo léo thực địa, hợp cơ điện tử & công trình.',
+                creative: isP ? 'Gu thẩm mỹ thực tế, hợp đồ họa & biểu diễn.' : 'Năng động hiện trường, hợp quay dựng sự kiện.',
+                social: isE ? 'Hoạt bát gắn kết, hợp du lịch & dịch vụ F&B.' : 'Quan sát tinh tế, hợp thể thao & nghệ thuật.',
+                bio: 'Thích ứng tốt thực địa, hợp nông nghiệp mới.',
+                general: 'Linh hoạt thực chiến, xử lý nhanh vấn đề.'
+            }
+        };
+        return (map[temp] && map[temp][domainKey]) || map[temp].general;
+    }
+
     // Expose ra toàn cục window
     if (typeof window !== 'undefined') {
         window.CAREER_INSIGHTS_DATA = CAREER_INSIGHTS;
         window.getCareerInsight = getCareerInsight;
         window.CAREER_CONSULTATION_KB = CAREER_INSIGHTS; // Alias cho Chatbot
+        window.INTERNATIONAL_UNIVERSITIES_DATA = INTERNATIONAL_UNIVERSITIES_DATA;
+        window.getMbtiCareerReason = getMbtiCareerReason;
     }
 
     if (typeof module !== 'undefined' && module.exports) {

@@ -106,14 +106,14 @@
   </div>
 
   <!-- KHUNG HIỂN THỊ CÁC THẺ SỞ THÍCH -->
-  <div id="chips" class="chips"></div>
+  <div id="chips" class="chips hobby-chips-grid"></div>
 
   <!-- Ô NHẬP SỞ THÍCH ĐẶC THÙ RIÊNG DẠNG CHIPS TAGS -->
   <div class="custom-hobbies-section">
     <label style="font-size: 14px; font-weight: 700; color: #e2e8f0; display: block; margin-bottom: 4px;">
       ✍️ Thêm sở thích riêng (nếu chưa có ở trên)
     </label>
-    <p style="font-size: 12.5px; color: #94a3b8; margin: 0 0 10px;">Nhập thêm sở thích cá nhân và nhấn Enter để gắn thẻ.</p>
+    <p style="font-size: 12.5px; color: #94a3b8; margin: 0 0 10px;">Nhập sở thích cá nhân và nhấn Enter để gắn thẻ.</p>
     <div class="custom-hobby-input-wrap">
       <input
         type="text"
@@ -434,6 +434,34 @@ function updateSelectionUI() {
   renderPassionMap();
 }
 
+function buildHobbiesPayload() {
+  const distribution = {};
+  const total = selectedHobbies.length || 1;
+  selectedHobbies.forEach(name => {
+    const item = hobbiesList.find(h => h.name === name);
+    const cat = item ? item.cat : 'tech';
+    distribution[cat] = Math.round(((distribution[cat] || 0) + 1) / total * 100);
+  });
+
+  return {
+    selected: selectedHobbies.slice(),
+    top3: selectedHobbies.slice(0, 3),
+    custom: customHobbies.join(', '),
+    customList: customHobbies.slice(),
+    workStyle: Object.assign({}, workStyle),
+    distribution: distribution
+  };
+}
+
+function persistHobbiesQuietly() {
+  const payload = buildHobbiesPayload();
+  if (typeof save === 'function') {
+    save('hobbies', payload);
+  } else {
+    localStorage.setItem('ns_hobbies', JSON.stringify(payload));
+  }
+}
+
 // Bật/tắt chọn thẻ sở thích
 function toggleHobby(name) {
   const idx = selectedHobbies.indexOf(name);
@@ -453,6 +481,7 @@ function toggleHobby(name) {
 
   renderChips();
   updateSelectionUI();
+  persistHobbiesQuietly();
 }
 
 // Render toàn bộ chips sở thích
@@ -560,6 +589,7 @@ function addCustomHobby() {
   customHobbies.push(val);
   input.value = '';
   renderCustomChips();
+  persistHobbiesQuietly();
 
   if (typeof showToast === 'function') {
     showToast(`Đã thêm sở thích riêng: "${val}"`, 'success');
@@ -569,6 +599,7 @@ function addCustomHobby() {
 function removeCustomHobby(index) {
   customHobbies.splice(index, 1);
   renderCustomChips();
+  persistHobbiesQuietly();
 }
 
 function renderCustomChips() {
@@ -647,6 +678,7 @@ function renderPassionMap() {
 function selectWorkStyle(group, val) {
   workStyle[group] = val;
   updateWorkStyleUI();
+  persistHobbiesQuietly();
 }
 
 function updateWorkStyleUI() {
@@ -680,25 +712,7 @@ function saveHobbies() {
     return;
   }
 
-  // Tính tỷ lệ phân bổ
-  const distribution = {};
-  const total = selectedHobbies.length || 1;
-  selectedHobbies.forEach(name => {
-    const item = hobbiesList.find(h => h.name === name);
-    const cat = item ? item.cat : 'tech';
-    distribution[cat] = Math.round(((distribution[cat] || 0) + 1) / total * 100);
-  });
-
-  const top3 = selectedHobbies.slice(0, 3);
-
-  const payload = {
-    selected: selectedHobbies,
-    top3: top3,
-    custom: customHobbies.join(', '),
-    customList: customHobbies,
-    workStyle: workStyle,
-    distribution: distribution
-  };
+  const payload = buildHobbiesPayload();
 
   if (typeof save === 'function') {
     save('hobbies', payload);

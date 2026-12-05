@@ -29,40 +29,246 @@ if (typeof window !== 'undefined') {
 const NS_PREFIX = 'ns_';
 const UNIFIED_PROFILE_KEY = 'ns_ai_user_profile';
 const ALT_PROFILE_KEY = 'ns_test_user_profile';
-const PROFILE_KEYS = ['info', 'scores', 'hobbies', 'personalityAnswers', 'personalityCustomAnswers', 'customPersonalityAnswers', 'personalitySelfReflect', 'mbtiType', 'mbtiData', 'riasecScores', 'riasecTopCode', 'techOrientation', 'choicePressure', 'goals'];
+const ACADEMIC_PROFILE_SNAKE_KEY = 'ns_academic_profile';
+const PROFILE_KEYS = ['info', 'scores', 'hobbies', 'personalityAnswers', 'personalityCustomAnswers', 'customPersonalityAnswers', 'personalitySelfReflect', 'mbtiType', 'mbti4', 'mbtiData', 'riasecScores', 'riasecTopCode', 'techOrientation', 'choicePressure', 'goals', 'academicProfile'];
+
+const MBTI_INFO = {
+  'INTJ': { title: 'Nhà chiến lược', desc: 'Tư duy chiến lược sắc bén, độc lập, tầm nhìn xa trông rộng và quyết đoán.' },
+  'INTP': { title: 'Nhà tư duy logic', desc: 'Phân tích logic sắc sảo, đam mê tìm tòi lý thuyết và giải mã quy luật phức tạp.' },
+  'ENTJ': { title: 'Nhà chỉ huy', desc: 'Quyết đoán, có tài lãnh đạo, tư duy cấu trúc và định hướng mục tiêu mạnh mẽ.' },
+  'ENTP': { title: 'Người nhìn xa sáng tạo', desc: 'Thông minh, thích tranh luận, sáng tạo không giới hạn và giàu ý tưởng đột phá.' },
+  'INFJ': { title: 'Người cố vấn thấu cảm', desc: 'Giàu lòng trắc ẩn, trực giác sâu sắc, luôn hướng đến các giá trị nhân văn cao đẹp.' },
+  'INFP': { title: 'Người hòa giải lý tưởng', desc: 'Sáng tạo, giàu lòng đồng cảm, sống chân thành và trung thành với giá trị nội tâm.' },
+  'ENFJ': { title: 'Người truyền cảm hứng', desc: 'Nhiệt huyết, thu hút, giỏi kết nối và dẫn dắt người khác phát triển.' },
+  'ENFP': { title: 'Người khám phá tự do', desc: 'Năng động, giàu cảm xúc, sáng tạo linh hoạt và luôn tràn đầy năng lượng tích cực.' },
+  'ISTJ': { title: 'Người trách nhiệm', desc: 'Thực tế, cẩn trọng, tôn trọng quy tắc và luôn hoàn thành cam kết mẫu mực.' },
+  'ISFJ': { title: 'Người bảo vệ chu đáo', desc: 'Tận tụy, ấm áp, kiên nhẫn và luôn chăm sóc người khác một cách chu toàn.' },
+  'ESTJ': { title: 'Nhà điều hành thực tế', desc: 'Tổ chức kỷ luật, thực tế, rõ ràng và giỏi quản lý điều hành quy trình.' },
+  'ESFJ': { title: 'Người chăm sóc tận tâm', desc: 'Nhiệt tình, hòa đồng, chu đáo và luôn tạo ra bầu không khí gắn kết tập thể.' },
+  'ISTP': { title: 'Nhà kỹ thuật điêu luyện', desc: 'Quan sát nhạy bén, thích làm việc thực tế với công cụ máy móc và xử lý sự cố.' },
+  'ISFP': { title: 'Nghệ sĩ phóng khoáng', desc: 'Tinh tế, giàu thẩm mỹ, yêu tự do và có năng khiếu nghệ thuật biểu đạt.' },
+  'ESTP': { title: 'Người khởi xướng thực tế', desc: 'Táo bạo, năng động, hành động thực tế và nhạy bén với cơ hội thị trường.' },
+  'ESFP': { title: 'Người trình diễn hoạt náo', desc: 'Vui vẻ, hào phóng, yêu đời và luôn là tâm điểm kết nối mọi người.' }
+};
+if (typeof window !== 'undefined') window.MBTI_INFO = MBTI_INFO;
+
+const HOLLAND_DESCRIPTIONS = {
+  R: { name: 'Kỹ thuật - Thực tế (Realistic)', short: 'Kỹ thuật', desc: 'Thích làm việc với công cụ, máy móc, kỹ thuật, công nghệ thực tế và hành động cụ thể.' },
+  I: { name: 'Nghiên cứu - Logic (Investigative)', short: 'Nghiên cứu', desc: 'Thích phân tích, đào sâu bản chất, tư duy logic khoa học và giải quyết các bài toán phức tạp.' },
+  A: { name: 'Nghệ thuật - Sáng tạo (Artistic)', short: 'Nghệ thuật', desc: 'Giàu trí tưởng tượng, yêu thích sự tự do, đổi mới, thẩm mỹ và biểu đạt cảm xúc độc đáo.' },
+  S: { name: 'Xã hội - Giao tiếp (Social)', short: 'Xã hội', desc: 'Hướng đến con người, thấu cảm, thích chia sẻ, truyền cảm hứng, giảng dạy và giúp đỡ cộng đồng.' },
+  E: { name: 'Quản lý - Kinh doanh (Enterprising)', short: 'Quản lý', desc: 'Năng động, có tố chất lãnh đạo, thích thuyết phục, đàm phán, nắm bắt cơ hội và dẫn dắt tập thể.' },
+  C: { name: 'Nghiệp vụ - Chi tiết (Conventional)', short: 'Nghiệp vụ', desc: 'Ngăn nắp, cẩn trọng, tôn trọng quy trình chuẩn, có trách nhiệm cao và làm việc có kế hoạch.' }
+};
+
+function normalizeMbti4(code) {
+  if (typeof code !== 'string') return null;
+  const clean = code.trim().toUpperCase();
+  return /^[EI][SN][TF][JP]$/.test(clean) ? clean : null;
+}
+
+function normalizeNullableNumber(val) {
+  if (val === '' || val === null || val === undefined) return null;
+  const num = Number(val);
+  return isNaN(num) ? null : num;
+}
+
+function normalizeAcademicProfile(rawObj, fallbackGoals = null) {
+  const src = (rawObj && typeof rawObj === 'object' && !Array.isArray(rawObj)) ? rawObj : {};
+  const g = (fallbackGoals && typeof fallbackGoals === 'object' && !Array.isArray(fallbackGoals)) ? fallbackGoals : {};
+  const pick = (key) => (Object.prototype.hasOwnProperty.call(src, key) ? src[key] : g[key]);
+  const abroadRaw = pick('studyAbroad');
+  const studyAbroad = (abroadRaw === 'Có') ? 'Có' : 'Không';
+  return {
+    gpaThpt: normalizeNullableNumber(pick('gpaThpt')),
+    expectedComboScore: normalizeNullableNumber(pick('expectedComboScore')),
+    ielts: normalizeNullableNumber(pick('ielts')),
+    sat: normalizeNullableNumber(pick('sat')),
+    studyAbroad: studyAbroad
+  };
+}
+
+function normalizeInfoSafe(rawInfo) {
+  const src = (rawInfo && typeof rawInfo === 'object' && !Array.isArray(rawInfo)) ? rawInfo : {};
+  return {
+    name: safeString(src.name || src.studentName, ''),
+    province: safeString(src.province, ''),
+    grade: safeString(src.grade, '')
+  };
+}
+
+function normalizeHobbiesSafe(rawHobbies) {
+  const src = (rawHobbies && typeof rawHobbies === 'object' && !Array.isArray(rawHobbies)) ? rawHobbies : {};
+  const ws = (src.workStyle && typeof src.workStyle === 'object') ? src.workStyle : {};
+  return {
+    selected: Array.isArray(src.selected) ? src.selected.slice() : [],
+    top3: Array.isArray(src.top3) ? src.top3.slice() : (Array.isArray(src.selected) ? src.selected.slice(0, 3) : []),
+    custom: safeString(src.custom, ''),
+    customList: Array.isArray(src.customList)
+      ? src.customList.slice()
+      : (safeString(src.custom, '') ? safeString(src.custom, '').split(',').map(s => s.trim()).filter(Boolean) : []),
+    workStyle: {
+      team: safeString(ws.team, '') || 'flexible',
+      pace: safeString(ws.pace, '') || 'dynamic',
+      focus: safeString(ws.focus, '') || 'data_ideas'
+    },
+    distribution: (src.distribution && typeof src.distribution === 'object' && !Array.isArray(src.distribution)) ? Object.assign({}, src.distribution) : {}
+  };
+}
+
+function normalizeGoalsSafe(rawGoals, academicFallback = null) {
+  const src = (rawGoals && typeof rawGoals === 'object' && !Array.isArray(rawGoals)) ? rawGoals : {};
+  const ac = (academicFallback && typeof academicFallback === 'object') ? academicFallback : {};
+  const out = Object.assign({
+    dreamSchool: '',
+    dreamMajor: '',
+    dreamCareer: '',
+    studyLocation: '',
+    dreamGoal: '',
+    studyAbroad: 'Không',
+    selected: [],
+    admissionMethods: [],
+    other: ''
+  }, src);
+  out.dreamSchool = safeString(out.dreamSchool, '');
+  out.dreamMajor = safeString(out.dreamMajor, '');
+  out.dreamCareer = safeString(out.dreamCareer, '');
+  out.studyLocation = safeString(out.studyLocation, '');
+  out.dreamGoal = safeString(out.dreamGoal, '');
+  out.other = safeString(out.other, '');
+  out.studyAbroad = (out.studyAbroad === 'Có' || out.studyAbroad === 'Chưa xác định' || out.studyAbroad === 'Không')
+    ? out.studyAbroad
+    : (ac.studyAbroad === 'Có' ? 'Có' : 'Không');
+  out.selected = Array.isArray(out.selected) ? out.selected.slice() : [];
+  out.admissionMethods = Array.isArray(out.admissionMethods) ? out.admissionMethods.slice() : [];
+  return out;
+}
+
+function readRawAcademicStorage() {
+  let camelObj = null;
+  let snakeObj = null;
+  let unifiedAcad = null;
+  try {
+    const rawC = localStorage.getItem(NS_PREFIX + 'academicProfile');
+    if (rawC) camelObj = JSON.parse(rawC);
+  } catch (e) {}
+  try {
+    const rawS = localStorage.getItem(ACADEMIC_PROFILE_SNAKE_KEY);
+    if (rawS) snakeObj = JSON.parse(rawS);
+  } catch (e) {}
+  try {
+    const rawU = localStorage.getItem(UNIFIED_PROFILE_KEY) || localStorage.getItem(ALT_PROFILE_KEY);
+    if (rawU) {
+      const parsedU = JSON.parse(rawU);
+      if (parsedU && parsedU.academicProfile && typeof parsedU.academicProfile === 'object') {
+        unifiedAcad = parsedU.academicProfile;
+      }
+    }
+  } catch (e) {}
+
+  const mirrorAll = (norm) => {
+    try {
+      const ser = JSON.stringify(norm);
+      if (localStorage.getItem(NS_PREFIX + 'academicProfile') !== ser) {
+        localStorage.setItem(NS_PREFIX + 'academicProfile', ser);
+      }
+      if (localStorage.getItem(ACADEMIC_PROFILE_SNAKE_KEY) !== ser) {
+        localStorage.setItem(ACADEMIC_PROFILE_SNAKE_KEY, ser);
+      }
+      const rawU = localStorage.getItem(UNIFIED_PROFILE_KEY);
+      if (rawU) {
+        const parsedU = JSON.parse(rawU);
+        if (parsedU && typeof parsedU === 'object') {
+          if (JSON.stringify(parsedU.academicProfile || {}) !== ser) {
+            parsedU.academicProfile = norm;
+            const uSer = JSON.stringify(parsedU);
+            localStorage.setItem(UNIFIED_PROFILE_KEY, uSer);
+            localStorage.setItem(ALT_PROFILE_KEY, uSer);
+          }
+        }
+      }
+    } catch (e) {}
+    return norm;
+  };
+
+  const hasCamel = Boolean(camelObj && typeof camelObj === 'object' && !Array.isArray(camelObj));
+  const hasSnake = Boolean(snakeObj && typeof snakeObj === 'object' && !Array.isArray(snakeObj));
+
+  if (hasCamel && !hasSnake) {
+    return mirrorAll(normalizeAcademicProfile(camelObj));
+  }
+  if (hasSnake && !hasCamel) {
+    return mirrorAll(normalizeAcademicProfile(snakeObj));
+  }
+  if (hasCamel && hasSnake) {
+    const cNorm = normalizeAcademicProfile(camelObj);
+    const sNorm = normalizeAcademicProfile(snakeObj);
+    const cSer = JSON.stringify(cNorm);
+    const sSer = JSON.stringify(sNorm);
+    if (cSer !== sSer && unifiedAcad) {
+      const uSer = JSON.stringify(normalizeAcademicProfile(unifiedAcad));
+      if (cSer === uSer && sSer !== uSer) {
+        return mirrorAll(sNorm);
+      }
+    }
+    return mirrorAll(cNorm);
+  }
+  return null;
+}
 
 /**
  * Đồng bộ toàn bộ dữ liệu 5 bước vào 1 object JSON duy nhất trong LocalStorage: 'ns_ai_user_profile'
  */
 function syncUnifiedProfile(updatedKey, updatedValue) {
   try {
+    const canonicalKey = updatedKey === 'academic_profile' ? 'academicProfile' : updatedKey;
     let profile = {};
     // Luôn đọc bản mới nhất từ localStorage trước khi cập nhật để tránh Stale State
     const raw = localStorage.getItem(UNIFIED_PROFILE_KEY) || localStorage.getItem(ALT_PROFILE_KEY);
     if (raw) {
       try { profile = JSON.parse(raw) || {}; } catch (e) { profile = {}; }
     }
-    if (!profile.info) profile.info = {};
-    if (!profile.scores) profile.scores = {};
-    if (!profile.hobbies) profile.hobbies = { selected: [], custom: '' };
-    if (!profile.personality) profile.personality = { answers: [], customAnswers: {}, customPersonalityAnswers: [], selfReflect: {}, mbtiType: null, mbtiData: null };
-    if (!profile.goals) profile.goals = { selected: [], admissionMethods: [], other: '' };
+    if (!profile.info || typeof profile.info !== 'object') profile.info = normalizeInfoSafe(null);
+    if (!profile.scores || typeof profile.scores !== 'object' || Array.isArray(profile.scores)) profile.scores = {};
+    if (!profile.hobbies || typeof profile.hobbies !== 'object') profile.hobbies = normalizeHobbiesSafe(null);
+    if (!profile.personality || typeof profile.personality !== 'object') profile.personality = { answers: [], customAnswers: {}, customPersonalityAnswers: [], selfReflect: {}, mbtiType: null, mbti4: null, mbtiData: null, riasecScores: null, riasecTopCode: null };
+    if (profile.mbti4 === undefined) profile.mbti4 = profile.personality.mbti4 || null;
+    if (profile.riasecTopCode === undefined) profile.riasecTopCode = profile.personality.riasecTopCode || null;
+    if (!profile.goals || typeof profile.goals !== 'object') profile.goals = normalizeGoalsSafe(null);
+    if (!profile.academicProfile || typeof profile.academicProfile !== 'object') profile.academicProfile = normalizeAcademicProfile(null, profile.goals);
 
-    if (updatedKey === 'info') profile.info = updatedValue;
-    else if (updatedKey === 'scores') profile.scores = updatedValue;
-    else if (updatedKey === 'hobbies') profile.hobbies = updatedValue;
-    else if (updatedKey === 'personalityAnswers') profile.personality.answers = updatedValue;
-    else if (updatedKey === 'personalityCustomAnswers') profile.personality.customAnswers = updatedValue;
-    else if (updatedKey === 'customPersonalityAnswers') profile.personality.customPersonalityAnswers = updatedValue;
-    else if (updatedKey === 'personalitySelfReflect') profile.personality.selfReflect = updatedValue;
-    else if (updatedKey === 'mbtiType') {
-      profile.personality.mbtiType = updatedValue;
-      profile.mbtiType = updatedValue;
+    if (canonicalKey === 'info') profile.info = normalizeInfoSafe(updatedValue);
+    else if (canonicalKey === 'scores') profile.scores = (updatedValue && typeof updatedValue === 'object' && !Array.isArray(updatedValue)) ? updatedValue : {};
+    else if (canonicalKey === 'hobbies') profile.hobbies = normalizeHobbiesSafe(updatedValue);
+    else if (canonicalKey === 'personalityAnswers') profile.personality.answers = Array.isArray(updatedValue) ? updatedValue : [];
+    else if (canonicalKey === 'personalityCustomAnswers') profile.personality.customAnswers = updatedValue || {};
+    else if (canonicalKey === 'customPersonalityAnswers') profile.personality.customPersonalityAnswers = updatedValue || [];
+    else if (canonicalKey === 'personalitySelfReflect') profile.personality.selfReflect = updatedValue || {};
+    else if (canonicalKey === 'mbti4') {
+      const valid4 = normalizeMbti4(updatedValue);
+      profile.personality.mbti4 = valid4;
+      profile.mbti4 = valid4;
     }
-    else if (updatedKey === 'mbtiData') {
-      profile.personality.mbtiData = updatedValue;
-      profile.mbtiData = updatedValue;
+    else if (canonicalKey === 'mbtiType') {
+      profile.personality.mbtiType = updatedValue || null;
+      profile.mbtiType = updatedValue || null;
+      const valid4 = normalizeMbti4(updatedValue);
+      if (valid4 && !profile.personality.mbti4) {
+        profile.personality.mbti4 = valid4;
+        profile.mbti4 = valid4;
+      }
+    }
+    else if (canonicalKey === 'mbtiData') {
+      profile.personality.mbtiData = updatedValue || null;
+      profile.mbtiData = updatedValue || null;
       if (updatedValue && typeof updatedValue === 'object') {
+        if (updatedValue.mbti4) {
+          const valid4 = normalizeMbti4(updatedValue.mbti4);
+          if (valid4) {
+            profile.personality.mbti4 = valid4;
+            profile.mbti4 = valid4;
+          }
+        }
         if (updatedValue.type) {
           profile.personality.mbtiType = updatedValue.type;
           profile.mbtiType = updatedValue.type;
@@ -79,36 +285,69 @@ function syncUnifiedProfile(updatedKey, updatedValue) {
         }
       }
     }
-    else if (updatedKey === 'riasecScores') {
-      profile.personality.riasecScores = updatedValue;
-      profile.riasecScores = updatedValue;
+    else if (canonicalKey === 'riasecScores') {
+      profile.personality.riasecScores = updatedValue || null;
+      profile.riasecScores = updatedValue || null;
     }
-    else if (updatedKey === 'riasecTopCode') {
-      profile.personality.riasecTopCode = updatedValue;
-      profile.riasecTopCode = updatedValue;
+    else if (canonicalKey === 'riasecTopCode') {
+      profile.personality.riasecTopCode = updatedValue || null;
+      profile.riasecTopCode = updatedValue || null;
     }
-    else if (updatedKey === 'techOrientation') profile.personality.techOrientation = updatedValue;
-    else if (updatedKey === 'choicePressure') profile.personality.choicePressure = updatedValue;
-    else if (updatedKey === 'goals') profile.goals = updatedValue;
-    else if (!updatedKey) {
+    else if (canonicalKey === 'techOrientation') profile.personality.techOrientation = updatedValue || null;
+    else if (canonicalKey === 'choicePressure') profile.personality.choicePressure = updatedValue || null;
+    else if (canonicalKey === 'goals') {
+      profile.goals = normalizeGoalsSafe(updatedValue, profile.academicProfile);
+      if (updatedValue && typeof updatedValue === 'object') {
+        const hasAcadKeys = ['gpaThpt', 'expectedComboScore', 'ielts', 'sat', 'studyAbroad'].some(f => Object.prototype.hasOwnProperty.call(updatedValue, f));
+        if (hasAcadKeys) {
+          const mergedAc = Object.assign({}, profile.academicProfile);
+          ['gpaThpt', 'expectedComboScore', 'ielts', 'sat', 'studyAbroad'].forEach(f => {
+            if (Object.prototype.hasOwnProperty.call(updatedValue, f)) {
+              mergedAc[f] = updatedValue[f];
+            }
+          });
+          profile.academicProfile = normalizeAcademicProfile(mergedAc, profile.goals);
+          const serAc = JSON.stringify(profile.academicProfile);
+          localStorage.setItem(NS_PREFIX + 'academicProfile', serAc);
+          localStorage.setItem(ACADEMIC_PROFILE_SNAKE_KEY, serAc);
+        }
+      }
+    }
+    else if (canonicalKey === 'academicProfile') {
+      if (updatedValue === null || updatedValue === undefined) {
+        profile.academicProfile = normalizeAcademicProfile(null, null);
+      } else {
+        profile.academicProfile = normalizeAcademicProfile(updatedValue, profile.goals);
+        const serAc = JSON.stringify(profile.academicProfile);
+        localStorage.setItem(NS_PREFIX + 'academicProfile', serAc);
+        localStorage.setItem(ACADEMIC_PROFILE_SNAKE_KEY, serAc);
+      }
+    }
+    else if (!canonicalKey) {
       // Nếu không truyền key, đọc và đồng bộ toàn bộ từ các key riêng lẻ vào
       PROFILE_KEYS.forEach(k => {
         const val = read(k);
         if (val !== null && val !== undefined) {
-          if (k === 'info') profile.info = val;
+          if (k === 'info') profile.info = normalizeInfoSafe(val);
           else if (k === 'scores') profile.scores = val;
-          else if (k === 'hobbies') profile.hobbies = val;
+          else if (k === 'hobbies') profile.hobbies = normalizeHobbiesSafe(val);
           else if (k === 'personalityAnswers') profile.personality.answers = val;
           else if (k === 'personalityCustomAnswers') profile.personality.customAnswers = val;
           else if (k === 'customPersonalityAnswers') profile.personality.customPersonalityAnswers = val;
           else if (k === 'personalitySelfReflect') profile.personality.selfReflect = val;
+          else if (k === 'mbti4') {
+            const valid4 = normalizeMbti4(val);
+            profile.personality.mbti4 = valid4;
+            profile.mbti4 = valid4;
+          }
           else if (k === 'mbtiType') { profile.personality.mbtiType = val; profile.mbtiType = val; }
           else if (k === 'mbtiData') { profile.personality.mbtiData = val; profile.mbtiData = val; }
           else if (k === 'riasecScores') { profile.personality.riasecScores = val; profile.riasecScores = val; }
           else if (k === 'riasecTopCode') { profile.personality.riasecTopCode = val; profile.riasecTopCode = val; }
           else if (k === 'techOrientation') profile.personality.techOrientation = val;
           else if (k === 'choicePressure') profile.personality.choicePressure = val;
-          else if (k === 'goals') profile.goals = val;
+          else if (k === 'goals') profile.goals = normalizeGoalsSafe(val, profile.academicProfile);
+          else if (k === 'academicProfile') profile.academicProfile = normalizeAcademicProfile(val, profile.goals);
         }
       });
     }
@@ -124,44 +363,89 @@ function syncUnifiedProfile(updatedKey, updatedValue) {
 }
 
 /**
- * Lấy object hồ sơ tổng hợp từ LocalStorage
+ * Lấy object hồ sơ tổng hợp từ LocalStorage (luôn đủ key mặc định an toàn, không undefined)
  */
 function getUnifiedProfile() {
+  let base = {};
   try {
     const raw = localStorage.getItem(UNIFIED_PROFILE_KEY) || localStorage.getItem(ALT_PROFILE_KEY);
     if (raw) {
-      const p = JSON.parse(raw);
-      if (p && typeof p === 'object') return p;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        base = parsed;
+      }
     }
   } catch (e) {}
 
-  // Fallback cấu trúc từ các key riêng lẻ nếu có
+  const directInfo = read('info');
+  const directScores = read('scores');
+  const directHobbies = read('hobbies');
+  const directGoals = read('goals');
+  const directAcad = readRawAcademicStorage() || (base.academicProfile && typeof base.academicProfile === 'object' ? base.academicProfile : null);
+  const directMbti4 = normalizeMbti4(read('mbti4')) || normalizeMbti4(base.mbti4) || normalizeMbti4(base.personality && base.personality.mbti4) || normalizeMbti4(read('mbtiType')) || null;
+  const directRiasecCode = safeString(read('riasecTopCode') || (base.personality && base.personality.riasecTopCode) || base.riasecTopCode, '') || null;
+
+  const info = normalizeInfoSafe(directInfo || base.info);
+  const scores = (directScores && typeof directScores === 'object' && !Array.isArray(directScores))
+    ? directScores
+    : ((base.scores && typeof base.scores === 'object' && !Array.isArray(base.scores)) ? base.scores : {});
+  const hobbies = normalizeHobbiesSafe(directHobbies || base.hobbies);
+  const goals = normalizeGoalsSafe(directGoals || base.goals, directAcad);
+  const academicProfile = normalizeAcademicProfile(directAcad, goals);
+
+  const basePers = (base.personality && typeof base.personality === 'object') ? base.personality : {};
+  const personality = {
+    answers: read('personalityAnswers') || (Array.isArray(basePers.answers) ? basePers.answers : []),
+    customAnswers: read('personalityCustomAnswers') || basePers.customAnswers || {},
+    customPersonalityAnswers: read('customPersonalityAnswers') || basePers.customPersonalityAnswers || [],
+    selfReflect: read('personalitySelfReflect') || basePers.selfReflect || { strengths: '', idealEnv: '', vision: '' },
+    mbtiType: read('mbtiType') || basePers.mbtiType || base.mbtiType || directMbti4 || null,
+    mbti4: directMbti4,
+    mbtiData: read('mbtiData') || basePers.mbtiData || base.mbtiData || null,
+    riasecScores: read('riasecScores') || basePers.riasecScores || base.riasecScores || null,
+    riasecTopCode: directRiasecCode
+  };
+
   return {
-    info: read('info') || {},
-    scores: read('scores') || {},
-    hobbies: read('hobbies') || { selected: [], custom: '' },
-    personality: {
-      answers: read('personalityAnswers') || [],
-      customAnswers: read('personalityCustomAnswers') || {},
-      selfReflect: read('personalitySelfReflect') || { strengths: '', idealEnv: '', vision: '' },
-      mbtiType: read('mbtiType') || null,
-      mbtiData: read('mbtiData') || null,
-      riasecScores: read('riasecScores') || null,
-      riasecTopCode: read('riasecTopCode') || null
-    },
-    goals: read('goals') || { selected: [], admissionMethods: [], other: '' },
-    lastUpdated: new Date().toISOString()
+    info,
+    scores,
+    hobbies,
+    mbti4: directMbti4,
+    riasecTopCode: directRiasecCode,
+    personality,
+    goals,
+    academicProfile,
+    lastUpdated: base.lastUpdated || new Date().toISOString()
   };
 }
 
 function save(key, value, syncToAccount = true) {
   try {
-    localStorage.setItem(NS_PREFIX + key, JSON.stringify(value));
+    const canonicalKey = key === 'academic_profile' ? 'academicProfile' : key;
+    let valToStore = value;
+    if (canonicalKey === 'mbti4') {
+      valToStore = value ? normalizeMbti4(value) : null;
+    } else if (canonicalKey === 'academicProfile' && value !== null && value !== undefined) {
+      valToStore = normalizeAcademicProfile(value);
+    }
+
+    if (valToStore === null || valToStore === undefined) {
+      localStorage.removeItem(NS_PREFIX + canonicalKey);
+      if (canonicalKey === 'academicProfile') {
+        localStorage.removeItem(ACADEMIC_PROFILE_SNAKE_KEY);
+      }
+    } else {
+      const serialized = JSON.stringify(valToStore);
+      localStorage.setItem(NS_PREFIX + canonicalKey, serialized);
+      if (canonicalKey === 'academicProfile') {
+        localStorage.setItem(ACADEMIC_PROFILE_SNAKE_KEY, serialized);
+      }
+    }
     
     // Đồng bộ vào một object JSON thống nhất 'ns_ai_user_profile'
-    syncUnifiedProfile(key, value);
+    syncUnifiedProfile(canonicalKey, valToStore);
 
-    if (syncToAccount && PROFILE_KEYS.includes(key)) {
+    if (syncToAccount && PROFILE_KEYS.includes(canonicalKey)) {
       syncCurrentProfileToAccount();
     }
     if (typeof updateStepGateNavUI === 'function') {
@@ -174,8 +458,18 @@ function save(key, value, syncToAccount = true) {
 
 function read(key) {
   try {
-    // 1. Thử lấy từ key riêng lẻ (NS_PREFIX + key) trước để luôn đọc dữ liệu mới nhất
-    const rawSpecific = localStorage.getItem(NS_PREFIX + key);
+    const canonicalKey = key === 'academic_profile' ? 'academicProfile' : key;
+    // 1. Với academicProfile / academic_profile: luôn đồng bộ 2 chiều giữa ns_academicProfile & ns_academic_profile
+    if (canonicalKey === 'academicProfile') {
+      const syncedAcad = readRawAcademicStorage();
+      if (syncedAcad) return syncedAcad;
+    }
+
+    // 2. Lấy từ key riêng lẻ (NS_PREFIX + key) trước để luôn đọc dữ liệu mới nhất
+    let rawSpecific = localStorage.getItem(NS_PREFIX + canonicalKey);
+    if ((rawSpecific === null || rawSpecific === undefined) && canonicalKey === 'academicProfile') {
+      rawSpecific = localStorage.getItem(ACADEMIC_PROFILE_SNAKE_KEY);
+    }
     if (rawSpecific !== null && rawSpecific !== undefined) {
       try {
         return JSON.parse(rawSpecific);
@@ -184,25 +478,27 @@ function read(key) {
       }
     }
 
-    // 2. Fallback sang object hồ sơ thống nhất ns_ai_user_profile
+    // 3. Fallback sang object hồ sơ thống nhất ns_ai_user_profile
     const rawUnified = localStorage.getItem(UNIFIED_PROFILE_KEY) || localStorage.getItem(ALT_PROFILE_KEY);
     if (rawUnified) {
       const u = JSON.parse(rawUnified);
       if (u) {
-        if (key === 'info' && u.info) return u.info;
-        if (key === 'scores' && u.scores) return u.scores;
-        if (key === 'hobbies' && u.hobbies) return u.hobbies;
-        if (key === 'personalityAnswers' && u.personality && u.personality.answers) return u.personality.answers;
-        if (key === 'personalityCustomAnswers' && u.personality && u.personality.customAnswers) return u.personality.customAnswers;
-        if (key === 'customPersonalityAnswers' && u.personality && u.personality.customPersonalityAnswers) return u.personality.customPersonalityAnswers;
-        if (key === 'personalitySelfReflect' && u.personality && u.personality.selfReflect) return u.personality.selfReflect;
-        if (key === 'mbtiType') return (u.personality && u.personality.mbtiType) || u.mbtiType || null;
-        if (key === 'mbtiData') return (u.personality && u.personality.mbtiData) || u.mbtiData || null;
-        if (key === 'riasecScores') return (u.personality && u.personality.riasecScores) || u.riasecScores || null;
-        if (key === 'riasecTopCode') return (u.personality && u.personality.riasecTopCode) || u.riasecTopCode || null;
-        if (key === 'techOrientation') return (u.personality && u.personality.techOrientation) || u.techOrientation || null;
-        if (key === 'choicePressure') return (u.personality && u.personality.choicePressure) || u.choicePressure || null;
-        if (key === 'goals' && u.goals) return u.goals;
+        if (canonicalKey === 'info' && u.info) return u.info;
+        if (canonicalKey === 'scores' && u.scores) return u.scores;
+        if (canonicalKey === 'hobbies' && u.hobbies) return u.hobbies;
+        if (canonicalKey === 'personalityAnswers' && u.personality && u.personality.answers) return u.personality.answers;
+        if (canonicalKey === 'personalityCustomAnswers' && u.personality && u.personality.customAnswers) return u.personality.customAnswers;
+        if (canonicalKey === 'customPersonalityAnswers' && u.personality && u.personality.customPersonalityAnswers) return u.personality.customPersonalityAnswers;
+        if (canonicalKey === 'personalitySelfReflect' && u.personality && u.personality.selfReflect) return u.personality.selfReflect;
+        if (canonicalKey === 'mbti4') return normalizeMbti4((u.personality && u.personality.mbti4) || u.mbti4) || null;
+        if (canonicalKey === 'mbtiType') return (u.personality && u.personality.mbtiType) || u.mbtiType || null;
+        if (canonicalKey === 'mbtiData') return (u.personality && u.personality.mbtiData) || u.mbtiData || null;
+        if (canonicalKey === 'riasecScores') return (u.personality && u.personality.riasecScores) || u.riasecScores || null;
+        if (canonicalKey === 'riasecTopCode') return (u.personality && u.personality.riasecTopCode) || u.riasecTopCode || null;
+        if (canonicalKey === 'techOrientation') return (u.personality && u.personality.techOrientation) || u.techOrientation || null;
+        if (canonicalKey === 'choicePressure') return (u.personality && u.personality.choicePressure) || u.choicePressure || null;
+        if (canonicalKey === 'goals' && u.goals) return u.goals;
+        if (canonicalKey === 'academicProfile' && u.academicProfile) return normalizeAcademicProfile(u.academicProfile, u.goals);
       }
     }
     return null;
@@ -238,6 +534,35 @@ function resetAllData(showMessage = true) {
   }
 }
 
+const SESSION_EXTRA_KEYS = [
+  'ns_academic_profile',
+  'ns_ai_user_profile',
+  'ns_test_user_profile',
+  'ns_converted_score',
+  'ns_personality_draft',
+  'ns_mbti4_quiz',
+  'ns_bookmarked_schools',
+  'ns_bookmarked_school_ids',
+  'ns_favorite_school_ids',
+  'ns_student_info',
+  'ns_user_scores',
+  'ns_chat_sessions',
+  'ns_current_chat_id',
+  'ns_chat_empty_init_v6'
+];
+
+function clearActiveSessionData() {
+  try {
+    PROFILE_KEYS.forEach(k => localStorage.removeItem(NS_PREFIX + k));
+    SESSION_EXTRA_KEYS.forEach(k => localStorage.removeItem(k));
+    if (typeof updateStepGateNavUI === 'function') {
+      updateStepGateNavUI();
+    }
+  } catch (e) {
+    console.error('Lỗi khi dọn dẹp dữ liệu phiên:', e);
+  }
+}
+
 // =================== HỆ THỐNG TÀI KHOẢN & LƯU HỒ SƠ ===================
 function getAllAccounts() {
   try {
@@ -256,32 +581,54 @@ function saveAccountsMap(map) {
   }
 }
 
-function getCurrentUser() {
-  try {
-    const raw = localStorage.getItem('ns_current_user');
-    if (!raw) return null;
-    try {
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object') {
-        return parsed.username || null;
-      }
-    } catch (e) {}
-    return raw;
-  } catch (e) {
-    return null;
-  }
-}
-
 function getAccount(username) {
-  if (!username) return null;
+  if (!username || typeof username !== 'string') return null;
   const accounts = getAllAccounts();
   const searchName = username.trim().toLowerCase();
+  if (!searchName) return null;
   for (const key of Object.keys(accounts)) {
     if (key.toLowerCase() === searchName) {
       return accounts[key];
     }
   }
   return null;
+}
+
+function getCurrentUser() {
+  try {
+    const raw = localStorage.getItem('ns_current_user');
+    if (!raw) return null;
+    const trimmedRaw = String(raw).trim();
+    if (!trimmedRaw || trimmedRaw === 'null' || trimmedRaw === 'undefined') return null;
+
+    let candidate = null;
+    if (trimmedRaw.startsWith('{') || trimmedRaw.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(trimmedRaw);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+        if (parsed.isGuest === true || parsed.role === 'guest') return null;
+        candidate = typeof parsed.username === 'string' ? parsed.username.trim() : null;
+      } catch (e) {
+        return null;
+      }
+    } else if (trimmedRaw.startsWith('"') && trimmedRaw.endsWith('"')) {
+      try {
+        const parsedStr = JSON.parse(trimmedRaw);
+        candidate = typeof parsedStr === 'string' ? parsedStr.trim() : null;
+      } catch (e) {
+        candidate = trimmedRaw;
+      }
+    } else {
+      candidate = trimmedRaw;
+    }
+
+    if (!candidate) return null;
+    const acc = getAccount(candidate);
+    if (!acc || !acc.username) return null;
+    return acc.username;
+  } catch (e) {
+    return null;
+  }
 }
 
 function syncCurrentProfileToAccount() {
@@ -308,13 +655,45 @@ function syncCurrentProfileToAccount() {
       acc.profile[k] = val;
     }
   });
+
+  // Đồng bộ danh sách trường yêu thích của riêng tài khoản
+  let bmIds = [];
+  let bmNames = [];
+  try {
+    const rawIds = localStorage.getItem('ns_bookmarked_school_ids') || localStorage.getItem('ns_favorite_school_ids');
+    if (rawIds) {
+      const parsedIds = JSON.parse(rawIds);
+      if (Array.isArray(parsedIds)) bmIds = parsedIds;
+    }
+  } catch (e) {}
+  try {
+    const rawNames = localStorage.getItem('ns_bookmarked_schools');
+    if (rawNames) {
+      const parsedNames = JSON.parse(rawNames);
+      if (Array.isArray(parsedNames)) bmNames = parsedNames;
+    }
+  } catch (e) {}
+  acc.bookmarks = { ids: bmIds, names: bmNames };
+
+  // Đồng bộ lịch sử trò chuyện của riêng tài khoản
+  let chatSessions = [];
+  try {
+    const rawSessions = localStorage.getItem('ns_chat_sessions');
+    if (rawSessions) {
+      const parsedSessions = JSON.parse(rawSessions);
+      if (Array.isArray(parsedSessions)) chatSessions = parsedSessions;
+    }
+  } catch (e) {}
+  acc.chatSessions = chatSessions;
+  acc.currentChatId = localStorage.getItem('ns_current_chat_id') || null;
+
   acc.updatedAt = new Date().toISOString();
   accounts[acc.username] = acc;
   saveAccountsMap(accounts);
 }
 
 // ĐĂNG KÝ: CHỈ CẦN TÊN ĐĂNG NHẬP VÀ MẬT KHẨU
-function registerUser(username, password) {
+function registerUser(username, password, options = {}) {
   username = (username || '').trim();
   password = (password || '').trim();
 
@@ -336,7 +715,16 @@ function registerUser(username, password) {
     return { success: false, message: 'Tên đăng nhập này đã được sử dụng. Vui lòng chọn tên khác.' };
   }
 
-  // Tự động sao chép hồ sơ phân tích hiện tại (nếu có) vào tài khoản mới
+  // Nếu đang đăng nhập tài khoản trước đó, lưu lại tài khoản cũ rồi dọn sạch phiên trước khi tạo tài khoản mới
+  const prevUser = getCurrentUser();
+  if (prevUser) {
+    syncCurrentProfileToAccount();
+    clearActiveSessionData();
+  } else if (options && options.cleanStart) {
+    clearActiveSessionData();
+  }
+
+  // Nếu đang từ chế độ Khách (prevUser === null) và không cleanStart -> giữ dữ liệu Khách vừa nhập cho tài khoản mới
   const currentProfile = {};
   PROFILE_KEYS.forEach(k => {
     const val = read(k);
@@ -345,20 +733,53 @@ function registerUser(username, password) {
     }
   });
 
+  let bmIds = [];
+  let bmNames = [];
+  try {
+    const rawIds = localStorage.getItem('ns_bookmarked_school_ids') || localStorage.getItem('ns_favorite_school_ids');
+    if (rawIds) {
+      const parsedIds = JSON.parse(rawIds);
+      if (Array.isArray(parsedIds)) bmIds = parsedIds;
+    }
+  } catch (e) {}
+  try {
+    const rawNames = localStorage.getItem('ns_bookmarked_schools');
+    if (rawNames) {
+      const parsedNames = JSON.parse(rawNames);
+      if (Array.isArray(parsedNames)) bmNames = parsedNames;
+    }
+  } catch (e) {}
+
+  let chatSessions = [];
+  try {
+    const rawSessions = localStorage.getItem('ns_chat_sessions');
+    if (rawSessions) {
+      const parsedSessions = JSON.parse(rawSessions);
+      if (Array.isArray(parsedSessions)) chatSessions = parsedSessions;
+    }
+  } catch (e) {}
+  const currentChatId = localStorage.getItem('ns_current_chat_id') || null;
+
   accounts[username] = {
     username: username,
     password: password,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
-    profile: currentProfile
+    profile: currentProfile,
+    bookmarks: { ids: bmIds, names: bmNames },
+    chatSessions: chatSessions,
+    currentChatId: currentChatId
   };
 
   saveAccountsMap(accounts);
   localStorage.setItem('ns_current_user', username);
+  if (typeof window !== 'undefined') window.currentUser = username;
+  syncUnifiedProfile();
+  if (typeof updateStepGateNavUI === 'function') updateStepGateNavUI();
 
   return {
     success: true,
-    message: 'Đăng ký thành công! Toàn bộ kết quả phân tích hiện tại đã được tự động lưu vào tài khoản.',
+    message: 'Đăng ký thành công! Tài khoản đã sẵn sàng sử dụng.',
     username: username
   };
 }
@@ -377,19 +798,50 @@ function loginUser(username, password) {
     return { success: false, message: 'Tên đăng nhập hoặc mật khẩu không chính xác.' };
   }
 
-  // Lưu trạng thái đăng nhập
-  localStorage.setItem('ns_current_user', acc.username);
+  // Đồng bộ tài khoản trước (nếu có) và dọn sạch phiên cũ trước khi nạp dữ liệu của tài khoản đăng nhập
+  const prevUser = getCurrentUser();
+  if (prevUser) {
+    syncCurrentProfileToAccount();
+  }
+  clearActiveSessionData();
 
   // Nạp lại hồ sơ đã lưu từ tài khoản vào phiên làm việc hiện tại
-  if (acc.profile) {
+  if (acc.profile && typeof acc.profile === 'object') {
     PROFILE_KEYS.forEach(k => {
-      if (acc.profile[k] !== undefined) {
+      if (acc.profile[k] !== undefined && acc.profile[k] !== null) {
         save(k, acc.profile[k], false);
-      } else {
-        localStorage.removeItem(NS_PREFIX + k);
       }
     });
   }
+
+  // Nạp bookmarks riêng của tài khoản
+  if (acc.bookmarks && typeof acc.bookmarks === 'object') {
+    const ids = Array.isArray(acc.bookmarks.ids) ? acc.bookmarks.ids : [];
+    const names = Array.isArray(acc.bookmarks.names) ? acc.bookmarks.names : [];
+    if (ids.length) {
+      localStorage.setItem('ns_bookmarked_school_ids', JSON.stringify(ids));
+      localStorage.setItem('ns_favorite_school_ids', JSON.stringify(ids));
+    }
+    if (names.length) {
+      localStorage.setItem('ns_bookmarked_schools', JSON.stringify(names));
+    }
+  }
+
+  // Nạp lịch sử chat riêng của tài khoản
+  if (Array.isArray(acc.chatSessions) && acc.chatSessions.length) {
+    localStorage.setItem('ns_chat_sessions', JSON.stringify(acc.chatSessions));
+    localStorage.setItem('ns_chat_empty_init_v6', 'true');
+  }
+  if (acc.currentChatId) {
+    localStorage.setItem('ns_current_chat_id', String(acc.currentChatId));
+  }
+
+  syncUnifiedProfile();
+
+  // Lưu trạng thái đăng nhập chính thức
+  localStorage.setItem('ns_current_user', acc.username);
+  if (typeof window !== 'undefined') window.currentUser = acc.username;
+  if (typeof updateStepGateNavUI === 'function') updateStepGateNavUI();
 
   return {
     success: true,
@@ -399,84 +851,88 @@ function loginUser(username, password) {
 }
 
 // ĐĂNG XUẤT
-function logoutUser() {
-  const current = getCurrentUser();
-  if (confirm(current ? `Bạn có chắc chắn muốn đăng xuất khỏi tài khoản "${current}"?` : 'Bạn có muốn đăng xuất?')) {
+function logoutUser(redirectTo = 'dangnhap.html') {
+  if (getCurrentUser()) {
+    syncCurrentProfileToAccount();
+  }
+  localStorage.removeItem('ns_current_user');
+  if (typeof window !== 'undefined') window.currentUser = null;
+  clearActiveSessionData();
+
+  if (typeof renderAuthTopbar === 'function') renderAuthTopbar();
+  if (typeof renderHomeAuthState === 'function') renderHomeAuthState();
+  if (typeof renderSidebarUserProfile === 'function') renderSidebarUserProfile();
+
+  if (redirectTo !== false && typeof redirectTo === 'string' && redirectTo.trim()) {
+    location.href = redirectTo;
+  }
+}
+
+// BẮT ĐẦU PHIÊN DÙNG THỬ CHẾ ĐỘ KHÁCH (KHÔNG ĐĂNG NHẬP)
+function startGuestTrial(redirectUrl = 'thongtin.html', options = {}) {
+  if (getCurrentUser()) {
+    logoutUser(false);
+  } else {
     localStorage.removeItem('ns_current_user');
-    // Xóa session phân tích đang mở để đảm bảo tính riêng tư
-    PROFILE_KEYS.forEach(k => localStorage.removeItem(NS_PREFIX + k));
-    location.href = 'dangnhap.html';
+    if (typeof window !== 'undefined') window.currentUser = null;
+    if (options && options.cleanStart) {
+      clearActiveSessionData();
+    }
+    if (typeof renderAuthTopbar === 'function') renderAuthTopbar();
+    if (typeof renderHomeAuthState === 'function') renderHomeAuthState();
+    if (typeof renderSidebarUserProfile === 'function') renderSidebarUserProfile();
+  }
+
+  if (redirectUrl && typeof redirectUrl === 'string' && redirectUrl.trim()) {
+    location.href = redirectUrl;
   }
 }
 
 /**
- * BẢO VỆ PHIÊN TRUY CẬP (AUTHENTICATION GUARD & GUEST FLOW)
- * Không chặn người dùng chưa đăng nhập khi truy cập các bước 01 đến 05 và truonghoc.html.
- * Tự động khởi tạo Guest Profile nếu chưa có tài khoản để học sinh trải nghiệm ngay lập tức.
+ * BẢO VỆ & CHUẨN HÓA TRẠNG THÁI XÁC THỰC (NO AUTO GUEST LOGIN)
+ * Mặc định khi mới vào web: chưa đăng nhập (currentUser === null).
+ * Tự động dọn ns_current_user kiểu guest cũ hoặc username không còn trong ns_accounts.
  */
 function enforceAuthGuard() {
   try {
-    if (typeof window === 'undefined' || !window.location) return;
-    const path = (window.location.pathname || '').toLowerCase();
-    
-    // Trang đăng nhập / đăng ký thì không chặn
-    const isAuthPage = path.endsWith('dangnhap.html') || path.endsWith('dang-nhap.html');
-    if (isAuthPage) return;
-
-    // Không chặn các bước 01 đến 05 và truonghoc.html, tự động khởi tạo tài khoản khách nhẹ:
-    let user = getCurrentUser();
-    if (!user) {
-      const guestNumber = Math.floor(1000 + Math.random() * 9000);
-      const guestUser = {
-        username: 'Học sinh ' + guestNumber,
-        role: 'guest',
-        isGuest: true,
-        createdAt: new Date().toISOString()
-      };
-      try {
-        localStorage.setItem('ns_current_user', JSON.stringify(guestUser));
-      } catch (err) {
-        console.warn('Không thể khởi tạo guest profile:', err);
-      }
+    if (typeof window === 'undefined') return;
+    const raw = localStorage.getItem('ns_current_user');
+    const validUser = getCurrentUser();
+    if (raw !== null && !validUser) {
+      localStorage.removeItem('ns_current_user');
     }
+    window.currentUser = validUser;
   } catch (err) {
     console.error('Lỗi Auth Guard:', err);
+    if (typeof window !== 'undefined') window.currentUser = null;
   }
 }
 
-// Khởi chạy Auth Guard Guest Flow tự động
+// Khởi chạy kiểm tra sạch phiên auth (không tạo tài khoản khách giả)
 if (typeof window !== 'undefined') {
   enforceAuthGuard();
 }
 
-// Hàm đổi tên nhanh hồ sơ (sử dụng trên Toolbar trang chủ)
+// Hàm đổi tên hiển thị (chỉ cập nhật ns_info.name; không giả mạo ns_current_user khi chưa đăng nhập)
 function quickRenameProfile() {
-  const current = (typeof getCurrentUser === 'function' ? getCurrentUser() : null) || 'Học sinh';
-  const newName = prompt('Nhập tên hiển thị mới cho hồ sơ của bạn:', current);
-  if (!newName || !newName.trim() || newName.trim() === current) return;
+  const loggedUser = getCurrentUser();
+  const currentInfo = read('info') || {};
+  const defaultName = (currentInfo.name && String(currentInfo.name).trim()) || loggedUser || '';
+  const newName = prompt('Nhập tên hiển thị mới cho hồ sơ của bạn:', defaultName);
+  if (!newName || !newName.trim()) return;
   const trimmed = newName.trim();
-  let raw = null;
-  try { raw = JSON.parse(localStorage.getItem('ns_current_user')); } catch (e) {}
-  if (raw && typeof raw === 'object') {
-    raw.username = trimmed;
-    localStorage.setItem('ns_current_user', JSON.stringify(raw));
-  } else {
-    localStorage.setItem('ns_current_user', JSON.stringify({
-      username: trimmed,
-      role: 'guest',
-      isGuest: false,
-      updatedAt: new Date().toISOString()
-    }));
-  }
-  // Đồng bộ sang ns_info nếu có
-  try {
-    let info = JSON.parse(localStorage.getItem('ns_info')) || {};
-    info.name = trimmed;
-    localStorage.setItem('ns_info', JSON.stringify(info));
-  } catch (e) {}
+
+  const updatedInfo = Object.assign({}, currentInfo, { name: trimmed });
+  save('info', updatedInfo, Boolean(loggedUser));
+
   if (typeof renderAuthTopbar === 'function') renderAuthTopbar();
   if (typeof renderHomeAuthState === 'function') renderHomeAuthState();
-  alert('Đã cập nhật tên hồ sơ thành: ' + trimmed);
+  if (typeof renderSidebarUserProfile === 'function') renderSidebarUserProfile();
+  if (typeof showToast === 'function') {
+    showToast('Đã cập nhật tên hiển thị thành: ' + trimmed, 'success');
+  } else {
+    alert('Đã cập nhật tên hiển thị thành: ' + trimmed);
+  }
 }
 
 // Hàm xác nhận đặt lại toàn bộ hồ sơ
@@ -485,7 +941,7 @@ function confirmResetProfile() {
     if (typeof resetAllData === 'function') {
       resetAllData(false);
     } else {
-      localStorage.clear();
+      clearActiveSessionData();
     }
     alert('Đã đặt lại dữ liệu thành công! Trang sẽ tải lại.');
     location.reload();
@@ -493,6 +949,16 @@ function confirmResetProfile() {
 }
 
 if (typeof window !== 'undefined') {
+  window.clearActiveSessionData = clearActiveSessionData;
+  window.getAllAccounts = getAllAccounts;
+  window.getAccount = getAccount;
+  window.getCurrentUser = getCurrentUser;
+  window.syncCurrentProfileToAccount = syncCurrentProfileToAccount;
+  window.registerUser = registerUser;
+  window.loginUser = loginUser;
+  window.logoutUser = logoutUser;
+  window.startGuestTrial = startGuestTrial;
+  window.enforceAuthGuard = enforceAuthGuard;
   window.quickRenameProfile = quickRenameProfile;
   window.confirmResetProfile = confirmResetProfile;
 }
@@ -534,8 +1000,11 @@ function renderAuthTopbar() {
     `;
   } else {
     authContainer.innerHTML = `
-      <a href="dangnhap.html" class="auth-login-link ${isDangNhap ? 'active' : ''}" title="Đăng nhập để lưu kết quả">
+      <a href="dangnhap.html?tab=login" class="auth-login-link ${isDangNhap ? 'active' : ''}" title="Đăng nhập để lưu kết quả">
         <span>🔑</span> Đăng nhập
+      </a>
+      <a href="dangnhap.html?tab=register" class="auth-register-link" title="Đăng ký tài khoản mới">
+        <span>✨</span> Đăng ký
       </a>
     `;
   }
@@ -669,28 +1138,38 @@ function getStepGateStatus() {
   }
 
   // 4. Bước 4 - Tính cách (tinhcach.html)
-  // TIÊU CHÍ: Đã có kết quả mbtiType hoặc mbtiData hoặc riasecTopCode hoặc đã hoàn thành trắc nghiệm
+  // TIÊU CHÍ: Đã có kết quả mbti4 hoặc mbtiType hoặc mbtiData hoặc riasecTopCode hoặc đã hoàn thành trắc nghiệm
   const personalityAnswers = typeof read === 'function' ? read('personalityAnswers') : null;
+  const mbti4 = normalizeMbti4(typeof read === 'function' ? read('mbti4') : null);
   const mbtiType = typeof read === 'function' ? read('mbtiType') : null;
   const mbtiData = typeof read === 'function' ? read('mbtiData') : null;
   const riasecTopCode = typeof read === 'function' ? read('riasecTopCode') : null;
   const riasecScores = typeof read === 'function' ? read('riasecScores') : null;
 
   const hasHollandCode = Boolean(riasecTopCode || (mbtiData && (mbtiData.riasecTopCode || (mbtiData.riasec && mbtiData.riasec.topCode))));
-  const hasMbtiType = (typeof mbtiType === 'string' && mbtiType.trim().length === 4) ||
-                      (mbtiData && typeof mbtiData.type === 'string' && mbtiData.type.trim().length === 4);
+  const hasMbtiType = Boolean(mbti4) ||
+                      Boolean(normalizeMbti4(mbtiType)) ||
+                      Boolean(mbtiData && (normalizeMbti4(mbtiData.mbti4) || normalizeMbti4(mbtiData.type)));
   const hasAnswers = (Array.isArray(personalityAnswers) && personalityAnswers.filter(x => x !== null && x !== undefined).length >= 10);
 
   const step4Done = hasMbtiType || hasHollandCode || Boolean(mbtiData) || Boolean(riasecScores) || hasAnswers;
   let step4Detail = 'Chưa làm trắc nghiệm tính cách';
   if (step4Done) {
-    const code = riasecTopCode || (mbtiData && (mbtiData.riasecTopCode || (mbtiData.riasec && mbtiData.riasec.topCode))) || mbtiType || (mbtiData && mbtiData.type) || 'RIASEC';
-    const trait = (mbtiData && mbtiData.title) ? ` - ${mbtiData.title}` : (mbtiData && mbtiData.name ? ` - ${mbtiData.name}` : '');
-    step4Detail = `[${code}]${trait} (Đã hoàn thành trắc nghiệm tính cách)`;
+    const resolvedMbti4 = mbti4 || normalizeMbti4(mbtiType) || (mbtiData && (normalizeMbti4(mbtiData.mbti4) || normalizeMbti4(mbtiData.type))) || '';
+    const hollandCode = riasecTopCode || (mbtiData && (mbtiData.riasecTopCode || (mbtiData.riasec && mbtiData.riasec.topCode))) || '';
+    const badges = [];
+    if (resolvedMbti4) badges.push(`MBTI: ${resolvedMbti4}`);
+    if (hollandCode) badges.push(`Holland: ${hollandCode}`);
+    if (!badges.length) badges.push(mbtiType || (mbtiData && mbtiData.type) || 'RIASEC');
+    const trait = resolvedMbti4 && typeof MBTI_INFO !== 'undefined' && MBTI_INFO[resolvedMbti4]
+      ? ` - ${MBTI_INFO[resolvedMbti4].title}`
+      : ((mbtiData && mbtiData.title) ? ` - ${mbtiData.title}` : (mbtiData && mbtiData.name ? ` - ${mbtiData.name}` : ''));
+    step4Detail = `[${badges.join(' · ')}]${trait} (Đã hoàn thành trắc nghiệm tính cách)`;
   }
 
   // 5. Bước 5 - Mục tiêu & Nguyện vọng (muctieu.html)
   const goals = (typeof read === 'function' ? read('goals') : null) || {};
+  const academicProfile = (typeof read === 'function' ? read('academicProfile') : null) || {};
   const dreamMajor = typeof goals.dreamMajor === 'string' ? goals.dreamMajor.trim() : '';
   const dreamSchool = typeof goals.dreamSchool === 'string' ? goals.dreamSchool.trim() : '';
   const dreamCareer = typeof goals.dreamCareer === 'string' ? goals.dreamCareer.trim() : '';
@@ -699,15 +1178,28 @@ function getStepGateStatus() {
   const selectedMajors = Array.isArray(goals.selected) ? goals.selected : [];
   const goalsOther = typeof goals.other === 'string' ? goals.other.trim() : '';
   const studyAbroadDetail = goals.studyAbroadDetail || {};
-  const isAbroad = goals.studyAbroad === 'Có' || Boolean(studyAbroadDetail.enabled) || admissionMethods.includes('duhoc');
+  const gpaThpt = normalizeNullableNumber(academicProfile.gpaThpt != null ? academicProfile.gpaThpt : goals.gpaThpt);
+  const expectedComboScore = normalizeNullableNumber(academicProfile.expectedComboScore != null ? academicProfile.expectedComboScore : goals.expectedComboScore);
+  const ieltsVal = normalizeNullableNumber(academicProfile.ielts != null ? academicProfile.ielts : goals.ielts);
+  const satVal = normalizeNullableNumber(academicProfile.sat != null ? academicProfile.sat : goals.sat);
+  const hasAcademicInput = Boolean(gpaThpt !== null || expectedComboScore !== null || ieltsVal !== null || satVal !== null);
+  const isAbroad = goals.studyAbroad === 'Có' || academicProfile.studyAbroad === 'Có' || Boolean(studyAbroadDetail.enabled) || admissionMethods.includes('duhoc');
   // Bước 5 là TUỲ CHỌN: học sinh chưa có mục tiêu vẫn phải xem được kết quả.
-  // Đánh dấu hoàn thành khi đã có mục tiêu HOẶC khi trang Mục tiêu đã được lưu với cờ noGoal.
-  const step5Done = Boolean(dreamMajor || dreamSchool || dreamCareer || dreamGoal || admissionMethods.length > 0 || selectedMajors.length > 0 || goalsOther || isAbroad) || goals.noGoal === true;
+  // Đánh dấu hoàn thành khi đã có mục tiêu HOẶC hồ sơ năng lực HOẶC khi trang Mục tiêu đã được lưu với cờ noGoal.
+  const step5Done = Boolean(dreamMajor || dreamSchool || dreamCareer || dreamGoal || admissionMethods.length > 0 || selectedMajors.length > 0 || goalsOther || isAbroad || hasAcademicInput) || goals.noGoal === true;
   let step5Detail = 'Chưa đặt mục tiêu ngành nghề';
   if (step5Done) {
-    const abroadText = isAbroad ? (studyAbroadDetail.country ? `Du học ${studyAbroadDetail.country}` : 'Định hướng Du học') : '';
-    const primary = dreamMajor || dreamCareer || (selectedMajors.length ? selectedMajors[0] : '') || dreamSchool || abroadText || 'Đã chọn mục tiêu';
-    step5Detail = `Mục tiêu: ${primary}${dreamSchool && primary !== dreamSchool ? ' • ' + dreamSchool : ''}`;
+    const abroadText = isAbroad ? (studyAbroadDetail.country ? `Du học ${studyAbroadDetail.country}` : 'Có đi du học') : '';
+    const academicParts = [];
+    if (gpaThpt !== null) academicParts.push(`GPA ${gpaThpt}`);
+    if (expectedComboScore !== null) academicParts.push(`Tổ hợp ${expectedComboScore}đ`);
+    if (ieltsVal !== null) academicParts.push(`IELTS ${ieltsVal}`);
+    if (satVal !== null) academicParts.push(`SAT ${satVal}`);
+    const primary = dreamMajor || dreamCareer || (selectedMajors.length ? selectedMajors[0] : '') || dreamSchool || abroadText || (academicParts.length ? academicParts.join(' · ') : 'Đã cập nhật hồ sơ');
+    const extras = [];
+    if (dreamSchool && primary !== dreamSchool) extras.push(dreamSchool);
+    if (academicParts.length && primary !== academicParts.join(' · ')) extras.push(academicParts.join(' · '));
+    step5Detail = `Mục tiêu: ${primary}${extras.length ? ' • ' + extras.join(' • ') : ''}`;
   }
 
   const steps = [
@@ -1029,8 +1521,8 @@ function updateHomeShareButtonState() {
 // Tự động dọn dẹp dữ liệu trắc nghiệm tính cách không hợp lệ (ví dụ: mảng chữ cái demo cũ)
 (function sanitizePersonalityData() {
   try {
-    // Nếu đã có mbtiData hoặc riasecScores hợp lệ, TUYỆT ĐỐI không xóa
-    if (read('mbtiData') || read('riasecScores') || read('riasecTopCode')) {
+    // Nếu đã có mbti4, mbtiData hoặc riasecScores hợp lệ, TUYỆT ĐỐI không xóa
+    if (read('mbti4') || read('mbtiData') || read('riasecScores') || read('riasecTopCode')) {
       return;
     }
 
@@ -1357,43 +1849,17 @@ if (document.readyState === 'loading') {
 }
 
 function loadInfo() {
-  const d = read('info');
-  if (!d) return;
-
-  ['studentName', 'name', 'province', 'grade'].forEach(k => {
-    const el = document.getElementById(k === 'name' ? 'studentName' : k);
-    if (el && d[k] != null) el.value = d[k];
-  });
+  const d = normalizeInfoSafe(read('info'));
+  const nameEl = document.getElementById('studentName');
+  if (nameEl && d.name) nameEl.value = d.name;
+  const provEl = document.getElementById('province');
+  if (provEl && d.province) provEl.value = d.province;
+  const gradeEl = document.getElementById('grade');
+  if (gradeEl && d.grade) gradeEl.value = d.grade;
 }
 
 // =================== HỆ THỐNG TRẮC NGHIỆM TÍNH CÁCH MBTI ===================
-const MBTI_INFO = {
-  'INTJ': { title: 'Nhà chiến lược', desc: 'Tư duy chiến lược sắc bén, độc lập, tầm nhìn xa trông rộng và quyết đoán.' },
-  'INTP': { title: 'Nhà tư duy logic', desc: 'Phân tích logic sắc sảo, đam mê tìm tòi lý thuyết và giải mã quy luật phức tạp.' },
-  'ENTJ': { title: 'Nhà chỉ huy', desc: 'Quyết đoán, có tài lãnh đạo, tư duy cấu trúc và định hướng mục tiêu mạnh mẽ.' },
-  'ENTP': { title: 'Người nhìn xa sáng tạo', desc: 'Thông minh, thích tranh luận, sáng tạo không giới hạn và giàu ý tưởng đột phá.' },
-  'INFJ': { title: 'Người cố vấn thấu cảm', desc: 'Giàu lòng trắc ẩn, trực giác sâu sắc, luôn hướng đến các giá trị nhân văn cao đẹp.' },
-  'INFP': { title: 'Người hòa giải lý tưởng', desc: 'Sáng tạo, giàu lòng đồng cảm, sống chân thành và trung thành với giá trị nội tâm.' },
-  'ENFJ': { title: 'Người truyền cảm hứng', desc: 'Nhiệt huyết, thu hút, giỏi kết nối và dẫn dắt người khác phát triển.' },
-  'ENFP': { title: 'Người khám phá tự do', desc: 'Năng động, giàu cảm xúc, sáng tạo linh hoạt và luôn tràn đầy năng lượng tích cực.' },
-  'ISTJ': { title: 'Người trách nhiệm', desc: 'Thực tế, cẩn trọng, tôn trọng quy tắc và luôn hoàn thành cam kết mẫu mực.' },
-  'ISFJ': { title: 'Người bảo vệ chu đáo', desc: 'Tận tụy, ấm áp, kiên nhẫn và luôn chăm sóc người khác một cách chu toàn.' },
-  'ESTJ': { title: 'Nhà điều hành thực tế', desc: 'Tổ chức kỷ luật, thực tế, rõ ràng và giỏi quản lý điều hành quy trình.' },
-  'ESFJ': { title: 'Người chăm sóc tận tâm', desc: 'Nhiệt tình, hòa đồng, chu đáo và luôn tạo ra bầu không khí gắn kết tập thể.' },
-  'ISTP': { title: 'Nhà kỹ thuật điêu luyện', desc: 'Quan sát nhạy bén, thích làm việc thực tế với công cụ máy móc và xử lý sự cố.' },
-  'ISFP': { title: 'Nghệ sĩ phóng khoáng', desc: 'Tinh tế, giàu thẩm mỹ, yêu tự do và có năng khiếu nghệ thuật biểu đạt.' },
-  'ESTP': { title: 'Người khởi xướng thực tế', desc: 'Táo bạo, năng động, hành động thực tế và nhạy bén với cơ hội thị trường.' },
-  'ESFP': { title: 'Người trình diễn hoạt náo', desc: 'Vui vẻ, hào phóng, yêu đời và luôn là tâm điểm kết nối mọi người.' }
-};
-
-const HOLLAND_DESCRIPTIONS = {
-  R: { name: 'Kỹ thuật - Thực tế (Realistic)', short: 'Kỹ thuật', desc: 'Thích làm việc với công cụ, máy móc, kỹ thuật, công nghệ thực tế và hành động cụ thể.' },
-  I: { name: 'Nghiên cứu - Logic (Investigative)', short: 'Nghiên cứu', desc: 'Thích phân tích, đào sâu bản chất, tư duy logic khoa học và giải quyết các bài toán phức tạp.' },
-  A: { name: 'Nghệ thuật - Sáng tạo (Artistic)', short: 'Nghệ thuật', desc: 'Giàu trí tưởng tượng, yêu thích sự tự do, đổi mới, thẩm mỹ và biểu đạt cảm xúc độc đáo.' },
-  S: { name: 'Xã hội - Giao tiếp (Social)', short: 'Xã hội', desc: 'Hướng đến con người, thấu cảm, thích chia sẻ, truyền cảm hứng, giảng dạy và giúp đỡ cộng đồng.' },
-  E: { name: 'Quản lý - Kinh doanh (Enterprising)', short: 'Quản lý', desc: 'Năng động, có tố chất lãnh đạo, thích thuyết phục, đàm phán, nắm bắt cơ hội và dẫn dắt tập thể.' },
-  C: { name: 'Nghiệp vụ - Chi tiết (Conventional)', short: 'Nghiệp vụ', desc: 'Ngăn nắp, cẩn trọng, tôn trọng quy trình chuẩn, có trách nhiệm cao và làm việc có kế hoạch.' }
-};
+// (MBTI_INFO và HOLLAND_DESCRIPTIONS đã được khai báo ở đầu file để tránh Temporal Dead Zone)
 
 /**
  * Thuật toán NLP phân tích từ khóa khi học sinh chọn đáp án E (Hybrid Assessment)
@@ -1490,9 +1956,46 @@ function getGroupNameByKey(key) {
   }
 }
 
+function getUserMBTI4(overrideProfile = null) {
+  let code = null;
+  if (overrideProfile && typeof overrideProfile === 'object') {
+    code = normalizeMbti4(
+      overrideProfile.mbti4 ||
+      (overrideProfile.personality && overrideProfile.personality.mbti4) ||
+      (overrideProfile.mbti && (overrideProfile.mbti.mbti4 || overrideProfile.mbti.type)) ||
+      overrideProfile.mbtiType
+    );
+  }
+  if (!code && typeof read === 'function') {
+    code = normalizeMbti4(read('mbti4'));
+    if (!code) {
+      const md = read('mbtiData');
+      if (md && typeof md === 'object') {
+        code = normalizeMbti4(md.mbti4 || md.type);
+      }
+    }
+    if (!code) {
+      code = normalizeMbti4(read('mbtiType'));
+    }
+  }
+  if (!code) return null;
+  const info = (typeof MBTI_INFO !== 'undefined' && MBTI_INFO[code])
+    ? MBTI_INFO[code]
+    : { title: `Nhóm tính cách ${code}`, desc: '' };
+  return {
+    type: code,
+    title: info.title,
+    desc: info.desc
+  };
+}
+
 function computeMBTI(answers) {
+  const userMbti4 = getUserMBTI4();
   const savedType = typeof read === 'function' ? read('mbtiType') : null;
   if (!Array.isArray(answers) || answers.length === 0) {
+    if (userMbti4) {
+      return { ...userMbti4, traits: { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 }, counts: {}, dimensions: null, riasec: null, techTrend: null, choicePressure: null };
+    }
     if (savedType && MBTI_INFO[savedType]) {
       return { type: savedType, ...MBTI_INFO[savedType], traits: { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 }, counts: {}, dimensions: null, riasec: null, techTrend: null, choicePressure: null };
     }
@@ -1742,13 +2245,16 @@ function computeMBTI(answers) {
 }
 
 function getProfile() {
-  const info = read('info') || {};
-  const scores = read('scores') || {};
-  const hobbies = read('hobbies') || {selected: [], custom: ''};
+  const info = normalizeInfoSafe(read('info'));
+  const rawScores = read('scores');
+  const scores = (rawScores && typeof rawScores === 'object' && !Array.isArray(rawScores)) ? rawScores : {};
+  const hobbies = normalizeHobbiesSafe(read('hobbies'));
   const answers = read('personalityAnswers') || [];
   const customPersonalityAnswers = read('customPersonalityAnswers') || [];
   const selfReflect = read('personalitySelfReflect') || { strengths: '', idealEnv: '', vision: '' };
-  const goals = read('goals') || {selected: [], other: ''};
+  const savedAcademicProfile = read('academicProfile') || {};
+  const goals = normalizeGoalsSafe(read('goals'), savedAcademicProfile);
+  const academicProfile = normalizeAcademicProfile(savedAcademicProfile, goals);
 
   // Chỉ tính trung bình trên các môn có điểm > 0 (môn bị điền 0 hoặc để trống không được tính)
   const values = Object.values(scores)
@@ -1758,7 +2264,9 @@ function getProfile() {
     ? values.reduce((a,b) => a + b, 0) / values.length
     : null;
 
-  // 1. ƯU TIÊN SỐ 1: Sử dụng trực tiếp mbtiData đã lưu từ tinhcach.html (chứa mã Holland RIASEC chuẩn)
+  // 1. ƯU TIÊN SỐ 1: Sử dụng trực tiếp mbti4 và mbtiData đã lưu từ tinhcach.html
+  const mbti4Info = getUserMBTI4();
+  const mbti4 = mbti4Info ? mbti4Info.type : null;
   const savedMbtiData = read('mbtiData');
   const savedMbtiType = read('mbtiType');
   const savedRiasecScores = read('riasecScores');
@@ -1791,7 +2299,14 @@ function getProfile() {
       mbti.riasec = riasec;
     }
 
-    if (savedMbtiType && !mbti.type) {
+    if (mbti4) {
+      mbti.mbti4 = mbti4;
+      if (!mbti.type || !normalizeMbti4(mbti.type)) {
+        mbti.type = mbti4;
+      }
+      if (!mbti.title && mbti4Info) mbti.title = mbti4Info.title;
+      if (!mbti.desc && mbti4Info) mbti.desc = mbti4Info.desc;
+    } else if (savedMbtiType && !mbti.type) {
       mbti.type = savedMbtiType;
     }
   } else if (!isLikertAnswers && Array.isArray(answers) && answers.length >= 4) {
@@ -1800,16 +2315,25 @@ function getProfile() {
     mbti = computeMBTI(answers);
     if (mbti) {
       riasec = mbti.riasec || null;
+      if (mbti4 && mbti4Info) {
+        mbti.mbti4 = mbti4;
+        mbti.type = mbti4;
+        mbti.title = mbti4Info.title;
+        mbti.desc = mbti4Info.desc;
+      }
     }
-  } else if (savedMbtiType || savedRiasecTopCode) {
-    // Fallback nếu đã lưu mã loại tính cách hoặc mã Holland
-    const type = savedMbtiType || 'INTJ';
-    const infoMeta = (typeof MBTI_INFO !== 'undefined' && MBTI_INFO[type]) ? MBTI_INFO[type] : { title: 'Nhóm tính cách đa diện', desc: '' };
+  } else if (mbti4 || savedMbtiType || savedRiasecTopCode || savedRiasecScores) {
+    // Fallback nếu đã lưu mã MBTI 4 chữ cái hoặc mã Holland
+    const type = mbti4 || savedMbtiType || null;
+    const infoMeta = (type && typeof MBTI_INFO !== 'undefined' && MBTI_INFO[type])
+      ? MBTI_INFO[type]
+      : { title: type ? `Nhóm ${type}` : 'Nhóm tính cách đa diện', desc: '' };
     mbti = {
-      type: type,
+      type: type || savedRiasecTopCode || 'RIASEC',
+      mbti4: mbti4 || null,
       title: infoMeta.title,
       desc: infoMeta.desc,
-      vietnameseTrait: 'đa diện'
+      vietnameseTrait: infoMeta.desc || 'đa diện'
     };
     if (savedRiasecTopCode || savedRiasecScores) {
       riasec = {
@@ -1822,7 +2346,13 @@ function getProfile() {
     }
   }
 
-  if (mbti) {
+  const resolvedHollandCode = (riasec && riasec.topCode) || savedRiasecTopCode || null;
+
+  if (mbti4 && mbti4Info) {
+    personality = resolvedHollandCode
+      ? `[MBTI: ${mbti4} · RIASEC: ${resolvedHollandCode}] ${mbti4Info.title}`
+      : `[MBTI: ${mbti4}] ${mbti4Info.title}`;
+  } else if (mbti) {
     if (mbti.vietnameseTrait) {
       personality = `[MBTI: ${mbti.type || 'MBTI'}] ${mbti.vietnameseTrait}`;
     } else if (mbti.title) {
@@ -1860,10 +2390,14 @@ function getProfile() {
     customPersonalityAnswers,
     selfReflect,
     goals,
+    academicProfile,
     avg,
     personality,
+    mbti4,
+    mbti4Info,
     mbti,
     riasec: riasec || (mbti ? mbti.riasec : null),
+    riasecTopCode: resolvedHollandCode,
     techTrend: mbti ? mbti.techTrend : null,
     choicePressure: mbti ? mbti.choicePressure : null,
     scoreCount: values.length
@@ -1963,8 +2497,16 @@ function analyzeCareer(overrideScores = null, overrideProfile = null) {
   const hasUserScores = vals.length > 0;
   const hasUserHobbies = (hobbies.selected && hobbies.selected.length > 0) || !!(hobbies.custom && hobbies.custom.trim());
   const hasUserGoals = (goals.selected && goals.selected.length > 0) || !!(goals.dreamMajor && goals.dreamMajor.trim()) || !!(goals.dreamCareer && goals.dreamCareer.trim()) || !!(goals.dreamGoal && goals.dreamGoal.trim());
-  const mbti = typeof computeMBTI === 'function' ? computeMBTI(answers) : null;
-  const hasUserMbti = !!mbti && Array.isArray(answers) && answers.length >= 4;
+  const userMbti4 = getUserMBTI4(profileToUse);
+  const isLikertAnswers = Array.isArray(answers) && (
+    answers.length > 12 ||
+    answers.some(val => typeof val === 'number' && (val === 5 || (val >= 1 && val <= 5 && !answers.includes(0))))
+  );
+  const computedMbti = (!isLikertAnswers && typeof computeMBTI === 'function') ? computeMBTI(answers) : null;
+  const mbti = userMbti4
+    ? Object.assign({}, computedMbti || {}, userMbti4)
+    : (computedMbti || (typeof computeMBTI === 'function' ? computeMBTI() : null));
+  const hasUserMbti = Boolean(userMbti4) || (!!computedMbti && Array.isArray(answers) && answers.length >= 4);
   const isDefaultOverview = !hasUserScores && !hasUserHobbies && !hasUserGoals && !hasUserMbti;
 
   // 1. Tính điểm học lực theo môn xét tuyển thực tế (Tối đa 22 điểm)
@@ -2444,8 +2986,9 @@ function analyzeCareer(overrideScores = null, overrideProfile = null) {
 
     // 2. Phân tích MBTI & phong cách tư duy
     let mbtiDetail = '';
-    if (mbti) {
-      mbtiDetail = `Nhóm tính cách <strong>[${mbti.type}] ${mbti.title}</strong> (${mbti.vietnameseTrait}). ${mbti.desc} Phong cách tư duy và hành động này là ưu thế lớn trong môi trường ${x.name}.`;
+    if (mbti && mbti.type) {
+      const traitNote = mbti.vietnameseTrait ? ` (${mbti.vietnameseTrait})` : '';
+      mbtiDetail = `Nhóm tính cách <strong>[${mbti.type}] ${mbti.title || ''}</strong>${traitNote}. ${mbti.desc || ''} Phong cách tư duy và hành động này là ưu thế lớn trong môi trường ${x.name}.`;
     } else {
       mbtiDetail = `Dựa trên kết quả khảo sát, phong cách tư duy của bạn có xu hướng phù hợp với văn hóa làm việc của ngành ${x.name}.`;
     }
@@ -2544,7 +3087,7 @@ function analyzeCareer(overrideScores = null, overrideProfile = null) {
 
 // Sao lưu & Khôi phục hồ sơ người dùng (Export / Import JSON)
 function exportProfile() {
-  const keys = ['ns_current_user','ns_user_accounts','ns_ai_user_profile','ns_info','ns_scores','ns_hobbies','ns_personalityAnswers','ns_goals','ns_mbtiType','ns_mbtiData'];
+  const keys = ['ns_current_user','ns_accounts','ns_ai_user_profile','ns_info','ns_scores','ns_hobbies','ns_personalityAnswers','ns_goals','ns_academicProfile','ns_academic_profile','ns_mbtiType','ns_mbti4','ns_mbtiData','ns_riasecScores','ns_riasecTopCode'];
   const data = {};
   keys.forEach(function(k) { var v = localStorage.getItem(k); if(v) { try { data[k] = JSON.parse(v); } catch(e) { data[k] = v; } } });
   data._exported_at = new Date().toISOString();
@@ -2565,8 +3108,14 @@ function importProfile(event) {
   reader.onload = function(e) {
     try {
       var data = JSON.parse(e.target.result);
-      var keys = ['ns_current_user','ns_user_accounts','ns_ai_user_profile','ns_info','ns_scores','ns_hobbies','ns_personalityAnswers','ns_goals','ns_mbtiType','ns_mbtiData'];
+      var keys = ['ns_current_user','ns_accounts','ns_ai_user_profile','ns_info','ns_scores','ns_hobbies','ns_personalityAnswers','ns_goals','ns_academicProfile','ns_academic_profile','ns_mbtiType','ns_mbti4','ns_mbtiData','ns_riasecScores','ns_riasecTopCode'];
       keys.forEach(function(k) { if(data[k] !== undefined) localStorage.setItem(k, JSON.stringify(data[k])); });
+      if (data.ns_academic_profile !== undefined && data.ns_academicProfile === undefined) {
+        localStorage.setItem('ns_academicProfile', JSON.stringify(data.ns_academic_profile));
+      } else if (data.ns_academicProfile !== undefined && data.ns_academic_profile === undefined) {
+        localStorage.setItem('ns_academic_profile', JSON.stringify(data.ns_academicProfile));
+      }
+      if (typeof syncUnifiedProfile === 'function') syncUnifiedProfile();
       alert('Nhập hồ sơ thành công! Trang sẽ tải lại.');
       location.reload();
     } catch(err) { alert('File không hợp lệ. Vui lòng chọn file JSON đã xuất từ NS AI.'); }
@@ -2651,7 +3200,17 @@ if (typeof window !== 'undefined') {
     const customPersonalityAnswers = (typeof read === 'function' ? (read('personalityCustomAnswers') || read('customPersonalityAnswers')) : null) || {};
     const selfReflect = (typeof read === 'function' ? read('personalitySelfReflect') : null) || { strengths: '', idealEnv: '', vision: '' };
     const goals = (typeof read === 'function' ? read('goals') : null) || { selected: [], admissionMethods: [], other: '' };
+    const savedAcademicProfile = (typeof read === 'function' ? read('academicProfile') : null) || {};
+    const academicProfile = {
+      gpaThpt: normalizeNullableNumber(savedAcademicProfile.gpaThpt != null ? savedAcademicProfile.gpaThpt : goals.gpaThpt),
+      expectedComboScore: normalizeNullableNumber(savedAcademicProfile.expectedComboScore != null ? savedAcademicProfile.expectedComboScore : goals.expectedComboScore),
+      ielts: normalizeNullableNumber(savedAcademicProfile.ielts != null ? savedAcademicProfile.ielts : goals.ielts),
+      sat: normalizeNullableNumber(savedAcademicProfile.sat != null ? savedAcademicProfile.sat : goals.sat),
+      studyAbroad: savedAcademicProfile.studyAbroad || goals.studyAbroad || 'Không'
+    };
 
+    const userMbti4Info = typeof getUserMBTI4 === 'function' ? getUserMBTI4() : null;
+    let mbti4 = userMbti4Info ? userMbti4Info.type : normalizeMbti4(typeof read === 'function' ? read('mbti4') : null);
     let hollandCode = typeof read === 'function' ? read('riasecTopCode') : null;
     let mbtiType = typeof read === 'function' ? read('mbtiType') : null;
     let riasecScores = typeof read === 'function' ? read('riasecScores') : null;
@@ -2660,6 +3219,7 @@ if (typeof window !== 'undefined') {
     if (savedMbtiData && typeof savedMbtiData === 'object') {
       if (!hollandCode && savedMbtiData.riasecTopCode) hollandCode = savedMbtiData.riasecTopCode;
       if (!hollandCode && savedMbtiData.riasec && savedMbtiData.riasec.topCode) hollandCode = savedMbtiData.riasec.topCode;
+      if (!mbti4) mbti4 = normalizeMbti4(savedMbtiData.mbti4 || savedMbtiData.type);
       if (!mbtiType && savedMbtiData.type) mbtiType = savedMbtiData.type;
       if (!riasecScores && savedMbtiData.riasecScores) riasecScores = savedMbtiData.riasecScores;
       if (!riasecScores && savedMbtiData.riasec && savedMbtiData.riasec.scores) riasecScores = savedMbtiData.riasec.scores;
@@ -2674,6 +3234,7 @@ if (typeof window !== 'undefined') {
       try {
         const computed = computeMBTI(answers);
         if (computed) {
+          if (!mbti4 && computed.type) mbti4 = normalizeMbti4(computed.type);
           if (!mbtiType && computed.type) mbtiType = computed.type;
           if (computed.riasec) {
             if (!hollandCode && computed.riasec.topCode) hollandCode = computed.riasec.topCode;
@@ -2698,12 +3259,18 @@ if (typeof window !== 'undefined') {
       holland: hollandCode || 'RIA',
       riasecTopCode: hollandCode || 'RIA',
       riasecScores: riasecScores || null,
-      mbtiType: mbtiType || null,
-      mbti: mbtiType || null,
+      mbti4: mbti4 || null,
+      mbtiType: mbti4 || mbtiType || null,
+      mbti: mbti4 || mbtiType || null,
+      personality: {
+        mbti4: mbti4 || null,
+        riasecTopCode: hollandCode || 'RIA'
+      },
       interests: hobbies.selected || [],
       customInterests: hobbies.custom || '',
       hobbies: hobbies,
       goals: goals,
+      academicProfile: academicProfile,
       personalityAnswers: answers,
       personalityCustomAnswers: customPersonalityAnswers,
       selfReflect: selfReflect,
@@ -2799,14 +3366,6 @@ if (typeof window !== 'undefined') {
         localStorage.setItem(NS_PREFIX + 'info', JSON.stringify(info));
       }
 
-      let userObj = {
-        username: name,
-        role: 'guest',
-        isGuest: false,
-        updatedAt: new Date().toISOString()
-      };
-      localStorage.setItem('ns_current_user', JSON.stringify(userObj));
-
       if (profileData.scores && typeof profileData.scores === 'object') {
         if (typeof save === 'function') save('scores', profileData.scores);
         else localStorage.setItem(NS_PREFIX + 'scores', JSON.stringify(profileData.scores));
@@ -2826,6 +3385,31 @@ if (typeof window !== 'undefined') {
         else localStorage.setItem(NS_PREFIX + 'goals', JSON.stringify(profileData.goals));
       }
 
+      const importedAcad = (profileData.academicProfile && typeof profileData.academicProfile === 'object')
+        ? profileData.academicProfile
+        : (profileData.goals && (
+            profileData.goals.gpaThpt != null ||
+            profileData.goals.expectedComboScore != null ||
+            profileData.goals.ielts != null ||
+            profileData.goals.sat != null ||
+            profileData.goals.studyAbroad != null
+          ) ? {
+            gpaThpt: normalizeNullableNumber(profileData.goals.gpaThpt),
+            expectedComboScore: normalizeNullableNumber(profileData.goals.expectedComboScore),
+            ielts: normalizeNullableNumber(profileData.goals.ielts),
+            sat: normalizeNullableNumber(profileData.goals.sat),
+            studyAbroad: profileData.goals.studyAbroad || 'Không'
+          } : null);
+
+      if (importedAcad) {
+        if (typeof save === 'function') save('academicProfile', importedAcad);
+        else {
+          const ser = JSON.stringify(importedAcad);
+          localStorage.setItem(NS_PREFIX + 'academicProfile', ser);
+          localStorage.setItem(ACADEMIC_PROFILE_SNAKE_KEY, ser);
+        }
+      }
+
       if (Array.isArray(profileData.personalityAnswers)) {
         if (typeof save === 'function') save('personalityAnswers', profileData.personalityAnswers);
         else localStorage.setItem(NS_PREFIX + 'personalityAnswers', JSON.stringify(profileData.personalityAnswers));
@@ -2841,9 +3425,23 @@ if (typeof window !== 'undefined') {
         else localStorage.setItem(NS_PREFIX + 'personalitySelfReflect', JSON.stringify(profileData.selfReflect));
       }
 
+      const importedMbti4 = normalizeMbti4(
+        profileData.mbti4 ||
+        (profileData.personality && profileData.personality.mbti4) ||
+        profileData.mbtiType ||
+        profileData.mbti
+      );
+      if (importedMbti4) {
+        if (typeof save === 'function') save('mbti4', importedMbti4);
+        else localStorage.setItem(NS_PREFIX + 'mbti4', JSON.stringify(importedMbti4));
+      }
+
       if (profileData.mbtiType) {
         if (typeof save === 'function') save('mbtiType', profileData.mbtiType);
         else localStorage.setItem(NS_PREFIX + 'mbtiType', JSON.stringify(profileData.mbtiType));
+      } else if (importedMbti4) {
+        if (typeof save === 'function') save('mbtiType', importedMbti4);
+        else localStorage.setItem(NS_PREFIX + 'mbtiType', JSON.stringify(importedMbti4));
       }
 
       if (profileData.riasecScores) {
@@ -2974,9 +3572,10 @@ function openShareProfileModal() {
     ? `${scoreKeys.length} môn học (${scoreKeys.map(k => `${k}: ${profile.scores[k]}`).slice(0, 3).join(', ')}${scoreKeys.length > 3 ? '...' : ''})`
     : 'Chưa nhập điểm số';
 
+  const mbti4Code = normalizeMbti4(profile.mbti4 || (profile.personality && profile.personality.mbti4) || profile.mbtiType);
   const hollandSummary = profile.hollandCode
-    ? `Mã Holland: <strong>${escapeHtml(profile.hollandCode)}</strong>${profile.mbtiType ? ` • MBTI: <strong>${escapeHtml(profile.mbtiType)}</strong>` : ''}`
-    : 'Chưa làm trắc nghiệm tính cách';
+    ? `Mã Holland: <strong>${escapeHtml(profile.hollandCode)}</strong>${mbti4Code ? ` • MBTI: <strong>${escapeHtml(mbti4Code)}</strong>` : (profile.mbtiType && profile.mbtiType !== profile.hollandCode ? ` • MBTI: <strong>${escapeHtml(profile.mbtiType)}</strong>` : '')}`
+    : (mbti4Code ? `MBTI: <strong>${escapeHtml(mbti4Code)}</strong>` : 'Chưa làm trắc nghiệm tính cách');
 
   const selectedHobbies = (profile.hobbies && profile.hobbies.selected) || profile.interests || [];
   const hobbiesSummary = selectedHobbies.length
@@ -3121,7 +3720,12 @@ function initIndexSharedProfileBanner(sharedOverride = null) {
   }
   let hollandPill = '';
   if (shared.hollandCode) {
-    hollandPill = `<span style="font-size: 11.5px; padding: 2px 7px; background: rgba(167, 139, 250, 0.15); border: 1px solid rgba(167, 139, 250, 0.3); border-radius: 6px; color: #a78bfa;">🧠 RIASEC: ${escapeHtml(shared.hollandCode)}</span>`;
+    hollandPill = `<span style="font-size: 11.5px; padding: 2px 7px; background: rgba(167, 139, 250, 0.15); border: 1px solid rgba(167, 139, 250, 0.3); border-radius: 6px; color: #a78bfa;">🧬 RIASEC: ${escapeHtml(shared.hollandCode)}</span>`;
+  }
+  const sharedMbti4 = normalizeMbti4(shared.mbti4 || (shared.personality && shared.personality.mbti4) || shared.mbtiType);
+  let mbtiPill = '';
+  if (sharedMbti4) {
+    mbtiPill = `<span style="font-size: 11.5px; padding: 2px 7px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 6px; color: #6ee7b7;">🧠 MBTI: ${escapeHtml(sharedMbti4)}</span>`;
   }
 
   // Tạo banner
@@ -3140,6 +3744,7 @@ function initIndexSharedProfileBanner(sharedOverride = null) {
         Đang xem hồ sơ chia sẻ của <strong style="color: #67e8f9; font-size: 0.98rem;">${escapeHtml(studentName)}</strong>
       </span>
       ${scorePill}
+      ${mbtiPill}
       ${hollandPill}
       <span style="color: #64748b; margin: 0 2px;">—</span>
       <a href="${escapeHtml(ketquaUrl)}" class="share-banner-link" style="color: #38bdf8; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; gap: 4px; transition: 0.2s;" title="Xem đầy đủ phân tích nghề nghiệp">
@@ -3263,22 +3868,37 @@ function generateShareableUrl(copyToClipboard = true) {
     const scores = (typeof read === 'function' ? read('scores') : null) || {};
     const hobbies = (typeof read === 'function' ? read('hobbies') : null) || { selected: [], custom: '' };
     const goals = (typeof read === 'function' ? read('goals') : null) || {};
+    const savedAcademicProfile = (typeof read === 'function' ? read('academicProfile') : null) || {};
+    const academicProfile = {
+      gpaThpt: normalizeNullableNumber(savedAcademicProfile.gpaThpt != null ? savedAcademicProfile.gpaThpt : goals.gpaThpt),
+      expectedComboScore: normalizeNullableNumber(savedAcademicProfile.expectedComboScore != null ? savedAcademicProfile.expectedComboScore : goals.expectedComboScore),
+      ielts: normalizeNullableNumber(savedAcademicProfile.ielts != null ? savedAcademicProfile.ielts : goals.ielts),
+      sat: normalizeNullableNumber(savedAcademicProfile.sat != null ? savedAcademicProfile.sat : goals.sat),
+      studyAbroad: savedAcademicProfile.studyAbroad || goals.studyAbroad || 'Không'
+    };
     let bookmarked = [];
     try {
       const rawBm = localStorage.getItem('ns_bookmarked_schools') || localStorage.getItem('ns_bookmarked_school_ids');
       if (rawBm) bookmarked = JSON.parse(rawBm);
     } catch (e) {}
 
+    const userMbti4Info = typeof getUserMBTI4 === 'function' ? getUserMBTI4() : null;
+    let mbti4 = userMbti4Info ? userMbti4Info.type : normalizeMbti4(typeof read === 'function' ? read('mbti4') : null);
     let hollandCode = typeof read === 'function' ? read('riasecTopCode') : null;
     let mbtiType = typeof read === 'function' ? read('mbtiType') : null;
     const answers = (typeof read === 'function' ? read('personalityAnswers') : null) || [];
+    const isLikertAnswers = Array.isArray(answers) && (
+      answers.length > 12 ||
+      answers.some(val => typeof val === 'number' && (val === 5 || (val >= 1 && val <= 5 && !answers.includes(0))))
+    );
 
-    if (!hollandCode && typeof computeMBTI === 'function' && Array.isArray(answers) && answers.length > 0) {
+    if (!hollandCode && !isLikertAnswers && typeof computeMBTI === 'function' && Array.isArray(answers) && answers.length > 0) {
       try {
         const computed = computeMBTI(answers);
         if (computed) {
           if (computed.riasec && computed.riasec.topCode) hollandCode = computed.riasec.topCode;
-          if (computed.type) mbtiType = computed.type;
+          if (!mbti4 && computed.type) mbti4 = normalizeMbti4(computed.type);
+          if (!mbtiType && computed.type) mbtiType = computed.type;
         }
       } catch (e) {}
     }
@@ -3290,7 +3910,13 @@ function generateShareableUrl(copyToClipboard = true) {
       scores: scores,
       holland: hollandCode || 'RIA',
       hollandCode: hollandCode || 'RIA',
-      mbtiType: mbtiType || 'ENFP',
+      riasecTopCode: hollandCode || 'RIA',
+      mbti4: mbti4 || null,
+      mbtiType: mbti4 || mbtiType || null,
+      personality: {
+        mbti4: mbti4 || null,
+        riasecTopCode: hollandCode || 'RIA'
+      },
       interests: Array.isArray(hobbies.selected) ? hobbies.selected : [],
       customInterests: hobbies.custom || '',
       goals: {
@@ -3298,9 +3924,14 @@ function generateShareableUrl(copyToClipboard = true) {
         dreamMajor: goals.dreamMajor || '',
         dreamCareer: goals.dreamCareer || '',
         admissionMethods: goals.admissionMethods || [],
-        studyAbroad: goals.studyAbroad || 'Không',
+        gpaThpt: academicProfile.gpaThpt,
+        expectedComboScore: academicProfile.expectedComboScore,
+        ielts: academicProfile.ielts,
+        sat: academicProfile.sat,
+        studyAbroad: academicProfile.studyAbroad,
         studyAbroadDetail: goals.studyAbroadDetail || null
       },
+      academicProfile: academicProfile,
       bookmarkedSchools: bookmarked,
       sharedAt: new Date().toISOString()
     };
@@ -3378,6 +4009,8 @@ function loadSharedProfileIfPresent() {
 if (typeof window !== 'undefined') {
   window.safeNumber = safeNumber;
   window.safeString = safeString;
+  window.normalizeMbti4 = normalizeMbti4;
+  window.getUserMBTI4 = getUserMBTI4;
   window.generateShareableUrl = generateShareableUrl;
   window.loadSharedProfileIfPresent = loadSharedProfileIfPresent;
   window.updateHomeShareButtonState = updateHomeShareButtonState;

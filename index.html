@@ -30,7 +30,10 @@
       <a href="truonghoc.html">Trường học</a>
       <a href="ketqua.html">Kết quả</a>
       <a href="chatbot.html">Chatbot</a>
-      <a href="dangnhap.html" class="nav-auth-static">🔑 Đăng nhập</a>
+      <div class="nav-auth-static auth-nav-item">
+        <a href="dangnhap.html?tab=login" class="auth-login-link">🔑 Đăng nhập</a>
+        <a href="dangnhap.html?tab=register" class="auth-register-link">✨ Đăng ký</a>
+      </div>
 
     </nav>
   </header>
@@ -50,10 +53,10 @@
     </section>
 
     <!-- THANH CÔNG CỤ HỒ SƠ & TÀI KHOẢN GỌN NHẸ (COMPACT AUTH TOOLBAR) -->
-    <section class="home-auth-section" id="homeAuthSection" style="width: 100%; max-width: 900px; margin: 0 auto 32px;">
+    <section class="home-auth-section" id="homeAuthSection" style="width: 100%; max-width: 960px; margin: 0 auto 32px;">
       <div class="glass home-auth-toolbar"
-        style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; width: 100%; padding: 16px 22px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12); background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(12px); box-shadow: 0 8px 32px rgba(0,0,0,0.25); box-sizing: border-box;">
-        <!-- Left: User Profile Info & Quick Rename -->
+        style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; width: 100%; padding: 16px 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12); background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(12px); box-shadow: 0 8px 32px rgba(0,0,0,0.25); box-sizing: border-box;">
+        <!-- Left: User Profile Info -->
         <div class="home-auth-left" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
           <div
             style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #7c3aed, #4f46e5); display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4); flex-shrink: 0;">
@@ -64,46 +67,70 @@
               <span
                 style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #a78bfa; font-weight: 600;">Hồ sơ</span>
               <span id="homeUserBadge"
-                style="font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-weight: 500;">Khách</span>
+                style="font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-weight: 500;">Chế độ Khách</span>
             </div>
             <div style="display: flex; align-items: center; gap: 8px; margin-top: 3px;">
               <h3 id="homeProfileUsername"
-                style="font-size: 1.05rem; font-weight: 700; margin: 0; color: #fff; white-space: nowrap;">Học sinh</h3>
-              <button type="button" onclick="quickRenameProfile()" title="Đổi tên nhanh"
-                style="background: none; border: none; cursor: pointer; color: #94a3b8; font-size: 0.84rem; padding: 2px 6px; border-radius: 6px; transition: 0.2s; display: inline-flex; align-items: center; gap: 3px;">
+                style="font-size: 1.05rem; font-weight: 700; margin: 0; color: #fff; white-space: nowrap;">Chưa đăng nhập</h3>
+              <button type="button" id="homeRenameBtn" onclick="quickRenameProfile()" title="Đổi tên hiển thị hồ sơ"
+                style="background: none; border: none; cursor: pointer; color: #94a3b8; font-size: 0.84rem; padding: 2px 6px; border-radius: 6px; transition: 0.2s; display: none; align-items: center; gap: 3px;">
                 ✏️ Đổi tên
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Right: Action Buttons (Save backup, Restore profile, Reset, Delete all, Manage Account) -->
-        <div class="home-auth-right" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <!-- Right: Action Buttons -->
+        <div class="home-auth-right" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <button type="button" onclick="exportProfile()" class="home-auth-btn"
-            style="height: 38px; padding: 0 14px; font-size: 0.85rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 6px;"
+            style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px;"
             title="Xuất file JSON sao lưu hồ sơ">
             💾 Sao lưu
           </button>
           <label class="home-auth-btn"
-            style="height: 38px; padding: 0 14px; font-size: 0.85rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 6px; margin: 0;"
+            style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px; margin: 0;"
             title="Nhập file JSON đã lưu">
             📂 Khôi phục <input type="file" accept=".json" onchange="importProfile(event)" style="display: none;">
           </label>
           <button type="button" onclick="confirmResetProfile()" class="home-auth-btn"
-            style="height: 38px; padding: 0 14px; font-size: 0.85rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 6px;"
+            style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px;"
             title="Đặt lại hồ sơ làm lại từ đầu">
             ↻ Đặt lại
           </button>
           <button type="button" onclick="confirmDeleteAllData()" class="home-auth-btn"
-            style="height: 38px; padding: 0 14px; font-size: 0.85rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fecaca; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 6px;"
+            style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fecaca; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px;"
             title="Xóa toàn bộ dữ liệu trên máy này">
             🗑️ Xóa hết
           </button>
-          <a href="dangnhap.html" class="home-auth-btn"
-            style="height: 38px; padding: 0 14px; font-size: 0.85rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: linear-gradient(135deg, #7c3aed, #4f46e5); border: 1px solid rgba(167, 139, 250, 0.4); color: #fff; text-decoration: none; white-space: nowrap; transition: 0.2s; gap: 6px; box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);"
-            title="Đăng nhập hoặc đăng ký tài khoản">
-            🔑 Tài khoản
+          <button type="button" id="homeGuestTrialBtn"
+            onclick="if(typeof startGuestTrial==='function') startGuestTrial('thongtin.html'); else location.href='thongtin.html';"
+            class="home-auth-btn"
+            style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(56, 189, 248, 0.12); border: 1px dashed rgba(56, 189, 248, 0.45); color: #7dd3fc; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px;"
+            title="Dùng thử ngay không cần đăng nhập">
+            🧭 Dùng thử (Khách)
+          </button>
+          <a id="homeLoginBtn" href="dangnhap.html?tab=login" class="home-auth-btn"
+            style="min-height: 44px; padding: 0 14px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(99, 102, 241, 0.2); border: 1px solid rgba(129, 140, 248, 0.45); color: #e0e7ff; text-decoration: none; white-space: nowrap; transition: 0.2s; gap: 5px;"
+            title="Đăng nhập tài khoản">
+            🔑 Đăng nhập
           </a>
+          <a id="homeRegisterBtn" href="dangnhap.html?tab=register" class="home-auth-btn"
+            style="min-height: 44px; padding: 0 14px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: linear-gradient(135deg, #7c3aed, #4f46e5); border: 1px solid rgba(167, 139, 250, 0.45); color: #fff; text-decoration: none; white-space: nowrap; transition: 0.2s; gap: 5px; box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);"
+            title="Đăng ký tài khoản mới">
+            ✨ Đăng ký
+          </a>
+          <a id="homeAccountBtn" href="dangnhap.html" class="home-auth-btn"
+            style="min-height: 44px; padding: 0 14px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: none; align-items: center; justify-content: center; box-sizing: border-box; background: linear-gradient(135deg, #7c3aed, #4f46e5); border: 1px solid rgba(167, 139, 250, 0.4); color: #fff; text-decoration: none; white-space: nowrap; transition: 0.2s; gap: 5px; box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);"
+            title="Quản lý tài khoản">
+            👤 Tài khoản
+          </a>
+          <button type="button" id="homeLogoutBtn"
+            onclick="if(typeof logoutUser==='function') logoutUser();"
+            class="home-auth-btn"
+            style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: none; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px;"
+            title="Đăng xuất khỏi tài khoản">
+            🚪 Đăng xuất
+          </button>
         </div>
       </div>
     </section>
@@ -198,10 +225,16 @@
     function renderHomeAuthState() {
       const nameEl = document.getElementById('homeProfileUsername');
       const badgeEl = document.getElementById('homeUserBadge');
+      const renameBtn = document.getElementById('homeRenameBtn');
+      const loginBtn = document.getElementById('homeLoginBtn');
+      const registerBtn = document.getElementById('homeRegisterBtn');
+      const guestTrialBtn = document.getElementById('homeGuestTrialBtn');
+      const accountBtn = document.getElementById('homeAccountBtn');
+      const logoutBtn = document.getElementById('homeLogoutBtn');
       if (!nameEl) return;
 
       if (window._currentSharedProfile) {
-        const sharedName = (window._currentSharedProfile.name || (window._currentSharedProfile.info && window._currentSharedProfile.info.name) || 'Học sinh').trim();
+        const sharedName = (window._currentSharedProfile.name || (window._currentSharedProfile.info && window._currentSharedProfile.info.name) || 'Hồ sơ chia sẻ').trim();
         nameEl.innerHTML = `${escapeHtml(sharedName)} <span style="font-size: 0.75rem; font-weight: normal; color: #38bdf8;">(Hồ sơ chia sẻ)</span>`;
         if (badgeEl) {
           badgeEl.textContent = '🔗 Xem qua link';
@@ -209,30 +242,63 @@
           badgeEl.style.borderColor = 'rgba(56, 189, 248, 0.4)';
           badgeEl.style.background = 'rgba(56, 189, 248, 0.15)';
         }
+        if (renameBtn) renameBtn.style.display = 'none';
+        if (loginBtn) loginBtn.style.display = 'inline-flex';
+        if (registerBtn) registerBtn.style.display = 'inline-flex';
+        if (guestTrialBtn) guestTrialBtn.style.display = 'none';
+        if (accountBtn) accountBtn.style.display = 'none';
+        if (logoutBtn) logoutBtn.style.display = 'none';
         return;
       }
 
-      const current = (typeof getCurrentUser === 'function' ? getCurrentUser() : null) || 'Học sinh';
-      nameEl.textContent = current;
+      let current = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+      const accounts = typeof getAllAccounts === 'function' ? getAllAccounts() : {};
+      if (current) {
+        const lower = String(current).trim().toLowerCase();
+        const matchedKey = Object.keys(accounts || {}).find(k => k.toLowerCase() === lower);
+        current = matchedKey || null;
+      }
 
-      if (badgeEl) {
-        let isGuest = true;
+      if (!current) {
+        let guestName = '';
         try {
-          const raw = JSON.parse(localStorage.getItem('ns_current_user'));
-          if (raw && (raw.role === 'admin' || raw.role === 'user' || raw.isGuest === false)) {
-            isGuest = false;
+          const info = typeof read === 'function' ? read('info') : JSON.parse(localStorage.getItem('ns_info') || 'null');
+          if (info && typeof info.name === 'string' && info.name.trim()) {
+            guestName = info.name.trim();
           }
-        } catch (e) {
-          // If stored as plain string and exists in ns_user_accounts, it's a registered user
-          const accounts = (typeof getAllAccounts === 'function') ? getAllAccounts() : {};
-          if (accounts && accounts[current]) isGuest = false;
+        } catch (e) {}
+
+        nameEl.textContent = guestName || 'Chưa đăng nhập';
+        if (badgeEl) {
+          badgeEl.textContent = 'Chế độ Khách';
+          badgeEl.style.color = '#38bdf8';
+          badgeEl.style.borderColor = 'rgba(56, 189, 248, 0.3)';
+          badgeEl.style.background = 'rgba(56, 189, 248, 0.12)';
         }
-        badgeEl.textContent = isGuest ? 'Khách' : 'Đã đăng nhập';
-        badgeEl.style.color = isGuest ? '#38bdf8' : '#4ade80';
-        badgeEl.style.borderColor = isGuest ? 'rgba(56, 189, 248, 0.3)' : 'rgba(74, 222, 128, 0.3)';
-        badgeEl.style.background = isGuest ? 'rgba(56, 189, 248, 0.12)' : 'rgba(74, 222, 128, 0.12)';
+        if (renameBtn) renameBtn.style.display = 'none';
+        if (loginBtn) loginBtn.style.display = 'inline-flex';
+        if (registerBtn) registerBtn.style.display = 'inline-flex';
+        if (guestTrialBtn) guestTrialBtn.style.display = 'inline-flex';
+        if (accountBtn) accountBtn.style.display = 'none';
+        if (logoutBtn) logoutBtn.style.display = 'none';
+      } else {
+        nameEl.textContent = current;
+        if (badgeEl) {
+          badgeEl.textContent = 'Đã đăng nhập';
+          badgeEl.style.color = '#4ade80';
+          badgeEl.style.borderColor = 'rgba(74, 222, 128, 0.3)';
+          badgeEl.style.background = 'rgba(74, 222, 128, 0.12)';
+        }
+        if (renameBtn) renameBtn.style.display = 'inline-flex';
+        if (loginBtn) loginBtn.style.display = 'none';
+        if (registerBtn) registerBtn.style.display = 'none';
+        if (guestTrialBtn) guestTrialBtn.style.display = 'none';
+        if (accountBtn) accountBtn.style.display = 'inline-flex';
+        if (logoutBtn) logoutBtn.style.display = 'inline-flex';
       }
     }
+
+    window.renderHomeAuthState = renderHomeAuthState;
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', renderHomeAuthState);

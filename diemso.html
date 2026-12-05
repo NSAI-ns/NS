@@ -181,13 +181,64 @@ subjectGroups.forEach((group, gIdx) => {
 });
 
 // ==========================================
-// KIỂM SOÁT ĐẦU VÀO NGHIÊM NGẶT (STRICT INPUT VALIDATION)
+// KIỂM SOÁT ĐẦU VÀO & TỰ ĐỘNG LƯU ĐIỂM HỢP LỆ (0 < d <= 10)
 // ==========================================
+function collectValidScores(options = {}) {
+  const notifyZero = Boolean(options.notifyZero);
+  const d = {};
+  allSubjects.forEach(s => {
+    const safeId = 'score_' + encodeURIComponent(s).replace(/%/g, '_');
+    const inp = document.getElementById(safeId);
+    if (inp && inp.value !== '') {
+      let num = parseFloat(inp.value);
+      if (!isNaN(num)) {
+        if (num < 0) num = 0;
+        if (num > 10) num = 10;
+        if (num > 0) {
+          d[s] = Number(num.toFixed(2));
+        } else if (notifyZero && typeof showToast === 'function') {
+          showToast('Bỏ qua môn "' + s + '" vì điểm 0 không hợp lệ. Hãy để trống nếu bạn không học môn này.', 'info');
+        }
+      }
+    }
+  });
+  return d;
+}
+
+let scoresAutoSaveTimer = null;
+function autoSaveScores(immediate = false) {
+  if (scoresAutoSaveTimer) {
+    clearTimeout(scoresAutoSaveTimer);
+    scoresAutoSaveTimer = null;
+  }
+  const persist = () => {
+    const valid = collectValidScores({ notifyZero: false });
+    if (typeof save === 'function') {
+      save('scores', valid);
+    } else {
+      localStorage.setItem('ns_scores', JSON.stringify(valid));
+    }
+  };
+  if (immediate) {
+    persist();
+  } else {
+    scoresAutoSaveTimer = setTimeout(() => {
+      scoresAutoSaveTimer = null;
+      persist();
+    }, 180);
+  }
+}
+
+window.addEventListener('pagehide', () => {
+  if (scoresAutoSaveTimer) autoSaveScores(true);
+});
+
 function handleScoreInput(input) {
   if (!input) return;
   let val = input.value;
   if (val === '') {
     runScoreConversion();
+    autoSaveScores(false);
     return;
   }
 
@@ -201,6 +252,7 @@ function handleScoreInput(input) {
   if (isNaN(num)) {
     input.value = '';
     runScoreConversion();
+    autoSaveScores(false);
     return;
   }
 
@@ -218,12 +270,18 @@ function handleScoreInput(input) {
   }
 
   runScoreConversion();
+  autoSaveScores(false);
 }
 
 function handleScoreBlur(input) {
-  if (!input || input.value === '') return;
+  if (!input) return;
+  if (input.value === '') {
+    runScoreConversion();
+    autoSaveScores(true);
+    return;
+  }
   let num = parseFloat(input.value);
-  if (isNaN(num) || num < 0) {
+  if (isNaN(num) || num <= 0) {
     input.value = '';
   } else if (num > 10) {
     input.value = '10.0';
@@ -231,33 +289,21 @@ function handleScoreBlur(input) {
     input.value = Number(num.toFixed(1));
   }
   runScoreConversion();
+  autoSaveScores(true);
 }
 
 function saveScores(redirect = true) {
-  const d = {};
-  allSubjects.forEach(s => {
-    const safeId = 'score_' + encodeURIComponent(s).replace(/%/g, '_');
-    const inp = document.getElementById(safeId);
-    if (inp && inp.value !== '') {
-      let num = parseFloat(inp.value);
-      if (!isNaN(num)) {
-        if (num < 0) num = 0;
-        if (num > 10) num = 10;
-        // Chỉ nhận điểm thực sự hợp lệ: 0 < điểm <= 10.
-        if (num > 0) {
-          d[s] = Number(num.toFixed(2));
-        } else {
-          showToast('Bỏ qua môn "' + s + '" vì điểm 0 không hợp lệ. Hãy để trống nếu bạn không học môn này.', 'info');
-        }
-      }
-    }
-  });
+  const d = collectValidScores({ notifyZero: true });
 
   if (Object.keys(d).length === 0) {
     showToast('Vui lòng nhập điểm của ít nhất 1 môn học thế mạnh (Toán, Ngữ văn, Tiếng Anh...) để NS AI phân tích!', 'error');
     return;
   }
 
+  if (scoresAutoSaveTimer) {
+    clearTimeout(scoresAutoSaveTimer);
+    scoresAutoSaveTimer = null;
+  }
   save('scores', d);
   if (typeof runScoreConversion === 'function') runScoreConversion();
 
@@ -390,7 +436,7 @@ function renderScoreConverterUI() {
       <!-- KHỐI TỰ ĐỘNG GỢI Ý TỔ HỢP ĐẠT ĐIỂM CAO NHẤT -->
       <div id="bestComboSuggestBox" style="margin-bottom: 18px; padding: 14px 18px; background: rgba(15, 23, 42, 0.65); border: 1.5px dashed rgba(129, 140, 248, 0.45); border-radius: 14px;"></div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 18px;">
+      <div class="conv-options-grid">
         <!-- CỘT 1: CHỌN TỔ HỢP XÉT TUYỂN -->
         <div style="background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 14px 16px;">
           <label style="font-weight: 600; font-size: 13px; color: #cbd5e1; display: block; margin-bottom: 6px;">
@@ -566,7 +612,7 @@ function updateComboSuggestions(currentScores, convertedCertScore, basePriority)
     suggestEl.innerHTML = `
       <div style="display: flex; align-items: center; gap: 10px; color: #94a3b8; font-size: 13px;">
         <span style="font-size: 20px;">💡</span>
-        <span><b>Gợi ý tổ hợp xét tuyển thế mạnh:</b> Nhập điểm các môn học ở trên để NS AI tự động tìm và đề xuất các tổ hợp đạt điểm cao nhất của bạn!</span>
+        <span><b>Gợi ý tổ hợp:</b> Nhập điểm các môn để AI tự tính và xếp tổ hợp cao nhất.</span>
       </div>
     `;
     return;
@@ -596,7 +642,7 @@ function updateComboSuggestions(currentScores, convertedCertScore, basePriority)
       <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #a5b4fc;">
         <span style="font-size: 16px;">🏆</span> TỔ HỢP ĐẠT ĐIỂM CAO NHẤT TỪ CÁC MÔN BẠN ĐÃ NHẬP:
       </div>
-      <span style="font-size: 12px; color: #94a3b8;">(Bấm vào tổ hợp để xem chi tiết &amp; lưu vào hồ sơ)</span>
+      <span style="font-size: 12px; color: #94a3b8;">(Bấm chọn để xem chi tiết &amp; lưu)</span>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
       ${chipsHtml}
@@ -713,7 +759,7 @@ function runScoreConversion() {
           Đã lưu vào bộ nhớ xét tuyển
         </span>
         <div style="font-size: 11.5px; color: #94a3b8; line-height: 1.4;">
-          Điểm quy đổi này tự động đồng bộ sang <b>Trường học</b> và <b>Kết quả</b> để xếp nguyện vọng.
+          Tự động đồng bộ sang <b>Trường học</b> và <b>Kết quả</b>.
         </div>
       </div>
     `;

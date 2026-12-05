@@ -35,6 +35,609 @@ function removeVietnameseTones(str) {
     .trim();
 }
 
+/* ==========================================================================
+   UNIFIED INTERNATIONAL UNIVERSITIES DATASET & VN BENCHMARK HELPER
+   ========================================================================== */
+
+const RAW_INTERNATIONAL_UNIVERSITIES_DATA = [
+  {
+    id: 'intl_001',
+    rank: 3,
+    name: 'Massachusetts Institute of Technology (MIT)',
+    program: 'BSc Computer Science, AI & Engineering',
+    country: 'Mỹ',
+    city: 'Cambridge, MA',
+    majors: ['Khoa học máy tính', 'Trí tuệ nhân tạo', 'Công nghệ thông tin', 'Kỹ thuật', 'Cơ điện tử', 'Điện - Điện tử'],
+    minGpa: 9.0,
+    minIelts: 7.5,
+    minSat: 1500,
+    tuitionRef: '~$59,750/năm (Hỗ trợ tài chính theo nhu cầu)',
+    scholarship: 'Need-blind Financial Aid lên tới 100% chi phí',
+    website: 'https://www.mit.edu'
+  },
+  {
+    id: 'intl_002',
+    rank: 2,
+    name: 'Stanford University',
+    program: 'BSc Computer Science / Economics & Management Science',
+    country: 'Mỹ',
+    city: 'Stanford, CA',
+    majors: ['Trí tuệ nhân tạo', 'Khoa học máy tính', 'Khoa học dữ liệu', 'Kinh tế', 'Quản trị kinh doanh'],
+    minGpa: 8.9,
+    minIelts: 7.5,
+    minSat: 1480,
+    tuitionRef: '~$61,731/năm (~1.5 tỷ VNĐ)',
+    scholarship: 'Knight-Hennessy & Need-based Aid toàn phần',
+    website: 'https://www.stanford.edu'
+  },
+  {
+    id: 'intl_003',
+    rank: 18,
+    name: 'Johns Hopkins University',
+    program: 'BSc Biomedical Engineering / Pre-Med & Public Health',
+    country: 'Mỹ',
+    city: 'Baltimore, MD',
+    majors: ['Y khoa', 'Y sinh', 'Dược học', 'Công nghệ sinh học', 'Khoa học dữ liệu'],
+    minGpa: 8.8,
+    minIelts: 7.0,
+    minSat: 1450,
+    tuitionRef: '~$62,840/năm',
+    scholarship: 'Hodson Trust Merit & Financial Aid 50–100%',
+    website: 'https://www.jhu.edu'
+  },
+  {
+    id: 'intl_004',
+    rank: 35,
+    name: 'University of Illinois Urbana-Champaign (UIUC)',
+    program: 'BSc Computer Science / Electrical & Computer Engineering',
+    country: 'Mỹ',
+    city: 'Champaign, IL',
+    majors: ['Khoa học máy tính', 'Trí tuệ nhân tạo', 'Kỹ thuật', 'Điện - Điện tử', 'Tài chính', 'Kế toán'],
+    minGpa: 8.5,
+    minIelts: 7.0,
+    minSat: 1400,
+    tuitionRef: '~$36,000/năm (~900 triệu VNĐ)',
+    scholarship: 'Illinois Merit Scholarship $5,000 – $15,000/năm',
+    website: 'https://illinois.edu'
+  },
+  {
+    id: 'intl_005',
+    rank: 65,
+    name: 'University of Southern California (USC)',
+    program: 'BA Communication, Digital Media & Marketing / BSc Architecture',
+    country: 'Mỹ',
+    city: 'Los Angeles, CA',
+    majors: ['Truyền thông', 'Marketing', 'Thiết kế đồ họa', 'Kiến trúc', 'Quản trị kinh doanh'],
+    minGpa: 8.4,
+    minIelts: 7.0,
+    minSat: 1380,
+    tuitionRef: '~$66,640/năm',
+    scholarship: 'USC Trustee / Presidential Scholarship (50–100%)',
+    website: 'https://www.usc.edu'
+  },
+  {
+    id: 'intl_006',
+    rank: 155,
+    name: 'Arizona State University (ASU)',
+    program: 'BSc Software Engineering / Business & Supply Chain',
+    country: 'Mỹ',
+    city: 'Tempe, AZ',
+    majors: ['Công nghệ thông tin', 'Khoa học máy tính', 'Kinh doanh quốc tế', 'Kỹ thuật', 'Logistics', 'Marketing'],
+    minGpa: 7.8,
+    minIelts: 6.5,
+    minSat: null,
+    tuitionRef: '~$32,000/năm (~800 triệu VNĐ)',
+    scholarship: 'New American University Scholarship $8,000 – $16,500/năm',
+    website: 'https://www.asu.edu'
+  },
+  {
+    id: 'intl_007',
+    rank: 5,
+    name: 'University of Oxford',
+    program: 'BA Jurisprudence (Law) / Philosophy, Politics & Economics',
+    country: 'Anh',
+    city: 'Oxford',
+    majors: ['Luật', 'Kinh tế', 'Khoa học máy tính', 'Y khoa', 'Ngôn ngữ'],
+    minGpa: 9.0,
+    minIelts: 7.5,
+    minSat: 1480,
+    tuitionRef: '~£39,000 – £48,000/năm',
+    scholarship: 'Reach Oxford & Jardine Foundation Scholarship (100%)',
+    website: 'https://www.ox.ac.uk'
+  },
+  {
+    id: 'intl_008',
+    rank: 34,
+    name: 'University of Manchester',
+    program: 'BSc Computer Science / BSc Finance & Management / LLB Law',
+    country: 'Anh',
+    city: 'Manchester',
+    majors: ['Khoa học máy tính', 'Kỹ thuật', 'Kinh tế', 'Tài chính', 'Luật', 'Xây dựng'],
+    minGpa: 8.4,
+    minIelts: 6.5,
+    minSat: null,
+    tuitionRef: '~£28,000/năm (~890 triệu VNĐ)',
+    scholarship: 'Global Futures Scholarship £8,000/năm',
+    website: 'https://www.manchester.ac.uk'
+  },
+  {
+    id: 'intl_009',
+    rank: 75,
+    name: 'University of Leeds',
+    program: 'BA Media, Communication & Digital Design / Business',
+    country: 'Anh',
+    city: 'Leeds',
+    majors: ['Truyền thông', 'Marketing', 'Thiết kế đồ họa', 'Logistics', 'Kinh tế', 'Ngôn ngữ'],
+    minGpa: 8.0,
+    minIelts: 6.5,
+    minSat: null,
+    tuitionRef: '~£24,500/năm (~780 triệu VNĐ)',
+    scholarship: 'International Excellence Scholarship £5,000 – 50%',
+    website: 'https://www.leeds.ac.uk'
+  },
+  {
+    id: 'intl_010',
+    rank: 92,
+    name: 'University of the Arts London (UAL)',
+    program: 'BA Graphic & Media Design / Spatial Design & Architecture',
+    country: 'Anh',
+    city: 'London',
+    majors: ['Thiết kế đồ họa', 'Thiết kế', 'Kiến trúc', 'Truyền thông', 'Marketing'],
+    minGpa: 7.8,
+    minIelts: 6.5,
+    minSat: null,
+    tuitionRef: '~£25,970/năm',
+    scholarship: 'UAL International Undergraduate Bursary £5,000 – £7,000',
+    website: 'https://www.arts.ac.uk'
+  },
+  {
+    id: 'intl_011',
+    rank: 13,
+    name: 'University of Melbourne',
+    program: 'Bachelor of Commerce / Biomedicine / Design & Law',
+    country: 'Úc',
+    city: 'Melbourne',
+    majors: ['Kinh tế', 'Tài chính', 'Y sinh', 'Y khoa', 'Công nghệ thông tin', 'Luật', 'Giáo dục', 'Kiến trúc'],
+    minGpa: 8.5,
+    minIelts: 6.5,
+    minSat: null,
+    tuitionRef: '~A$45,000/năm (~740 triệu VNĐ)',
+    scholarship: 'Melbourne International Undergraduate Scholarship (25–100%)',
+    website: 'https://www.unimelb.edu.au'
+  },
+  {
+    id: 'intl_012',
+    rank: 37,
+    name: 'Monash University',
+    program: 'BSc Pharmaceutical Science / Engineering / Media & IT',
+    country: 'Úc',
+    city: 'Melbourne',
+    majors: ['Dược học', 'Y sinh', 'Điều dưỡng', 'Công nghệ thông tin', 'Kỹ thuật', 'Tài chính', 'Truyền thông'],
+    minGpa: 8.0,
+    minIelts: 6.5,
+    minSat: null,
+    tuitionRef: '~A$38,000/năm (~625 triệu VNĐ)',
+    scholarship: 'Monash International Merit Scholarship A$10,000/năm',
+    website: 'https://www.monash.edu'
+  },
+  {
+    id: 'intl_013',
+    rank: 19,
+    name: 'UNSW Sydney',
+    program: 'BEng Civil & Mechatronic Engineering / Bachelor of Commerce',
+    country: 'Úc',
+    city: 'Sydney',
+    majors: ['Xây dựng', 'Cơ điện tử', 'Kỹ thuật', 'Kinh tế', 'Tài chính', 'Khoa học máy tính', 'Kiến trúc'],
+    minGpa: 8.3,
+    minIelts: 6.5,
+    minSat: null,
+    tuitionRef: '~A$44,000/năm (~725 triệu VNĐ)',
+    scholarship: 'UNSW International Scientia & Australia Global Award (15–100%)',
+    website: 'https://www.unsw.edu.au'
+  },
+  {
+    id: 'intl_014',
+    rank: 123,
+    name: 'RMIT University Melbourne',
+    program: 'BA Design (Communication/Digital) / Bachelor of Architecture & Tourism',
+    country: 'Úc',
+    city: 'Melbourne',
+    majors: ['Thiết kế đồ họa', 'Thiết kế', 'Kiến trúc', 'Truyền thông', 'Marketing', 'Du lịch', 'Logistics'],
+    minGpa: 7.6,
+    minIelts: 6.5,
+    minSat: null,
+    tuitionRef: '~A$36,000/năm (~590 triệu VNĐ)',
+    scholarship: 'RMIT Vietnam & ASEAN Merit Scholarship (20–50%)',
+    website: 'https://www.rmit.edu.au'
+  },
+  {
+    id: 'intl_015',
+    rank: 40,
+    name: 'The University of Queensland (UQ)',
+    program: 'Bachelor of Tourism, Hospitality & Event Management / Education',
+    country: 'Úc',
+    city: 'Brisbane',
+    majors: ['Du lịch', 'Giáo dục', 'Ngôn ngữ', 'Y sinh', 'Công nghệ thông tin', 'Quản trị kinh doanh'],
+    minGpa: 7.8,
+    minIelts: 6.5,
+    minSat: null,
+    tuitionRef: '~A$39,000/năm (~640 triệu VNĐ)',
+    scholarship: 'UQ International Excellence Scholarship (25%)',
+    website: 'https://www.uq.edu.au'
+  },
+  {
+    id: 'intl_016',
+    rank: 25,
+    name: 'University of Toronto',
+    program: 'BSc Computer Science & AI / Rotman Commerce / Life Sciences',
+    country: 'Canada',
+    city: 'Toronto',
+    majors: ['Trí tuệ nhân tạo', 'Khoa học máy tính', 'Quản trị kinh doanh', 'Tài chính', 'Y khoa', 'Y sinh'],
+    minGpa: 8.5,
+    minIelts: 6.5,
+    minSat: null,
+    tuitionRef: '~C$58,000/năm (~1.05 tỷ VNĐ)',
+    scholarship: 'Lester B. Pearson International Scholarship (Toàn phần 100%)',
+    website: 'https://www.utoronto.ca'
+  },
+  {
+    id: 'intl_017',
+    rank: 38,
+    name: 'University of British Columbia (UBC)',
+    program: 'BSc Computer Science / Environmental Design & Education',
+    country: 'Canada',
+    city: 'Vancouver',
+    majors: ['Công nghệ thông tin', 'Kiến trúc', 'Kinh tế', 'Giáo dục', 'Tâm lý học', 'Môi trường'],
+    minGpa: 8.2,
+    minIelts: 6.5,
+    minSat: null,
+    tuitionRef: '~C$46,000/năm (~840 triệu VNĐ)',
+    scholarship: 'UBC International Major Entrance Scholarship (IMES)',
+    website: 'https://www.ubc.ca'
+  },
+  {
+    id: 'intl_018',
+    rank: 112,
+    name: 'University of Waterloo',
+    program: 'BMath / BEng Mechatronics & Software Engineering (Co-op)',
+    country: 'Canada',
+    city: 'Waterloo',
+    majors: ['Khoa học máy tính', 'Công nghệ thông tin', 'Cơ điện tử', 'Kỹ thuật', 'Tài chính'],
+    minGpa: 8.5,
+    minIelts: 6.5,
+    minSat: null,
+    tuitionRef: '~C$48,000/năm (Thực tập Co-op có lương)',
+    scholarship: 'Waterloo Entrance & Merit Scholarship C$5,000 – C$10,000',
+    website: 'https://uwaterloo.ca'
+  },
+  {
+    id: 'intl_019',
+    rank: 8,
+    name: 'National University of Singapore (NUS)',
+    program: 'BComp Computer Science / BBA Business / BA Architecture',
+    country: 'Singapore',
+    city: 'Singapore',
+    majors: ['Khoa học máy tính', 'Trí tuệ nhân tạo', 'Kinh doanh quốc tế', 'Tài chính', 'Kỹ thuật', 'Kiến trúc', 'Luật'],
+    minGpa: 8.8,
+    minIelts: 6.5,
+    minSat: 1400,
+    tuitionRef: '~S$32,000/năm (S$17,550/năm nếu nhận Tuition Grant)',
+    scholarship: 'ASEAN Undergraduate Scholarship (100% học phí + sinh hoạt phí)',
+    website: 'https://www.nus.edu.sg'
+  },
+  {
+    id: 'intl_020',
+    rank: 15,
+    name: 'Nanyang Technological University (NTU)',
+    program: 'BEng Electrical, Mechatronics & Data Science / Communication',
+    country: 'Singapore',
+    city: 'Singapore',
+    majors: ['Công nghệ thông tin', 'Điện - Điện tử', 'Cơ điện tử', 'Khoa học dữ liệu', 'Truyền thông', 'Giáo dục'],
+    minGpa: 8.5,
+    minIelts: 6.5,
+    minSat: 1350,
+    tuitionRef: '~S$30,000/năm (Có hỗ trợ Tuition Grant)',
+    scholarship: 'Nanyang & ASEAN Scholarship (50–100% học phí)',
+    website: 'https://www.ntu.edu.sg'
+  },
+  {
+    id: 'intl_021',
+    rank: 28,
+    name: 'Technical University of Munich (TUM)',
+    program: 'BSc Informatics / MEng Mechanical, Mechatronics & Civil',
+    country: 'Đức',
+    city: 'Munich',
+    majors: ['Kỹ thuật', 'Cơ điện tử', 'Khoa học máy tính', 'Điện - Điện tử', 'Xây dựng', 'Cơ khí'],
+    minGpa: 8.2,
+    minIelts: 6.5,
+    minSat: null,
+    tuitionRef: 'Miễn học phí cơ bản (~150–300€/kỳ phí hành chính)',
+    scholarship: 'DAAD & Deutschlandstipendium 300€/tháng',
+    website: 'https://www.tum.de'
+  },
+  {
+    id: 'intl_022',
+    rank: 99,
+    name: 'RWTH Aachen University',
+    program: 'BSc Mechanical & Civil Engineering / Architecture',
+    country: 'Đức',
+    city: 'Aachen',
+    majors: ['Cơ điện tử', 'Xây dựng', 'Kỹ thuật', 'Cơ khí', 'Kiến trúc', 'Môi trường'],
+    minGpa: 7.8,
+    minIelts: 6.0,
+    minSat: null,
+    tuitionRef: 'Miễn học phí (~300€/kỳ kèm vé tàu bang NRW)',
+    scholarship: 'DAAD Scholarship & Hỗ trợ học phí bang',
+    website: 'https://www.rwth-aachen.de'
+  },
+  {
+    id: 'intl_023',
+    rank: 32,
+    name: 'The University of Tokyo (PEAK)',
+    program: 'International Program on Japan in East Asia / Environmental Sciences',
+    country: 'Nhật Bản',
+    city: 'Tokyo',
+    majors: ['Khoa học máy tính', 'Kỹ thuật', 'Kinh tế', 'Môi trường', 'Luật', 'Ngôn ngữ'],
+    minGpa: 8.5,
+    minIelts: 6.5,
+    minSat: 1380,
+    tuitionRef: '~¥535,800/năm (~90 triệu VNĐ/năm)',
+    scholarship: 'MEXT & UTokyo PEAK Scholarship (100% + trợ cấp tháng)',
+    website: 'https://www.u-tokyo.ac.jp'
+  },
+  {
+    id: 'intl_024',
+    rank: 280,
+    name: 'Ritsumeikan Asia Pacific University (APU)',
+    program: 'BBA International Management / Hospitality & Tourism / Media',
+    country: 'Nhật Bản',
+    city: 'Beppu, Oita',
+    majors: ['Quản trị kinh doanh', 'Du lịch', 'Truyền thông', 'Marketing', 'Ngôn ngữ', 'Kinh tế'],
+    minGpa: 7.5,
+    minIelts: 6.0,
+    minSat: null,
+    tuitionRef: '~¥1,400,000/năm (~230 triệu VNĐ, chưa trừ học bổng)',
+    scholarship: 'APU Tuition Reduction Scholarship 30% – 100% suốt 4 năm',
+    website: 'https://en.apu.ac.jp'
+  },
+  {
+    id: 'intl_025',
+    rank: 53,
+    name: 'KAIST (Viện KH&CN Hàn Quốc)',
+    program: 'BSc Computer Science, AI & Robotics / Electrical Engineering',
+    country: 'Hàn Quốc',
+    city: 'Daejeon',
+    majors: ['Khoa học máy tính', 'Trí tuệ nhân tạo', 'Điện - Điện tử', 'Cơ điện tử', 'Kỹ thuật'],
+    minGpa: 8.6,
+    minIelts: 6.5,
+    minSat: 1400,
+    tuitionRef: 'Miễn 100% học phí khi trúng tuyển học bổng đầu vào',
+    scholarship: 'KAIST International Student Scholarship (100% + sinh hoạt phí)',
+    website: 'https://www.kaist.ac.kr'
+  },
+  {
+    id: 'intl_026',
+    rank: 56,
+    name: 'Yonsei University (Underwood IC)',
+    program: 'BA Economics, International Law, Media & Korean Studies',
+    country: 'Hàn Quốc',
+    city: 'Seoul',
+    majors: ['Kinh tế', 'Truyền thông', 'Marketing', 'Luật', 'Tâm lý học', 'Ngôn ngữ', 'Giáo dục'],
+    minGpa: 8.0,
+    minIelts: 6.5,
+    minSat: null,
+    tuitionRef: '~$12,000/năm (~300 triệu VNĐ)',
+    scholarship: 'UIC Merit & Global Korea Scholarship (GKS 50–100%)',
+    website: 'https://uic.yonsei.ac.kr'
+  },
+  {
+    id: 'intl_027',
+    rank: 49,
+    name: 'Delft University of Technology (TU Delft)',
+    program: 'BSc Architecture, Urbanism & Civil / Computer Science',
+    country: 'Hà Lan',
+    city: 'Delft',
+    majors: ['Kiến trúc', 'Xây dựng', 'Thiết kế', 'Khoa học máy tính', 'Kỹ thuật', 'Cơ điện tử'],
+    minGpa: 8.4,
+    minIelts: 6.5,
+    minSat: null,
+    tuitionRef: '~€16,500/năm (~450 triệu VNĐ)',
+    scholarship: 'Justus & Louise van Effen Excellence Scholarship',
+    website: 'https://www.tudelft.nl'
+  }
+];
+
+function normalizeIntlUniversityRecord(item, idx) {
+  const safe = item && typeof item === 'object' ? item : {};
+  const minGpaNum = Number(safe.minGpa);
+  const minIeltsNum = Number(safe.minIelts);
+  const minSatNum = safe.minSat === null || safe.minSat === undefined || safe.minSat === ''
+    ? null
+    : Number(safe.minSat);
+
+  return {
+    id: String(safe.id || ('intl_' + String(idx + 1).padStart(3, '0'))),
+    rank: Number.isFinite(Number(safe.rank)) ? Number(safe.rank) : (idx + 1),
+    name: String(safe.name || 'International University'),
+    program: String(safe.program || 'Bachelor International Program'),
+    country: String(safe.country || 'Quốc tế'),
+    city: String(safe.city || ''),
+    majors: Array.isArray(safe.majors) ? safe.majors.map(m => String(m)) : ['Đa ngành quốc tế'],
+    minGpa: Number.isFinite(minGpaNum) ? minGpaNum : 8.0,
+    minIelts: Number.isFinite(minIeltsNum) ? minIeltsNum : 6.5,
+    minSat: (minSatNum !== null && Number.isFinite(minSatNum)) ? minSatNum : null,
+    tuitionRef: String(safe.tuitionRef || 'Theo biểu phí sinh viên quốc tế từng năm'),
+    scholarship: String(safe.scholarship || 'Học bổng thành tích dành cho sinh viên quốc tế'),
+    website: String(safe.website || ('https://www.google.com/search?q=' + encodeURIComponent(safe.name || 'university')))
+  };
+}
+
+if (typeof window !== 'undefined') {
+  window.INTERNATIONAL_UNIVERSITIES_DATA = RAW_INTERNATIONAL_UNIVERSITIES_DATA.map(normalizeIntlUniversityRecord);
+}
+
+// Bộ nhớ đệm bảng điểm chuẩn hợp nhất từ truonghoc.json theo tên trường chuẩn hóa
+const vnBenchmarksByNameMap = new Map();
+
+function normalizeSchoolKeyForBenchmarkMerge(name) {
+  if (!name) return '';
+  let s = String(name).replace(/\([^)]*\)/g, ' ');
+  s = removeVietnameseTones(s);
+  s = s
+    .replace(/tp\.\s*ho chi minh|tp\.hcm|tp\s+hcm/g, 'tphcm')
+    .replace(/\bdhqghn\b/g, 'dai hoc quoc gia ha noi')
+    .replace(/\bdhqg\s*tphcm\b/g, 'dai hoc quoc gia tphcm')
+    .replace(/\bdhqg\b/g, 'dai hoc quoc gia')
+    .replace(/\bdh\b/g, 'dai hoc')
+    .replace(/\btruong\b/g, ' ');
+  return s.replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+/**
+ * Hợp nhất dữ liệu benchmarks (và tuitionRange/applicableCombos) từ truonghoc.json vào danh sách trường VN
+ */
+function mergeVnBenchmarksFromTruonghocJson(vnList, truonghocJsonList) {
+  if (!Array.isArray(truonghocJsonList) || truonghocJsonList.length === 0) {
+    return Array.isArray(vnList) ? vnList : [];
+  }
+
+  truonghocJsonList.forEach(item => {
+    if (!item || !item.name) return;
+    const key = normalizeSchoolKeyForBenchmarkMerge(item.name);
+    if (key) {
+      vnBenchmarksByNameMap.set(key, item);
+    }
+  });
+
+  if (!Array.isArray(vnList)) return [];
+
+  vnList.forEach(vn => {
+    if (!vn || !vn.name) return;
+    const key = normalizeSchoolKeyForBenchmarkMerge(vn.name);
+    const ref = vnBenchmarksByNameMap.get(key);
+    if (!ref) return;
+
+    if (!vn.benchmarks && ref.benchmarks) {
+      vn.benchmarks = ref.benchmarks;
+    }
+    if ((!Array.isArray(vn.applicableCombos) || vn.applicableCombos.length === 0) && Array.isArray(ref.applicableCombos)) {
+      vn.applicableCombos = ref.applicableCombos.slice();
+    }
+    if (!vn.tuitionRange && ref.tuitionRange) {
+      vn.tuitionRange = ref.tuitionRange;
+    }
+    if (!vn.admissionNote && ref.admissionNote) {
+      vn.admissionNote = ref.admissionNote;
+    }
+  });
+
+  return vnList;
+}
+
+/**
+ * Helper toàn cục lấy điểm chuẩn thực tế của một trường Việt Nam theo tổ hợp xét tuyển.
+ * Thứ tự ưu tiên:
+ *  1) benchmarks.comboBenchmarks khớp đúng tổ hợp -> { score, combo, exact: true }
+ *  2) benchmarks.floor -> { score, combo, exact: false }
+ *  3) Phân tích score_range (lọc ngưỡng điểm THPT 12..30.5, lấy trung bình hợp lý) -> { score, combo, exact: false }
+ * Trả về null nếu trường không có dữ liệu điểm chuẩn số (VD: trường năng khiếu / xét tuyển hồ sơ quốc tế).
+ * Không bao giờ trả về NaN hoặc undefined cho các thuộc tính trong object kết quả.
+ */
+function getVnBenchmarkForSchool(schoolObj, comboCode) {
+  if (!schoolObj || typeof schoolObj !== 'object') return null;
+
+  const normalizedCombo = comboCode
+    ? String(comboCode).trim().split(/[\s(]/)[0].toUpperCase()
+    : '';
+
+  // Kiểm tra dữ liệu benchmarks trực tiếp hoặc tra cứu bổ sung từ truonghoc.json cache
+  let benchmarks = schoolObj.benchmarks;
+  if (!benchmarks && schoolObj.name && vnBenchmarksByNameMap.size > 0) {
+    const ref = vnBenchmarksByNameMap.get(normalizeSchoolKeyForBenchmarkMerge(schoolObj.name));
+    if (ref && ref.benchmarks) benchmarks = ref.benchmarks;
+  }
+
+  // 1. Ưu tiên benchmarks.comboBenchmarks
+  if (benchmarks && Array.isArray(benchmarks.comboBenchmarks) && benchmarks.comboBenchmarks.length > 0) {
+    if (normalizedCombo) {
+      const exactMatch = benchmarks.comboBenchmarks.find(b =>
+        b && String(b.combo || '').trim().toUpperCase() === normalizedCombo &&
+        Number.isFinite(Number(b.score)) && Number(b.score) > 0
+      );
+      if (exactMatch) {
+        return {
+          score: Number(Number(exactMatch.score).toFixed(2)),
+          combo: String(exactMatch.combo).trim().toUpperCase(),
+          exact: true
+        };
+      }
+    } else {
+      const firstValid = benchmarks.comboBenchmarks.find(b =>
+        b && Number.isFinite(Number(b.score)) && Number(b.score) > 0
+      );
+      if (firstValid) {
+        return {
+          score: Number(Number(firstValid.score).toFixed(2)),
+          combo: String(firstValid.combo || 'THPT').trim().toUpperCase(),
+          exact: false
+        };
+      }
+    }
+  }
+
+  // 2. Dự phòng benchmarks.floor
+  if (benchmarks && benchmarks.floor != null && benchmarks.floor !== '') {
+    const floorNum = Number(benchmarks.floor);
+    if (Number.isFinite(floorNum) && floorNum > 0) {
+      return {
+        score: Number(floorNum.toFixed(2)),
+        combo: normalizedCombo || 'Mức sàn',
+        exact: false
+      };
+    }
+  }
+
+  // 3. Phân tích chuỗi score_range (vd: "24.5 - 29.4")
+  const rawRange = String(schoolObj.score_range || '').trim();
+  if (rawRange && !/(gpa|ielts|sat|toefl)/i.test(rawRange)) {
+    const tokens = rawRange.match(/\d+(?:[.,]\d+)?/g);
+    if (tokens && tokens.length > 0) {
+      const validScores = tokens
+        .map(t => parseFloat(t.replace(',', '.')))
+        .filter(n => Number.isFinite(n) && n >= 12 && n <= 30.5);
+
+      if (validScores.length >= 2) {
+        const minVal = Math.min(...validScores);
+        const maxVal = Math.max(...validScores);
+        const midVal = Number(((minVal + maxVal) / 2).toFixed(1));
+        if (Number.isFinite(midVal) && midVal > 0) {
+          return {
+            score: midVal,
+            combo: normalizedCombo || 'score_range',
+            exact: false
+          };
+        }
+      } else if (validScores.length === 1) {
+        const singleVal = Number(validScores[0].toFixed(1));
+        if (Number.isFinite(singleVal) && singleVal > 0) {
+          return {
+            score: singleVal,
+            combo: normalizedCombo || 'score_range',
+            exact: false
+          };
+        }
+      }
+    }
+  }
+
+  return null;
+}
+
+if (typeof window !== 'undefined') {
+  window.getVnBenchmarkForSchool = getVnBenchmarkForSchool;
+  window.mergeVnBenchmarksFromTruonghocJson = mergeVnBenchmarksFromTruonghocJson;
+}
+
 /**
  * Tìm trường trong dataset theo ID (hỗ trợ cả trường VN và Thế giới, fallback cache)
  */
@@ -1048,6 +1651,9 @@ function normalizeVNSchool(s, idx) {
   const website = s.website || ('https://www.google.com/search?q=' + encodeURIComponent('cổng tuyển sinh ' + name));
   const description = s.description || 'Cơ sở giáo dục đại học uy tín, đào tạo đa ngành tại Việt Nam.';
   const tuitionRange = s.tuitionRange || s.tuitionNote || 'Theo quy định học phí trường công lập/tư thục từng năm.';
+  const applicableCombos = Array.isArray(s.applicableCombos) && s.applicableCombos.length
+    ? s.applicableCombos
+    : combinations;
 
   return {
     id,
@@ -1058,6 +1664,9 @@ function normalizeVNSchool(s, idx) {
     type,
     majors,
     combinations,
+    applicableCombos,
+    benchmarks: s.benchmarks || null,
+    admissionNote: s.admissionNote || '',
     score_range,
     admission_methods,
     website,
@@ -1188,7 +1797,7 @@ async function loadAllSchoolData() {
     `;
   }
 
-  // 1. Tải duy nhất dữ liệu trường Việt Nam (255 trường đầy đủ) khi khởi động trang
+  // 1. Tải song song dữ liệu trường Việt Nam (255 trường) & bảng điểm chuẩn chi tiết truonghoc.json
   const vnCandidates = [
     'data/schools_vn.json',
     './data/schools_vn.json',
@@ -1200,7 +1809,23 @@ async function loadAllSchoolData() {
     'schools_vn.json',
     './schools_vn.json'
   ];
-  let rawVN = await fetchJsonSafely(vnCandidates);
+  const truonghocCandidates = [
+    'truonghoc.json',
+    './truonghoc.json',
+    '../HTML/truonghoc.json',
+    'HTML/truonghoc.json',
+    '../JS/truonghoc.json',
+    'JS/truonghoc.json',
+    'data/truonghoc.json',
+    '../JS/data/truonghoc.json'
+  ];
+
+  const [fetchedVN, rawTruongHoc] = await Promise.all([
+    fetchJsonSafely(vnCandidates),
+    fetchJsonSafely(truonghocCandidates)
+  ]);
+
+  let rawVN = fetchedVN;
 
   if (!rawVN) {
     console.error('[NS AI] Da thu cac duong dan VN:', vnCandidates.map(p => new URL(p, location.href).href));
@@ -1211,15 +1836,24 @@ async function loadAllSchoolData() {
     if (Array.isArray(window.DEFAULT_SCHOOLS_DATA) && window.DEFAULT_SCHOOLS_DATA.length > 0) {
       rawVN = window.DEFAULT_SCHOOLS_DATA;
       console.warn('[NS AI] Dang dung du lieu du phong chi co', rawVN.length, 'truong.');
+    } else if (Array.isArray(rawTruongHoc) && rawTruongHoc.length > 0) {
+      rawVN = rawTruongHoc;
     } else {
       rawVN = [];
     }
   }
 
+  // Hợp nhất benchmarks, applicableCombos và tuitionRange từ truonghoc.json vào danh sách 255 trường
+  mergeVnBenchmarksFromTruonghocJson(rawVN, rawTruongHoc);
+
   vnSchoolList = rawVN.map((s, idx) => normalizeVNSchool(s, idx));
-  // Đồng bộ lại vào window.DEFAULT_SCHOOLS_DATA để chatbot và ketqua dùng chung 255 trường
+  // Đồng bộ lại vào window.DEFAULT_SCHOOLS_DATA để chatbot và ketqua dùng chung 255 trường kèm benchmarks
   if (Array.isArray(rawVN) && rawVN.length > 0) {
     window.DEFAULT_SCHOOLS_DATA = rawVN;
+  }
+
+  if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+    window.dispatchEvent(new CustomEvent('ns:schools-data-ready', { detail: { vnCount: vnSchoolList.length } }));
   }
 
   // 2. KHÔNG tải trước data/schools_global_top1000.json ở đây.
