@@ -224,6 +224,192 @@
     gap: 6px;
     flex-wrap: wrap;
   }
+  .mbti4-axis-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 30px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .mbti4-axis-chip.active {
+    background: rgba(99, 102, 241, 0.25);
+    border-color: rgba(129, 140, 248, 0.55);
+    color: #e0e7ff;
+  }
+  .mbti4-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .mbti4-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #6366f1, #34d399);
+    transition: width 0.25s ease;
+  }
+  .mbti4-decode-card {
+    margin-top: 14px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.94), rgba(15, 23, 42, 0.96));
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    box-shadow: 0 10px 26px rgba(2, 6, 23, 0.32);
+  }
+  .mbti4-decode-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .mbti4-decode-identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .mbti4-decode-code {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    padding: 4px 12px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.34), rgba(16, 185, 129, 0.28));
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: #6ee7b7;
+  }
+  .mbti4-decode-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+  .mbti4-decode-desc {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #cbd5e1;
+    width: 100%;
+  }
+  .mbti4-source-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #7dd3fc;
+    white-space: nowrap;
+  }
+  .mbti4-source-tag.direct {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.38);
+    color: #fcd34d;
+  }
+  .mbti4-decode-axes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    margin: 12px 0 14px;
+  }
+  .mbti4-decode-axis {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .mbti4-decode-axis-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    margin-bottom: 6px;
+  }
+  .mbti4-decode-axis-name {
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .mbti4-decode-axis-pct {
+    font-weight: 800;
+    color: #6ee7b7;
+  }
+  .mbti4-decode-axis-pct.direct {
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.32);
+    color: #fcd34d;
+  }
+  .mbti4-bar-track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .mbti4-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #818cf8, #34d399);
+    transition: width 0.3s ease;
+  }
+  .mbti4-bar-fill.direct {
+    width: 100%;
+    background: rgba(148, 163, 184, 0.25);
+  }
+  .mbti4-decode-traits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .mbti4-trait-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .mbti4-trait-box.strengths {
+    border-color: rgba(52, 211, 153, 0.3);
+    background: rgba(16, 185, 129, 0.07);
+  }
+  .mbti4-trait-box.boredom {
+    border-color: rgba(251, 191, 36, 0.3);
+    background: rgba(245, 158, 11, 0.07);
+  }
+  .mbti4-trait-heading {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+  .mbti4-trait-list {
+    margin: 0;
+    padding-left: 18px;
+    color: #e2e8f0;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .mbti4-trait-list li + li {
+    margin-top: 4px;
+  }
+  .mbti4-trait-text {
+    margin: 0;
+    color: #fde68a;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
   .mbti4-axis-group {
     display: inline-flex;
     border-radius: 10px;
@@ -347,11 +533,31 @@
   @media (min-width: 768px) and (max-width: 1024px) {
     .mbti4-quiz-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mbti4-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mbti4-decode-axes,
+    .mbti4-decode-traits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 767px) {
     .mbti4-quiz-list { grid-template-columns: 1fr; }
     .mbti4-card { padding: 14px; }
     .mbti4-grid { grid-template-columns: 1fr; gap: 8px; }
+    .mbti4-decode-axes,
+    .mbti4-decode-traits { grid-template-columns: 1fr; }
+    .mbti4-summary-line,
+    .mbti4-q-label,
+    .mbti4-opt-btn,
+    .mbti4-trait-list,
+    .mbti4-trait-text,
+    .mbti4-quiz-result,
+    .mbti4-decode-desc {
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+    .mbti4-name,
+    .mbti4-axis-chip,
+    .mbti4-decode-axis-top,
+    .mbti4-source-tag {
+      font-size: 13.5px;
+    }
   }
   @media (max-width: 480px) {
     .mbti4-tabs { grid-template-columns: 1fr; }
@@ -418,36 +624,42 @@
     </div>
 
     <div id="mbti4SummaryLine" class="mbti4-summary-line">
-      Chọn 4 câu nhanh bên dưới hoặc bấm "Đã biết mã MBTI".
+      Trả lời 12 câu tình huống học đường bên dưới hoặc bấm "Đã biết sẵn mã MBTI".
     </div>
 
     <div class="mbti4-tabs" role="tablist">
       <button type="button" class="mbti4-tab-btn active" id="btnMbtiTabQuiz" onclick="switchMbti4Tab('quiz')" role="tab" aria-selected="true">
-        🧭 Chưa biết MBTI? Xác định nhanh 4 câu
+        🧭 Trắc nghiệm 12 câu MBTI
       </button>
       <button type="button" class="mbti4-tab-btn mbti4-tab-secondary" id="btnMbtiTabQuick" onclick="switchMbti4Tab('quick')" role="tab" aria-selected="false">
-        ⚡ Đã biết mã MBTI
+        ⚡ Đã biết sẵn mã MBTI
       </button>
     </div>
 
-    <!-- CHẾ ĐỘ 1 (MẶC ĐỊNH): TRẮC NGHIỆM NHANH 4 CÂU (4 TRỤC) -->
+    <!-- CHẾ ĐỘ 1 (MẶC ĐỊNH): TRẮC NGHIỆM 12 CÂU TÌNH HUỐNG HỌC ĐƯỜNG (3 CÂU / TRỤC) -->
     <div id="mbti4QuizPanel">
       <div class="mbti4-axes-bar">
-        <div style="font-size: 12.5px; font-weight: 700; color: #cbd5e1;">
-          ⚡ 4 trục tức thì: <span id="mbti4QuizProgress" style="color: #fbbf24;">0/4 câu</span>
+        <div style="font-size: 13px; font-weight: 700; color: #e2e8f0;">
+          📊 Tiến độ: <span id="mbti4QuizProgress" style="color: #fbbf24;">Câu 0/12</span>
         </div>
         <div id="mbti4AxesPills" class="mbti4-axes-pills"></div>
       </div>
+      <div class="mbti4-progress-track" aria-hidden="true">
+        <div id="mbti4ProgressFill" class="mbti4-progress-fill" style="width: 0%;"></div>
+      </div>
       <div id="mbti4QuizList" class="mbti4-quiz-list"></div>
       <div id="mbti4QuizResultBox" class="mbti4-quiz-result" aria-live="polite">
-        Chọn đủ 4 câu ở trên để tự động ghép mã 4 chữ cái và xem nhóm tính cách tiếng Việt.
+        Hoàn thành 12 câu tình huống để tính tỷ lệ % 4 trục và mở Thẻ Giải Mã Nhóm Tính Cách.
       </div>
     </div>
 
-    <!-- CHẾ ĐỘ 2: ĐÃ BIẾT MÃ MBTI (CHỌN NHANH 16 NHÓM) -->
+    <!-- CHẾ ĐỘ 2: ĐÃ BIẾT SẴN MÃ MBTI (CHỌN NHANH 16 NHÓM) -->
     <div id="mbti4QuickPanel" style="display: none;">
       <div id="mbti4Grid" class="mbti4-grid"></div>
     </div>
+
+    <!-- THẺ GIẢI MÃ NHÓM TÍNH CÁCH TRỰC QUAN -->
+    <div id="mbti4DecodeCard" class="mbti4-decode-card" style="display: none;" aria-live="polite"></div>
   </section>
 
   <div class="riasec-section-heading">
@@ -477,7 +689,7 @@
         <span id="progressText" style="font-size: 13px; font-weight: 700; color: #fbbf24;">
           Đã làm: 0/18 câu hỏi (0%)
         </span>
-        <button type="button" onclick="resetPersonalityAnswers()" class="btn secondary" style="font-size: 12px; padding: 4px 10px; border-radius: 6px; cursor: pointer;" title="Xóa toàn bộ câu trả lời hiện tại để làm lại từ đầu">
+        <button type="button" onclick="resetPersonalityAnswers()" class="btn secondary" style="font-size: 14px; padding: 6px 12px; border-radius: 8px; cursor: pointer;" title="Xóa toàn bộ câu trả lời hiện tại để làm lại từ đầu">
           ↻ Làm lại
         </button>
       </div>
@@ -1061,10 +1273,12 @@ function finishRIASECTest(event) {
   const topDesc = `Bạn có xu hướng vượt trội ở 3 nhóm: ${top3.map(l => RIASEC_BANK.explanations[l]?.name || l).join(', ')}.`;
 
   const existingMbti4 = getCurrentSavedMbti4();
+  const existingMbtiAxes = getCurrentSavedMbtiAxes();
 
   const mbtiData = {
     type: existingMbti4 || topCode,
     mbti4: existingMbti4 || null,
+    mbtiAxes: existingMbtiAxes || null,
     riasecTopCode: topCode,
     riasecScores: scores,
     title: fullName,
@@ -1327,14 +1541,14 @@ function drawRiasecRadar(canvasId, scores, maxScore) {
     ctx.textBaseline = 'middle';
 
     // Badge tên nhóm
-    ctx.font = 'bold 12.5px Inter, system-ui, sans-serif';
+    ctx.font = 'bold 13.5px "Times New Roman", Times, serif';
     ctx.fillStyle = axis.color;
     ctx.fillText(axis.name, lx, ly - 7);
 
     // Điểm số & %
     const scoreVal = scores[axis.code] || 0;
     const pct = Math.round((scoreVal / maxScore) * 100);
-    ctx.font = '11.5px Inter, system-ui, sans-serif';
+    ctx.font = '12.5px "Times New Roman", Times, serif';
     ctx.fillStyle = '#94a3b8';
     ctx.fillText(`${scoreVal}đ (${pct}%)`, lx, ly + 9);
     ctx.restore();
@@ -1393,7 +1607,7 @@ function drawRiasecRadar(canvasId, scores, maxScore) {
 }
 
 // ========================================================
-// HỆ THỐNG MBTI 4 CHỮ CÁI (CHỌN NHANH 16 NHÓM + TRẮC NGHIỆM 8 CÂU)
+// HỆ THỐNG MBTI 4 CHỮ CÁI (TRẮC NGHIỆM 12 CÂU + CHỌN NHANH 16 NHÓM)
 // ========================================================
 const MBTI4_ORDER = [
   'INTJ', 'INTP', 'ENTJ', 'ENTP',
@@ -1403,43 +1617,92 @@ const MBTI4_ORDER = [
 ];
 
 const MBTI4_AXES = [
-  { key: 'EI', qId: 'q1', left: 'E', right: 'I', label: 'Nạp năng lượng' },
-  { key: 'SN', qId: 'q2', left: 'S', right: 'N', label: 'Cách nhìn vấn đề' },
-  { key: 'TF', qId: 'q3', left: 'T', right: 'F', label: 'Ra quyết định' },
-  { key: 'JP', qId: 'q4', left: 'J', right: 'P', label: 'Phong cách làm việc' }
+  { key: 'EI', qIds: ['q1', 'q2', 'q3'], left: 'E', right: 'I', leftName: 'Hướng ngoại (E)', rightName: 'Hướng nội (I)', label: 'Nạp năng lượng' },
+  { key: 'SN', qIds: ['q4', 'q5', 'q6'], left: 'S', right: 'N', leftName: 'Thực tế (S)', rightName: 'Trực giác (N)', label: 'Tiếp nhận thông tin' },
+  { key: 'TF', qIds: ['q7', 'q8', 'q9'], left: 'T', right: 'F', leftName: 'Lý trí (T)', rightName: 'Cảm xúc (F)', label: 'Ra quyết định' },
+  { key: 'JP', qIds: ['q10', 'q11', 'q12'], left: 'J', right: 'P', leftName: 'Nguyên tắc (J)', rightName: 'Linh hoạt (P)', label: 'Phong cách & kế hoạch' }
 ];
 
 const MBTI4_QUIZ_QUESTIONS = [
   {
     id: 'q1', axis: 'EI', axisLabel: 'E / I',
-    question: 'Nạp năng lượng:',
-    a: { val: 'E', text: 'Thích trò chuyện, hoạt động nhóm' },
-    b: { val: 'I', text: 'Thích yên tĩnh, làm việc độc lập' }
+    question: 'Khi giờ ra chơi hoặc cuối tuần, bạn nạp lại năng lượng bằng cách nào?',
+    a: { val: 'E', text: 'Tụ tập trò chuyện với bạn bè, tham gia hoạt động sôi nổi' },
+    b: { val: 'I', text: 'Tìm góc yên tĩnh đọc sách, nghe nhạc hoặc nghỉ ngơi một mình' }
   },
   {
-    id: 'q2', axis: 'SN', axisLabel: 'S / N',
-    question: 'Cách nhìn vấn đề:',
-    a: { val: 'S', text: 'Thích số liệu, thực tế, làm theo quy trình rõ ràng' },
-    b: { val: 'N', text: 'Thích ý tưởng mới, sáng tạo, nhìn tổng thể' }
+    id: 'q2', axis: 'EI', axisLabel: 'E / I',
+    question: 'Khi thảo luận nhóm trên lớp, bạn thường đóng góp theo kiểu nào?',
+    a: { val: 'E', text: 'Nói ra ý kiến ngay, vừa trao đổi vừa nảy thêm ý tưởng' },
+    b: { val: 'I', text: 'Lắng nghe trước, suy nghĩ kỹ rồi mới phát biểu chốt ý' }
   },
   {
-    id: 'q3', axis: 'TF', axisLabel: 'T / F',
-    question: 'Ra quyết định:',
-    a: { val: 'T', text: 'Dựa vào logic, lý trí, tính hiệu quả' },
-    b: { val: 'F', text: 'Dựa vào cảm xúc, sự đồng cảm với con người' }
+    id: 'q3', axis: 'EI', axisLabel: 'E / I',
+    question: 'Môi trường ôn bài nào giúp bạn tập trung hiệu quả nhất?',
+    a: { val: 'E', text: 'Học nhóm cùng bạn bè hoặc không gian có nhịp độ năng động' },
+    b: { val: 'I', text: 'Bàn học riêng yên tĩnh, chủ động tự học một mình' }
   },
   {
-    id: 'q4', axis: 'JP', axisLabel: 'J / P',
-    question: 'Phong cách làm việc:',
-    a: { val: 'J', text: 'Thích lập kế hoạch, chốt việc sớm' },
-    b: { val: 'P', text: 'Thích linh hoạt, ngẫu hứng, xoay xở nhanh' }
+    id: 'q4', axis: 'SN', axisLabel: 'S / N',
+    question: 'Khi thầy cô giảng bài mới, bạn nắm bắt nhanh nhất qua điều gì?',
+    a: { val: 'S', text: 'Ví dụ thực tế, số liệu cụ thể và từng bước làm mẫu rõ ràng' },
+    b: { val: 'N', text: 'Ý tưởng tổng quan, nguyên lý cốt lõi và bức tranh liên kết' }
+  },
+  {
+    id: 'q5', axis: 'SN', axisLabel: 'S / N',
+    question: 'Khi giải một dạng bài tập khó, thói quen đầu tiên của bạn là gì?',
+    a: { val: 'S', text: 'Áp dụng công thức, quy trình đã học từng bước chắc chắn' },
+    b: { val: 'N', text: 'Thử hướng tiếp cận mới, tìm mẹo hoặc cách giải sáng tạo' }
+  },
+  {
+    id: 'q6', axis: 'SN', axisLabel: 'S / N',
+    question: 'Khi nghe giới thiệu về một ngành nghề mới, bạn chú ý điều gì trước tiên?',
+    a: { val: 'S', text: 'Công việc hằng ngày cụ thể làm gì và cần kỹ năng thực tế nào' },
+    b: { val: 'N', text: 'Xu hướng tương lai 5–10 năm tới và cơ hội đổi mới đột phá' }
+  },
+  {
+    id: 'q7', axis: 'TF', axisLabel: 'T / F',
+    question: 'Khi góp ý cho bài thuyết trình của bạn cùng nhóm, bạn thường nói thế nào?',
+    a: { val: 'T', text: 'Chỉ thẳng điểm chưa hợp lý để cả nhóm sửa nhanh, tối ưu bài' },
+    b: { val: 'F', text: 'Khen điểm tốt trước, góp ý nhẹ nhàng để bạn giữ tinh thần' }
+  },
+  {
+    id: 'q8', axis: 'TF', axisLabel: 'T / F',
+    question: 'Khi cân nhắc chọn ngành học, tiêu chí nào nặng ký hơn với bạn?',
+    a: { val: 'T', text: 'Tính hiệu quả, triển vọng thu nhập và thế mạnh phân tích' },
+    b: { val: 'F', text: 'Đam mê cá nhân, ý nghĩa nhân văn và giá trị giúp ích mọi người' }
+  },
+  {
+    id: 'q9', axis: 'TF', axisLabel: 'T / F',
+    question: 'Khi hai thành viên trong nhóm bất đồng quan điểm, bạn giải quyết ra sao?',
+    a: { val: 'T', text: 'So sánh ưu nhược điểm khách quan theo dữ kiện để chốt phương án' },
+    b: { val: 'F', text: 'Lắng nghe cảm xúc đôi bên để giữ hòa khí và sự đồng thuận' }
+  },
+  {
+    id: 'q10', axis: 'JP', axisLabel: 'J / P',
+    question: 'Trước kỳ thi quan trọng, cách bạn lập kế hoạch ôn tập thường ra sao?',
+    a: { val: 'J', text: 'Chia lịch học rõ từng ngày/tuần, bám sát mốc để xong sớm' },
+    b: { val: 'P', text: 'Ôn linh hoạt theo hứng thú và độ ưu tiên, sát ngày tăng tốc' }
+  },
+  {
+    id: 'q11', axis: 'JP', axisLabel: 'J / P',
+    question: 'Khi lịch kiểm tra hoặc lịch họp nhóm bất ngờ thay đổi phút chót, bạn phản ứng thế nào?',
+    a: { val: 'J', text: 'Thấy hơi khó chịu vì kế hoạch bị xáo trộn, muốn chốt lại sớm' },
+    b: { val: 'P', text: 'Thấy bình thường, nhanh chóng xoay xở thích ứng theo tình hình' }
+  },
+  {
+    id: 'q12', axis: 'JP', axisLabel: 'J / P',
+    question: 'Bàn học và tập tài liệu của bạn thường trong trạng thái nào?',
+    a: { val: 'J', text: 'Ngăn nắp theo từng môn/nhãn rõ ràng, dùng xong cất đúng chỗ' },
+    b: { val: 'P', text: 'Sắp xếp ngẫu hứng theo thói quen riêng nhưng vẫn biết chỗ tìm' }
   }
 ];
 
 let currentMbti4Tab = 'quiz';
 let currentMbti4Code = null;
+let currentMbtiAxes = null;
 let mbti4QuizAnswers = {};
-let mbti4AxisOverride = {};
+let mbti4ModeSource = 'quiz';
 
 function getMbtiInfoMap() {
   return (typeof MBTI_INFO !== 'undefined' && MBTI_INFO) ? MBTI_INFO : {};
@@ -1468,8 +1731,27 @@ function getCurrentSavedMbti4() {
   return val;
 }
 
+function getCurrentSavedMbtiAxes() {
+  const normAxes = typeof normalizeMbtiAxes === 'function' ? normalizeMbtiAxes : null;
+  let val = null;
+  if (typeof read === 'function') {
+    const r = read('mbtiAxes');
+    val = normAxes ? normAxes(r) : r;
+  }
+  if (!val) {
+    try {
+      const raw = localStorage.getItem('ns_mbtiAxes');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        val = normAxes ? normAxes(parsed) : parsed;
+      }
+    } catch (e) {}
+  }
+  return val || null;
+}
+
 function switchMbti4Tab(tab) {
-  currentMbti4Tab = tab === 'quiz' ? 'quiz' : 'quick';
+  currentMbti4Tab = tab === 'quick' ? 'quick' : 'quiz';
   const btnQ = document.getElementById('btnMbtiTabQuick');
   const btnZ = document.getElementById('btnMbtiTabQuiz');
   const panelQ = document.getElementById('mbti4QuickPanel');
@@ -1507,7 +1789,7 @@ function renderMbti4Grid() {
       <button type="button"
               class="mbti4-type-btn ${isSel ? 'selected' : ''}"
               data-mbti4="${code}"
-              onclick="selectMbti4('${code}')"
+              onclick="selectMbti4('${code}', { clearAxes: true, source: 'direct' })"
               aria-pressed="${isSel ? 'true' : 'false'}">
         <span class="mbti4-code">${code}</span>
         <span class="mbti4-name">${meta.title}</span>
@@ -1516,15 +1798,118 @@ function renderMbti4Grid() {
   }).join('');
 }
 
-function computeAxisWinner(axisDef) {
-  if (mbti4AxisOverride[axisDef.key] === axisDef.left || mbti4AxisOverride[axisDef.key] === axisDef.right) {
-    return mbti4AxisOverride[axisDef.key];
+function computeAxisOutcome(axisDef) {
+  let leftCount = 0;
+  let rightCount = 0;
+  axisDef.qIds.forEach(qId => {
+    const ans = mbti4QuizAnswers[qId];
+    if (ans === axisDef.left) leftCount++;
+    else if (ans === axisDef.right) rightCount++;
+  });
+  const totalAnswered = leftCount + rightCount;
+  const total = axisDef.qIds.length;
+  if (totalAnswered === total) {
+    const letter = leftCount >= rightCount ? axisDef.left : axisDef.right;
+    const count = Math.max(leftCount, rightCount);
+    const pct = Math.round((count / total) * 100);
+    return { letter, pct, count, total, answered: totalAnswered, complete: true };
   }
-  const ans = mbti4QuizAnswers[axisDef.qId];
-  if (ans === axisDef.left || ans === axisDef.right) {
-    return ans;
+  const leading = leftCount > rightCount ? axisDef.left : (rightCount > leftCount ? axisDef.right : null);
+  return { letter: leading, pct: null, count: Math.max(leftCount, rightCount), total, answered: totalAnswered, complete: false };
+}
+
+function computeAllQuizAxes() {
+  const result = {};
+  const letters = [];
+  let allComplete = true;
+  MBTI4_AXES.forEach(ax => {
+    const outcome = computeAxisOutcome(ax);
+    if (!outcome.complete || !outcome.letter) {
+      allComplete = false;
+    } else {
+      letters.push(outcome.letter);
+      result[ax.key] = {
+        letter: outcome.letter,
+        pct: outcome.pct,
+        count: outcome.count,
+        total: outcome.total
+      };
+    }
+  });
+  return {
+    complete: allComplete,
+    code: allComplete ? letters.join('') : null,
+    axes: allComplete ? result : null
+  };
+}
+
+function renderMbti4DecodeCard() {
+  const card = document.getElementById('mbti4DecodeCard');
+  if (!card) return;
+  const infoMap = getMbtiInfoMap();
+  if (!currentMbti4Code || !infoMap[currentMbti4Code]) {
+    card.style.display = 'none';
+    card.innerHTML = '';
+    return;
   }
-  return null;
+
+  const meta = infoMap[currentMbti4Code];
+  const hasAxes = Boolean(currentMbtiAxes && currentMbtiAxes.EI && currentMbtiAxes.SN && currentMbtiAxes.TF && currentMbtiAxes.JP);
+  const strengths = Array.isArray(meta.strengths) ? meta.strengths.slice(0, 2) : [];
+  const boredomEnv = meta.boredomEnv || '';
+
+  const axesHtml = MBTI4_AXES.map((ax, idx) => {
+    const axisStat = hasAxes ? currentMbtiAxes[ax.key] : null;
+    const activeLetter = (axisStat && axisStat.letter) || currentMbti4Code.charAt(idx);
+    const poleName = activeLetter === ax.left ? ax.leftName : ax.rightName;
+    const pctHtml = axisStat
+      ? `<span class="mbti4-decode-axis-pct">${axisStat.pct}% (${axisStat.count}/${axisStat.total})</span>`
+      : `<span class="mbti4-decode-axis-pct direct">Chọn trực tiếp</span>`;
+    const barStyle = axisStat ? `width: ${axisStat.pct}%;` : '';
+    const barClass = axisStat ? 'mbti4-bar-fill' : 'mbti4-bar-fill direct';
+    return `
+      <div class="mbti4-decode-axis">
+        <div class="mbti4-decode-axis-top">
+          <span class="mbti4-decode-axis-name">${ax.left}/${ax.right} · ${poleName}</span>
+          ${pctHtml}
+        </div>
+        <div class="mbti4-bar-track">
+          <div class="${barClass}" style="${barStyle}"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  card.style.display = 'block';
+  card.innerHTML = `
+    <div class="mbti4-decode-head">
+      <div class="mbti4-decode-identity">
+        <span class="mbti4-decode-code">${currentMbti4Code}</span>
+        <h3 class="mbti4-decode-title">${meta.title}</h3>
+      </div>
+      <span class="mbti4-source-tag ${hasAxes ? '' : 'direct'}">
+        ${hasAxes ? '📊 Trắc nghiệm 12 câu' : '⚡ Chọn trực tiếp'}
+      </span>
+      <p class="mbti4-decode-desc">${meta.desc}</p>
+    </div>
+
+    <div class="mbti4-decode-axes">
+      ${axesHtml}
+    </div>
+
+    <div class="mbti4-decode-traits">
+      <div class="mbti4-trait-box strengths">
+        <h4 class="mbti4-trait-heading">✨ 2 Điểm mạnh nổi bật</h4>
+        <ul class="mbti4-trait-list">
+          ${strengths.map(s => `<li>${s}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="mbti4-trait-box boredom">
+        <h4 class="mbti4-trait-heading">⚠️ Môi trường dễ gây chán nản</h4>
+        <p class="mbti4-trait-text">${boredomEnv}</p>
+      </div>
+    </div>
+  `;
 }
 
 function renderMbti4QuizResultBox() {
@@ -1533,24 +1918,26 @@ function renderMbti4QuizResultBox() {
   const infoMap = getMbtiInfoMap();
   const totalQuestions = MBTI4_QUIZ_QUESTIONS.length;
   const answeredCount = MBTI4_QUIZ_QUESTIONS.filter(q => Boolean(mbti4QuizAnswers[q.id])).length;
-  const letters = MBTI4_AXES.map(ax => computeAxisWinner(ax));
+  const outcome = computeAllQuizAxes();
 
-  if (letters.every(Boolean)) {
-    const code = letters.join('');
-    const meta = infoMap[code] || { title: code, desc: '' };
+  if (outcome.complete && outcome.code) {
+    const meta = infoMap[outcome.code] || { title: outcome.code, desc: '' };
     box.classList.add('completed');
     box.innerHTML = `
       <div class="mbti4-quiz-result-head">
-        <span>✅ Kết quả MBTI:</span>
-        <span class="mbti4-quiz-result-badge">${code}</span>
+        <span>✅ Đã hoàn thành ${totalQuestions}/${totalQuestions} câu — Kết quả:</span>
+        <span class="mbti4-quiz-result-badge">${outcome.code}</span>
         <span>${meta.title}</span>
       </div>
-      <div>${meta.desc}</div>
+      <div>Xem chi tiết tỷ lệ % 4 trục và Thẻ Giải Mã Nhóm Tính Cách ngay bên dưới.</div>
     `;
   } else if (answeredCount > 0) {
+    const preview = MBTI4_AXES.map(ax => {
+      const st = computeAxisOutcome(ax);
+      return `${st.letter || '_'} (${st.answered}/${st.total})`;
+    }).join(' · ');
     box.classList.remove('completed');
-    const preview = letters.map(l => l || '_').join(' · ');
-    box.innerHTML = `⏳ Tiến độ <strong>${answeredCount}/${totalQuestions} câu</strong> (Trục đã chọn: <strong>${preview}</strong>) — Chọn đủ 4 câu để ghép mã MBTI.`;
+    box.innerHTML = `⏳ Tiến độ <strong>Câu ${answeredCount}/${totalQuestions}</strong> (Trục: <strong>${preview}</strong>) — Trả lời đủ 12 câu để chốt mã MBTI &amp; tỷ lệ %.`;
   } else if (currentMbti4Code && infoMap[currentMbti4Code]) {
     const meta = infoMap[currentMbti4Code];
     box.classList.add('completed');
@@ -1560,38 +1947,35 @@ function renderMbti4QuizResultBox() {
         <span class="mbti4-quiz-result-badge">${currentMbti4Code}</span>
         <span>${meta.title}</span>
       </div>
-      <div>${meta.desc}</div>
+      <div>Bạn đang dùng mã chọn sẵn. Hoàn thành 12 câu ở trên nếu muốn đo tỷ lệ % 4 trục chi tiết.</div>
     `;
   } else {
     box.classList.remove('completed');
-    box.textContent = 'Chọn đủ 4 câu ở trên để tự động ghép mã 4 chữ cái và xem nhóm tính cách tiếng Việt.';
+    box.textContent = 'Hoàn thành 12 câu tình huống để tính tỷ lệ % 4 trục và mở Thẻ Giải Mã Nhóm Tính Cách.';
   }
 }
 
 function renderMbti4AxesBar() {
   const pillsEl = document.getElementById('mbti4AxesPills');
   const progEl = document.getElementById('mbti4QuizProgress');
+  const fillEl = document.getElementById('mbti4ProgressFill');
   const totalQuestions = MBTI4_QUIZ_QUESTIONS.length;
   const answeredCount = MBTI4_QUIZ_QUESTIONS.filter(q => Boolean(mbti4QuizAnswers[q.id])).length;
+  const pctTotal = Math.round((answeredCount / totalQuestions) * 100);
+
   if (progEl) {
-    progEl.textContent = `${answeredCount}/${totalQuestions} câu`;
+    progEl.textContent = `Câu ${answeredCount}/${totalQuestions}`;
     progEl.style.color = answeredCount === totalQuestions ? '#34d399' : '#fbbf24';
+  }
+  if (fillEl) {
+    fillEl.style.width = `${pctTotal}%`;
   }
   if (pillsEl) {
     pillsEl.innerHTML = MBTI4_AXES.map(ax => {
-      const winner = computeAxisWinner(ax) || (answeredCount === 0 && currentMbti4Code ? currentMbti4Code.split('').find(ch => ch === ax.left || ch === ax.right) : null);
-      return `
-        <div class="mbti4-axis-group" role="group" aria-label="Trục ${ax.left}/${ax.right}">
-          <button type="button"
-                  class="mbti4-axis-btn ${winner === ax.left ? 'active' : ''}"
-                  onclick="toggleMbti4Axis('${ax.key}', '${ax.left}')"
-                  title="${ax.label}: ${ax.left}">${ax.left}</button>
-          <button type="button"
-                  class="mbti4-axis-btn ${winner === ax.right ? 'active' : ''}"
-                  onclick="toggleMbti4Axis('${ax.key}', '${ax.right}')"
-                  title="${ax.label}: ${ax.right}">${ax.right}</button>
-        </div>
-      `;
+      const st = computeAxisOutcome(ax);
+      const dispLetter = st.letter || `${ax.left}/${ax.right}`;
+      const dispMetric = st.complete ? `${st.pct}%` : `${st.answered}/${st.total}`;
+      return `<span class="mbti4-axis-chip ${st.complete ? 'active' : ''}">${dispLetter} · ${dispMetric}</span>`;
     }).join('');
   }
   renderMbti4QuizResultBox();
@@ -1611,12 +1995,16 @@ function renderMbti4Quiz() {
         <div class="mbti4-q-options">
           <button type="button"
                   class="mbti4-opt-btn ${ans === q.a.val ? 'selected' : ''}"
+                  data-qid="${q.id}"
+                  data-val="${q.a.val}"
                   onclick="answerMbti4Quiz('${q.id}', '${q.a.val}')">
             <span class="mbti4-opt-letter">${q.a.val}</span>
             <span>${q.a.text}</span>
           </button>
           <button type="button"
                   class="mbti4-opt-btn ${ans === q.b.val ? 'selected' : ''}"
+                  data-qid="${q.id}"
+                  data-val="${q.b.val}"
                   onclick="answerMbti4Quiz('${q.id}', '${q.b.val}')">
             <span class="mbti4-opt-letter">${q.b.val}</span>
             <span>${q.b.text}</span>
@@ -1653,36 +2041,52 @@ function updateMbti4SummaryUI() {
     if (clearBtn) clearBtn.style.display = 'none';
     if (summaryEl) {
       summaryEl.classList.remove('selected');
-      summaryEl.textContent = 'Chọn 4 câu nhanh bên dưới hoặc bấm "Đã biết mã MBTI".';
+      summaryEl.textContent = 'Trả lời 12 câu tình huống học đường bên dưới hoặc bấm "Đã biết sẵn mã MBTI".';
     }
   }
+  renderMbti4DecodeCard();
 }
 
-function persistMbti4(code) {
+function persistMbti4(code, options = {}) {
   currentMbti4Code = code || null;
+  if (options.axes) {
+    currentMbtiAxes = typeof normalizeMbtiAxes === 'function' ? normalizeMbtiAxes(options.axes) : options.axes;
+  } else if (options.clearAxes || !code) {
+    currentMbtiAxes = null;
+  }
+
   try {
     if (code) {
       if (typeof save === 'function') {
         save('mbti4', code);
         save('mbtiType', code);
+        save('mbtiAxes', currentMbtiAxes);
       } else {
         localStorage.setItem('ns_mbti4', JSON.stringify(code));
         localStorage.setItem('ns_mbtiType', JSON.stringify(code));
+        if (currentMbtiAxes) localStorage.setItem('ns_mbtiAxes', JSON.stringify(currentMbtiAxes));
+        else localStorage.removeItem('ns_mbtiAxes');
       }
       const existingData = typeof read === 'function' ? read('mbtiData') : null;
       if (existingData && typeof existingData === 'object') {
         existingData.mbti4 = code;
         existingData.type = code;
+        existingData.mbtiAxes = currentMbtiAxes;
         if (typeof save === 'function') save('mbtiData', existingData);
         else localStorage.setItem('ns_mbtiData', JSON.stringify(existingData));
       }
     } else {
       localStorage.removeItem('ns_mbti4');
-      if (typeof save === 'function') save('mbti4', null);
+      localStorage.removeItem('ns_mbtiAxes');
+      if (typeof save === 'function') {
+        save('mbti4', null);
+        save('mbtiAxes', null);
+      }
       const existingData = typeof read === 'function' ? read('mbtiData') : null;
       const topHolland = (typeof read === 'function' ? read('riasecTopCode') : null) || (existingData && existingData.riasec && existingData.riasec.topCode) || null;
       if (existingData && typeof existingData === 'object') {
         existingData.mbti4 = null;
+        existingData.mbtiAxes = null;
         if (topHolland) existingData.type = topHolland;
         if (typeof save === 'function') save('mbtiData', existingData);
         else localStorage.setItem('ns_mbtiData', JSON.stringify(existingData));
@@ -1696,15 +2100,30 @@ function persistMbti4(code) {
   }
 }
 
+function saveMbti4QuizState() {
+  try {
+    localStorage.setItem('ns_mbti4_quiz', JSON.stringify({
+      version: 2,
+      mode: mbti4ModeSource,
+      answers: mbti4QuizAnswers
+    }));
+  } catch (e) {}
+}
+
 function selectMbti4(code, options = {}) {
   const clean = typeof normalizeMbti4 === 'function' ? normalizeMbti4(code) : (typeof code === 'string' ? code.trim().toUpperCase() : null);
   const infoMap = getMbtiInfoMap();
   if (!clean || !infoMap[clean]) return;
 
-  persistMbti4(clean);
+  mbti4ModeSource = options.source === 'direct' ? 'direct' : (options.axes ? 'quiz' : mbti4ModeSource);
+  if (options.clearAxes || options.source === 'direct') {
+    mbti4QuizAnswers = {};
+  }
+  saveMbti4QuizState();
+  persistMbti4(clean, options);
   updateMbti4SummaryUI();
   renderMbti4Grid();
-  renderMbti4AxesBar();
+  renderMbti4Quiz();
 
   if (!options.silent && typeof showToast === 'function') {
     showToast(`Đã lưu tính cách MBTI: ${clean} (${infoMap[clean].title})`, 'success');
@@ -1716,49 +2135,20 @@ function answerMbti4Quiz(questionId, value) {
   if (!qObj) return;
   if (value !== qObj.a.val && value !== qObj.b.val) return;
 
+  mbti4ModeSource = 'quiz';
   mbti4QuizAnswers[questionId] = value;
-  delete mbti4AxisOverride[qObj.axis];
-
-  try {
-    localStorage.setItem('ns_mbti4_quiz', JSON.stringify({
-      answers: mbti4QuizAnswers,
-      overrides: mbti4AxisOverride
-    }));
-  } catch (e) {}
-
+  saveMbti4QuizState();
   renderMbti4Quiz();
 
-  const letters = MBTI4_AXES.map(ax => computeAxisWinner(ax));
-  if (letters.every(Boolean)) {
-    const code = letters.join('');
-    selectMbti4(code);
-  }
-}
-
-function toggleMbti4Axis(axisKey, letter) {
-  const axDef = MBTI4_AXES.find(ax => ax.key === axisKey);
-  if (!axDef || (letter !== axDef.left && letter !== axDef.right)) return;
-
-  mbti4QuizAnswers[axDef.qId] = letter;
-  mbti4AxisOverride[axisKey] = letter;
-  try {
-    localStorage.setItem('ns_mbti4_quiz', JSON.stringify({
-      answers: mbti4QuizAnswers,
-      overrides: mbti4AxisOverride
-    }));
-  } catch (e) {}
-
-  renderMbti4Quiz();
-
-  const letters = MBTI4_AXES.map(ax => computeAxisWinner(ax));
-  if (letters.every(Boolean)) {
-    selectMbti4(letters.join(''));
+  const outcome = computeAllQuizAxes();
+  if (outcome.complete && outcome.code && outcome.axes) {
+    selectMbti4(outcome.code, { axes: outcome.axes, source: 'quiz' });
   }
 }
 
 function clearMbti4Selection() {
   mbti4QuizAnswers = {};
-  mbti4AxisOverride = {};
+  mbti4ModeSource = 'quiz';
   localStorage.removeItem('ns_mbti4_quiz');
   persistMbti4(null);
   updateMbti4SummaryUI();
@@ -1771,39 +2161,51 @@ function clearMbti4Selection() {
 
 function initMbti4Module() {
   const cleanAnswers = {};
-  const cleanOverrides = {};
+  let restoredMode = 'quiz';
   try {
     const rawQuiz = localStorage.getItem('ns_mbti4_quiz');
     if (rawQuiz) {
       const parsed = JSON.parse(rawQuiz);
       if (parsed && typeof parsed === 'object') {
+        const isV2 = parsed.version === 2;
+        if (parsed.mode === 'direct') restoredMode = 'direct';
         if (parsed.answers && typeof parsed.answers === 'object') {
-          MBTI4_QUIZ_QUESTIONS.forEach(q => {
-            const v = parsed.answers[q.id];
-            if (v === q.a.val || v === q.b.val) {
-              cleanAnswers[q.id] = v;
-            }
-          });
-        }
-        if (parsed.overrides && typeof parsed.overrides === 'object') {
-          MBTI4_AXES.forEach(ax => {
-            const v = parsed.overrides[ax.key];
-            if (v === ax.left || v === ax.right) {
-              cleanOverrides[ax.key] = v;
-            }
-          });
+          const keys = Object.keys(parsed.answers);
+          const looksLikeLegacy4 = !isV2 && keys.length > 0 && keys.every(k => ['q1', 'q2', 'q3', 'q4'].includes(k)) && (
+            ['S', 'N'].includes(parsed.answers.q2) ||
+            ['T', 'F'].includes(parsed.answers.q3) ||
+            ['J', 'P'].includes(parsed.answers.q4) ||
+            Boolean(parsed.overrides && typeof parsed.overrides === 'object')
+          );
+          if (!looksLikeLegacy4) {
+            MBTI4_QUIZ_QUESTIONS.forEach(q => {
+              const v = parsed.answers[q.id];
+              if (v === q.a.val || v === q.b.val) {
+                cleanAnswers[q.id] = v;
+              }
+            });
+          }
         }
       }
     }
   } catch (e) {}
 
   mbti4QuizAnswers = cleanAnswers;
-  mbti4AxisOverride = cleanOverrides;
+  mbti4ModeSource = restoredMode;
   currentMbti4Code = getCurrentSavedMbti4();
+  currentMbtiAxes = getCurrentSavedMbtiAxes();
+
+  if (!currentMbtiAxes && Object.keys(cleanAnswers).length === MBTI4_QUIZ_QUESTIONS.length && mbti4ModeSource !== 'direct') {
+    const outcome = computeAllQuizAxes();
+    if (outcome.complete && outcome.axes) {
+      currentMbtiAxes = outcome.axes;
+    }
+  }
+
   renderMbti4Grid();
   renderMbti4Quiz();
   updateMbti4SummaryUI();
-  switchMbti4Tab('quiz');
+  switchMbti4Tab(mbti4ModeSource === 'direct' && currentMbti4Code && !currentMbtiAxes ? 'quick' : 'quiz');
 }
 
 // Khởi tạo trang khi tải xong DOM

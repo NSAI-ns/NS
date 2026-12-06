@@ -49,6 +49,58 @@
 }
 
 /* ==========================================================================
+   ĐỒNG BỘ FONT TIMES NEW ROMAN TOÀN KHUNG CHATBOT (DESKTOP & MOBILE)
+   ========================================================================== */
+html, body.chat-body,
+body.chat-body h1, body.chat-body h2, body.chat-body h3, body.chat-body h4,
+body.chat-body p, body.chat-body span, body.chat-body a, body.chat-body li,
+body.chat-body label, body.chat-body button, body.chat-body input,
+body.chat-body select, body.chat-body textarea,
+.chat-sidebar, .chat-sidebar button, .chat-sidebar input, .chat-sidebar a,
+.chat-main-panel, .chat-header-bar, .chat-title, .profile-mini, .profile-path-tag,
+.messages, .msg, .msg *, .chat-bottom-dock, .quick-groups, .quick-tab-btn,
+.quick-tab-panel button, .chat-input, .chat-input input, #input, #userInput,
+.btn-read-msg, .btn-toggle-quick, .btn-toggle-sidebar, .chat-bottom-disclaimer,
+.gemini-modal-backdrop, .gemini-modal, .gemini-modal *, .emergency-safety-card, .emergency-safety-card * {
+  font-family: "Times New Roman", Times, serif !important;
+}
+body.chat-body {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.msg {
+  font-size: 15.5px !important;
+  line-height: 1.6 !important;
+}
+.chat-input input, #input, #userInput {
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+}
+.chat-input .btn.primary {
+  font-size: 15px !important;
+}
+.quick-tab-btn {
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+.quick-tab-panel button {
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+#personalProfile, .profile-mini {
+  font-size: 14.5px !important;
+  line-height: 1.55 !important;
+}
+.btn-read-msg, .btn-toggle-quick, .btn-new-chat, .conversation-title-text, .user-display-name, .user-subtext, .sidebar-auth-btn {
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+}
+.chat-bottom-disclaimer {
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+}
+
+/* ==========================================================================
    BADGE TIÊU ĐỀ 5 KHỐI TRỰC QUAN HƯỚNG NGHIỆP TRONG CHATBOT (INLINE BADGE)
    ========================================================================== */
 .chat-block-badge {
@@ -58,9 +110,9 @@
   margin: 0 6px 0 0;
   padding: 2px 8px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
   text-transform: uppercase;
   vertical-align: middle;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
@@ -113,6 +165,8 @@
     height: 100dvh !important;
     overflow: hidden !important;
     background: transparent !important;
+    font-size: 15.5px !important;
+    line-height: 1.65 !important;
   }
   .chat-page-wrapper {
     height: calc(100vh - 54px) !important;
@@ -136,7 +190,8 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   }
   .chat-title h1 {
-    font-size: 15px !important;
+    font-size: 16.5px !important;
+    line-height: 1.35 !important;
   }
   .chat-title p {
     display: none !important;
@@ -145,11 +200,12 @@
     width: 30px !important;
     height: 30px !important;
     min-width: 30px !important;
-    font-size: 12px !important;
+    font-size: 13px !important;
   }
-  .profile-mini {
-    font-size: 11.5px !important;
-    padding: 7px 12px !important;
+  #personalProfile, .profile-mini {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    padding: 8px 12px !important;
     margin: 8px 10px 4px 10px !important;
     width: calc(100% - 20px) !important;
     position: relative !important;
@@ -175,9 +231,9 @@
   }
   .msg {
     max-width: 95% !important;
-    padding: 8px 11px !important;
-    font-size: 13px !important;
-    line-height: 1.45 !important;
+    padding: 10px 12px !important;
+    font-size: 15.5px !important;
+    line-height: 1.65 !important;
     border-radius: 12px !important;
     word-break: break-word !important;
   }
@@ -193,10 +249,10 @@
     border-bottom-right-radius: 4px !important;
   }
   .chat-block-badge {
-    font-size: 10px !important;
-    padding: 1px 5px !important;
+    font-size: 12px !important;
+    padding: 2px 6px !important;
     margin: 0 4px 0 0 !important;
-    letter-spacing: -0.2px !important;
+    letter-spacing: 0 !important;
   }
   .chat-bottom-dock {
     padding: 4px 8px 8px !important;
@@ -211,15 +267,17 @@
     border: 1px solid rgba(167, 139, 250, 0.22) !important;
   }
   .quick-tab-btn {
-    padding: 4px 8px !important;
-    font-size: 11px !important;
+    padding: 5px 10px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
   }
   .quick-tab-panel button {
     white-space: nowrap !important;
     flex-shrink: 0 !important;
-    min-height: 34px !important;
-    padding: 5px 10px !important;
-    font-size: 12px !important;
+    min-height: 36px !important;
+    padding: 6px 11px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
     touch-action: manipulation !important;
   }
   /* Thanh nhập liệu trên mobile: Dạng dock kính mờ thanh thoát không gãy hàng */
@@ -280,7 +338,7 @@
     padding: 0 14px !important;
     order: unset !important;
     border-radius: 22px !important;
-    font-size: 14px !important;
+    font-size: 14.5px !important;
     font-weight: 700 !important;
     touch-action: manipulation !important;
   }
@@ -290,11 +348,12 @@
     min-width: 44px !important;
     min-height: 44px !important;
     padding: 0 !important;
-    font-size: 12px !important;
+    font-size: 14px !important;
   }
   .chat-bottom-disclaimer {
-    font-size: 10.5px !important;
-    margin-top: 3px !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    margin-top: 4px !important;
     color: #94a3b8 !important;
   }
 }
@@ -316,7 +375,7 @@
   font-size: 11px !important;
 }
 .chat-main-panel.chat-started .chat-title h1 {
-  font-size: 13px !important;
+  font-size: 15px !important;
   margin: 0 !important;
 }
 .chat-main-panel.chat-started .chat-title p {
@@ -384,7 +443,7 @@
   min-height: 36px;
   padding: 5px 8px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -393,7 +452,7 @@
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.06);
   color: #e2e8f0;
-  font-family: inherit;
+  font-family: "Times New Roman", Times, serif;
 }
 .sidebar-auth-btn:hover {
   background: rgba(167, 139, 250, 0.2);
@@ -413,6 +472,28 @@
 .sidebar-auth-btn.logout:hover {
   background: rgba(239, 68, 68, 0.28);
   color: #ffffff;
+}
+.profile-path-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.profile-path-tag.in-nuoc {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(52, 211, 153, 0.48);
+  color: #a7f3d0;
+}
+.profile-path-tag.du-hoc {
+  background: rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #bae6fd;
 }
 @media (max-width: 900px) {
   .sidebar-auth-btn, .sidebar-gear-btn {
@@ -705,9 +786,9 @@ Gõ tên ngành hoặc bấm 🎙️ <strong>Micro</strong> để xem 5 khối!<
 
 <script src="main.js"></script>
 <!-- phantich.js đã bỏ: bản trong main.js mới hơn, nạp thêm sẽ ghi đè sai -->
-<script src="truonghoc.js"></script>
 <script src="career_quiz.js"></script>
 <script src="career_insights.js"></script>
+<script src="truonghoc.js"></script>
 <script src="chatbot.js"></script>
 
 

@@ -17,6 +17,16 @@
    4. ADMISSION STRATEGIC TIERING
    ========================================================================== */
 
+/* Global Times New Roman Typography */
+html, body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+h1, h2, h3, h4, h5, h6, p, span, a, li, label, div, button, input, select, textarea, strong, em, small, th, td, code, pre, summary, details, .btn, .badge, .pill, .chip, .mbti-career-tag {
+    font-family: "Times New Roman", Times, serif;
+}
+
 /* 1. Portable URL Profile Banner */
 .shared-profile-banner {
     background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(99, 102, 241, 0.25));
@@ -120,7 +130,7 @@
     padding: 10px 14px;
     font-size: 13px;
     color: #67e8f9;
-    font-family: monospace;
+    font-family: "Times New Roman", Times, serif;
     outline: none;
 }
 .share-url-input:focus {
@@ -1215,15 +1225,60 @@ details.scientific-accordion[open] > summary {
     line-height: 1.35;
     word-break: break-word;
 }
-.abroad-gap-badge.gap-ok {
+.abroad-gap-badge.gap-ok,
+.abroad-fit-pass {
     background: rgba(16, 185, 129, 0.18);
     border: 1px solid rgba(52, 211, 153, 0.45);
     color: #34d399;
 }
-.abroad-gap-badge.gap-warn {
+.abroad-gap-badge.gap-warn,
+.abroad-fit-cert {
     background: rgba(245, 158, 11, 0.18);
-    border: 1px solid rgba(251, 191, 36, 0.45);
-    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.48);
+    color: #f59e0b;
+}
+.abroad-gap-badge.gap-danger,
+.abroad-fit-budget {
+    background: rgba(251, 113, 133, 0.18);
+    border: 1px solid rgba(251, 113, 133, 0.52);
+    color: #fb7185;
+}
+.intl-req-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.intl-req-card {
+    background: rgba(30, 41, 59, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 12px;
+    padding: 11px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.intl-req-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #7dd3fc;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+.intl-req-val {
+    font-size: 14px;
+    font-weight: 800;
+    color: #f8fafc;
+    line-height: 1.35;
+    word-break: break-word;
+}
+.intl-req-sub {
+    font-size: 12px;
+    color: #cbd5e1;
+    line-height: 1.4;
+    word-break: break-word;
 }
 .school-rank-num {
     font-weight: 800;
@@ -1460,8 +1515,8 @@ details.scientific-accordion[open] > summary {
     border-radius: 6px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 11.5px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    font-family: "Times New Roman", Times, serif;
     font-weight: 700;
     color: #fde047;
 }
@@ -1807,10 +1862,228 @@ button, .btn, a.btn, .scale-pill-btn, .bifurcated-tab-btn, .tier-filter-btn, .pi
 .alignment-score-card,
 .export-tools-card,
 .expectation-gap-card,
-.study-abroad-analytics-card {
+.study-abroad-analytics-card,
+.mbti-decode-card {
     border-radius: 18px !important;
     box-sizing: border-box;
     min-width: 0;
+}
+.mbti-decode-card {
+    margin: 0 auto 18px;
+    padding: 22px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1.5px solid rgba(129, 140, 248, 0.35);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.analytics-holland-mbti-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+.analytics-subpanel,
+.mbti-holland-panel {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.mbti-panel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+.mbti-panel-heading {
+    font-size: 16px;
+    color: #67e8f9;
+    margin: 0 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+}
+.mbti-panel-sub {
+    font-size: 12.5px;
+    color: #94a3b8;
+    margin: 0;
+    line-height: 1.45;
+}
+.mbti-decode-mode-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.mbti-decode-mode-tag.is-measured {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    color: #67e8f9;
+}
+.mbti-decode-mode-tag.is-direct {
+    background: rgba(99, 102, 241, 0.16);
+    border: 1px solid rgba(129, 140, 248, 0.38);
+    color: #c7d2fe;
+}
+.mbti-insight-box {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    border-radius: 10px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+.mbti-insight-code {
+    color: #6ee7b7;
+    font-weight: 700;
+    font-size: 13.5px;
+}
+.mbti-body-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+.mbti-body-split.is-stacked {
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+.mbti-axes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+.mbti-axis-row {
+    min-width: 0;
+}
+.mbti-axis-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+}
+.mbti-axis-pair {
+    color: #94a3b8;
+    min-width: 0;
+    line-height: 1.35;
+}
+.mbti-pole.is-dom {
+    color: #67e8f9;
+    font-weight: 700;
+}
+.mbti-pole.is-sub {
+    color: #94a3b8;
+    font-weight: 500;
+}
+.mbti-pole-sep {
+    color: #64748b;
+    margin: 0 3px;
+}
+.mbti-axis-val {
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.mbti-axis-val.is-direct {
+    color: #67e8f9;
+    font-weight: 600;
+    font-size: 11.5px;
+}
+.mbti-axis-track {
+    width: 100%;
+    height: 7px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.mbti-axis-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.5s ease;
+}
+.mbti-axis-fill.is-direct {
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.55), rgba(110, 231, 183, 0.72));
+}
+.mbti-insights-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+.mbti-info-block {
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 10px 12px;
+    min-width: 0;
+}
+.mbti-info-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+}
+.mbti-info-label.is-strength { color: #6ee7b7; }
+.mbti-info-label.is-env { color: #67e8f9; }
+.mbti-info-label.is-careers { color: #a5b4fc; }
+.mbti-concise-list {
+    margin: 0;
+    padding-left: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12.5px;
+    color: #e2e8f0;
+    line-height: 1.4;
+}
+.mbti-concise-list li {
+    word-break: break-word;
+}
+.mbti-boredom-note {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #cbd5e1;
+    line-height: 1.4;
+}
+.mbti-career-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.mbti-career-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    color: #7dd3fc;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+.mbti-career-reason-line {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: #e9d5ff;
+    line-height: 1.45;
+    word-break: break-word;
 }
 .school-rec-section {
     background: rgba(15, 23, 42, 0.90);
@@ -1884,7 +2157,8 @@ button, .btn, a.btn, .scale-pill-btn, .bifurcated-tab-btn, .tier-filter-btn, .pi
     .hero-career-card,
     .alignment-score-card,
     .export-tools-card,
-    .expectation-gap-card {
+    .expectation-gap-card,
+    .mbti-decode-card {
         width: 100%;
         max-width: 1100px !important;
         margin-left: auto !important;
@@ -1914,14 +2188,17 @@ button, .btn, a.btn, .scale-pill-btn, .bifurcated-tab-btn, .tier-filter-btn, .pi
     .school-tier-cards-grid,
     .abroad-schools-grid,
     .combo-cards-grid,
+    .intl-req-grid,
     .school-notes-grid,
     .skills-tags-grid,
     .skills-grid,
     .curriculum-timeline-grid,
-    .abroad-strategy-grid {
+    .abroad-strategy-grid,
+    .analytics-holland-mbti-grid,
+    .mbti-body-split:not(.is-stacked) {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px !important;
+        gap: 14px !important;
     }
     .salary-visual-comparison {
         grid-template-columns: 1fr 120px 1fr !important;
@@ -1935,7 +2212,8 @@ button, .btn, a.btn, .scale-pill-btn, .bifurcated-tab-btn, .tier-filter-btn, .pi
     .alignment-score-card,
     .export-tools-card,
     .expectation-gap-card,
-    .hero-career-card {
+    .hero-career-card,
+    .mbti-decode-card {
         padding: 14px !important;
         border-radius: 18px !important;
     }
@@ -1968,16 +2246,84 @@ button, .btn, a.btn, .scale-pill-btn, .bifurcated-tab-btn, .tier-filter-btn, .pi
     }
     .exec-dashboard-grid,
     .combo-cards-grid,
+    .intl-req-grid,
     .skills-tags-grid,
     .skills-grid,
     .school-notes-grid,
     .abroad-schools-grid,
     .school-tier-cards-grid,
     .curriculum-timeline-grid,
-    .abroad-strategy-grid {
+    .abroad-strategy-grid,
+    .analytics-holland-mbti-grid,
+    .mbti-body-split {
         display: grid !important;
         grid-template-columns: 1fr !important;
-        gap: 10px !important;
+        gap: 12px !important;
+    }
+    .analytics-charts-card {
+        padding: 14px !important;
+        border-radius: 18px !important;
+    }
+    .analytics-subpanel,
+    .mbti-holland-panel {
+        padding: 14px !important;
+    }
+    /* Times New Roman mobile readability (cỡ chữ sắc nét, không quá nhỏ, không tràn ngang) */
+    body {
+        font-size: 15.5px;
+        line-height: 1.65;
+    }
+    input, select, textarea, .share-url-input {
+        font-size: 16px !important;
+        line-height: 1.5 !important;
+    }
+    .btn,
+    .results-tab-btn,
+    .tier-filter-btn,
+    .bookmark-btn {
+        font-size: 14px !important;
+        line-height: 1.45 !important;
+    }
+    .muted,
+    .subtitle,
+    .career-v2-evidence-bar,
+    .mbti-panel-sub,
+    .mbti-insight-box,
+    .mbti-concise-list,
+    .mbti-boredom-note,
+    .mbti-career-reason-line,
+    .intl-req-sub,
+    .essence-text,
+    .curriculum-summary-line,
+    .note-desc,
+    .school-row-name,
+    #riasecTopInsight,
+    .shared-banner-subtitle,
+    .exec-card-sub {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+    }
+    .mbti-axis-top,
+    .mbti-axis-val,
+    .mbti-axis-val.is-direct,
+    .mbti-info-label,
+    .mbti-career-tag,
+    .mbti-decode-mode-tag,
+    .career-v2-fit-badge,
+    .career-v2-combo-badge,
+    .career-v2-mbti-badge,
+    .tool-pill,
+    .duration-pill,
+    .block-section-badge,
+    .school-score-display,
+    .abroad-gap-badge,
+    .reach-badge,
+    .combo-tag,
+    .skill-tag-pill {
+        font-size: 13.5px !important;
+        line-height: 1.5 !important;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
     .combo-card-horizontal {
         display: grid !important;
@@ -2159,6 +2505,9 @@ button, .btn, a.btn, .scale-pill-btn, .bifurcated-tab-btn, .tier-filter-btn, .pi
 
             <!-- TAB 1: 🌟 NGÀNH NGHỀ & CĂN CỨ (#panel-careers) -->
             <div id="panel-careers" class="results-tab-panel active" role="tabpanel" aria-labelledby="tab-btn-careers" style="display: block;">
+                <!-- Thẻ Giải Mã Nhóm Tính Cách MBTI (hiển thị ngay khi có mbti4) -->
+                <div id="mbtiDecodeResultContainer"></div>
+
                 <!-- Kết quả ngành nghề -->
                 <div id="results" class="result-list"></div>
 
@@ -3440,7 +3789,7 @@ function exportResultHtml() {
     const doc = '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8">'
         + '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
         + '<title>NS AI</title>' + styleTag
-        + '<style>body{padding:24px;}.result-toolbar,.actions,.account-status-banner,.print-btn,#resultProgressBanner,.results-tabs-nav{display:none!important;}.results-tab-panel{display:block!important;margin-bottom:24px;}</style>'
+        + '<style>body{padding:24px;font-family:"Times New Roman",Times,serif;font-size:16px;line-height:1.6;}.result-toolbar,.actions,.account-status-banner,.print-btn,#resultProgressBanner,.results-tabs-nav{display:none!important;}.results-tab-panel{display:block!important;margin-bottom:24px;}</style>'
         + closeHead + openBody + body + closeBody;
     const name = 'ns-ai-phieu-ket-qua-' + new Date().toISOString().slice(0, 10) + '.html';
     downloadBlob(name, doc, 'text/html;charset=utf-8');
@@ -3489,12 +3838,12 @@ function printCareerReport() {
             d.open = true;
         });
 
-        // Kích hoạt Chart.js resize trước khi xuất bản in
-        if (window._riasecRadarChartInstance) {
+        // Kích hoạt Chart.js resize an toàn trước khi xuất bản in
+        if (window._riasecRadarChartInstance && window._riasecRadarChartInstance.canvas && window._riasecRadarChartInstance.canvas.isConnected) {
             window._riasecRadarChartInstance.resize();
             window._riasecRadarChartInstance.update();
         }
-        if (window._topCareersBarChartInstance) {
+        if (window._topCareersBarChartInstance && window._topCareersBarChartInstance.canvas && window._topCareersBarChartInstance.canvas.isConnected) {
             window._topCareersBarChartInstance.resize();
             window._topCareersBarChartInstance.update();
         }
@@ -3618,14 +3967,57 @@ function renderComboScoreCard(p, r) {
     const scores = p.scores || {};
     const top = (r.results || [])[0];
     if (!top) { el.innerHTML = ''; return; }
-    const code = String(top.bestCombo || 'A00').split(' ')[0].toUpperCase();
+    const metrics = parseProfileMetrics(p, top.bestCombo);
+
+    if (metrics.studyPath === 'du-hoc') {
+        el.innerHTML = `<div class="combo-score-card">
+            <div class="combo-score-head">
+                <div>
+                    <span class="eyebrow" style="margin:0;">HỒ SƠ NĂNG LỰC QUỐC TẾ</span>
+                    <h3 style="margin:6px 0 2px;font-size:18px;">Lộ trình Du học · <b style="color:#67e8f9;">${metrics.abroadCountry}</b> (${top.name})</h3>
+                </div>
+                <div class="combo-score-total">
+                    <span style="font-size:24px;font-weight:800;color:#38bdf8;">${metrics.gpaThpt !== null ? metrics.gpaThpt.toFixed(1) : '—'}</span>
+                    <span style="font-size:12px;color:#94a3b8;">/ 10 GPA THPT</span>
+                </div>
+            </div>
+            <div class="combo-score-grid">
+                <div class="combo-score-cell"><span class="combo-score-subj">GPA THPT</span><span class="combo-score-val" style="color:${metrics.gpaThpt != null ? '#34d399' : '#64748b'};">${metrics.gpaThpt != null ? metrics.gpaThpt.toFixed(1) + '/10' : '—'}</span></div>
+                <div class="combo-score-cell"><span class="combo-score-subj">IELTS</span><span class="combo-score-val" style="color:${metrics.ielts != null ? '#38bdf8' : '#64748b'};">${metrics.ielts != null ? metrics.ielts : '—'}</span></div>
+                <div class="combo-score-cell"><span class="combo-score-subj">SAT</span><span class="combo-score-val" style="color:${metrics.sat != null ? '#c084fc' : '#64748b'};">${metrics.sat != null ? metrics.sat : 'Chưa có'}</span></div>
+                <div class="combo-score-cell"><span class="combo-score-subj">Ngân sách / năm</span><span class="combo-score-val" style="color:#fde047;font-size:14px;">${metrics.budgetLabel}</span></div>
+            </div>
+            <div class="combo-score-note">
+                ✈️ Đang phân tích chuẩn quốc tế theo điểm GPA, IELTS/SAT và ngân sách. Cập nhật tại bước <a href="muctieu.html" style="color:#67e8f9;">Mục tiêu</a>.
+            </div>
+        </div>`;
+        return;
+    }
+
+    const code = metrics.admissionCombo || String(top.bestCombo || 'A00').split(' ')[0].toUpperCase();
     const subs = COMBO_SUBJECTS[code];
+    const aliases = {
+        'Vật lý': ['Vật lý', 'Vật lí', 'Lý', 'Lí'],
+        'Hóa học': ['Hóa học', 'Hoá học', 'Hóa', 'Hoá'],
+        'Địa lý': ['Địa lý', 'Địa lí', 'Địa'],
+        'Lịch sử': ['Lịch sử', 'Sử'],
+        'Ngữ văn': ['Ngữ văn', 'Văn'],
+        'Tiếng Anh': ['Tiếng Anh', 'Anh', 'Ngoại ngữ'],
+        'Sinh học': ['Sinh học', 'Sinh'],
+        'Tin học': ['Tin học', 'Tin']
+    };
     const rows = (subs || []).map(name => {
-        const v = scores[name];
-        const has = v !== null && v !== undefined && v !== '' && !isNaN(Number(v));
+        let v = null;
+        for (const key of (aliases[name] || [name])) {
+            if (scores[key] !== null && scores[key] !== undefined && scores[key] !== '' && !isNaN(Number(scores[key]))) {
+                v = Number(scores[key]);
+                break;
+            }
+        }
+        const has = v !== null;
         return `<div class="combo-score-cell">
             <span class="combo-score-subj">${name}</span>
-            <span class="combo-score-val" style="color:${has ? '#67e8f9' : '#64748b'};">${has ? Number(v).toFixed(1) : '—'}</span>
+            <span class="combo-score-val" style="color:${has ? '#67e8f9' : '#64748b'};">${has ? v.toFixed(1) : '—'}</span>
         </div>`;
     }).join('');
     const total = comboScore(scores, code);
@@ -3644,7 +4036,7 @@ function renderComboScoreCard(p, r) {
         <div class="combo-score-head">
             <div>
                 <span class="eyebrow" style="margin:0;">ĐIỂM XÉT TUYỂN CỦA BẠN</span>
-                <h3 style="margin:6px 0 2px;font-size:18px;">Tổ hợp <b style="color:#67e8f9;">${code}</b> — tổ hợp mà ngành <b>${top.name}</b> xét tuyển</h3>
+                <h3 style="margin:6px 0 2px;font-size:18px;">Tổ hợp <b style="color:#67e8f9;">${code}</b> — ${metrics.admissionCombo ? 'tổ hợp bạn đã chọn xét tuyển' : `tổ hợp ngành <b>${top.name}</b> xét tuyển`}</h3>
             </div>
             <div class="combo-score-total">
                 <span style="font-size:28px;font-weight:800;color:${(convObj && convObj.combo === code) ? '#34d399' : (total !== null ? '#34d399' : '#64748b')};">${(convObj && convObj.combo === code) ? convObj.finalScore.toFixed(2) : (total !== null ? total.toFixed(2) : '—')}</span>
@@ -3672,12 +4064,57 @@ function renderWishlistStrategy(p, r, userProvince) {
     const container = document.getElementById('wishlistContainer');
     if (!container) return;
 
+    const topCareer = (r.results && r.results[0]) ? r.results[0] : null;
+    const metrics = parseProfileMetrics(p, topCareer ? topCareer.bestCombo : 'A00');
+
+    if (metrics.studyPath === 'du-hoc') {
+        const targetCareerName = topCareer ? topCareer.name : 'Ngành định hướng';
+        const matched = getMatchingInternationalSchools(targetCareerName, metrics, 15);
+        const reachIntl = matched.filter(u => u.evalRes.status === 'over_budget' || (u.evalRes.status === 'need_cert' && u.evalRes.missingCount >= 2)).slice(0, 3);
+        const matchIntl = matched.filter(u => u.evalRes.status === 'need_cert' && u.evalRes.missingCount === 1).slice(0, 3);
+        const safetyIntl = matched.filter(u => u.evalRes.status === 'pass').slice(0, 3);
+
+        function intlGroup(title, subtitle, color, items, emptyText) {
+            return `<div class="wishlist-group" style="border-color:${color}44;">
+                <div class="wishlist-group-head">
+                    <span class="wishlist-dot" style="background:${color};"></span>
+                    <b style="color:${color};">${title}</b>
+                    <span class="wishlist-sub">${subtitle}</span>
+                </div>
+                ${items.length ? items.map(u => `
+                    <div class="wishlist-item">
+                        <div class="wishlist-item-main">
+                            <b>${u.name}</b>
+                            <span class="wishlist-career">🎓 ${u.programDisplay || u.program}</span>
+                        </div>
+                        <div class="wishlist-item-side">
+                            <span class="wishlist-diff" style="color:${color};">${u.evalRes.label}</span>
+                            <span class="wishlist-meta">GPA >= ${u.minGpa} · IELTS >= ${u.minIelts}${u.minSat ? ` · SAT >= ${u.minSat}` : ''}</span>
+                            <span class="wishlist-meta">💰 ${u.tuitionRef} (${u.country})</span>
+                        </div>
+                    </div>
+                `).join('') : `<div class="wishlist-empty">${emptyText}</div>`}
+            </div>`;
+        }
+
+        container.innerHTML = `<div class="wishlist-card">
+            <h3 style="margin: 0 0 6px;">✈️ Chiến lược 3 nhóm Nộp hồ sơ Du học (${metrics.abroadCountry})</h3>
+            <p class="muted" style="margin: 0 0 12px; font-size: 13.5px; line-height: 1.5;">
+                Đối chiếu GPA (${metrics.gpaThpt != null ? metrics.gpaThpt.toFixed(1) : '--'}), IELTS (${metrics.ielts != null ? metrics.ielts : '--'})${metrics.sat ? `, SAT (${metrics.sat})` : ''} và ngân sách (${metrics.budgetLabel}).
+            </p>
+            ${intlGroup('💸 Vượt ngân sách / Săn học bổng', 'Vượt ngân sách hoặc còn thiếu >= 2 tiêu chí', '#fb7185', reachIntl, 'Các trường phù hợp hiện đều nằm trong tầm chuẩn bị chứng chỉ và ngân sách.')}
+            ${intlGroup('⚠️ Cần bổ sung chứng chỉ', 'Vừa ngân sách — cần bù thêm tiêu chí GPA/IELTS/SAT', '#f59e0b', matchIntl, 'Chưa có trường chỉ thiếu 1 chứng chỉ.')}
+            ${intlGroup('✅ An toàn (Đạt chuẩn & Vừa ngân sách)', 'Đủ điều kiện đầu vào và học phí phù hợp ngân sách', '#34d399', safetyIntl, 'Hãy cập nhật thêm điểm GPA/IELTS hoặc mở rộng ngân sách để có lựa chọn an toàn.')}
+        </div>`;
+        return;
+    }
+
     const scores = (p && p.scores) || (typeof read === 'function' ? read('scores') : {}) || {};
     const pool = [];
-    const primaryComboCode = String(((r.results || [])[0] || {}).bestCombo || 'A00').split(' ')[0].toUpperCase();
+    const primaryComboCode = metrics.admissionCombo || String(((r.results || [])[0] || {}).bestCombo || 'A00').split(' ')[0].toUpperCase();
     const primaryMyScore = comboScore(scores, primaryComboCode);
 
-    // Xác định tổ hợp mục tiêu có đủ 3 môn (ưu tiên tổ hợp ngành Top 1; nếu thiếu môn thì chọn tổ hợp có điểm cao nhất)
+    // Xác định tổ hợp mục tiêu có đủ 3 môn (ưu tiên tổ hợp đã chọn / ngành Top 1; nếu thiếu môn thì chọn tổ hợp có điểm cao nhất)
     let targetComboCode = primaryComboCode;
     let targetMyScore = primaryMyScore;
     if (targetMyScore === null) {
@@ -3695,11 +4132,10 @@ function renderWishlistStrategy(p, r, userProvince) {
     }
 
     (r.results || []).forEach(career => {
-        const comboCode = String(career.bestCombo || targetComboCode || 'A00').split(' ')[0].toUpperCase();
+        const comboCode = metrics.admissionCombo || String(career.bestCombo || targetComboCode || 'A00').split(' ')[0].toUpperCase();
         const useCombo = (comboScore(scores, comboCode) !== null) ? comboCode : targetComboCode;
         const myScore = comboScore(scores, useCombo);
         if (myScore === null) return;
-        // Chỉ gộp các ngành có thể đối chiếu cùng tổ hợp mục tiêu để không trộn lệch hệ quy chiếu điểm
         if (useCombo !== targetComboCode) return;
         const schools = getSchoolsForCareer(career.name, userProvince, 8);
         schools.forEach(sc => {
@@ -3719,7 +4155,6 @@ function renderWishlistStrategy(p, r, userProvince) {
         });
     });
 
-    // Nếu danh sách trường Top chưa có trường đối chiếu đủ tổ hợp, bổ sung trực tiếp từ pool trường mở rộng / DEFAULT_SCHOOLS_DATA
     if (!pool.length && targetMyScore !== null) {
         const fallbackSchools = (_cachedVnSchools && _cachedVnSchools.length)
             ? _cachedVnSchools
@@ -4115,7 +4550,595 @@ function getEnrichedHobbyDetail(topCareer, p) {
     return html;
 }
 
-// Trích xuất & chuẩn hóa đồng bộ hồ sơ MBTI 4 chữ, Holland RIASEC, GPA THPT, Điểm tổ hợp, IELTS/SAT & Du học
+function resolveStudyPath(p, rawGoals, acadProf) {
+    const profile = (p && typeof p === 'object') ? p : {};
+    const isShared = isSharedProfileView(profile);
+    const g = (rawGoals && typeof rawGoals === 'object') ? rawGoals : ((profile.goals && typeof profile.goals === 'object') ? profile.goals : {});
+    const a = (acadProf && typeof acadProf === 'object') ? acadProf : ((profile.academicProfile && typeof profile.academicProfile === 'object') ? profile.academicProfile : {});
+    const explicitPath = g.goalMode || a.goalMode || profile.goalMode || g.studyPath || a.studyPath || profile.studyPath;
+    if (explicitPath === 'du-hoc' || explicitPath === 'in-nuoc') return explicitPath;
+    if (g.isAbroad === true || a.isAbroad === true || profile.isAbroad === true) return 'du-hoc';
+    if (!isShared && typeof window !== 'undefined' && typeof window.getStudyPath === 'function') {
+        try {
+            const sp = window.getStudyPath();
+            if (sp === 'du-hoc' || sp === 'in-nuoc') return sp;
+        } catch (e) {}
+    }
+
+    const detail = (g.studyAbroadDetail && typeof g.studyAbroadDetail === 'object') ? g.studyAbroadDetail : null;
+    const methods = Array.isArray(g.admissionMethods) ? g.admissionMethods : [];
+    const studyAbroadVal = g.studyAbroad ?? a.studyAbroad;
+    const studyLocationVal = String(g.studyLocation || a.studyLocation || '').trim().toLowerCase();
+
+    if (
+        studyAbroadVal === 'Có' ||
+        studyAbroadVal === true ||
+        (typeof studyAbroadVal === 'string' && /^(có|yes|true|abroad|duhoc|du-hoc)$/i.test(studyAbroadVal.trim())) ||
+        (typeof studyAbroadVal === 'object' && studyAbroadVal !== null && (studyAbroadVal.enabled === true || studyAbroadVal.status === 'Có')) ||
+        (detail && detail.enabled === true) ||
+        studyLocationVal === 'abroad' ||
+        studyLocationVal === 'duhoc' ||
+        studyLocationVal === 'du-hoc' ||
+        methods.includes('duhoc') ||
+        methods.includes('du_hoc')
+    ) {
+        return 'du-hoc';
+    }
+    return 'in-nuoc';
+}
+
+function estimateTuitionUsd(tuitionRef, country) {
+    const raw = String(tuitionRef || '');
+    const low = raw.toLowerCase();
+    if (low.includes('miễn học phí') || low.includes('học bổng 100%')) return 0;
+    const clean = raw.replace(/,/g, '');
+    const m = clean.match(/(\d+(?:\.\d+)?)/);
+    if (!m) return 25000;
+    const val = Number(m[1]);
+    if (!Number.isFinite(val)) return 25000;
+    const c = String(country || '').toLowerCase();
+    if (raw.includes('£') || c.includes('anh')) return Math.round(val * 1.27);
+    if (raw.includes('A$') || c.includes('úc')) return Math.round(val * 0.66);
+    if (raw.includes('C$') || c.includes('canada')) return Math.round(val * 0.73);
+    if (raw.includes('S$') || c.includes('singapore')) return Math.round(val * 0.75);
+    if (raw.includes('¥') || c.includes('nhật')) return Math.round(val / 150);
+    if (low.includes('triệu') || low.includes('tr/') || c.includes('việt')) {
+        return Math.round((val * 1000000) / 25000);
+    }
+    if (val < 500) return Math.round(val * 1000);
+    return Math.round(val);
+}
+
+function inferIntlRegion(country, region) {
+    if (region && typeof region === 'string' && region.trim()) return region.trim();
+    const c = String(country || '').toLowerCase();
+    if (c.includes('việt') || c === 'vn') return 'Chương trình quốc tế tại VN';
+    if (c.includes('mỹ') || c.includes('usa') || c.includes('canada')) return 'Mỹ';
+    if (c.includes('úc') || c.includes('australia')) return 'Úc';
+    if (c.includes('anh') || c.includes('uk')) return 'Anh';
+    if (c.includes('singapore') || c.includes('nhật') || c.includes('hàn')) return 'Singapore/Châu Á';
+    return 'Châu Âu khác';
+}
+
+function matchesTargetRegionOrCountry(uni, targetStr) {
+    const t = String(targetStr || '').toLowerCase().trim();
+    if (!t) return false;
+    const uRegion = String((uni && uni.region) || '').toLowerCase();
+    const uCountry = String((uni && uni.country) || '').toLowerCase();
+    if (t.includes('việt') || t.includes('vn') || t.includes('tại vn') || t.includes('chương trình quốc tế')) {
+        return uRegion.includes('việt') || uRegion.includes('tại vn') || uCountry.includes('tại vn') || uCountry.includes('việt') || uCountry.includes('chương trình quốc tế');
+    }
+    if (t.includes('singapore') || t.includes('châu á')) {
+        return uRegion.includes('singapore') || uRegion.includes('châu á') || uCountry.includes('singapore') || uCountry.includes('nhật') || uCountry.includes('hàn');
+    }
+    if (t.includes('mỹ') || t.includes('usa')) {
+        return uRegion === 'mỹ' || uCountry.includes('mỹ') || uCountry.includes('canada');
+    }
+    if (t.includes('úc')) {
+        return uRegion === 'úc' || uCountry.includes('úc');
+    }
+    if (t.includes('anh') || t.includes('uk')) {
+        return uRegion === 'anh' || uCountry.includes('anh');
+    }
+    return (uRegion && t.includes(uRegion)) || (uCountry && t.includes(uCountry));
+}
+
+function getInternationalSalaryData(careerName) {
+    const c = String(careerName || '').toLowerCase();
+    const note = '⚠️ Lương gộp quốc tế (trước thuế); lưu ý chi phí sinh hoạt, bảo hiểm & điều kiện visa làm việc (OPT/PSW).';
+    if (c.includes('trí tuệ nhân tạo') || c.includes('ai') || c.includes('dữ liệu') || c.includes('khoa học máy tính') || c.includes('phần mềm') || c.includes('công nghệ thông tin') || c.includes('an toàn thông tin')) {
+        return { fresh: '$72,000 – $98,000 / năm', experienced: '$135,000 – $195,000+ / năm', multiplier: '×2.1', entryBarPercent: 45, expBarPercent: 95, note };
+    }
+    if (c.includes('y đa khoa') || c.includes('y khoa') || c.includes('răng') || c.includes('y sinh')) {
+        return { fresh: '$65,000 – $85,000 / năm', experienced: '$160,000 – $260,000+ / năm', multiplier: '×2.8', entryBarPercent: 35, expBarPercent: 96, note };
+    }
+    if (c.includes('dược') || c.includes('điều dưỡng') || c.includes('sức khỏe')) {
+        return { fresh: '$58,000 – $78,000 / năm', experienced: '$105,000 – $145,000 / năm', multiplier: '×1.9', entryBarPercent: 44, expBarPercent: 86, note };
+    }
+    if (c.includes('tài chính') || c.includes('ngân hàng') || c.includes('kế toán') || c.includes('kinh tế') || c.includes('quản trị') || c.includes('thương mại') || c.includes('logistics')) {
+        return { fresh: '$56,000 – $76,000 / năm', experienced: '$110,000 – $165,000 / năm', multiplier: '×2.1', entryBarPercent: 42, expBarPercent: 88, note };
+    }
+    if (c.includes('cơ điện tử') || c.includes('điện') || c.includes('vi mạch') || c.includes('tự động') || c.includes('ô tô') || c.includes('kỹ thuật') || c.includes('xây dựng') || c.includes('hàng không')) {
+        return { fresh: '$62,000 – $82,000 / năm', experienced: '$112,000 – $155,000 / năm', multiplier: '×1.9', entryBarPercent: 44, expBarPercent: 86, note };
+    }
+    if (c.includes('luật')) {
+        return { fresh: '$60,000 – $85,000 / năm', experienced: '$130,000 – $190,000 / năm', multiplier: '×2.2', entryBarPercent: 40, expBarPercent: 90, note };
+    }
+    if (c.includes('kiến trúc') || c.includes('thiết kế') || c.includes('đồ họa') || c.includes('marketing') || c.includes('truyền thông') || c.includes('báo chí')) {
+        return { fresh: '$48,000 – $65,000 / năm', experienced: '$90,000 – $135,000 / năm', multiplier: '×2.0', entryBarPercent: 38, expBarPercent: 82, note };
+    }
+    return { fresh: '$45,000 – $62,000 / năm', experienced: '$85,000 – $125,000 / năm', multiplier: '×2.0', entryBarPercent: 38, expBarPercent: 80, note };
+}
+
+const MBTI_DECODE_FALLBACK_INFO = {
+    INTJ: {
+        title: 'Nhà chiến lược',
+        desc: 'Tư duy chiến lược sắc bén, độc lập, tầm nhìn xa và định hướng hệ thống rõ ràng.',
+        strengths: ['Phân tích hệ thống phức tạp & lập kế hoạch dài hạn logic', 'Tự chủ học tập cao, giải quyết vấn đề gốc rễ độc lập'],
+        boredomEnv: 'Công việc hành chính lặp đi lặp lại máy móc, thiếu mục tiêu chiến lược'
+    },
+    INTP: {
+        title: 'Nhà phân tích',
+        desc: 'Tư duy logic sắc sảo, say mê đào sâu nguyên lý và giải mã bài toán khó.',
+        strengths: ['Đào sâu bản chất, tư duy phản biện và mô hình hóa nhanh', 'Sáng tạo giải pháp kỹ thuật/lý thuyết mới khi có không gian tự do'],
+        boredomEnv: 'Quy trình gò bó nhiều thủ tục hành chính hoặc bán hàng ép doanh số liên tục'
+    },
+    ENTJ: {
+        title: 'Nhà chỉ huy',
+        desc: 'Quyết đoán, tổ chức mục tiêu rõ ràng và dẫn dắt tập thể đạt hiệu suất cao.',
+        strengths: ['Hoạch định lộ trình, phân công nguồn lực và ra quyết định nhanh', 'Biến ý tưởng chiến lược thành kết quả đo lường được'],
+        boredomEnv: 'Môi trường thiếu mục tiêu thăng tiến, trì trệ và không có quyền chủ động'
+    },
+    ENTP: {
+        title: 'Người kiến tạo',
+        desc: 'Nhạy bén ý tưởng đột phá, thích tranh luận đa chiều và thử nghiệm cái mới.',
+        strengths: ['Liên kết ý tưởng sáng tạo nhanh, phản ứng linh hoạt khi đổi đề', 'Thuyết phục và truyền cảm hứng đổi mới trong thảo luận nhóm'],
+        boredomEnv: 'Nhập liệu đơn điệu, làm theo khuôn mẫu cứng nhắc không được cải tiến'
+    },
+    INFJ: {
+        title: 'Người cố vấn',
+        desc: 'Thấu cảm sâu sắc kết hợp trực giác định hướng giá trị nhân văn bền vững.',
+        strengths: ['Lắng nghe insight người khác và nhìn ra ý nghĩa dài hạn của vấn đề', 'Kiên trì theo đuổi mục tiêu có ích cho cộng đồng'],
+        boredomEnv: 'Môi trường cạnh tranh thuần lợi nhuận thiếu giá trị nhân văn hoặc ồn ào bề nổi'
+    },
+    INFP: {
+        title: 'Người truyền cảm',
+        desc: 'Giàu trí tưởng tượng, trung thành với giá trị nội tâm và sáng tạo giàu chiều sâu.',
+        strengths: ['Diễn đạt cảm xúc, viết lách và thiết kế ý tưởng mang dấu ấn riêng', 'Thấu hiểu tâm lý tinh tế, tạo không gian tin cậy cho người khác'],
+        boredomEnv: 'Công việc kiểm soát chặt từng giờ, áp lực chỉ tiêu ngắn hạn khô khan'
+    },
+    ENFJ: {
+        title: 'Người dẫn dắt',
+        desc: 'Nhiệt huyết, khéo kết nối con người và truyền động lực cho đội nhóm phát triển.',
+        strengths: ['Giao tiếp thuyết phục, điều phối mâu thuẫn và nâng đỡ đồng đội', 'Tổ chức hoạt động cộng đồng, giảng dạy hoặc chiến dịch truyền thông tốt'],
+        boredomEnv: 'Làm việc cô lập một mình với bảng số liệu suốt ngày thiếu tương tác'
+    },
+    ENFP: {
+        title: 'Người truyền lửa',
+        desc: 'Năng động, giàu ý tưởng sáng tạo và dễ kết nối với nhiều nhóm người khác nhau.',
+        strengths: ['Khơi nguồn ý tưởng mới mẻ và linh hoạt xoay chuyển khi bối cảnh đổi', 'Tạo bầu không khí tích cực, kết nối tự nhiên trong dự án đa ngành'],
+        boredomEnv: 'Công việc giấy tờ chi tiết lặp lại từng bước và ít cơ hội giao tiếp sáng tạo'
+    },
+    ISTJ: {
+        title: 'Người chuẩn mực',
+        desc: 'Thực tế, kỷ luật, cẩn trọng với số liệu và hoàn thành cam kết đúng hạn.',
+        strengths: ['Kiểm soát chi tiết chính xác, tuân thủ quy chuẩn và đáng tin cậy', 'Lập kế hoạch ôn tập/làm việc bền bỉ, giữ tiến độ ổn định'],
+        boredomEnv: 'Môi trường hỗn loạn thiếu quy trình rõ ràng, đổi yêu cầu liên tục không căn cứ'
+    },
+    ISFJ: {
+        title: 'Người đồng hành',
+        desc: 'Tận tụy, chu đáo, ghi nhớ chi tiết thực tế và chăm lo tốt cho tập thể.',
+        strengths: ['Chăm chút từng khâu thực thi tỉ mỉ, hỗ trợ người khác chu toàn', 'Kiên nhẫn giữ chất lượng ổn định trong học tập và dịch vụ chuyên môn'],
+        boredomEnv: 'Môi trường đối đầu gay gắt, cạnh tranh khốc liệt hoặc thiếu hướng dẫn cụ thể'
+    },
+    ESTJ: {
+        title: 'Người điều hành',
+        desc: 'Thực tế, rõ ràng, coi trọng trật tự và điều phối công việc gọn gàng hiệu quả.',
+        strengths: ['Tổ chức quy trình bài bản, kiểm soát tiến độ và chốt việc dứt khoát', 'Giải quyết sự cố thực tế nhanh dựa trên dữ kiện rõ ràng'],
+        boredomEnv: 'Thảo luận lý thuyết mơ hồ kéo dài không có kế hoạch hành động cụ thể'
+    },
+    ESFJ: {
+        title: 'Người kết nối',
+        desc: 'Thân thiện, hòa đồng, nhạy với nhu cầu tập thể và giữ nhịp gắn kết tốt.',
+        strengths: ['Xây dựng quan hệ hợp tác tốt, chăm sóc khách hàng và điều phối sự kiện', 'Nhạy bén với phản hồi con người để phối hợp nhóm trơn tru'],
+        boredomEnv: 'Phân tích kỹ thuật cô độc dài ngày không được trao đổi hay hỗ trợ ai'
+    },
+    ISTP: {
+        title: 'Nhà thực nghiệm',
+        desc: 'Bình tĩnh, quan sát sắc bén và xử lý nhanh bài toán kỹ thuật thực tế.',
+        strengths: ['Bắt bệnh hệ thống/thiết bị nhanh, thực hành công cụ chính xác', 'Giữ cái đầu lạnh khi xử lý tình huống phát sinh gấp'],
+        boredomEnv: 'Học thuộc lý thuyết suông dài dòng hoặc họp hành thủ tục không thực hành'
+    },
+    ISFP: {
+        title: 'Nghệ sĩ tinh tế',
+        desc: 'Nhạy cảm thẩm mỹ, yêu sự tự do thực hành và thể hiện qua sản phẩm cụ thể.',
+        strengths: ['Cảm quan màu sắc, bố cục, trải nghiệm thực tế và tay nghề tinh xảo', 'Linh hoạt thích ứng nhịp thực tế, tạo sản phẩm giàu tính thẩm mỹ'],
+        boredomEnv: 'Môi trường nguyên tắc cứng nhắc, tranh luận căng thẳng hoặc tách rời trải nghiệm'
+    },
+    ESTP: {
+        title: 'Người bứt phá',
+        desc: 'Năng động, nhạy bén cơ hội thực chiến và ra quyết định nhanh tại hiện trường.',
+        strengths: ['Xử lý tình huống thực tế nhanh, đàm phán linh hoạt và dám hành động', 'Bắt nhịp xu hướng thị trường và vận hành trực tiếp rất tốt'],
+        boredomEnv: 'Ngồi bàn giấy đọc tài liệu hàn lâm dày đặc không có tương tác thực tế'
+    },
+    ESFP: {
+        title: 'Người lan tỏa',
+        desc: 'Hoạt bát, cởi mở, mang năng lượng tích cực và linh hoạt trước đám đông.',
+        strengths: ['Tương tác tự nhiên trước ống kính/sân khấu, tạo trải nghiệm hấp dẫn', 'Thích nghi nhanh trong dịch vụ, sự kiện, du lịch và truyền thông thực tế'],
+        boredomEnv: 'Công việc đơn điệu trong phòng kín với số liệu trừu tượng kéo dài'
+    }
+};
+
+const MBTI_EXTRA_INSIGHTS = {
+    INTJ: {
+        strength3: 'Tư duy độc lập, ít bị cảm xúc nhất thời chi phối',
+        idealEnvs: ['Môi trường tự chủ mục tiêu, đánh giá theo hiệu quả thực tế', 'Hoạch định chiến lược, nghiên cứu chuyên sâu & kiến trúc hệ thống'],
+        careerTags: ['Khoa học máy tính & AI', 'Phân tích tài chính', 'Kỹ thuật hệ thống', 'Chiến lược kinh doanh']
+    },
+    INTP: {
+        strength3: 'Khách quan, ham tìm hiểu cơ chế vận hành cốt lõi',
+        idealEnvs: ['Không gian nghiên cứu mở, ít thủ tục hành chính gò bó', 'Đội ngũ đề cao lập luận logic & sáng tạo giải pháp mới'],
+        careerTags: ['Trí tuệ nhân tạo & Dữ liệu', 'Kỹ thuật phần mềm', 'Nghiên cứu khoa học', 'Toán - Vật lý ứng dụng']
+    },
+    ENTJ: {
+        strength3: 'Bản lĩnh dẫn dắt, tối ưu nguồn lực và hiệu suất nhóm',
+        idealEnvs: ['Tổ chức có mục tiêu tăng trưởng rõ ràng & quyền chủ động', 'Vai trò điều phối dự án, quản trị vận hành đa phòng ban'],
+        careerTags: ['Quản trị kinh doanh', 'Tài chính - Đầu tư', 'Luật kinh tế', 'Quản lý dự án Công nghệ']
+    },
+    ENTP: {
+        strength3: 'Nhạy bén nắm bắt xu hướng và góc nhìn phản biện mới',
+        idealEnvs: ['Môi trường năng động khuyến khích tranh luận & thử nghiệm', 'Khởi nghiệp công nghệ, tư vấn đổi mới hoặc truyền thông sáng tạo'],
+        careerTags: ['Marketing & Thương hiệu', 'Product / Khởi nghiệp', 'Truyền thông đa phương tiện', 'Tư vấn chiến lược / Luật']
+    },
+    INFJ: {
+        strength3: 'Định hướng giá trị nhân văn sâu sắc & đáng tin cậy',
+        idealEnvs: ['Môi trường tôn trọng chiều sâu, giàu ý nghĩa cho cộng đồng', 'Tổ chức giáo dục, tâm lý, y tế hoặc thiết kế trải nghiệm'],
+        careerTags: ['Tâm lý học', 'Sư phạm & Tham vấn', 'Thiết kế trải nghiệm (UX)', 'Truyền thông nhân văn']
+    },
+    INFP: {
+        strength3: 'Kiên định lý tưởng, viết lách và sáng tạo mang dấu ấn riêng',
+        idealEnvs: ['Môi trường cởi mở, tôn trọng cá tính sáng tạo độc lập', 'Công việc gắn với ngôn ngữ, nghệ thuật hoặc hỗ trợ con người'],
+        careerTags: ['Thiết kế đồ họa / UX', 'Ngôn ngữ & Biên tập', 'Tâm lý học', 'Sáng tạo nội dung']
+    },
+    ENFJ: {
+        strength3: 'Khéo truyền cảm hứng & gắn kết mọi thành viên tập thể',
+        idealEnvs: ['Môi trường hợp tác cởi mở, tương tác con người thường xuyên', 'Vai trò giảng dạy, phát triển nhân sự hoặc dẫn dắt cộng đồng'],
+        careerTags: ['Sư phạm & Đào tạo', 'Quản trị nhân sự', 'Quan hệ công chúng (PR)', 'Du lịch & Khách sạn']
+    },
+    ENFP: {
+        strength3: 'Nhiệt huyết lan tỏa, kết nối đa dạng con người và ý tưởng',
+        idealEnvs: ['Môi trường sáng tạo linh hoạt, nhiều trải nghiệm giao tiếp mới', 'Đội nhóm trẻ trung khuyến khích ý tưởng đột phá'],
+        careerTags: ['Marketing sáng tạo', 'Truyền thông & Báo chí', 'Thiết kế đa phương tiện', 'Sự kiện & Du lịch']
+    },
+    ISTJ: {
+        strength3: 'Trách nhiệm cao, giữ kỷ luật tiến độ và độ chính xác',
+        idealEnvs: ['Hệ thống quy trình minh bạch, tiêu chuẩn chất lượng rõ ràng', 'Môi trường đề cao tính chuẩn xác, ổn định và cam kết dài hạn'],
+        careerTags: ['Kế toán - Kiểm toán', 'An toàn thông tin', 'Logistics & Chuỗi cung ứng', 'Luật / Kiểm định chất lượng']
+    },
+    ISFJ: {
+        strength3: 'Tận tâm hỗ trợ tập thể, ghi nhớ chi tiết thực tế tốt',
+        idealEnvs: ['Tập thể thân thiện, hướng dẫn bài bản & ít đối đầu căng thẳng', 'Môi trường chăm sóc con người, giáo dục hoặc vận hành ổn định'],
+        careerTags: ['Điều dưỡng / Y tế', 'Dược học', 'Sư phạm', 'Hành chính & Nhân sự']
+    },
+    ESTJ: {
+        strength3: 'Thực tế, dứt khoát và đảm bảo công việc đúng hạn',
+        idealEnvs: ['Tổ chức kỷ luật, phân vai rõ ràng và đánh giá theo kết quả', 'Quản lý vận hành, điều phối dự án hoặc tiêu chuẩn kỹ thuật'],
+        careerTags: ['Quản trị vận hành', 'Tài chính - Ngân hàng', 'Kỹ thuật xây dựng', 'Luật / An ninh']
+    },
+    ESFJ: {
+        strength3: 'Chu đáo nắm bắt nhu cầu và giữ hòa khí nhóm',
+        idealEnvs: ['Môi trường làm việc nhóm gắn kết, giao tiếp thân thiện mỗi ngày', 'Ngành dịch vụ, giáo dục hoặc chăm sóc khách hàng chuyên nghiệp'],
+        careerTags: ['Du lịch & Khách sạn', 'Sư phạm', 'Điều dưỡng / Y tế cộng đồng', 'Chăm sóc khách hàng & HR']
+    },
+    ISTP: {
+        strength3: 'Thực tế linh hoạt, thao tác công cụ kỹ thuật chuẩn xác',
+        idealEnvs: ['Môi trường thực hành trực tiếp với thiết bị, phần mềm, hiện trường', 'Công việc xử lý sự cố độc lập, ít họp hành hình thức'],
+        careerTags: ['Cơ điện tử / Tự động hóa', 'Kỹ thuật ô tô / Hàng không', 'An ninh mạng / Hạ tầng IT', 'Kỹ thuật y sinh']
+    },
+    ISFP: {
+        strength3: 'Tinh tế cảm nhận màu sắc, bố cục và trải nghiệm thực tế',
+        idealEnvs: ['Không gian thẩm mỹ dễ chịu, tự do thực hành theo nhịp riêng', 'Công việc tạo sản phẩm trực quan, thủ công hoặc nghệ thuật'],
+        careerTags: ['Thiết kế đồ họa / Thời trang', 'Kiến trúc nội thất', 'Âm nhạc / Nghệ thuật', 'Dược / Chăm sóc sức khỏe']
+    },
+    ESTP: {
+        strength3: 'Dám thử sức thực chiến, phản ứng nhanh tại hiện trường',
+        idealEnvs: ['Môi trường năng động, thương lượng trực tiếp & xoay chuyển nhanh', 'Kinh doanh thực chiến, sự kiện hoặc kỹ thuật ứng dụng'],
+        careerTags: ['Kinh doanh / Sales B2B', 'Logistics & Vận tải', 'Tài chính thực chiến', 'Thể thao & Sự kiện']
+    },
+    ESFP: {
+        strength3: 'Tạo không khí tích cực, giao tiếp lôi cuốn trước đám đông',
+        idealEnvs: ['Môi trường sôi nổi, tương tác trực tiếp với khách hàng & công chúng', 'Hoạt động sự kiện, du lịch, truyền thông hoặc dịch vụ trải nghiệm'],
+        careerTags: ['Du lịch - Sự kiện', 'Truyền thông / Creator', 'Marketing trải nghiệm', 'Nghệ thuật biểu diễn']
+    }
+};
+
+function resolveMbtiInfoRecord(mbti4) {
+    const code = String(mbti4 || '').trim().toUpperCase();
+    if (!/^[EI][SN][TF][JP]$/.test(code)) return null;
+    const ext = (typeof MBTI_INFO !== 'undefined' && MBTI_INFO && MBTI_INFO[code])
+        ? MBTI_INFO[code]
+        : ((typeof window !== 'undefined' && window.MBTI_INFO && window.MBTI_INFO[code]) ? window.MBTI_INFO[code] : {});
+    const fb = MBTI_DECODE_FALLBACK_INFO[code] || {};
+    const extra = MBTI_EXTRA_INSIGHTS[code] || {};
+    const rawStrengths = Array.isArray(ext.strengths) ? ext.strengths.filter(Boolean) : [];
+    const fbStrengths = Array.isArray(fb.strengths) ? fb.strengths : [];
+    const strengths = [
+        rawStrengths[0] || fbStrengths[0] || 'Tư duy nổi trội theo nhóm tính cách',
+        rawStrengths[1] || fbStrengths[1] || 'Phối hợp hiệu quả trong đúng vai trò sở trường'
+    ];
+    const s3 = rawStrengths[2] || extra.strength3 || '';
+    const extendedStrengths = s3 ? [...strengths, s3] : [...strengths];
+    const idealEnvs = (Array.isArray(extra.idealEnvs) && extra.idealEnvs.length)
+        ? extra.idealEnvs.slice(0, 2)
+        : ['Môi trường phát huy đúng sở trường & có phản hồi rõ ràng'];
+    const careerTags = (Array.isArray(extra.careerTags) && extra.careerTags.length)
+        ? extra.careerTags
+        : ['Công nghệ', 'Kinh doanh', 'Truyền thông'];
+    return {
+        code,
+        title: String(ext.title || fb.title || `Nhóm ${code}`).trim(),
+        desc: String(ext.desc || fb.desc || '').trim(),
+        strengths,
+        extendedStrengths,
+        idealEnvs,
+        careerTags,
+        boredomEnv: String(ext.boredomEnv || fb.boredomEnv || 'Công việc lặp lại thiếu đất phát huy sở trường').trim()
+    };
+}
+
+function resolveMbtiAxesData(profile, mbti4, isShared, activeUser) {
+    const code = String(mbti4 || '').trim().toUpperCase();
+    const validCode = /^[EI][SN][TF][JP]$/.test(code) ? code : '';
+    const p = (profile && typeof profile === 'object') ? profile : {};
+    const safeReadObj = (k) => {
+        if (isShared || typeof read !== 'function') return null;
+        try {
+            const v = read(k);
+            return (v && typeof v === 'object') ? v : null;
+        } catch (e) { return null; }
+    };
+    const safeLs = (k) => {
+        if (isShared || activeUser) return null;
+        try {
+            const raw = localStorage.getItem(k);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            return (parsed && typeof parsed === 'object') ? parsed : null;
+        } catch (e) { return null; }
+    };
+
+    const candidates = [
+        p.mbtiAxes,
+        p.personality && p.personality.mbtiAxes,
+        p.mbti && p.mbti.axes
+    ];
+    if (!isShared) {
+        candidates.push(safeReadObj('mbtiAxes'));
+        if (!activeUser) {
+            candidates.push(safeLs('ns_mbtiAxes'));
+            const unified = safeLs('ns_ai_user_profile');
+            if (unified && unified.mbtiAxes) candidates.push(unified.mbtiAxes);
+            const quiz = safeLs('ns_mbti4_quiz');
+            if (quiz && quiz.axes) candidates.push(quiz.axes);
+        }
+    }
+
+    const axisDefs = [
+        { key: 'EI', left: 'E', right: 'I', label: 'Hướng ngoại (E) — Hướng nội (I)', leftLabel: 'Hướng ngoại (E)', rightLabel: 'Hướng nội (I)', color: '#38bdf8', idx: 0 },
+        { key: 'SN', left: 'S', right: 'N', label: 'Giác quan (S) — Trực giác (N)', leftLabel: 'Giác quan (S)', rightLabel: 'Trực giác (N)', color: '#818cf8', idx: 1 },
+        { key: 'TF', left: 'T', right: 'F', label: 'Lý trí (T) — Cảm xúc (F)', leftLabel: 'Lý trí (T)', rightLabel: 'Cảm xúc (F)', color: '#67e8f9', idx: 2 },
+        { key: 'JP', left: 'J', right: 'P', label: 'Nguyên tắc (J) — Linh hoạt (P)', leftLabel: 'Nguyên tắc (J)', rightLabel: 'Linh hoạt (P)', color: '#6ee7b7', idx: 3 }
+    ];
+
+    let rawAxes = null;
+    for (const c of candidates) {
+        if (c && typeof c === 'object' && (c.EI || c.SN || c.TF || c.JP || c.ei)) {
+            rawAxes = c;
+            break;
+        }
+    }
+
+    let measuredCount = 0;
+    const normalized = {};
+    axisDefs.forEach(def => {
+        const entry = rawAxes ? (rawAxes[def.key] || rawAxes[def.key.toLowerCase()] || null) : null;
+        const fallbackLetter = validCode ? validCode[def.idx] : def.left;
+        const rawLetter = entry && typeof entry.letter === 'string' ? entry.letter.trim().toUpperCase() : '';
+        const letter = (rawLetter === def.left || rawLetter === def.right) ? rawLetter : fallbackLetter;
+        const pctNum = entry && entry.pct !== undefined && entry.pct !== null && entry.pct !== '' ? Number(entry.pct) : NaN;
+        const hasPct = Number.isFinite(pctNum) && pctNum >= 50 && pctNum <= 100;
+        if (hasPct) measuredCount++;
+        normalized[def.key] = {
+            ...def,
+            letter,
+            pct: hasPct ? Math.round(pctNum) : null,
+            count: entry && Number.isFinite(Number(entry.count)) ? Number(entry.count) : null,
+            total: entry && Number.isFinite(Number(entry.total)) ? Number(entry.total) : 3,
+            direct: !hasPct
+        };
+    });
+
+    const lettersMatchCode = !validCode || axisDefs.every(def => normalized[def.key].letter === validCode[def.idx]);
+    if (!lettersMatchCode) {
+        axisDefs.forEach(def => {
+            normalized[def.key] = {
+                ...normalized[def.key],
+                letter: validCode[def.idx],
+                pct: null,
+                count: null,
+                direct: true
+            };
+        });
+    }
+
+    return {
+        measured: lettersMatchCode && measuredCount === 4,
+        axes: normalized
+    };
+}
+
+function installEnhancedMbtiCareerReason() {
+    if (typeof window === 'undefined') return;
+    if (typeof window._origGetMbtiCareerReason !== 'function' && typeof window.getMbtiCareerReason === 'function' && !window.getMbtiCareerReason._isEnhanced171) {
+        window._origGetMbtiCareerReason = window.getMbtiCareerReason;
+    }
+    const enhancedFn = function getMbtiCareerReason(mbti4, careerName) {
+        if (!mbti4 || !/^[EI][SN][TF][JP]$/i.test(String(mbti4).trim())) return '';
+        const code = String(mbti4).trim().toUpperCase();
+        const baseReason = (typeof window._origGetMbtiCareerReason === 'function')
+            ? String(window._origGetMbtiCareerReason(code, careerName) || '').trim()
+            : '';
+        const info = resolveMbtiInfoRecord(code);
+        if (!info) return baseReason;
+        const cleanBase = baseReason ? baseReason.replace(/\.+$/, '') : `${info.title} hợp định hướng chuyên môn rõ ràng`;
+        const s1 = String(info.strengths[0] || '').trim().replace(/\.+$/, '');
+        const boredom = String(info.boredomEnv || '').trim().replace(/\.+$/, '');
+        const parts = [`${cleanBase}.`];
+        if (s1) parts.push(`Thế mạnh: ${s1}.`);
+        if (boredom) {
+            const lowerBoredom = boredom.charAt(0).toLowerCase() + boredom.slice(1);
+            parts.push(`Lưu ý tránh môi trường ${lowerBoredom}.`);
+        }
+        return parts.join(' ');
+    };
+    enhancedFn._isEnhanced171 = true;
+    window.getMbtiCareerReason = enhancedFn;
+}
+
+function buildMbtiHollandPanelHtml(profile, metricsOpt, opts) {
+    const m = metricsOpt || parseProfileMetrics(profile);
+    const mbti4 = m && m.mbti4;
+    const isCompact = Boolean(opts && opts.stacked);
+    const esc = (str) => String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    if (!mbti4) {
+        return `
+            <div class="mbti-holland-panel">
+                <div class="mbti-panel-top">
+                    <div>
+                        <h3 class="mbti-panel-heading"><span>🧠</span> Giải mã Nhóm Tính cách (MBTI)</h3>
+                        <p class="mbti-panel-sub">Chưa ghi nhận mã MBTI 4 chữ cái từ bước Trắc nghiệm tính cách.</p>
+                    </div>
+                    <span class="mbti-decode-mode-tag is-direct">Chưa làm MBTI</span>
+                </div>
+                <div class="mbti-insight-box" style="margin-top: auto; margin-bottom: 0;">
+                    💡 Làm nhanh <strong>12 tình huống học đường</strong> để xem tỷ lệ % 4 trục E/I, S/N, T/F, J/P và nhóm ngành phù hợp với bạn.
+                    <div style="margin-top: 10px;">
+                        <a href="tinhcach.html" class="mbti-career-tag" style="text-decoration: none;">📝 Mở trắc nghiệm MBTI 12 câu →</a>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    const info = (m && m.mbtiInfo && m.mbtiInfo.extendedStrengths) ? m.mbtiInfo : resolveMbtiInfoRecord(mbti4);
+    if (!info) return '';
+    const isShared = isSharedProfileView(profile);
+    const activeUser = (!isShared && typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+    const axesRes = (m && m.mbtiAxes && m.mbtiAxes.axes) ? m.mbtiAxes : resolveMbtiAxesData(profile, mbti4, isShared, activeUser);
+    const axisOrder = ['EI', 'SN', 'TF', 'JP'];
+
+    const axesRowsHtml = axisOrder.map(k => {
+        const ax = axesRes.axes[k];
+        const isDirect = !axesRes.measured || ax.pct === null;
+        const fillPct = isDirect ? 100 : Math.max(8, Math.min(100, ax.pct));
+        const valText = isDirect ? `Chọn trực tiếp · ${ax.letter} Đã chọn` : `${ax.letter} · ${ax.pct}%`;
+        return `
+            <div class="mbti-axis-row">
+                <div class="mbti-axis-top">
+                    <span class="mbti-axis-pair">
+                        <span class="mbti-pole ${ax.letter === ax.left ? 'is-dom' : 'is-sub'}">${esc(ax.leftLabel)}</span><span class="mbti-pole-sep">—</span><span class="mbti-pole ${ax.letter === ax.right ? 'is-dom' : 'is-sub'}">${esc(ax.rightLabel)}</span>
+                    </span>
+                    <span class="mbti-axis-val ${isDirect ? 'is-direct' : ''}" style="color: ${esc(ax.color)};">${esc(valText)}</span>
+                </div>
+                <div class="mbti-axis-track">
+                    <div class="mbti-axis-fill ${isDirect ? 'is-direct' : ''}" style="width: ${fillPct}%; ${isDirect ? '' : `background: ${esc(ax.color)};`}"></div>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    const strengthsList = (info.extendedStrengths || info.strengths || []).slice(0, 3);
+    const idealEnvsList = (info.idealEnvs || []).slice(0, 2);
+    const careerTagsList = (info.careerTags || []).slice(0, 4);
+
+    return `
+        <div class="mbti-holland-panel" role="region" aria-label="Giải mã Nhóm Tính cách MBTI">
+            <div class="mbti-panel-top">
+                <div>
+                    <h3 class="mbti-panel-heading"><span>🧠</span> Nhóm Tính cách MBTI (4 Trục)</h3>
+                    <p class="mbti-panel-sub">Biểu đồ thiên hướng 4 cặp tính cách cùng điểm mạnh, môi trường phù hợp &amp; ngành gợi ý.</p>
+                </div>
+                <span class="mbti-decode-mode-tag ${axesRes.measured ? 'is-measured' : 'is-direct'}">
+                    ${axesRes.measured ? '📊 Đo 12 tình huống (%)' : '⚡ Chọn trực tiếp'}
+                </span>
+            </div>
+
+            <div class="mbti-insight-box">
+                💡 <strong>Nhóm MBTI: <span class="mbti-insight-code">${esc(info.code)} · ${esc(info.title)}</span></strong>${info.desc ? ` — ${esc(info.desc)}` : ''}
+            </div>
+
+            <div class="mbti-body-split ${isCompact ? 'is-stacked' : ''}">
+                <div class="mbti-axes-list">${axesRowsHtml}</div>
+                <div class="mbti-insights-col">
+                    <div class="mbti-info-block">
+                        <div class="mbti-info-label is-strength">✨ Điểm mạnh nổi bật</div>
+                        <ul class="mbti-concise-list">
+                            ${strengthsList.map(s => `<li>${esc(s)}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="mbti-info-block">
+                        <div class="mbti-info-label is-env">🏢 Môi trường làm việc phù hợp</div>
+                        <ul class="mbti-concise-list">
+                            ${idealEnvsList.map(e => `<li>${esc(e)}</li>`).join('')}
+                        </ul>
+                        <p class="mbti-boredom-note">⚠️ <strong>Tránh môi trường dễ chán nản:</strong> <span class="mbti-boredom-text">${esc(info.boredomEnv)}</span></p>
+                    </div>
+                    <div class="mbti-info-block">
+                        <div class="mbti-info-label is-careers">🎯 Nhóm ngành khớp tính cách</div>
+                        <div class="mbti-career-tags">
+                            ${careerTagsList.map(tag => `<span class="mbti-career-tag">${esc(tag)}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderMbtiDecodeResultCard(profile, metricsOpt, rOpt) {
+    const container = document.getElementById('mbtiDecodeResultContainer');
+    if (!container) return;
+    const m = metricsOpt || parseProfileMetrics(profile);
+    const mbti4 = m && m.mbti4;
+    if (!mbti4) {
+        container.innerHTML = '';
+        container.style.display = 'none';
+        return;
+    }
+    const panelHtml = buildMbtiHollandPanelHtml(profile, m, { stacked: false });
+    if (!panelHtml) {
+        container.innerHTML = '';
+        container.style.display = 'none';
+        return;
+    }
+    container.style.display = 'block';
+    container.innerHTML = `
+        <div class="analytics-charts-card mbti-decode-card">
+            ${panelHtml}
+        </div>
+    `;
+}
+
+if (typeof window !== 'undefined') {
+    window.resolveMbtiInfoRecord = resolveMbtiInfoRecord;
+    window.resolveMbtiAxesData = resolveMbtiAxesData;
+    window.installEnhancedMbtiCareerReason = installEnhancedMbtiCareerReason;
+    window.buildMbtiHollandPanelHtml = buildMbtiHollandPanelHtml;
+    window.renderMbtiDecodeResultCard = renderMbtiDecodeResultCard;
+}
+
+// Trích xuất & chuẩn hóa đồng bộ hồ sơ theo 2 nhánh Trong nước / Du học
 function parseProfileMetrics(p, bestCombo) {
     const profile = (p && typeof p === 'object') ? p : {};
     const isShared = isSharedProfileView(profile);
@@ -4131,7 +5154,6 @@ function parseProfileMetrics(p, bestCombo) {
         } catch (e) { return null; }
     };
 
-    // Ưu tiên dữ liệu trong profile / read() (theo user đang đăng nhập), không trộn localStorage thiết bị khi xem ?share=
     const rawGoals = {
         ...(safeLsJson('ns_goals') || {}),
         ...(safeRead('goals') || {}),
@@ -4144,7 +5166,7 @@ function parseProfileMetrics(p, bestCombo) {
         ...((profile.academicProfile && typeof profile.academicProfile === 'object') ? profile.academicProfile : {})
     };
 
-    // 1. MBTI 4 chữ cái hợp lệ (^[EI][SN][TF][JP]$), tách bạch hoàn toàn với Holland RIASEC 3 chữ
+    // 1. MBTI 4 chữ cái hợp lệ & Holland RIASEC 3 chữ
     let lsMbti4 = null;
     if (!isShared && !activeUser) {
         try {
@@ -4168,9 +5190,10 @@ function parseProfileMetrics(p, bestCombo) {
             break;
         }
     }
-    const mbtiTitle = (mbti4 && typeof MBTI_INFO !== 'undefined' && MBTI_INFO[mbti4]) ? MBTI_INFO[mbti4].title : '';
+    const mbtiInfoResolved = mbti4 ? resolveMbtiInfoRecord(mbti4) : null;
+    const mbtiTitle = mbtiInfoResolved ? mbtiInfoResolved.title : '';
+    const mbtiAxes = resolveMbtiAxesData(profile, mbti4, isShared, activeUser);
 
-    // Mã Holland RIASEC 3 chữ cái riêng biệt
     const rawHolland = profile.riasecTopCode
         || profile.hollandCode
         || (profile.mbti && profile.mbti.riasec && (profile.mbti.riasec.topCode || profile.mbti.riasec.code))
@@ -4178,7 +5201,15 @@ function parseProfileMetrics(p, bestCombo) {
         || (profile.mbti && typeof profile.mbti.type === 'string' && /^[RIASEC]{3}$/i.test(profile.mbti.type) ? profile.mbti.type : null);
     const hollandCode = (typeof rawHolland === 'string' && rawHolland.trim()) ? rawHolland.trim().toUpperCase() : null;
 
-    // 2. GPA THPT (thang 10)
+    // 2. Xác định nhánh Trong nước / Du học từ hợp đồng #150 & #158
+    const studyPath = resolveStudyPath(profile, rawGoals, acadProf);
+    const goalMode = studyPath;
+    const isAbroad = (studyPath === 'du-hoc');
+
+    // 3. Tổ hợp xét tuyển & GPA học bạ / GPA THPT
+    const rawComboPick = String(rawGoals.targetCombo || rawGoals.admissionCombo || acadProf.targetCombo || acadProf.admissionCombo || profile.targetCombo || profile.admissionCombo || '').trim().toUpperCase();
+    const admissionCombo = (rawComboPick && typeof COMBO_SUBJECTS !== 'undefined' && COMBO_SUBJECTS[rawComboPick]) ? rawComboPick : '';
+
     const scores = (profile.scores && typeof profile.scores === 'object') ? profile.scores : {};
     const validScoreVals = Object.values(scores)
         .filter(v => v !== '' && v != null && Number.isFinite(Number(v)) && Number(v) > 0)
@@ -4192,11 +5223,13 @@ function parseProfileMetrics(p, bestCombo) {
         const n = Number(v);
         return (Number.isFinite(n) && n > 0) ? n : null;
     };
-    const gpaThpt = toNum(rawGoals.gpaThpt) ?? toNum(acadProf.gpaThpt) ?? computedGpa;
+    const gpaHocBa = toNum(rawGoals.gpaHocBa) ?? toNum(acadProf.gpaHocBa);
+    const gpaThpt = toNum(rawGoals.gpaThpt) ?? toNum(acadProf.gpaThpt) ?? gpaHocBa ?? computedGpa;
 
-    // 3. Điểm tổ hợp dự kiến / thực tế (thang 30)
+    // 4. Điểm tổ hợp (ưu tiên explicit expectedComboScore hoặc combo đang chọn)
+    const effectiveCombo = (!isAbroad && admissionCombo) ? admissionCombo : bestCombo;
     const explicitCombo = toNum(rawGoals.expectedComboScore) ?? toNum(acadProf.expectedComboScore);
-    const actualCombo = (bestCombo && typeof comboScore === 'function') ? comboScore(scores, bestCombo) : null;
+    const actualCombo = (effectiveCombo && typeof comboScore === 'function') ? comboScore(scores, effectiveCombo) : null;
     let userScore = explicitCombo ?? (actualCombo !== null && Number.isFinite(actualCombo) && actualCombo > 0 ? Number(actualCombo.toFixed(1)) : null);
     let isEstimatedFromGpa = false;
     if (userScore === null && gpaThpt !== null) {
@@ -4205,9 +5238,10 @@ function parseProfileMetrics(p, bestCombo) {
     }
     if (userScore !== null && !Number.isFinite(userScore)) userScore = null;
 
-    // 4. IELTS & SAT (fallback parse chuỗi từ studyAbroadDetail.languageCert / studyAbroadCert)
+    // 5. IELTS, SAT & Ghi chú chứng chỉ
     const detail = (rawGoals.studyAbroadDetail && typeof rawGoals.studyAbroadDetail === 'object') ? rawGoals.studyAbroadDetail : null;
-    const langCertText = String((detail && detail.languageCert) || rawGoals.studyAbroadCert || acadProf.studyAbroadCert || '');
+    const langCertNote = String(rawGoals.langCertNote || acadProf.langCertNote || '').trim();
+    const langCertText = String((detail && detail.languageCert) || rawGoals.studyAbroadCert || acadProf.studyAbroadCert || langCertNote || '');
     let ielts = toNum(rawGoals.ielts) ?? toNum(acadProf.ielts) ?? toNum(detail && detail.ielts);
     if (ielts === null && langCertText) {
         const mIelts = langCertText.match(/ielts\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
@@ -4219,35 +5253,26 @@ function parseProfileMetrics(p, bestCombo) {
         if (mSat && Number.isFinite(parseInt(mSat[1], 10))) sat = parseInt(mSat[1], 10);
     }
 
-    // 5. Nguyện vọng Du học (isAbroad === false khi chọn Học trong nước)
-    const methods = Array.isArray(rawGoals.admissionMethods) ? rawGoals.admissionMethods : [];
-    const studyAbroadVal = rawGoals.studyAbroad ?? acadProf.studyAbroad;
-    const studyLocationVal = String(rawGoals.studyLocation || acadProf.studyLocation || '').trim().toLowerCase();
-    let isAbroad = false;
-    if (
-        studyAbroadVal === 'Có' ||
-        studyAbroadVal === true ||
-        (typeof studyAbroadVal === 'string' && /^(có|yes|true|abroad|duhoc)$/i.test(studyAbroadVal.trim())) ||
-        (typeof studyAbroadVal === 'object' && studyAbroadVal !== null && (studyAbroadVal.enabled === true || studyAbroadVal.status === 'Có')) ||
-        (detail && detail.enabled === true) ||
-        studyLocationVal === 'abroad' ||
-        studyLocationVal === 'duhoc' ||
-        methods.includes('duhoc') ||
-        methods.includes('du_hoc')
-    ) {
-        isAbroad = true;
-    }
-    if (studyAbroadVal === 'Không' || studyAbroadVal === false || studyLocationVal === 'domestic' || studyLocationVal === 'trongnuoc') {
-        if (!(detail && detail.enabled === true) && !methods.includes('duhoc') && !methods.includes('du_hoc')) {
-            isAbroad = false;
-        }
-    }
+    // 6. Quốc gia/Khu vực & Ngân sách (USD/năm)
+    const abroadCountry = String((detail && detail.country) || rawGoals.abroadCountry || rawGoals.studyAbroadCountry || acadProf.abroadCountry || acadProf.studyAbroadCountry || profile.abroadCountry || 'Mỹ').trim() || 'Mỹ';
+    const rawBudget = rawGoals.abroadBudget ?? rawGoals.budgetUsdPerYear ?? (detail && detail.budgetUsdPerYear) ?? acadProf.abroadBudget ?? acadProf.budgetUsdPerYear ?? profile.abroadBudget ?? profile.budgetUsdPerYear;
+    const budgetUsdPerYear = (rawBudget === null || rawBudget === undefined || rawBudget === '') ? null : (Number.isFinite(Number(rawBudget)) && Number(rawBudget) > 0 ? Number(rawBudget) : null);
+    const rawBudgetLabel = String(rawGoals.budgetLabel || (detail && detail.budgetLabel) || acadProf.budgetLabel || '').trim();
+    const budgetLabel = rawBudgetLabel || (budgetUsdPerYear != null ? `<= $${budgetUsdPerYear.toLocaleString('en-US')}/năm` : 'Không giới hạn');
 
-    const abroadCountry = String((detail && detail.country) || rawGoals.studyAbroadCountry || acadProf.studyAbroadCountry || 'Mỹ / Úc / Canada').trim() || 'Mỹ / Úc / Canada';
     return {
+        goalMode,
+        studyPath,
+        isAbroad,
+        targetCombo: admissionCombo,
+        admissionCombo,
+        abroadBudget: budgetUsdPerYear,
         mbti4,
         mbtiTitle,
+        mbtiInfo: mbtiInfoResolved,
+        mbtiAxes,
         hollandCode,
+        gpaHocBa: Number.isFinite(gpaHocBa ?? gpaThpt) ? (gpaHocBa ?? gpaThpt) : null,
         gpaThpt: Number.isFinite(gpaThpt) ? gpaThpt : null,
         explicitCombo,
         actualCombo,
@@ -4255,29 +5280,36 @@ function parseProfileMetrics(p, bestCombo) {
         isEstimatedFromGpa,
         ielts: Number.isFinite(ielts) ? ielts : null,
         sat: Number.isFinite(sat) ? sat : null,
-        isAbroad: Boolean(isAbroad),
         abroadCountry,
+        budgetUsdPerYear,
+        budgetLabel,
+        langCertNote,
         languageCert: langCertText || (ielts ? `IELTS ${ielts}` : 'IELTS / SAT')
     };
 }
 
 const FALLBACK_INTL_DATA = [
-    { id: "intl_asu", rank: 1, name: "Arizona State University (ASU)", program: "BSc Computer Science / Business", country: "Mỹ", city: "Tempe, AZ", majors: ["Công nghệ thông tin", "Khoa học máy tính", "Kinh doanh", "Kỹ thuật", "Tài chính"], minGpa: 7.8, minIelts: 6.5, minSat: null, tuitionRef: "~$32,000/năm", scholarship: "Học bổng $5,000–$15,000/năm", website: "https://asu.edu" },
-    { id: "intl_uiuc", rank: 2, name: "University of Illinois Urbana-Champaign (UIUC)", program: "BSc Computer Science / AI Engineering", country: "Mỹ", city: "Champaign, IL", majors: ["Khoa học máy tính", "Trí tuệ nhân tạo", "Kỹ thuật", "Tài chính", "Kiến trúc"], minGpa: 8.6, minIelts: 7.0, minSat: 1400, tuitionRef: "~$36,000/năm", scholarship: "Merit Scholarship cạnh tranh", website: "https://illinois.edu" },
-    { id: "intl_melb", rank: 3, name: "University of Melbourne", program: "Bachelor of Commerce / Science / Biomedicine", country: "Úc", city: "Melbourne", majors: ["Kinh tế", "Công nghệ", "Y sinh", "Luật", "Giáo dục", "Tâm lý"], minGpa: 8.5, minIelts: 6.5, minSat: null, tuitionRef: "~A$45,000/năm", scholarship: "Melbourne International 25–100%", website: "https://unimelb.edu.au" },
-    { id: "intl_monash", rank: 4, name: "Monash University", program: "Bachelor of Pharmacy / IT / Engineering", country: "Úc", city: "Melbourne", majors: ["Dược học", "Công nghệ thông tin", "Kỹ thuật", "Tài chính", "Truyền thông", "Điều dưỡng"], minGpa: 8.0, minIelts: 6.5, minSat: null, tuitionRef: "~A$38,000/năm", scholarship: "Monash International A$10,000/năm", website: "https://monash.edu" },
-    { id: "intl_man", rank: 5, name: "University of Manchester", program: "BSc Computer Science / Economics / Law", country: "Anh", city: "Manchester", majors: ["Khoa học máy tính", "Kỹ thuật", "Kinh tế", "Tài chính", "Dược", "Luật"], minGpa: 8.4, minIelts: 6.5, minSat: null, tuitionRef: "~£28,000/năm", scholarship: "Global Futures Scholarship", website: "https://manchester.ac.uk" },
-    { id: "intl_leeds", rank: 6, name: "University of Leeds", program: "BA Media / Graphic Design / Supply Chain", country: "Anh", city: "Leeds", majors: ["Truyền thông", "Thiết kế đồ họa", "Logistics", "Kinh doanh", "Ngôn ngữ", "Du lịch"], minGpa: 8.0, minIelts: 6.5, minSat: null, tuitionRef: "~£24,500/năm", scholarship: "International Excellence 25%", website: "https://leeds.ac.uk" },
-    { id: "intl_uoft", rank: 7, name: "University of Toronto", program: "BSc AI & Data Science / Rotman Commerce", country: "Canada", city: "Toronto", majors: ["Trí tuệ nhân tạo", "Khoa học máy tính", "Quản trị kinh doanh", "Y khoa", "Tâm lý học"], minGpa: 8.5, minIelts: 6.5, minSat: null, tuitionRef: "~C$58,000/năm", scholarship: "Lester B. Pearson / Merit", website: "https://utoronto.ca" },
-    { id: "intl_ubc", rank: 8, name: "University of British Columbia (UBC)", program: "BSc Computer Science / Architecture", country: "Canada", city: "Vancouver", majors: ["Công nghệ thông tin", "Môi trường", "Nông nghiệp", "Kinh tế", "Kiến trúc"], minGpa: 8.2, minIelts: 6.5, minSat: null, tuitionRef: "~C$46,000/năm", scholarship: "International Leader of Tomorrow", website: "https://ubc.ca" },
-    { id: "intl_nus", rank: 9, name: "National University of Singapore (NUS)", program: "BComp Computer Science / BBA", country: "Singapore", city: "Singapore", majors: ["Khoa học máy tính", "Trí tuệ nhân tạo", "Kinh doanh", "Kỹ thuật", "Kiến trúc", "Luật"], minGpa: 8.8, minIelts: 6.5, minSat: 1400, tuitionRef: "~S$32,000/năm", scholarship: "ASEAN / Tuition Grant 50–100%", website: "https://nus.edu.sg" },
-    { id: "intl_ntu", rank: 10, name: "Nanyang Technological University (NTU)", program: "BEng Electrical & Robotics / IT", country: "Singapore", city: "Singapore", majors: ["Công nghệ thông tin", "Điện - Điện tử", "Cơ điện tử", "Truyền thông", "Kinh tế"], minGpa: 8.5, minIelts: 6.5, minSat: 1350, tuitionRef: "~S$30,000/năm", scholarship: "ASEAN Scholarship 100%", website: "https://ntu.edu.sg" },
-    { id: "intl_tum", rank: 11, name: "Technical University of Munich (TUM)", program: "BSc Mechanical Engineering & Robotics", country: "Đức", city: "Munich", majors: ["Kỹ thuật", "Cơ điện tử", "Khoa học máy tính", "Điện - Điện tử", "Xây dựng"], minGpa: 8.2, minIelts: 6.5, minSat: null, tuitionRef: "Miễn học phí (~300€/kỳ)", scholarship: "Học phí công lập 0€", website: "https://tum.de" },
-    { id: "intl_rwth", rank: 12, name: "RWTH Aachen University", program: "BSc Civil & Mechanical Engineering", country: "Đức", city: "Aachen", majors: ["Cơ điện tử", "Xây dựng", "Kỹ thuật", "Môi trường", "Kiến trúc", "Logistics"], minGpa: 7.8, minIelts: 6.0, minSat: null, tuitionRef: "Miễn học phí (~300€/kỳ)", scholarship: "DAAD / Miễn học phí", website: "https://rwth-aachen.de" },
-    { id: "intl_utokyo", rank: 13, name: "The University of Tokyo (PEAK)", program: "BSc Environmental Sciences / Engineering", country: "Nhật Bản", city: "Tokyo", majors: ["Khoa học máy tính", "Kỹ thuật", "Môi trường", "Kinh tế", "Khoa học xã hội"], minGpa: 8.5, minIelts: 6.5, minSat: 1380, tuitionRef: "~¥535,800/năm (~90tr)", scholarship: "MEXT / PEAK Scholarship", website: "https://u-tokyo.ac.jp" },
-    { id: "intl_apu", rank: 14, name: "Ritsumeikan Asia Pacific University (APU)", program: "BBA International Business & Tourism", country: "Nhật Bản", city: "Beppu", majors: ["Quản trị kinh doanh", "Du lịch", "Truyền thông", "Ngôn ngữ", "Kinh tế"], minGpa: 7.5, minIelts: 6.0, minSat: null, tuitionRef: "~¥1,400,000/năm (HB 30–100%)", scholarship: "APU Tuition Reduction 30–100%", website: "https://apu.ac.jp" },
-    { id: "intl_kaist", rank: 15, name: "KAIST (Viện KH&CN Hàn Quốc)", program: "BSc Computer Science & AI", country: "Hàn Quốc", city: "Daejeon", majors: ["Khoa học máy tính", "Trí tuệ nhân tạo", "Điện - Điện tử", "Cơ điện tử", "Hàng không"], minGpa: 8.6, minIelts: 6.5, minSat: 1400, tuitionRef: "Học bổng 100% (nếu đỗ)", scholarship: "KAIST Global Scholarship 100%", website: "https://kaist.ac.kr" },
-    { id: "intl_yonsei", rank: 16, name: "Yonsei University (Underwood IC)", program: "BA Economics / Global Studies & Media", country: "Hàn Quốc", city: "Seoul", majors: ["Kinh tế", "Truyền thông", "Luật", "Tâm lý học", "Ngôn ngữ", "Y khoa"], minGpa: 8.0, minIelts: 6.5, minSat: null, tuitionRef: "~$12,000/năm", scholarship: "Underwood Merit 50–100%", website: "https://yonsei.ac.kr" }
+    { id: "intl_asu", rank: 1, name: "Arizona State University (ASU)", program: "BSc Computer Science / Business", country: "Mỹ", region: "Mỹ", city: "Tempe, AZ", majors: ["Công nghệ thông tin", "Khoa học máy tính", "Kinh doanh", "Kỹ thuật", "Tài chính"], minGpa: 7.8, minIelts: 6.5, minSat: null, tuitionRef: "~$32,000/năm", tuitionUsd: 32000, scholarship: "Học bổng $5,000–$15,000/năm", extracurricular: "Personal essay, dự án STEM hoặc CLB", website: "https://asu.edu" },
+    { id: "intl_uiuc", rank: 2, name: "University of Illinois Urbana-Champaign (UIUC)", program: "BSc Computer Science / AI Engineering", country: "Mỹ", region: "Mỹ", city: "Champaign, IL", majors: ["Khoa học máy tính", "Trí tuệ nhân tạo", "Kỹ thuật", "Tài chính", "Kiến trúc"], minGpa: 8.6, minIelts: 7.0, minSat: 1400, tuitionRef: "~$36,000/năm", tuitionUsd: 36000, scholarship: "Merit Scholarship cạnh tranh", extracurricular: "Bài luận chuyên ngành, giải lập trình/nghiên cứu", website: "https://illinois.edu" },
+    { id: "intl_melb", rank: 3, name: "University of Melbourne", program: "Bachelor of Commerce / Science / Biomedicine", country: "Úc", region: "Úc", city: "Melbourne", majors: ["Kinh tế", "Công nghệ", "Y sinh", "Luật", "Giáo dục", "Tâm lý"], minGpa: 8.5, minIelts: 6.5, minSat: null, tuitionRef: "~A$45,000/năm", tuitionUsd: 29700, scholarship: "Melbourne International 25–100%", extracurricular: "Thành tích học thuật & bài luận học bổng", website: "https://unimelb.edu.au" },
+    { id: "intl_monash", rank: 4, name: "Monash University", program: "Bachelor of Pharmacy / IT / Engineering", country: "Úc", region: "Úc", city: "Melbourne", majors: ["Dược học", "Công nghệ thông tin", "Kỹ thuật", "Tài chính", "Truyền thông", "Điều dưỡng"], minGpa: 8.0, minIelts: 6.5, minSat: null, tuitionRef: "~A$38,000/năm", tuitionUsd: 25100, scholarship: "Monash International A$10,000/năm", extracurricular: "Hồ sơ học tập & hoạt động cộng đồng", website: "https://monash.edu" },
+    { id: "intl_man", rank: 5, name: "University of Manchester", program: "BSc Computer Science / Economics / Law", country: "Anh", region: "Anh", city: "Manchester", majors: ["Khoa học máy tính", "Kỹ thuật", "Kinh tế", "Tài chính", "Dược", "Luật"], minGpa: 8.4, minIelts: 6.5, minSat: null, tuitionRef: "~£28,000/năm", tuitionUsd: 35500, scholarship: "Global Futures Scholarship", extracurricular: "Personal Statement UCAS & thư giới thiệu", website: "https://manchester.ac.uk" },
+    { id: "intl_leeds", rank: 6, name: "University of Leeds", program: "BA Media / Graphic Design / Supply Chain", country: "Anh", region: "Anh", city: "Leeds", majors: ["Truyền thông", "Thiết kế đồ họa", "Logistics", "Kinh doanh", "Ngôn ngữ", "Du lịch"], minGpa: 8.0, minIelts: 6.5, minSat: null, tuitionRef: "~£24,500/năm", tuitionUsd: 31100, scholarship: "International Excellence 25%", extracurricular: "Personal Statement & portfolio sáng tạo (nếu thiết kế)", website: "https://leeds.ac.uk" },
+    { id: "intl_uoft", rank: 7, name: "University of Toronto", program: "BSc AI & Data Science / Rotman Commerce", country: "Canada", region: "Mỹ", city: "Toronto", majors: ["Trí tuệ nhân tạo", "Khoa học máy tính", "Quản trị kinh doanh", "Y khoa", "Tâm lý học"], minGpa: 8.5, minIelts: 6.5, minSat: null, tuitionRef: "~C$58,000/năm", tuitionUsd: 42300, scholarship: "Lester B. Pearson / Merit", extracurricular: "Hoạt động lãnh đạo trường & bài luận phụ", website: "https://utoronto.ca" },
+    { id: "intl_ubc", rank: 8, name: "University of British Columbia (UBC)", program: "BSc Computer Science / Architecture", country: "Canada", region: "Mỹ", city: "Vancouver", majors: ["Công nghệ thông tin", "Môi trường", "Nông nghiệp", "Kinh tế", "Kiến trúc"], minGpa: 8.2, minIelts: 6.5, minSat: null, tuitionRef: "~C$46,000/năm", tuitionUsd: 33600, scholarship: "International Leader of Tomorrow", extracurricular: "Personal Profile (4 bài trả lời ngắn & ngoại khóa)", website: "https://ubc.ca" },
+    { id: "intl_nus", rank: 9, name: "National University of Singapore (NUS)", program: "BComp Computer Science / BBA", country: "Singapore", region: "Singapore/Châu Á", city: "Singapore", majors: ["Khoa học máy tính", "Trí tuệ nhân tạo", "Kinh doanh", "Kỹ thuật", "Kiến trúc", "Luật"], minGpa: 8.8, minIelts: 6.5, minSat: 1400, tuitionRef: "~S$32,000/năm", tuitionUsd: 24000, scholarship: "ASEAN / Tuition Grant 50–100%", extracurricular: "Giải Olympic/KHKT & phỏng vấn học bổng ASEAN", website: "https://nus.edu.sg" },
+    { id: "intl_ntu", rank: 10, name: "Nanyang Technological University (NTU)", program: "BEng Electrical & Robotics / IT", country: "Singapore", region: "Singapore/Châu Á", city: "Singapore", majors: ["Công nghệ thông tin", "Điện - Điện tử", "Cơ điện tử", "Truyền thông", "Kinh tế"], minGpa: 8.5, minIelts: 6.5, minSat: 1350, tuitionRef: "~S$30,000/năm", tuitionUsd: 22500, scholarship: "ASEAN Scholarship 100%", extracurricular: "Dự án STEM/Robotics & bài luận mục tiêu", website: "https://ntu.edu.sg" },
+    { id: "intl_tum", rank: 11, name: "Technical University of Munich (TUM)", program: "BSc Mechanical Engineering & Robotics", country: "Đức", region: "Châu Âu khác", city: "Munich", majors: ["Kỹ thuật", "Cơ điện tử", "Khoa học máy tính", "Điện - Điện tử", "Xây dựng"], minGpa: 8.2, minIelts: 6.5, minSat: null, tuitionRef: "Miễn học phí (~300€/kỳ)", tuitionUsd: 1000, scholarship: "Học phí công lập 0€", extracurricular: "TestAS, motivation letter & chứng nhận APS", website: "https://tum.de" },
+    { id: "intl_rwth", rank: 12, name: "RWTH Aachen University", program: "BSc Civil & Mechanical Engineering", country: "Đức", region: "Châu Âu khác", city: "Aachen", majors: ["Cơ điện tử", "Xây dựng", "Kỹ thuật", "Môi trường", "Kiến trúc", "Logistics"], minGpa: 7.8, minIelts: 6.0, minSat: null, tuitionRef: "Miễn học phí (~300€/kỳ)", tuitionUsd: 1000, scholarship: "DAAD / Miễn học phí", extracurricular: "TestAS & chứng nhận APS hồ sơ Đức", website: "https://rwth-aachen.de" },
+    { id: "intl_utokyo", rank: 13, name: "The University of Tokyo (PEAK)", program: "BSc Environmental Sciences / Engineering", country: "Nhật Bản", region: "Singapore/Châu Á", city: "Tokyo", majors: ["Khoa học máy tính", "Kỹ thuật", "Môi trường", "Kinh tế", "Khoa học xã hội"], minGpa: 8.5, minIelts: 6.5, minSat: 1380, tuitionRef: "~¥535,800/năm (~$3,600)", tuitionUsd: 3600, scholarship: "MEXT / PEAK Scholarship", extracurricular: "Bài luận học thuật & phỏng vấn trực tuyến", website: "https://u-tokyo.ac.jp" },
+    { id: "intl_apu", rank: 14, name: "Ritsumeikan Asia Pacific University (APU)", program: "BBA International Business & Tourism", country: "Nhật Bản", region: "Singapore/Châu Á", city: "Beppu", majors: ["Quản trị kinh doanh", "Du lịch", "Truyền thông", "Ngôn ngữ", "Kinh tế"], minGpa: 7.5, minIelts: 6.0, minSat: null, tuitionRef: "~$9,500/năm (HB 30–100%)", tuitionUsd: 9500, scholarship: "APU Tuition Reduction 30–100%", extracurricular: "Bài luận đa văn hóa & phỏng vấn tiếng Anh", website: "https://apu.ac.jp" },
+    { id: "intl_kaist", rank: 15, name: "KAIST (Viện KH&CN Hàn Quốc)", program: "BSc Computer Science & AI", country: "Hàn Quốc", region: "Singapore/Châu Á", city: "Daejeon", majors: ["Khoa học máy tính", "Trí tuệ nhân tạo", "Điện - Điện tử", "Cơ điện tử", "Hàng không"], minGpa: 8.6, minIelts: 6.5, minSat: 1400, tuitionRef: "Học bổng 100% (~$0/năm)", tuitionUsd: 1000, scholarship: "KAIST Global Scholarship 100%", extracurricular: "Giải Olympic/KHKT & 2 thư giới thiệu", website: "https://kaist.ac.kr" },
+    { id: "intl_yonsei", rank: 16, name: "Yonsei University (Underwood IC)", program: "BA Economics / Global Studies & Media", country: "Hàn Quốc", region: "Singapore/Châu Á", city: "Seoul", majors: ["Kinh tế", "Truyền thông", "Luật", "Tâm lý học", "Ngôn ngữ", "Y khoa"], minGpa: 8.0, minIelts: 6.5, minSat: null, tuitionRef: "~$12,000/năm", tuitionUsd: 12000, scholarship: "Underwood Merit 50–100%", extracurricular: "Bài luận UIC, hoạt động ngoại khóa & phỏng vấn", website: "https://yonsei.ac.kr" },
+    { id: "vn_intl_rmit", rank: 17, name: "Đại học RMIT Việt Nam", program: "Bachelor of IT / Digital Marketing / Design", country: "Việt Nam", region: "Chương trình quốc tế tại VN", city: "TP.HCM & Hà Nội", majors: ["Công nghệ thông tin", "Khoa học máy tính", "Marketing", "Thiết kế đồ họa", "Kinh doanh", "Logistics"], minGpa: 7.0, minIelts: 6.5, minSat: null, tuitionRef: "~$13,500/năm (~335tr/năm)", tuitionUsd: 13500, scholarship: "Học bổng Thành tích & Toàn phần 25–100%", extracurricular: "Portfolio (ngành Thiết kế) hoặc phỏng vấn học bổng", website: "https://rmit.edu.vn" },
+    { id: "vn_intl_buv", rank: 18, name: "Đại học Anh Quốc Việt Nam (BUV)", program: "BSc Computer Science / International Business", country: "Việt Nam", region: "Chương trình quốc tế tại VN", city: "Hà Nội (Ecopark)", majors: ["Khoa học máy tính", "Trí tuệ nhân tạo", "Quản trị kinh doanh", "Tài chính", "Marketing", "Du lịch"], minGpa: 7.5, minIelts: 6.0, minSat: null, tuitionRef: "~$10,500/năm (~260tr/năm)", tuitionUsd: 10500, scholarship: "Học bổng Nhà sáng lập / Chánh Tín 30–100%", extracurricular: "Hoạt động cộng đồng & phỏng vấn học bổng BUV", website: "https://buv.edu.vn" },
+    { id: "vn_intl_fulbright", rank: 19, name: "Đại học Fulbright Việt Nam", program: "BA/BSc Liberal Arts, CS, Economics & Psychology", country: "Việt Nam", region: "Chương trình quốc tế tại VN", city: "TP.HCM", majors: ["Khoa học máy tính", "Kinh tế", "Tâm lý học", "Truyền thông", "Thiết kế đồ họa"], minGpa: 8.0, minIelts: 6.0, minSat: null, tuitionRef: "~$19,000/năm (Hỗ trợ TC tới 100%)", tuitionUsd: 19000, scholarship: "Hỗ trợ tài chính dựa trên nhu cầu 10–100%", extracurricular: "Bài luận cá nhân, sản phẩm sáng tạo & phỏng vấn", website: "https://fulbright.edu.vn" },
+    { id: "vn_intl_vinuni", rank: 20, name: "Đại học VinUni", program: "BSc Computer Science / BBA / MD Y khoa", country: "Việt Nam", region: "Chương trình quốc tế tại VN", city: "Hà Nội", majors: ["Khoa học máy tính", "Trí tuệ nhân tạo", "Quản trị kinh doanh", "Y đa khoa", "Điều dưỡng", "Kỹ thuật"], minGpa: 8.5, minIelts: 6.5, minSat: null, tuitionRef: "~$35,000/năm (Hỗ trợ HB 50–100%)", tuitionUsd: 35000, scholarship: "Học bổng Tài năng 50–100% + trợ cấp 35%", extracurricular: "Hồ sơ AACC (Phẩm chất, Khát vọng, Sáng tạo) & phỏng vấn", website: "https://vinuni.edu.vn" },
+    { id: "vn_intl_usth", rank: 21, name: "ĐH Khoa học & Công nghệ Hà Nội (USTH)", program: "BSc ICT / Data Science / Biotech / Aviation", country: "Việt Nam", region: "Chương trình quốc tế tại VN", city: "Hà Nội", majors: ["Công nghệ thông tin", "Khoa học dữ liệu", "Kỹ thuật", "Công nghệ sinh học", "Dược học", "Hàng không"], minGpa: 7.5, minIelts: 5.5, minSat: null, tuitionRef: "~$2,300/năm (~57tr/năm)", tuitionUsd: 2300, scholarship: "Học bổng USTH & thực tập viện nghiên cứu Pháp", extracurricular: "Phỏng vấn xét tuyển trực tiếp bằng tiếng Anh", website: "https://usth.edu.vn" }
 ];
 
 function getInternationalDataset() {
@@ -4291,18 +5323,28 @@ function getInternationalDataset() {
         const minGpa = Number.isFinite(Number(u.minGpa)) ? Number(u.minGpa) : (fb.minGpa || 8.0);
         const minIelts = Number.isFinite(Number(u.minIelts)) ? Number(u.minIelts) : (fb.minIelts || 6.5);
         const minSat = (u.minSat !== null && u.minSat !== undefined && Number.isFinite(Number(u.minSat))) ? Number(u.minSat) : (fb.minSat ?? null);
+        const country = u.country || fb.country || 'Quốc tế';
+        const region = inferIntlRegion(country, u.region || fb.region);
+        const tuitionRef = u.tuitionRef || fb.tuitionRef || 'Liên hệ trường';
+        const tuitionUsd = (u.tuitionUsd !== null && u.tuitionUsd !== undefined && Number.isFinite(Number(u.tuitionUsd)))
+            ? Number(u.tuitionUsd)
+            : (fb.tuitionUsd != null ? fb.tuitionUsd : estimateTuitionUsd(tuitionRef, country));
+        const extracurricular = u.extracurricular || fb.extracurricular || 'Bài luận cá nhân, hoạt động ngoại khóa & dự án liên quan ngành';
         return {
             id: u.id || fb.id || `intl_${idx + 1}`,
             rank: u.rank || fb.rank || (idx + 1),
             name: u.name || fb.name || `International University #${idx + 1}`,
             program: u.program || fb.program || `Bachelor of ${majors[0]}`,
-            country: u.country || fb.country || 'Quốc tế',
-            city: u.city || fb.city || (u.country || 'Quốc tế'),
+            country,
+            region,
+            city: u.city || fb.city || country,
             majors,
             minGpa,
             minIelts,
             minSat,
-            tuitionRef: u.tuitionRef || fb.tuitionRef || 'Liên hệ trường',
+            tuitionRef,
+            tuitionUsd,
+            extracurricular,
             scholarship: u.scholarship || fb.scholarship || 'Xét học bổng theo GPA/IELTS',
             website: u.website || fb.website || ('https://www.google.com/search?q=' + encodeURIComponent(u.name || 'university admissions'))
         };
@@ -4317,7 +5359,7 @@ function evaluateIntlEligibility(uni, metrics) {
             missing.push(`chưa có GPA (>=${uni.minGpa})`);
         } else if (metrics.gpaThpt < uni.minGpa) {
             const gapGpa = Number((uni.minGpa - metrics.gpaThpt).toFixed(1));
-            missing.push(`${gapGpa} GPA (${metrics.gpaThpt.toFixed(1)}/${uni.minGpa})`);
+            missing.push(`thiếu ${gapGpa} GPA (${metrics.gpaThpt.toFixed(1)}/${uni.minGpa})`);
         } else {
             passed.push(`GPA ${metrics.gpaThpt.toFixed(1)}/${uni.minGpa}`);
         }
@@ -4327,7 +5369,7 @@ function evaluateIntlEligibility(uni, metrics) {
             missing.push(`chưa có IELTS (>=${uni.minIelts})`);
         } else if (metrics.ielts < uni.minIelts) {
             const gapIelts = Number((uni.minIelts - metrics.ielts).toFixed(1));
-            missing.push(`${gapIelts} IELTS (${metrics.ielts}/${uni.minIelts})`);
+            missing.push(`thiếu ${gapIelts} IELTS (${metrics.ielts}/${uni.minIelts})`);
         } else {
             passed.push(`IELTS ${metrics.ielts}/${uni.minIelts}`);
         }
@@ -4337,48 +5379,85 @@ function evaluateIntlEligibility(uni, metrics) {
             missing.push(`chưa có SAT (>=${uni.minSat})`);
         } else if (metrics.sat < uni.minSat) {
             const gapSat = uni.minSat - metrics.sat;
-            missing.push(`${gapSat} SAT (${metrics.sat}/${uni.minSat})`);
+            missing.push(`thiếu ${gapSat} SAT (${metrics.sat}/${uni.minSat})`);
         } else {
             passed.push(`SAT ${metrics.sat}/${uni.minSat}`);
         }
     }
-    if (!missing.length) {
+
+    const budgetLimit = (metrics && metrics.budgetUsdPerYear != null && Number.isFinite(Number(metrics.budgetUsdPerYear)))
+        ? Number(metrics.budgetUsdPerYear)
+        : null;
+    const budgetExceeded = Boolean(budgetLimit !== null && uni.tuitionUsd != null && Number(uni.tuitionUsd) > budgetLimit);
+
+    if (budgetExceeded) {
+        const budgetDetail = `~$${Number(uni.tuitionUsd).toLocaleString('en-US')} > $${budgetLimit.toLocaleString('en-US')}/năm` + (missing.length ? ` · ${missing.join(', ')}` : '');
         return {
-            ok: true,
-            missingCount: 0,
-            label: `✅ Đạt chuẩn hồ sơ (${passed.join(' · ')})`
+            ok: false,
+            status: 'over_budget',
+            tier: 'reach',
+            missingCount: missing.length + 1,
+            cssClass: 'abroad-fit-budget gap-danger',
+            color: '#fb7185',
+            label: '💸 Vượt ngân sách',
+            detail: budgetDetail,
+            badgeHtml: '<span class="abroad-gap-badge abroad-fit-budget">💸 Vượt ngân sách</span>'
         };
     }
+
+    if (missing.length > 0) {
+        const certDetail = missing.join(', ');
+        return {
+            ok: false,
+            status: 'need_cert',
+            tier: 'match',
+            missingCount: missing.length,
+            cssClass: 'abroad-fit-cert gap-warn',
+            color: '#f59e0b',
+            label: '⚠️ Cần bổ sung chứng chỉ',
+            detail: certDetail,
+            badgeHtml: `<span class="abroad-gap-badge abroad-fit-cert">⚠️ Cần bổ sung chứng chỉ</span>`
+        };
+    }
+
+    const passDetail = passed.join(' · ');
     return {
-        ok: false,
-        missingCount: missing.length,
-        label: `⚠️ Còn thiếu: ${missing.join(', ')}`
+        ok: true,
+        status: 'pass',
+        tier: 'safety',
+        missingCount: 0,
+        cssClass: 'abroad-fit-pass gap-ok',
+        color: '#34d399',
+        label: '✅ Đạt chuẩn',
+        detail: passDetail,
+        badgeHtml: '<span class="abroad-gap-badge abroad-fit-pass">✅ Đạt chuẩn</span>'
     };
 }
 
-function getMatchingInternationalSchools(careerName, metrics, limit = 4) {
+function getMatchingInternationalSchools(careerName, metrics, limit = 5) {
     const pool = getInternationalDataset();
-    const targetCountry = String((metrics && metrics.abroadCountry) || '').toLowerCase();
+    const targetRegion = (metrics && metrics.abroadCountry) || '';
     const scored = pool.map(uni => {
         const evalRes = evaluateIntlEligibility(uni, metrics || {});
-        const cLow = (uni.country || '').toLowerCase();
-        const countryMatch = targetCountry && (targetCountry.includes(cLow) || (cLow.includes('nhật') && targetCountry.includes('nhật')) || (cLow.includes('hàn') && targetCountry.includes('hàn')) || (cLow.includes('đức') && targetCountry.includes('đức')) || (cLow.includes('mỹ') && targetCountry.includes('mỹ')) || (cLow.includes('úc') && targetCountry.includes('úc')) || (cLow.includes('anh') && targetCountry.includes('anh')));
+        const regionMatch = matchesTargetRegionOrCountry(uni, targetRegion);
         const matchedMajor = (uni.majors || []).find(m => matchMajorHighlight(m, { name: careerName }));
         const majorMatch = Boolean(matchedMajor);
         let rankScore = 0;
-        if (countryMatch) rankScore += 100;
-        if (majorMatch) rankScore += 50;
-        if (evalRes.ok) rankScore += 15;
+        if (regionMatch) rankScore += 200;
+        if (majorMatch) rankScore += 100;
+        if (evalRes.status === 'pass') rankScore += 25;
+        else if (evalRes.status === 'need_cert') rankScore += 10;
+        else if (evalRes.status === 'over_budget') rankScore -= 15;
         return {
             ...uni,
             programDisplay: matchedMajor ? `${uni.program} (${matchedMajor})` : uni.program,
             evalRes,
             rankScore,
-            countryMatch,
+            countryMatch: regionMatch,
             majorMatch
         };
     });
-    scored.sort((a, b) => b.rankScore - a.rankScore);
+    scored.sort((a, b) => (b.rankScore - a.rankScore) || ((a.rank || 99) - (b.rank || 99)));
     return scored.slice(0, limit);
 }
 
@@ -4396,10 +5475,11 @@ const validScoreVals = Object.entries(p.scores || {})
     .map(([, v]) => Number(v));
 const generalAvg = validScoreVals.length ? validScoreVals.reduce((a, b) => a + b, 0) / validScoreVals.length : null;
 
-// Điểm của TỔ HỢP CHÍNH mà ngành phù hợp nhất xét tuyển
-const mainComboCode = String((topCareer && topCareer.bestCombo) || 'A00').split(' ')[0].toUpperCase();
+// Điểm của TỔ HỢP CHÍNH / Hoặc hồ sơ theo nhánh Trong nước vs Du học
+const rawMainCombo = String((topCareer && topCareer.bestCombo) || 'A00').split(' ')[0].toUpperCase();
+const topMetrics = parseProfileMetrics(p, rawMainCombo);
+const mainComboCode = (topMetrics.studyPath === 'in-nuoc' && topMetrics.admissionCombo) ? topMetrics.admissionCombo : rawMainCombo;
 const mainComboScore = comboScore(p.scores || {}, mainComboCode);
-const topMetrics = parseProfileMetrics(p, mainComboCode);
 
 const bannerTopSchools = topCareer ? getSchoolsForCareer(topCareer.name, userProvince, 3) : [];
 
@@ -4462,7 +5542,7 @@ if (r.isDefaultOverview) {
                         ${topCareer.fitLevel || '🌟 Phù hợp nhất'}
                     </span>
                     <span style="display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.55); color: #7dd3fc;">
-                        Tổ hợp: ${topCareer.bestCombo || 'A00'}
+                        ${topMetrics.studyPath === 'du-hoc' ? `✈️ Du học: ${topMetrics.abroadCountry}` : `Tổ hợp: ${mainComboCode}`}
                     </span>
                     ${heroMbtiBadge}
                 </div>
@@ -4490,18 +5570,22 @@ if (r.isDefaultOverview) {
 
         <!-- 📊 BẢNG TÓM TẮT ĐIỀU HÀNH 4 THẺ (EXECUTIVE SUMMARY DASHBOARD) -->
         <div class="exec-dashboard-grid">
-            <!-- Thẻ 1: Khu vực & Mục tiêu -->
+            <!-- Thẻ 1: Khu vực & Nhánh Mục tiêu -->
             <div class="exec-card">
                 <div style="display: flex; align-items: center; justify-content: space-between;">
-                    <span style="font-size: 11.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">📍 Địa Bàn &amp; Mục Tiêu</span>
-                    <span style="font-size: 16px;">🗺️</span>
+                    <span style="font-size: 11.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">📍 Địa Bàn &amp; Lộ Trình</span>
+                    <span style="font-size: 16px;">${topMetrics.studyPath === 'du-hoc' ? '✈️' : '🗺️'}</span>
                 </div>
-                <div style="font-size: 15px; font-weight: 700; color: #ffffff;">${userProvince || 'Toàn quốc'}</div>
+                <div style="font-size: 15px; font-weight: 700; color: #ffffff;">${topMetrics.studyPath === 'du-hoc' ? topMetrics.abroadCountry : (userProvince || 'Toàn quốc')}</div>
                 <div style="font-size: 12.5px; color: #cbd5e1; line-height: 1.4;">
-                    ${topMetrics.isAbroad ? `Du học: <span style="color: #38bdf8; font-weight: 700;">${topMetrics.abroadCountry}</span>` : `Mục tiêu: <span style="color: #67e8f9; font-weight: 600;">${r.goalText || (r.goals && r.goals.length ? r.goals.join(', ') : 'Học trong nước')}</span>`}
+                    ${topMetrics.studyPath === 'du-hoc'
+                        ? `Nhánh: <span style="color: #38bdf8; font-weight: 700;">Du học / Quốc tế</span>`
+                        : `Mục tiêu: <span style="color: #67e8f9; font-weight: 600;">${r.goalText || (r.goals && r.goals.length ? r.goals.join(', ') : 'Học trong nước')}</span>`}
                 </div>
                 <div style="font-size: 11px; color: #94a3b8; margin-top: auto; padding-top: 4px; border-top: 1px dashed rgba(255,255,255,0.08);">
-                    ${displayMethods.length ? `PT: ${displayMethods.join(', ')}` : (topMetrics.isAbroad ? 'Lộ trình Du học Quốc tế' : 'Xét tuyển Đại học trong nước')}
+                    ${topMetrics.studyPath === 'du-hoc'
+                        ? `Ngân sách: ${topMetrics.budgetLabel}`
+                        : (displayMethods.length ? `PT: ${displayMethods.join(', ')}` : 'Xét tuyển Đại học trong nước')}
                 </div>
             </div>
 
@@ -4524,25 +5608,38 @@ if (r.isDefaultOverview) {
                 </div>
             </div>
 
-            <!-- Thẻ 3: Điểm Tổ hợp & GPA THPT -->
+            <!-- Thẻ 3: Hồ sơ Điểm số (tự động đổi theo Trong nước / Du học) -->
             <div class="exec-card">
                 <div style="display: flex; align-items: center; justify-content: space-between;">
-                    <span style="font-size: 11.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">📊 Hồ Sơ Điểm Số</span>
+                    <span style="font-size: 11.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">${topMetrics.studyPath === 'du-hoc' ? '🌐 Hồ Sơ Quốc Tế' : '📊 Hồ Sơ Điểm Số'}</span>
                     <span style="font-size: 16px;">📈</span>
                 </div>
-                <div style="display: flex; align-items: baseline; gap: 8px;">
-                    <span style="font-size: 15px; font-weight: 700; color: #38bdf8;">${mainComboCode}</span>
-                    <span style="font-size: 17px; font-weight: 800; color: #ffffff;">
-                        ${topMetrics.userScore !== null ? topMetrics.userScore.toFixed(1) + 'đ' : 'Chưa có'}
-                    </span>
-                </div>
-                <div style="font-size: 12.5px; color: #cbd5e1; line-height: 1.4;">
-                    ${topMetrics.gpaThpt !== null ? `GPA THPT: <strong style="color:#67e8f9;">${topMetrics.gpaThpt.toFixed(1)}/10</strong>` : (topMetrics.userScore >= 24 ? '🟢 Điểm cạnh tranh cao' : '🟡 Cập nhật thêm điểm')}
-                    ${topMetrics.ielts ? ` · IELTS ${topMetrics.ielts}` : ''}
-                </div>
-                <div style="font-size: 11px; color: #94a3b8; margin-top: auto; padding-top: 4px; border-top: 1px dashed rgba(255,255,255,0.08);">
-                    ${topMetrics.isEstimatedFromGpa ? 'Ước lượng từ GPA THPT (×3)' : 'Chuẩn thang 30 GDPT 2018'}
-                </div>
+                ${topMetrics.studyPath === 'du-hoc' ? `
+                    <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;">
+                        <span style="font-size: 16px; font-weight: 800; color: #38bdf8;">GPA ${topMetrics.gpaThpt !== null ? topMetrics.gpaThpt.toFixed(1) + '/10' : '--'}</span>
+                        <span style="font-size: 14px; font-weight: 700; color: #ffffff;">IELTS ${topMetrics.ielts !== null ? topMetrics.ielts : '--'}</span>
+                    </div>
+                    <div style="font-size: 12.5px; color: #cbd5e1; line-height: 1.4;">
+                        ${topMetrics.sat ? `SAT: <strong style="color:#c084fc;">${topMetrics.sat}</strong> · ` : ''}Học phí: <strong style="color:#fde047;">${topMetrics.budgetLabel}</strong>
+                    </div>
+                    <div style="font-size: 11px; color: #94a3b8; margin-top: auto; padding-top: 4px; border-top: 1px dashed rgba(255,255,255,0.08);">
+                        Xét tuyển chuẩn Quốc tế
+                    </div>
+                ` : `
+                    <div style="display: flex; align-items: baseline; gap: 8px;">
+                        <span style="font-size: 15px; font-weight: 700; color: #38bdf8;">${mainComboCode}</span>
+                        <span style="font-size: 17px; font-weight: 800; color: #ffffff;">
+                            ${topMetrics.userScore !== null ? topMetrics.userScore.toFixed(1) + 'đ' : 'Chưa có'}
+                        </span>
+                    </div>
+                    <div style="font-size: 12.5px; color: #cbd5e1; line-height: 1.4;">
+                        ${topMetrics.gpaHocBa !== null ? `GPA học bạ: <strong style="color:#67e8f9;">${topMetrics.gpaHocBa.toFixed(1)}/10</strong>` : (topMetrics.userScore >= 24 ? '🟢 Điểm cạnh tranh cao' : '🟡 Cập nhật thêm điểm')}
+                        ${topMetrics.ielts ? ` · IELTS ${topMetrics.ielts}` : (topMetrics.langCertNote ? ` · ${topMetrics.langCertNote}` : '')}
+                    </div>
+                    <div style="font-size: 11px; color: #94a3b8; margin-top: auto; padding-top: 4px; border-top: 1px dashed rgba(255,255,255,0.08);">
+                        ${topMetrics.isEstimatedFromGpa ? 'Ước lượng từ GPA học bạ (×3)' : 'Chuẩn thang 30 GDPT 2018'}
+                    </div>
+                `}
             </div>
 
             <!-- Thẻ 4: Đồng thuận 3 Trụ cột -->
@@ -4570,18 +5667,29 @@ if (r.isDefaultOverview) {
 
 document.getElementById("summary").innerHTML = heroAndDashboardHtml;
 
+// Cài đặt wrapper getMbtiCareerReason & hiển thị Thẻ Giải Mã Nhóm Tính Cách MBTI ở Tab 1
+if (typeof installEnhancedMbtiCareerReason === 'function') {
+    installEnhancedMbtiCareerReason();
+}
+if (typeof renderMbtiDecodeResultCard === 'function') {
+    renderMbtiDecodeResultCard(p, topMetrics, r);
+}
+
 // Render compact reasoning chips and NLP imprint in Tab 1
 const reasoningContainer = document.getElementById("careerReasoningContainer");
 if (reasoningContainer && topCareer && !r.isDefaultOverview) {
+    const scoreChipHtml = topMetrics.studyPath === 'du-hoc'
+        ? `🌐 GPA: ${topMetrics.gpaThpt !== null ? topMetrics.gpaThpt.toFixed(1) : '--'} · IELTS: ${topMetrics.ielts !== null ? topMetrics.ielts : '--'}${topMetrics.sat ? ` · SAT ${topMetrics.sat}` : ''}`
+        : `📊 Điểm: ${mainComboCode}${topMetrics.userScore !== null ? ` (${topMetrics.userScore.toFixed(1)}đ)` : ''}`;
     reasoningContainer.innerHTML = `
         <div class="reasoning-container-compact" style="margin: 10px 0 14px; padding: 10px 14px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(129, 140, 248, 0.25); border-radius: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
             <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                 <span style="font-size: 11px; font-weight: 800; color: #a5b4fc; text-transform: uppercase; letter-spacing: 0.5px;">🔬 CĂN CỨ:</span>
-                <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 999px; font-size: 12px; color: #7dd3fc; font-weight: 600;">📊 Điểm: ${topCareer.bestCombo || 'Tổ hợp'}${topMetrics.userScore !== null ? ` (${topMetrics.userScore.toFixed(1)}đ)` : ''}</span>
+                <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 999px; font-size: 12px; color: #7dd3fc; font-weight: 600;">${scoreChipHtml}</span>
                 ${topMetrics.mbti4 ? `<span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(168, 85, 247, 0.18); border: 1px solid rgba(192, 132, 252, 0.4); border-radius: 999px; font-size: 12px; color: #e9d5ff; font-weight: 600;">🧠 MBTI: ${topMetrics.mbti4}</span>` : ''}
                 <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 999px; font-size: 12px; color: #6ee7b7; font-weight: 600;">🧬 Holland: ${topMetrics.hollandCode || 'RIA'}</span>
             </div>
-            <span style="font-size: 11.5px; color: #94a3b8; font-weight: 600;">Hội tụ 4 trụ cột</span>
+            <span style="font-size: 11.5px; color: #94a3b8; font-weight: 600;">${topMetrics.studyPath === 'du-hoc' ? `✈️ ${topMetrics.abroadCountry}` : '🏠 Học trong nước'}</span>
         </div>
 
         ${(customImprintList.length > 0 ? `
@@ -4599,9 +5707,10 @@ if (reasoningContainer && topCareer && !r.isDefaultOverview) {
     `;
 }
 
-function getCareer5BlocksData(careerName, bestCombo, scores, userProvince, allSchools) {
+function getCareer5BlocksData(careerName, bestCombo, scores, userProvince, allSchools, metricsOpt) {
     const cNorm = (careerName || '').toLowerCase().trim();
-    const combo = String(bestCombo || 'A00').split(' ')[0].toUpperCase();
+    const chosenCombo = (metricsOpt && metricsOpt.studyPath === 'in-nuoc' && metricsOpt.admissionCombo) ? metricsOpt.admissionCombo : '';
+    const combo = chosenCombo || String(bestCombo || 'A00').split(' ')[0].toUpperCase();
 
     // 1. TÌM KIẾM TRI THỨC TỪ CAREER_INSIGHTS (24 NHÓM NGÀNH TOÀN DIỆN)
     let insight = null;
@@ -4609,24 +5718,30 @@ function getCareer5BlocksData(careerName, bestCombo, scores, userProvince, allSc
         insight = window.getCareerInsight(careerName);
     }
 
-    // KHỐI 1: KHỐI XÉT & CẢNH BÁO MÔN CỐT LÕI
+    // KHỐI 1: KHỐI XÉT & CẢNH BÁO MÔN CỐT LÕI (ưu tiên goals.admissionCombo nếu đã chọn)
     let combosList = [];
     if (insight && Array.isArray(insight.combos) && insight.combos.length) {
         combosList = insight.combos.map((c, idx) => {
-            const isMatchUser = (c.code === combo) || (idx === 0 && !insight.combos.some(item => item.code === combo));
+            const isMatchUser = (c.code === combo) || (!chosenCombo && idx === 0 && !insight.combos.some(item => item.code === combo));
             return {
                 code: c.code,
                 subjects: c.subjects,
-                tag: c.tag || (isMatchUser ? 'Phổ biến' : 'Mở rộng'),
+                tag: (chosenCombo && c.code === chosenCombo) ? 'Đã chọn' : (c.tag || (isMatchUser ? 'Phổ biến' : 'Mở rộng')),
                 isPrimary: isMatchUser
             };
         });
     } else {
         combosList = [
-            { code: combo || 'A00', subjects: 'Toán · Vật lí · Hóa học', tag: 'Phổ biến', isPrimary: true },
+            { code: combo || 'A00', subjects: (COMBO_SUBJECTS[combo] || ['Toán', 'Vật lí', 'Hóa học']).join(' · '), tag: chosenCombo ? 'Đã chọn' : 'Phổ biến', isPrimary: true },
             { code: 'A01', subjects: 'Toán · Vật lí · Tiếng Anh', tag: 'Ưu tiên', isPrimary: false },
             { code: 'D01', subjects: 'Toán · Ngữ văn · Tiếng Anh', tag: 'Mở rộng', isPrimary: false }
         ];
+    }
+    if (chosenCombo && !combosList.some(c => c.code === chosenCombo)) {
+        const chosenSubs = (COMBO_SUBJECTS[chosenCombo] || ['Toán', 'Ngữ văn', 'Tiếng Anh']).join(' · ');
+        combosList.unshift({ code: chosenCombo, subjects: chosenSubs, tag: 'Đã chọn', isPrimary: true });
+    } else if (chosenCombo) {
+        combosList.sort((a, b) => (b.code === chosenCombo ? 1 : 0) - (a.code === chosenCombo ? 1 : 0));
     }
 
     let coreWarning = '';
@@ -4755,6 +5870,8 @@ function getCareer5BlocksData(careerName, bestCombo, scores, userProvince, allSc
 
     let closingQuestion = (insight && insight.closingQuestion) || '';
 
+    const intlSalary = getInternationalSalaryData(careerName);
+
     return {
         combosList,
         coreWarning,
@@ -4777,6 +5894,7 @@ function getCareer5BlocksData(careerName, bestCombo, scores, userProvince, allSc
         salaryNote,
         entryBarPercent,
         expBarPercent,
+        intlSalary,
         closingQuestion
     };
 }
@@ -4836,17 +5954,21 @@ function shortenSchoolName(name) {
 
 function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
     const scores = (p && p.scores) || {};
-    const bestCombo = String(x.bestCombo || (x.combinations && x.combinations[0]) || 'A00').split(' ')[0].toUpperCase();
-    const data = getCareer5BlocksData(x.name, bestCombo, scores, userProvince, allSchools);
-    const metrics = parseProfileMetrics(p, bestCombo);
+    const rawBestCombo = String(x.bestCombo || (x.combinations && x.combinations[0]) || 'A00').split(' ')[0].toUpperCase();
+    const metrics = parseProfileMetrics(p, rawBestCombo);
+    const isAbroadPath = (metrics.studyPath === 'du-hoc');
+    const bestCombo = (!isAbroadPath && metrics.admissionCombo) ? metrics.admissionCombo : rawBestCombo;
+    const data = getCareer5BlocksData(x.name, bestCombo, scores, userProvince, allSchools, metrics);
 
     const isTop1 = (i === 0);
     const fitLevel = x.fitLevel || (isTop1 ? '🌟 Khuyến nghị Top 1' : (i < 3 ? '✨ Phù hợp rất cao' : '👍 Khá phù hợp'));
     const scoreVal = x.score || (isTop1 ? 92 : (88 - i * 4));
 
-    const acadShort = metrics.userScore !== null
-        ? `${bestCombo} ${metrics.userScore.toFixed(1)}đ`
-        : (metrics.gpaThpt !== null ? `GPA ${metrics.gpaThpt.toFixed(1)}` : `Khối ${bestCombo}`);
+    const acadShort = isAbroadPath
+        ? `GPA ${metrics.gpaThpt !== null ? metrics.gpaThpt.toFixed(1) + '/10' : '--'} · IELTS ${metrics.ielts !== null ? metrics.ielts : '--'}${metrics.sat ? ' · SAT ' + metrics.sat : ''}`
+        : (metrics.userScore !== null
+            ? `${bestCombo} ${metrics.userScore.toFixed(1)}đ`
+            : (metrics.gpaThpt !== null ? `GPA ${metrics.gpaThpt.toFixed(1)}` : `Khối ${bestCombo}`));
     const traitShort = metrics.mbti4
         ? `Hợp [${metrics.mbti4}]`
         : (metrics.hollandCode ? `Holland ${metrics.hollandCode}` : 'Tư duy phù hợp');
@@ -4854,46 +5976,109 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
         ? window.getMbtiCareerReason(metrics.mbti4, x.name)
         : '';
 
-    const intlSchools = metrics.isAbroad ? getMatchingInternationalSchools(x.name, metrics, 4) : [];
+    const intlSchools = isAbroadPath ? getMatchingInternationalSchools(x.name, metrics, 5) : [];
 
-    return `
-        <div class="career-v2-card ${isTop1 ? 'career-v2-top1' : ''}" id="careerCard_${i}">
-            <!-- CARD HEADER -->
-            <div class="career-v2-header">
-                <div class="career-v2-header-info">
-                    <div class="career-v2-meta-row">
-                        <span class="career-v2-rank-badge ${isTop1 ? 'rank-top1' : 'rank-sub'}">
-                            ${isTop1 ? '🏆 HẠNG 1' : `HẠNG #${i + 1}`}
-                        </span>
-                        <span class="career-v2-fit-badge">
-                            ${fitLevel}
-                        </span>
-                        <span class="career-v2-combo-badge">
-                            Tổ hợp: <strong style="color: #67e8f9;">${bestCombo}</strong>
-                        </span>
-                        ${metrics.mbti4 ? `<span class="career-v2-mbti-badge">🧠 MBTI: ${metrics.mbti4}</span>` : ''}
+    // Tổng hợp Khối 1 & Khối 2 cho nhánh Du học / Quốc tế
+    let block1Html = '';
+    let block2Html = '';
+
+    if (isAbroadPath) {
+        const gpas = intlSchools.map(u => u.minGpa).filter(n => Number.isFinite(n));
+        const ieltsVals = intlSchools.map(u => u.minIelts).filter(n => Number.isFinite(n));
+        const satVals = intlSchools.map(u => u.minSat).filter(n => n != null && Number.isFinite(n));
+        const minGpaStr = gpas.length ? `${Math.min(...gpas).toFixed(1)} – ${Math.max(...gpas).toFixed(1)} / 10` : '7.8 – 8.6 / 10';
+        const minIeltsStr = ieltsVals.length ? `IELTS ${Math.min(...ieltsVals)} – ${Math.max(...ieltsVals)}` : 'IELTS 6.0 – 7.0';
+        const satReqStr = satVals.length ? `SAT >= ${Math.min(...satVals)}–${Math.max(...satVals)}` : 'SAT: Không bắt buộc (khuyến khích nếu học bổng Mỹ/Sing)';
+        const ecSummary = intlSchools.map(u => u.extracurricular).filter(Boolean).filter((v, idx, arr) => arr.indexOf(v) === idx).slice(0, 2).join(' · ')
+            || 'Bài luận cá nhân (Personal Statement), dự án/CLB chuyên ngành & thư giới thiệu';
+
+        block1Html = `
+            <div class="career-block-wrapper">
+                <div class="block-section-header header-between">
+                    <div class="header-left-group">
+                        <span class="block-section-badge block-badge-blue">1 · ĐIỀU KIỆN ĐẦU VÀO QUỐC TẾ</span>
                     </div>
-                    <h2 class="career-v2-title">
-                        ${i + 1}. ${x.name}
-                    </h2>
-                    ${mbtiReason ? `<div class="mbti-career-reason-line">✨ <strong>Hợp ${metrics.mbti4}:</strong> ${mbtiReason}</div>` : ''}
+                    <span class="user-profile-meta-pill">✈️ ${metrics.abroadCountry}</span>
                 </div>
-
-                <div class="career-v2-score-box">
-                    <div class="career-v2-score-num">${scoreVal}%</div>
-                    <div class="career-v2-score-lbl">Mức độ phù hợp</div>
+                <div class="intl-req-grid">
+                    <div class="intl-req-card">
+                        <div class="intl-req-title">📚 GPA THPT Tối thiểu</div>
+                        <div class="intl-req-val">${minGpaStr}</div>
+                        <div class="intl-req-sub">Hồ sơ bạn: <strong style="color:#67e8f9;">${metrics.gpaThpt != null ? metrics.gpaThpt.toFixed(1) + '/10' : 'Chưa nhập'}</strong></div>
+                    </div>
+                    <div class="intl-req-card">
+                        <div class="intl-req-title">🌐 Chứng chỉ IELTS / SAT</div>
+                        <div class="intl-req-val">${minIeltsStr}</div>
+                        <div class="intl-req-sub">${satReqStr} · Bạn: <strong style="color:#67e8f9;">${metrics.ielts != null ? 'IELTS ' + metrics.ielts : 'Chưa có IELTS'}${metrics.sat ? ' · SAT ' + metrics.sat : ''}</strong></div>
+                    </div>
+                    <div class="intl-req-card">
+                        <div class="intl-req-title">🏆 Ngoại khóa &amp; Bài luận</div>
+                        <div class="intl-req-val">Hoạt động nổi bật</div>
+                        <div class="intl-req-sub">${ecSummary}</div>
+                    </div>
+                </div>
+                <div class="core-warning-banner">
+                    <span class="warning-text">⚠️ Ngoại ngữ (IELTS/SAT) &amp; Hồ sơ hoạt động quốc tế là điều kiện bắt buộc — hãy chuẩn bị trước kỳ nhập học 9–12 tháng để kịp hạn học bổng.</span>
                 </div>
             </div>
+        `;
 
-            <!-- EVIDENCE SUMMARY BAR (gọn <= 2 dòng trên 375px) -->
-            <div class="career-v2-evidence-bar">
-                <span class="evidence-title">🔍 Căn cứ:</span>
-                <span class="evidence-desc">Điểm ${acadShort} · ${traitShort}</span>
+        const minTuition = intlSchools.length ? Math.min(...intlSchools.map(u => (u.tuitionUsd != null ? u.tuitionUsd : 20000))) : 0;
+        const maxTuition = intlSchools.length ? Math.max(...intlSchools.map(u => (u.tuitionUsd != null ? u.tuitionUsd : 35000))) : 40000;
+        block2Html = `
+            <div class="career-block-wrapper">
+                <div class="block-section-header header-between">
+                    <div class="header-left-group">
+                        <span class="block-section-badge block-badge-purple">2 · TOP 5 TRƯỜNG QUỐC TẾ &amp; ĐỐI CHIẾU HỒ SƠ</span>
+                    </div>
+                    <div class="cutoff-diff-badge" style="border-color: rgba(56, 189, 248, 0.55); background: rgba(14, 165, 233, 0.16); color: #7dd3fc;">
+                        💰 Ngân sách: ${metrics.budgetLabel}
+                    </div>
+                </div>
+
+                <div class="profile-summary-pills-row">
+                    <span class="user-profile-score-pill">✈️ Khu vực: ${metrics.abroadCountry}</span>
+                    <span class="user-profile-meta-pill">GPA: ${metrics.gpaThpt !== null ? metrics.gpaThpt.toFixed(1) + '/10' : 'Chưa nhập'}</span>
+                    <span class="user-profile-meta-pill">IELTS: ${metrics.ielts !== null ? metrics.ielts : 'Chưa nhập'}</span>
+                    ${metrics.sat !== null ? `<span class="user-profile-meta-pill">SAT: ${metrics.sat}</span>` : ''}
+                    ${metrics.mbti4 ? `<span class="user-profile-meta-pill">MBTI: ${metrics.mbti4}</span>` : ''}
+                </div>
+
+                <div class="abroad-schools-grid">
+                    ${intlSchools.map((u, idx) => {
+                        const mySummary = `GPA ${metrics.gpaThpt != null ? metrics.gpaThpt.toFixed(1) : '--'}/${u.minGpa} · IELTS ${metrics.ielts != null ? metrics.ielts : '--'}/${u.minIelts}${u.minSat ? ` · SAT ${metrics.sat != null ? metrics.sat : '--'}/${u.minSat}` : ''}`;
+                        const borderCol = u.evalRes.status === 'pass' ? 'rgba(52, 211, 153, 0.4)' : (u.evalRes.status === 'over_budget' ? 'rgba(248, 113, 113, 0.45)' : 'rgba(245, 158, 11, 0.4)');
+                        return `
+                        <div class="abroad-school-row" style="border-color: ${borderCol};">
+                            <div class="abroad-school-head">
+                                <span class="abroad-school-name">#${idx + 1} · ${u.name}</span>
+                                <span class="abroad-country-pill">${u.country}</span>
+                            </div>
+                            <div class="abroad-school-program">🎓 ${u.programDisplay || u.program}</div>
+                            <div class="abroad-school-reqs">
+                                Đối chiếu: <strong>${mySummary}</strong><br>
+                                Học phí: <strong style="color:#fde047;">${u.tuitionRef}</strong>${u.scholarship ? ` · <span style="color:#a7f3d0;">${u.scholarship}</span>` : ''}
+                            </div>
+                            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
+                                ${u.evalRes.badgeHtml}
+                                <span style="font-size:11px;color:#cbd5e1;">${u.evalRes.detail}</span>
+                            </div>
+                        </div>`;
+                    }).join('')}
+                </div>
+
+                <div class="school-notes-grid" style="margin-top: 12px;">
+                    <div class="school-note-box note-box-green">
+                        <span class="note-desc">💡 Học phí nhóm trường: $${minTuition.toLocaleString('en-US')} – $${maxTuition.toLocaleString('en-US')}/năm (có học bổng giảm 25–100%).</span>
+                    </div>
+                    <div class="school-note-box note-box-amber">
+                        <span class="note-desc">📌 Kiểm tra hạn nộp hồ sơ sớm (EA/ED) &amp; yêu cầu visa du học của từng quốc gia.</span>
+                    </div>
+                </div>
             </div>
-
-            <!-- ========================================================
-                 KHỐI 1 — [1 · KHỐI XÉT]
-                 ======================================================== -->
+        `;
+    } else {
+        block1Html = `
             <div class="career-block-wrapper">
                 <div class="block-section-header">
                     <span class="block-section-badge block-badge-blue">1 · KHỐI XÉT</span>
@@ -4913,15 +6098,13 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
                     `).join('')}
                 </div>
 
-                <!-- Cảnh báo môn cốt lõi bắt buộc: đúng 1 dòng cảnh báo <= 10 chữ -->
                 <div class="core-warning-banner">
                     <span class="warning-text">${data.coreWarning}</span>
                 </div>
             </div>
+        `;
 
-            <!-- ========================================================
-                 KHỐI 2 — [2 · TRƯỜNG & SO SÁNH HỒ SƠ]
-                 ======================================================== -->
+        block2Html = `
             <div class="career-block-wrapper">
                 <div class="block-section-header header-between">
                     <div class="header-left-group">
@@ -4934,9 +6117,8 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
 
                 <div class="profile-summary-pills-row">
                     <span class="user-profile-score-pill">${metrics.userScore !== null ? `Hồ sơ ${bestCombo}: ${metrics.userScore.toFixed(1)}đ${metrics.isEstimatedFromGpa ? '*' : ''}` : `Khối ${bestCombo}: Chưa nhập điểm`}</span>
-                    ${metrics.gpaThpt !== null ? `<span class="user-profile-meta-pill">GPA: ${metrics.gpaThpt.toFixed(1)}/10</span>` : ''}
-                    ${metrics.ielts !== null ? `<span class="user-profile-meta-pill">IELTS: ${metrics.ielts}</span>` : ''}
-                    ${metrics.sat !== null ? `<span class="user-profile-meta-pill">SAT: ${metrics.sat}</span>` : ''}
+                    ${metrics.gpaHocBa !== null ? `<span class="user-profile-meta-pill">GPA học bạ: ${metrics.gpaHocBa.toFixed(1)}/10</span>` : ''}
+                    ${metrics.ielts !== null ? `<span class="user-profile-meta-pill">IELTS: ${metrics.ielts}</span>` : (metrics.langCertNote ? `<span class="user-profile-meta-pill">Chứng chỉ: ${metrics.langCertNote}</span>` : '')}
                     ${metrics.mbti4 ? `<span class="user-profile-meta-pill">MBTI: ${metrics.mbti4}</span>` : ''}
                 </div>
 
@@ -4968,31 +6150,6 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
                     }).join('')}
                 </div>
 
-                ${metrics.isAbroad && intlSchools.length ? `
-                <div class="abroad-schools-compact-box">
-                    <div class="abroad-box-header">
-                        <span class="abroad-box-title">🌍 Trường Quốc tế &amp; Du học (${metrics.abroadCountry})</span>
-                        <span class="user-profile-score-pill">GPA ${metrics.gpaThpt != null ? metrics.gpaThpt.toFixed(1) : '--'} · IELTS ${metrics.ielts != null ? metrics.ielts : '--'}${metrics.sat ? ` · SAT ${metrics.sat}` : ''}</span>
-                    </div>
-                    <div class="abroad-schools-grid">
-                        ${intlSchools.map(u => `
-                            <div class="abroad-school-row">
-                                <div class="abroad-school-head">
-                                    <span class="abroad-school-name">${u.name}</span>
-                                    <span class="abroad-country-pill">${u.country}</span>
-                                </div>
-                                <div class="abroad-school-program">🎓 ${u.programDisplay || u.program}</div>
-                                <div class="abroad-school-reqs">
-                                    Yêu cầu: GPA &gt;= ${u.minGpa} | IELTS &gt;= ${u.minIelts}${u.minSat ? ` | SAT &gt;= ${u.minSat}` : ''} · <strong>${u.tuitionRef}</strong>
-                                </div>
-                                <span class="abroad-gap-badge ${u.evalRes.ok ? 'gap-ok' : 'gap-warn'}">${u.evalRes.label}</span>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-                ` : ''}
-
-                <!-- 2 Ghi chú chiến thuật: mỗi dòng <= 8 chữ -->
                 <div class="school-notes-grid">
                     <div class="school-note-box note-box-green">
                         <span class="note-desc">${data.schoolAdviceAbilityFit}</span>
@@ -5002,6 +6159,53 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
                     </div>
                 </div>
             </div>
+        `;
+    }
+
+    const salaryFreshVal = isAbroadPath ? data.intlSalary.fresh : data.salaryFresh;
+    const salaryExpVal = isAbroadPath ? data.intlSalary.experienced : data.salaryExperienced;
+    const salaryMultVal = isAbroadPath ? data.intlSalary.multiplier : data.growthMultiplier;
+    const salaryNoteVal = isAbroadPath ? data.intlSalary.note : data.salaryNote;
+    const salaryFreshPct = isAbroadPath ? data.intlSalary.entryBarPercent : (data.entryBarPercent || 35);
+    const salaryExpPct = isAbroadPath ? data.intlSalary.expBarPercent : (data.expBarPercent || 90);
+
+    return `
+        <div class="career-v2-card ${isTop1 ? 'career-v2-top1' : ''}" id="careerCard_${i}">
+            <!-- CARD HEADER -->
+            <div class="career-v2-header">
+                <div class="career-v2-header-info">
+                    <div class="career-v2-meta-row">
+                        <span class="career-v2-rank-badge ${isTop1 ? 'rank-top1' : 'rank-sub'}">
+                            ${isTop1 ? '🏆 HẠNG 1' : `HẠNG #${i + 1}`}
+                        </span>
+                        <span class="career-v2-fit-badge">
+                            ${fitLevel}
+                        </span>
+                        <span class="career-v2-combo-badge">
+                            ${isAbroadPath ? `✈️ Du học: <strong style="color: #67e8f9;">${metrics.abroadCountry}</strong>` : `Tổ hợp: <strong style="color: #67e8f9;">${bestCombo}</strong>`}
+                        </span>
+                        ${metrics.mbti4 ? `<span class="career-v2-mbti-badge">🧠 MBTI: ${metrics.mbti4}</span>` : ''}
+                    </div>
+                    <h2 class="career-v2-title">
+                        ${i + 1}. ${x.name}
+                    </h2>
+                    ${mbtiReason ? `<div class="mbti-career-reason-line">✨ <strong>Hợp ${metrics.mbti4}:</strong> ${mbtiReason}</div>` : ''}
+                </div>
+
+                <div class="career-v2-score-box">
+                    <div class="career-v2-score-num">${scoreVal}%</div>
+                    <div class="career-v2-score-lbl">Mức độ phù hợp</div>
+                </div>
+            </div>
+
+            <!-- EVIDENCE SUMMARY BAR -->
+            <div class="career-v2-evidence-bar">
+                <span class="evidence-title">🔍 Căn cứ:</span>
+                <span class="evidence-desc">${isAbroadPath ? acadShort : `Điểm ${acadShort}`} · ${traitShort}</span>
+            </div>
+
+            ${block1Html}
+            ${block2Html}
 
             <!-- ========================================================
                  KHỐI 3 — [3 · HỌC GÌ?]
@@ -5014,12 +6218,10 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
                     </div>
                 </div>
 
-                <!-- 1 câu tóm tắt <= 15 chữ lồng công cụ thực tế -->
                 <div class="curriculum-summary-line">
                     <p class="essence-text">${data.essence}</p>
                 </div>
 
-                <!-- 3–4 Thẻ tag kỹ năng (2–4 chữ/tag) -->
                 <div class="skills-tags-grid">
                     ${data.skills.map(sk => `
                         <div class="skill-tag-pill">
@@ -5038,7 +6240,6 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
                     <span class="block-section-badge block-badge-rose">🔒 CÁI GIÁ PHẢI TRẢ</span>
                 </div>
 
-                <!-- Đúng 3 gạch đầu dòng icon + <= 12 chữ/dòng -->
                 <div class="tradeoffs-list-compact">
                     ${data.tradeoffs.map(t => `
                         <div class="tradeoff-compact-row">
@@ -5053,41 +6254,40 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
                  KHỐI 5 — [4 · MỨC LƯƠNG]
                  ======================================================== -->
             <div class="career-block-wrapper">
-                <div class="block-section-header">
-                    <span class="block-section-badge block-badge-emerald">4 · MỨC LƯƠNG</span>
+                <div class="block-section-header header-between">
+                    <div class="header-left-group">
+                        <span class="block-section-badge block-badge-emerald">${isAbroadPath ? '4 · MỨC LƯƠNG THỊ TRƯỜNG QUỐC TẾ' : '4 · MỨC LƯƠNG'}</span>
+                    </div>
+                    ${isAbroadPath ? `<span class="user-profile-score-pill">USD / năm (ước tính)</span>` : ''}
                 </div>
 
                 <div class="salary-visual-comparison">
-                    <!-- Cột 1: Mới ra trường -->
                     <div class="salary-col col-fresh">
-                        <div class="salary-col-lbl">MỚI RA TRƯỜNG</div>
+                        <div class="salary-col-lbl">${isAbroadPath ? 'MỚI RA TRƯỜNG (USD/NĂM)' : 'MỚI RA TRƯỜNG'}</div>
                         <div class="salary-bar-track">
-                            <div class="salary-bar-fill bar-fresh" style="width: ${data.entryBarPercent || 35}%; min-width: fit-content; max-width: 100%;">
-                                <span class="salary-bar-val">${data.salaryFresh}</span>
+                            <div class="salary-bar-fill bar-fresh" style="width: ${salaryFreshPct}%; min-width: fit-content; max-width: 100%;">
+                                <span class="salary-bar-val">${salaryFreshVal}</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Giữa: Multiplier Growth -->
                     <div class="salary-multiplier-box">
                         <div class="salary-multiplier-icon" aria-hidden="true">🚀</div>
-                        <div class="salary-multiplier-val">${data.growthMultiplier}</div>
+                        <div class="salary-multiplier-val">${salaryMultVal}</div>
                     </div>
 
-                    <!-- Cột 2: Sau 5-8 năm -->
                     <div class="salary-col col-exp">
-                        <div class="salary-col-lbl">SAU 5 – 8 NĂM</div>
+                        <div class="salary-col-lbl">${isAbroadPath ? 'CÓ KINH NGHIỆM (USD/NĂM)' : 'SAU 5 – 8 NĂM'}</div>
                         <div class="salary-bar-track">
-                            <div class="salary-bar-fill bar-exp" style="width: ${data.expBarPercent || 90}%; max-width: 100%;">
-                                <span class="salary-bar-val">${data.salaryExperienced}</span>
+                            <div class="salary-bar-fill bar-exp" style="width: ${salaryExpPct}%; max-width: 100%;">
+                                <span class="salary-bar-val">${salaryExpVal}</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Đúng 1 dòng chú thích vàng <= 10 chữ -->
                 <div class="salary-disclaimer-box">
-                    <span class="disclaimer-text">${data.salaryNote}</span>
+                    <span class="disclaimer-text">${salaryNoteVal}</span>
                 </div>
             </div>
         </div>
@@ -5268,11 +6468,12 @@ function renderTieredSchoolRecommendations(p, topCareer, userProvince, reqMode) 
     const container = document.getElementById("schoolRecommendations");
     if (!container) return;
 
-    const comboCode = String((topCareer && topCareer.bestCombo) || 'A00').split(' ')[0].toUpperCase();
-    const metrics = parseProfileMetrics(p, comboCode);
-    const isAbroad = metrics.isAbroad;
+    const rawComboCode = String((topCareer && topCareer.bestCombo) || 'A00').split(' ')[0].toUpperCase();
+    const metrics = parseProfileMetrics(p, rawComboCode);
+    const isAbroad = (metrics.studyPath === 'du-hoc');
+    const comboCode = (!isAbroad && metrics.admissionCombo) ? metrics.admissionCombo : rawComboCode;
 
-    // Khi isAbroad === false: ẩn hoàn toàn tab Du học & chỉ hiển thị trường trong nước
+    // Khi studyPath === 'in-nuoc': ẩn hoàn toàn tab Du học & chỉ hiển thị trường trong nước
     const activeMode = isAbroad ? (reqMode || _currentSchoolRecMode || 'global') : 'vn';
     _currentSchoolRecMode = activeMode;
 
@@ -5285,37 +6486,37 @@ function renderTieredSchoolRecommendations(p, topCareer, userProvince, reqMode) 
 
     if (activeMode === 'global' && isAbroad) {
         const targetCareerName = topCareer ? topCareer.name : '';
-        const targetCountry = String(metrics.abroadCountry || '').toLowerCase();
         const intlPool = getInternationalDataset().map(u => {
             const evalRes = evaluateIntlEligibility(u, metrics);
             const matchedMajor = (u.majors || []).find(m => matchMajorHighlight(m, { name: targetCareerName }));
-            const isTargetCountry = targetCountry && targetCountry.includes((u.country || '').toLowerCase());
-            const isTopTier = !evalRes.ok && (evalRes.missingCount >= 2 || Boolean(u.minSat && (!metrics.sat || metrics.sat < u.minSat)) || u.minGpa >= 8.6);
+            const isTargetRegion = matchesTargetRegionOrCountry(u, metrics.abroadCountry);
             return {
                 name: u.name,
                 program: matchedMajor ? `${u.program} (${matchedMajor})` : u.program,
                 country: u.country,
+                region: u.region,
                 city: u.city,
                 minGpa: u.minGpa,
                 minIelts: u.minIelts,
                 minSat: u.minSat,
                 tuitionRef: u.tuitionRef,
+                tuitionUsd: u.tuitionUsd,
+                extracurricular: u.extracurricular,
                 scholarship: u.scholarship,
                 majors: u.majors || [],
                 website: u.website,
                 evalRes,
-                isTargetCountry,
+                isTargetCountry: isTargetRegion,
                 hasMajor: Boolean(matchedMajor),
-                isTopTier,
                 score_range: `GPA >= ${u.minGpa} | IELTS >= ${u.minIelts}${u.minSat ? ` | SAT >= ${u.minSat}` : ''}`
             };
         });
         intlPool.sort((a, b) => ((b.isTargetCountry ? 2 : 0) + (b.hasMajor ? 1 : 0)) - ((a.isTargetCountry ? 2 : 0) + (a.hasMajor ? 1 : 0)));
 
-        // Phân nhóm tách bạch, không trùng lặp giữa 3 tier
-        reachList = intlPool.filter(s => s.isTopTier).slice(0, 4);
-        matchList = intlPool.filter(s => !s.isTopTier && (!s.evalRes.ok || s.minGpa >= 8.2)).slice(0, 4);
-        safetyList = intlPool.filter(s => s.evalRes.ok && s.minGpa < 8.2 && !s.isTopTier).slice(0, 4);
+        // Phân nhóm tách bạch theo trạng thái đạt chuẩn / thiếu chứng chỉ / vượt ngân sách
+        reachList = intlPool.filter(s => s.evalRes.status === 'over_budget' || (s.evalRes.status === 'need_cert' && s.evalRes.missingCount >= 2)).slice(0, 4);
+        matchList = intlPool.filter(s => s.evalRes.status === 'need_cert' && s.evalRes.missingCount === 1).slice(0, 4);
+        safetyList = intlPool.filter(s => s.evalRes.status === 'pass').slice(0, 4);
     } else {
         const rawPool = (_cachedVnSchools && _cachedVnSchools.length)
             ? _cachedVnSchools.map(sch => {
@@ -5355,7 +6556,6 @@ function renderTieredSchoolRecommendations(p, topCareer, userProvince, reqMode) 
         });
 
         if (hasScore) {
-            // Phân tầng chính xác theo diff thực tế — tuyệt đối không fallback đẩy sai nhóm
             reachList = scored
                 .filter(s => s.diff < -1.0)
                 .sort((a, b) => (Number(b.hasMajor) - Number(a.hasMajor)) || (b.diff - a.diff))
@@ -5369,7 +6569,6 @@ function renderTieredSchoolRecommendations(p, topCareer, userProvince, reqMode) 
                 .sort((a, b) => (Number(b.hasMajor) - Number(a.hasMajor)) || (b.benchScore - a.benchScore))
                 .slice(0, 4);
         } else {
-            // Hồ sơ chưa nhập điểm: chia theo mốc điểm chuẩn tham khảo, giữ diff = null (Chưa nhập điểm)
             reachList = scored.filter(s => s.benchScore >= 26.5).sort((a, b) => Number(b.hasMajor) - Number(a.hasMajor)).slice(0, 4);
             matchList = scored.filter(s => s.benchScore >= 23.0 && s.benchScore < 26.5).sort((a, b) => Number(b.hasMajor) - Number(a.hasMajor)).slice(0, 4);
             safetyList = scored.filter(s => s.benchScore < 23.0).sort((a, b) => Number(b.hasMajor) - Number(a.hasMajor)).slice(0, 4);
@@ -5412,8 +6611,8 @@ function renderTieredSchoolRecommendations(p, topCareer, userProvince, reqMode) 
                         let scoreCompareHtml = '';
                         let statusBadgeHtml = '';
                         if (isIntlCard) {
-                            scoreCompareHtml = `Yêu cầu: <strong style="color: #67e8f9;">${sch.score_range}</strong>`;
-                            statusBadgeHtml = `<span class="abroad-gap-badge ${sch.evalRes.ok ? 'gap-ok' : 'gap-warn'}">${sch.evalRes.label}</span>`;
+                            scoreCompareHtml = `Yêu cầu: <strong style="color: #67e8f9;">${sch.score_range}</strong> · <span style="color:#cbd5e1;">${sch.evalRes.detail}</span>`;
+                            statusBadgeHtml = sch.evalRes.badgeHtml;
                         } else {
                             const fit = classifySchoolFit(sch.diff);
                             statusBadgeHtml = fit.badgeHtml;
@@ -5443,6 +6642,7 @@ function renderTieredSchoolRecommendations(p, topCareer, userProvince, reqMode) 
                                         <span>📍 ${loc}</span>
                                         ${sch.tuitionRef ? `<span>•</span><span style="color: #fde047; font-weight: 600;">💰 ${sch.tuitionRef}</span>` : (sch.tuitionRange ? `<span>•</span><span style="color: #94a3b8;">💰 ${sch.tuitionRange}</span>` : '')}
                                     </div>
+                                    ${isIntlCard && sch.extracurricular ? `<div style="font-size: 11.5px; color: #a5b4fc; line-height: 1.4; margin-bottom: 6px;">📝 Ngoại khóa: ${sch.extracurricular}</div>` : ''}
                                     <div style="font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 12px;">
                                         <strong>Thế mạnh:</strong> ${majorList || 'Đa ngành chuẩn quốc gia'}
                                     </div>
@@ -5471,34 +6671,41 @@ function renderTieredSchoolRecommendations(p, topCareer, userProvince, reqMode) 
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;">
                 <div>
                     <span style="font-size: 11px; font-weight: 700; color: #a5b4fc; letter-spacing: 0.8px; text-transform: uppercase;">ADMISSION STRATEGIC TIERING</span>
-                    <h2 style="margin: 4px 0 0; font-size: 20px; color: #fff;">🏫 Trường &amp; Phân bổ Nguyện vọng theo Hồ sơ</h2>
+                    <h2 style="margin: 4px 0 0; font-size: 20px; color: #fff;">${isAbroad ? `✈️ Trường Quốc tế &amp; Kế hoạch Du học (${metrics.abroadCountry})` : '🏫 Trường &amp; Phân bổ Nguyện vọng theo Hồ sơ'}</h2>
                 </div>
                 <span style="display: inline-flex; align-items: center; gap: 5px; padding: 5px 14px; background: rgba(99, 102, 241, 0.2); border: 1px solid rgba(129, 140, 248, 0.4); border-radius: 999px; font-size: 12px; font-weight: 600; color: #c7d2fe;">
-                    📅 Dữ liệu Chuẩn Tuyển sinh
+                    ${isAbroad ? '🌍 Dữ liệu Du học &amp; Quốc tế' : '📅 Dữ liệu Chuẩn Tuyển sinh VN'}
                 </span>
             </div>
 
             <div class="profile-summary-pills-row">
-                <span class="user-profile-score-pill">${hasScore ? `Hồ sơ ${comboCode}: ${myComboScore.toFixed(1)}đ` : `Khối ${comboCode}: Chưa có điểm`}</span>
-                ${metrics.gpaThpt !== null ? `<span class="user-profile-meta-pill">GPA: ${metrics.gpaThpt.toFixed(1)}/10</span>` : ''}
-                ${metrics.ielts !== null ? `<span class="user-profile-meta-pill">IELTS: ${metrics.ielts}</span>` : ''}
-                ${metrics.sat !== null ? `<span class="user-profile-meta-pill">SAT: ${metrics.sat}</span>` : ''}
+                ${isAbroad ? `
+                    <span class="user-profile-score-pill">✈️ ${metrics.abroadCountry}</span>
+                    <span class="user-profile-meta-pill">💰 Ngân sách: ${metrics.budgetLabel}</span>
+                    ${metrics.gpaThpt !== null ? `<span class="user-profile-meta-pill">GPA: ${metrics.gpaThpt.toFixed(1)}/10</span>` : ''}
+                    ${metrics.ielts !== null ? `<span class="user-profile-meta-pill">IELTS: ${metrics.ielts}</span>` : ''}
+                    ${metrics.sat !== null ? `<span class="user-profile-meta-pill">SAT: ${metrics.sat}</span>` : ''}
+                ` : `
+                    <span class="user-profile-score-pill">${hasScore ? `Hồ sơ ${comboCode}: ${myComboScore.toFixed(1)}đ` : `Khối ${comboCode}: Chưa có điểm`}</span>
+                    ${metrics.gpaHocBa !== null ? `<span class="user-profile-meta-pill">GPA học bạ: ${metrics.gpaHocBa.toFixed(1)}/10</span>` : ''}
+                    ${metrics.ielts !== null ? `<span class="user-profile-meta-pill">IELTS: ${metrics.ielts}</span>` : (metrics.langCertNote ? `<span class="user-profile-meta-pill">Chứng chỉ: ${metrics.langCertNote}</span>` : '')}
+                `}
                 ${metrics.mbti4 ? `<span class="user-profile-meta-pill">MBTI: ${metrics.mbti4}</span>` : ''}
                 ${metrics.hollandCode ? `<span class="user-profile-meta-pill">Holland: ${metrics.hollandCode}</span>` : ''}
             </div>
 
             <div class="disclaimer-mini-note" style="margin: 8px 0 12px; padding: 8px 12px; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 10px; color: #cbd5e1; font-size: 12.5px; line-height: 1.45;">
-                ⚠️ <strong style="color: #fde047;">Lưu ý:</strong> Điểm chuẩn là mốc tham khảo; đối chiếu đề án tuyển sinh từng trường.
+                ⚠️ <strong style="color: #fde047;">Lưu ý:</strong> ${isAbroad ? 'Học phí &amp; điều kiện quốc tế mang tính tham khảo; đối chiếu thêm học bổng từng trường.' : 'Điểm chuẩn là mốc tham khảo; đối chiếu đề án tuyển sinh từng trường.'}
             </div>
 
             ${isAbroad ? `
-            <!-- TAB SWITCHER: ĐẠI HỌC VIỆT NAM vs TRƯỜNG QUỐC TẾ & DU HỌC (chỉ hiện khi isAbroad === true) -->
+            <!-- TAB SWITCHER: TRƯỜNG QUỐC TẾ & DU HỌC vs ĐẠI HỌC VIỆT NAM THAM KHẢO -->
             <div style="display: flex; gap: 10px; margin: 12px 0; flex-wrap: wrap;">
-                <button type="button" onclick="switchSchoolRecMode('vn')" style="min-height: 44px; padding: 9px 18px; border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer; border: 1.5px solid ${activeMode === 'vn' ? '#818cf8' : 'rgba(255,255,255,0.15)'}; background: ${activeMode === 'vn' ? 'linear-gradient(135deg, #4f46e5, #7c3aed)' : 'rgba(255,255,255,0.06)'}; color: #fff; transition: all 0.25s ease;">
-                    🇻🇳 Đại học Việt Nam
-                </button>
                 <button type="button" onclick="switchSchoolRecMode('global')" style="min-height: 44px; padding: 9px 18px; border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer; border: 1.5px solid ${activeMode === 'global' ? '#38bdf8' : 'rgba(255,255,255,0.15)'}; background: ${activeMode === 'global' ? 'linear-gradient(135deg, #0284c7, #2563eb)' : 'rgba(255,255,255,0.06)'}; color: #fff; transition: all 0.25s ease;">
                     🌍 Trường Quốc tế &amp; Du học
+                </button>
+                <button type="button" onclick="switchSchoolRecMode('vn')" style="min-height: 44px; padding: 9px 18px; border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer; border: 1.5px solid ${activeMode === 'vn' ? '#818cf8' : 'rgba(255,255,255,0.15)'}; background: ${activeMode === 'vn' ? 'linear-gradient(135deg, #4f46e5, #7c3aed)' : 'rgba(255,255,255,0.06)'}; color: #fff; transition: all 0.25s ease;">
+                    🇻🇳 ĐH Việt Nam (tham khảo thêm)
                 </button>
             </div>` : ''}
 
@@ -5509,53 +6716,89 @@ function renderTieredSchoolRecommendations(p, topCareer, userProvince, reqMode) 
                     🌟 Tất cả 3 nhóm
                 </button>
                 <button type="button" class="tier-filter-btn ${_currentTierFilter === 'reach' ? 'active' : ''}" data-tier-filter="reach" onclick="setTierFilter('reach')">
-                    🔥 Mơ ước / Cần cố gắng
+                    ${activeMode === 'global' && isAbroad ? '💸 Vượt ngân sách / Cạnh tranh' : '🔥 Mơ ước / Cần cố gắng'}
                 </button>
                 <button type="button" class="tier-filter-btn ${_currentTierFilter === 'match' ? 'active' : ''}" data-tier-filter="match" onclick="setTierFilter('match')">
-                    ✅ Vừa sức
+                    ${activeMode === 'global' && isAbroad ? '⚠️ Cần bổ sung chứng chỉ' : '✅ Vừa sức'}
                 </button>
                 <button type="button" class="tier-filter-btn ${_currentTierFilter === 'safety' ? 'active' : ''}" data-tier-filter="safety" onclick="setTierFilter('safety')">
-                    🛡️ An toàn
+                    ${activeMode === 'global' && isAbroad ? '✅ Đạt chuẩn' : '🛡️ An toàn'}
                 </button>
             </div>
         </div>
 
         <div class="school-tiers-container">
-            ${renderTacticalTierGroup(
-                'reach',
-                '🔥 Mơ ước / Cần cố gắng (Reach)',
-                hasScore ? 'Chênh lệch < -1.0đ' : 'Mốc chuẩn >= 26.5đ',
-                '🔥 Cần bứt phá (< -1.0đ)',
-                '#f59e0b',
-                '<strong>NV 1–2:</strong> Đặt các trường top cao để bứt phá.',
-                '#f59e0b',
-                reachList,
-                'Không có trường nào cao hơn điểm hồ sơ trên +1.0đ.'
-            )}
+            ${activeMode === 'global' && isAbroad ? `
+                ${renderTacticalTierGroup(
+                    'reach',
+                    '💸 Vượt ngân sách hoặc Mơ ước (Cần học bổng)',
+                    'Học phí vượt trần hoặc thiếu >= 2 tiêu chí',
+                    '💸 Săn học bổng / Bứt phá',
+                    '#fb7185',
+                    '<strong>Chiến lược:</strong> Chuẩn bị bài luận + săn học bổng 50–100% để hạ chi phí về đúng ngân sách.',
+                    '#f87171',
+                    reachList,
+                    'Không có trường nào vượt ngân sách trong top gợi ý.'
+                )}
+                ${renderTacticalTierGroup(
+                    'match',
+                    '⚠️ Cần bổ sung chứng chỉ (Vừa ngân sách)',
+                    'Còn thiếu tiêu chí GPA / IELTS / SAT',
+                    '⚠️ Bù thêm chứng chỉ',
+                    '#f59e0b',
+                    '<strong>Chiến lược:</strong> Thi nâng điểm IELTS/SAT trong 3–6 tháng để đạt chuẩn tuyển thẳng.',
+                    '#f59e0b',
+                    matchList,
+                    'Không có trường đang thiếu 1 tiêu chí.'
+                )}
+                ${renderTacticalTierGroup(
+                    'safety',
+                    '✅ Đạt chuẩn &amp; Vừa ngân sách',
+                    'Đủ GPA/IELTS/SAT và học phí phù hợp',
+                    '✅ Sẵn sàng nộp hồ sơ',
+                    '#34d399',
+                    '<strong>Chiến lược:</strong> Ưu tiên nộp sớm để giữ suất học bổng &amp; hỗ trợ tài chính.',
+                    '#34d399',
+                    safetyList,
+                    'Hãy bổ sung GPA/IELTS hoặc điều chỉnh ngân sách ở Bước Mục tiêu.'
+                )}
+            ` : `
+                ${renderTacticalTierGroup(
+                    'reach',
+                    '🔥 Mơ ước / Cần cố gắng (Reach)',
+                    hasScore ? 'Chênh lệch < -1.0đ' : 'Mốc chuẩn >= 26.5đ',
+                    '🔥 Cần bứt phá (< -1.0đ)',
+                    '#f59e0b',
+                    '<strong>NV 1–2:</strong> Đặt các trường top cao để bứt phá.',
+                    '#f59e0b',
+                    reachList,
+                    'Không có trường nào cao hơn điểm hồ sơ trên +1.0đ.'
+                )}
 
-            ${renderTacticalTierGroup(
-                'match',
-                '✅ Vừa sức (Match)',
-                hasScore ? 'Chênh lệch -1.0đ đến < +1.5đ' : 'Mốc chuẩn 23.0 – 26.4đ',
-                '✅ Sát năng lực (-1.0đ .. +1.5đ)',
-                '#34d399',
-                '<strong>NV 3–4 (Trọng tâm):</strong> Tỷ lệ đỗ cân đối nhất với điểm hiện tại.',
-                '#34d399',
-                matchList,
-                'Chưa có trường nằm trong vùng chênh -1.0đ đến +1.5đ.'
-            )}
+                ${renderTacticalTierGroup(
+                    'match',
+                    '✅ Vừa sức (Match)',
+                    hasScore ? 'Chênh lệch -1.0đ đến < +1.5đ' : 'Mốc chuẩn 23.0 – 26.4đ',
+                    '✅ Sát năng lực (-1.0đ .. +1.5đ)',
+                    '#34d399',
+                    '<strong>NV 3–4 (Trọng tâm):</strong> Tỷ lệ đỗ cân đối nhất với điểm hiện tại.',
+                    '#34d399',
+                    matchList,
+                    'Chưa có trường nằm trong vùng chênh -1.0đ đến +1.5đ.'
+                )}
 
-            ${renderTacticalTierGroup(
-                'safety',
-                '🛡️ An toàn (Safety)',
-                hasScore ? 'Vượt chuẩn >= +1.5đ' : 'Mốc chuẩn < 23.0đ',
-                '🛡️ Bảo hiểm (>= +1.5đ)',
-                '#38bdf8',
-                '<strong>NV 5–6 (Bảo hiểm):</strong> Điểm hồ sơ vượt chuẩn từ +1.5đ trở lên.',
-                '#38bdf8',
-                safetyList,
-                'Chưa có trường vượt chuẩn >= +1.5đ; cân nhắc bổ sung trường dự phòng.'
-            )}
+                ${renderTacticalTierGroup(
+                    'safety',
+                    '🛡️ An toàn (Safety)',
+                    hasScore ? 'Vượt chuẩn >= +1.5đ' : 'Mốc chuẩn < 23.0đ',
+                    '🛡️ Bảo hiểm (>= +1.5đ)',
+                    '#38bdf8',
+                    '<strong>NV 5–6 (Bảo hiểm):</strong> Điểm hồ sơ vượt chuẩn từ +1.5đ trở lên.',
+                    '#38bdf8',
+                    safetyList,
+                    'Chưa có trường vượt chuẩn >= +1.5đ; cân nhắc bổ sung trường dự phòng.'
+                )}
+            `}
         </div>
     `;
 
@@ -5654,7 +6897,28 @@ function renderExpectationGapIndex(p, topCareer, r) {
     const scores = p.scores || (typeof read === 'function' ? read('scores') : {}) || {};
     const mbti = p.mbti || null;
 
-    const comboCode = String((topCareer && topCareer.bestCombo) || 'A00').split(' ')[0].toUpperCase();
+    const rawCombo = String((topCareer && topCareer.bestCombo) || 'A00').split(' ')[0].toUpperCase();
+    const metrics = parseProfileMetrics(p, rawCombo);
+    const comboCode = (metrics.studyPath === 'in-nuoc' && metrics.admissionCombo) ? metrics.admissionCombo : rawCombo;
+
+    if (metrics.studyPath === 'du-hoc') {
+        const elIntl = document.getElementById('expectationGapContainer');
+        if (!elIntl) return;
+        const matched = getMatchingInternationalSchools((topCareer && topCareer.name) || dreamMajor, metrics, 3);
+        const topUni = matched[0];
+        if (!topUni) { elIntl.innerHTML = ''; return; }
+        const stColor = topUni.evalRes.color || '#38bdf8';
+        elIntl.innerHTML = `<div class="expectation-gap-card" style="border-color: ${stColor}66;">
+            <div class="expectation-head"><div>
+                <span class="abroad-gap-badge ${topUni.evalRes.cssClass}">${topUni.evalRes.label}</span>
+                <h3 style="margin: 8px 0 4px; font-size: 18px; color: #fff;">⚖️ Đối chiếu Hồ sơ Du học (${metrics.abroadCountry})</h3>
+                <p style="color: #cbd5e1; font-size: 13.5px; margin: 0;">
+                    So sánh với <strong>${topUni.name}</strong> (🎓 ${topUni.programDisplay || topUni.program}): ${topUni.evalRes.detail} · Học phí <strong>${topUni.tuitionRef}</strong>.
+                </p>
+            </div></div>
+        </div>`;
+        return;
+    }
 
     // ==========================================================
     // ĐỐI CHIẾU VỚI ĐIỂM CHUẨN THẬT (thay cho các con số 8.0/8.5/7.5 gán cứng trước đây)
@@ -6416,19 +7680,33 @@ function renderAnalyticsCharts(p, r) {
     const topHollandCode = sortedRiasec.slice(0, 3).map(x => x[0]).join('');
 
     const roadmapHtml = getSubjectImprovementRoadmap(p, topCareer);
+    const analyticsMetrics = parseProfileMetrics(p);
+    const mbtiAnalyticsHtml = buildMbtiHollandPanelHtml(p, analyticsMetrics, { stacked: true });
+
+    // Hủy instance Chart.js trước khi thay DOM để tránh lỗi detached canvas (ownerDocument null)
+    try {
+        if (window._riasecRadarChartInstance) {
+            window._riasecRadarChartInstance.destroy();
+            window._riasecRadarChartInstance = null;
+        }
+        if (window._topCareersBarChartInstance) {
+            window._topCareersBarChartInstance.destroy();
+            window._topCareersBarChartInstance = null;
+        }
+    } catch (destroyErr) {}
 
     container.innerHTML = `
-        <div class="analytics-charts-card" style="margin: 24px 0; padding: 22px; background: rgba(15, 23, 42, 0.65); border: 1.5px solid rgba(129, 140, 248, 0.35); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+        <div class="analytics-charts-card" style="margin: 24px 0; padding: 22px; background: rgba(15, 23, 42, 0.65); border: 1.5px solid rgba(129, 140, 248, 0.35); border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
                 <div>
                     <div style="font-size: 11.5px; font-weight: 700; color: #a5b4fc; letter-spacing: 0.8px; text-transform: uppercase;">
                         📊 TRỰC QUAN HÓA DỮ LIỆU ĐỊNH HƯỚNG
                     </div>
                     <h2 style="font-size: 20px; color: #ffffff; margin: 6px 0 4px;">
-                        Bản đồ Năng lực Holland RIASEC &amp; Top 5 Ngành nghề
+                        Bản đồ Năng lực Holland RIASEC, Nhóm MBTI &amp; Top 5 Ngành nghề
                     </h2>
                     <p style="color: #94a3b8; font-size: 13.5px; margin: 0; line-height: 1.5;">
-                        Biểu đồ phân tích đa chiều kết hợp 6 nhóm thiên hướng tính cách Holland cùng xác suất tương thích ngành nghề.
+                        Biểu đồ phân tích đa chiều đặt song song 6 nhóm thiên hướng Holland và 4 trục tính cách MBTI cùng xác suất tương thích ngành nghề.
                     </p>
                 </div>
                 <span style="font-size: 12px; background: rgba(99, 102, 241, 0.2); border: 1px solid rgba(99, 102, 241, 0.4); color: #c7d2fe; padding: 4px 12px; border-radius: 999px; font-weight: 600;">
@@ -6436,9 +7714,9 @@ function renderAnalyticsCharts(p, r) {
                 </span>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: stretch;">
-                <!-- CỘT 1: RADAR CHART RIASEC -->
-                <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 18px; display: flex; flex-direction: column;">
+            <div class="analytics-holland-mbti-grid">
+                <!-- CỘT 1: RADAR CHART RIASEC (HOLLAND) -->
+                <div class="analytics-subpanel">
                     <div style="margin-bottom: 12px;">
                         <h3 style="font-size: 16px; color: #67e8f9; margin: 0 0 4px; display: flex; align-items: center; gap: 6px;">
                             <span>🧬</span> 6 Nhóm Thiên hướng Holland (RIASEC)
@@ -6448,8 +7726,8 @@ function renderAnalyticsCharts(p, r) {
                         </p>
                     </div>
 
-                    <div id="radarChartWrapper" style="position: relative; flex: 1; min-height: 280px; display: flex; align-items: center; justify-content: center;">
-                        <canvas id="riasecRadarCanvas" style="max-height: 290px; width: 100%;"></canvas>
+                    <div id="radarChartWrapper" style="position: relative; flex: 1; min-height: 260px; display: flex; align-items: center; justify-content: center;">
+                        <canvas id="riasecRadarCanvas" style="max-height: 270px; width: 100%;"></canvas>
                         <div id="riasecFallbackBox" style="display: none; width: 100%;"></div>
                     </div>
 
@@ -6459,25 +7737,28 @@ function renderAnalyticsCharts(p, r) {
                     </div>
                 </div>
 
-                <!-- CỘT 2: BAR CHART TOP 5 NGÀNH NGHỀ & LỘ TRÌNH MÔN YẾU -->
-                <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 18px; display: flex; flex-direction: column;">
-                    <div style="margin-bottom: 12px;">
-                        <h3 style="font-size: 16px; color: #34d399; margin: 0 0 4px; display: flex; align-items: center; gap: 6px;">
-                            <span>📈</span> Top 5 Ngành nghề Phù hợp Nhất
-                        </h3>
-                        <p style="font-size: 12.5px; color: #94a3b8; margin: 0;">
-                            Xác suất tương thích (%) dựa trên tổ hợp năng lực học tập, sở thích và tính cách.
-                        </p>
-                    </div>
+                <!-- CỘT 2: NHÓM TÍNH CÁCH MBTI (ĐỒNG NHẤT BỐ CỤC HOLLAND) -->
+                ${mbtiAnalyticsHtml}
+            </div>
 
-                    <div id="barChartWrapper" style="position: relative; flex: 1; min-height: 240px; display: flex; align-items: center; justify-content: center;">
-                        <canvas id="topCareersBarCanvas" style="max-height: 260px; width: 100%;"></canvas>
-                        <div id="topCareersFallbackBox" style="display: none; width: 100%;"></div>
-                    </div>
+            <!-- HÀNG DƯỚI: TOP 5 NGÀNH NGHỀ PHÙ HỢP NHẤT & LỘ TRÌNH MÔN YẾU -->
+            <div class="analytics-subpanel" style="margin-top: 20px;">
+                <div style="margin-bottom: 12px;">
+                    <h3 style="font-size: 16px; color: #34d399; margin: 0 0 4px; display: flex; align-items: center; gap: 6px;">
+                        <span>📈</span> Top 5 Ngành nghề Phù hợp Nhất &amp; Lộ trình Cải thiện Môn
+                    </h3>
+                    <p style="font-size: 12.5px; color: #94a3b8; margin: 0;">
+                        Xác suất tương thích (%) dựa trên tổ hợp năng lực học tập, sở thích Holland và nhóm tính cách MBTI.
+                    </p>
+                </div>
 
-                    <div id="subjectRoadmapBox" style="margin-top: 14px; padding: 12px 14px; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 10px;">
-                        ${roadmapHtml}
-                    </div>
+                <div id="barChartWrapper" style="position: relative; flex: 1; min-height: 220px; display: flex; align-items: center; justify-content: center;">
+                    <canvas id="topCareersBarCanvas" style="max-height: 250px; width: 100%;"></canvas>
+                    <div id="topCareersFallbackBox" style="display: none; width: 100%;"></div>
+                </div>
+
+                <div id="subjectRoadmapBox" style="margin-top: 14px; padding: 12px 14px; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 10px;">
+                    ${roadmapHtml}
                 </div>
             </div>
         </div>
@@ -6609,7 +7890,7 @@ function renderAnalyticsCharts(p, r) {
             const lx = cx + labelR * Math.cos(angle);
             const ly = cy + labelR * Math.sin(angle);
 
-            ctx.font = 'bold 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.font = 'bold 12px "Times New Roman", Times, serif';
             ctx.fillStyle = '#cbd5e1';
             ctx.textAlign = Math.abs(Math.cos(angle)) < 0.2 ? 'center' : (Math.cos(angle) > 0 ? 'left' : 'right');
             ctx.textBaseline = Math.abs(Math.sin(angle)) < 0.2 ? 'middle' : (Math.sin(angle) > 0 ? 'top' : 'bottom');
@@ -6648,7 +7929,7 @@ function renderAnalyticsCharts(p, r) {
             ctx.stroke();
 
             // Score label
-            ctx.font = 'bold 10px sans-serif';
+            ctx.font = 'bold 11px "Times New Roman", Times, serif';
             ctx.fillStyle = '#6ee7b7';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
@@ -6659,7 +7940,7 @@ function renderAnalyticsCharts(p, r) {
         });
 
         // Offline Native Badge
-        ctx.font = '9.5px sans-serif';
+        ctx.font = '10.5px "Times New Roman", Times, serif';
         ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
         ctx.textAlign = 'right';
         ctx.fillText('⚡ Native Canvas 2D (Offline Mode)', width - 8, height - 6);
@@ -6688,7 +7969,7 @@ function renderAnalyticsCharts(p, r) {
 
         const count = Math.min(careers.length, 5);
         if (count === 0) {
-            ctx.font = '13px sans-serif';
+            ctx.font = '14px "Times New Roman", Times, serif';
             ctx.fillStyle = '#94a3b8';
             ctx.textAlign = 'center';
             ctx.fillText('Đang nạp dữ liệu ngành...', width / 2, height / 2);
@@ -6709,7 +7990,7 @@ function renderAnalyticsCharts(p, r) {
             const y = startY + i * rowHeight;
 
             // Name
-            ctx.font = 'bold 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.font = 'bold 12.5px "Times New Roman", Times, serif';
             ctx.fillStyle = i === 0 ? '#6ee7b7' : '#e2e8f0';
             ctx.textAlign = 'left';
             ctx.textBaseline = 'middle';
@@ -6748,14 +8029,14 @@ function renderAnalyticsCharts(p, r) {
             ctx.fill();
 
             // Score text
-            ctx.font = 'bold 12px sans-serif';
+            ctx.font = 'bold 12.5px "Times New Roman", Times, serif';
             ctx.fillStyle = i === 0 ? '#34d399' : '#c7d2fe';
             ctx.textAlign = 'left';
             ctx.fillText(`${sc}%`, barX + barMaxW + 8, y + rowHeight / 2);
         }
 
         // Offline Native Badge
-        ctx.font = '9.5px sans-serif';
+        ctx.font = '10.5px "Times New Roman", Times, serif';
         ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
         ctx.textAlign = 'right';
         ctx.fillText('⚡ Native Canvas 2D (Offline Mode)', width - 8, height - 4);
@@ -6791,6 +8072,9 @@ function renderAnalyticsCharts(p, r) {
 
     if (typeof Chart !== 'undefined') {
         try {
+            if (Chart.defaults && Chart.defaults.font) {
+                Chart.defaults.font.family = '"Times New Roman", Times, serif';
+            }
             if (window._riasecRadarChartInstance) {
                 window._riasecRadarChartInstance.destroy();
                 window._riasecRadarChartInstance = null;
@@ -6860,7 +8144,7 @@ function renderAnalyticsCharts(p, r) {
                                 grid: { color: 'rgba(255, 255, 255, 0.1)' },
                                 pointLabels: {
                                     color: '#e2e8f0',
-                                    font: { size: 12, weight: '600' }
+                                    font: { size: 13, weight: '600', family: '"Times New Roman", Times, serif' }
                                 },
                                 ticks: {
                                     display: false,
@@ -6930,6 +8214,7 @@ function renderAnalyticsCharts(p, r) {
                                 grid: { color: 'rgba(255, 255, 255, 0.08)' },
                                 ticks: {
                                     color: '#94a3b8',
+                                    font: { size: 12, family: '"Times New Roman", Times, serif' },
                                     callback: function(val) { return val + '%'; }
                                 }
                             },
@@ -6937,7 +8222,7 @@ function renderAnalyticsCharts(p, r) {
                                 grid: { display: false },
                                 ticks: {
                                     color: '#f1f5f9',
-                                    font: { size: 12, weight: '600' }
+                                    font: { size: 13, weight: '600', family: '"Times New Roman", Times, serif' }
                                 }
                             }
                         }
@@ -6970,6 +8255,8 @@ window.addEventListener('resize', function() {
         clearTimeout(window._chartResizeDebounceTimer);
     }
     window._chartResizeDebounceTimer = setTimeout(function() {
+        const analyticsPanel = document.getElementById('panel-analytics');
+        if (!analyticsPanel || analyticsPanel.style.display === 'none') return;
         const currP = typeof getProfile === 'function' ? getProfile() : {};
         const currR = typeof analyzeCareer === 'function' ? analyzeCareer() : { results: [] };
         if (typeof renderAnalyticsCharts === 'function' && document.getElementById('analyticsChartsContainer')) {
@@ -6999,15 +8286,15 @@ function renderStudyAbroadSection(p, topCareer, r) {
 
     const metrics = parseProfileMetrics(p);
 
-    // Nếu người dùng chọn "Học trong nước" (isAbroad === false): ẨN HOÀN TOÀN mục Du học
-    if (!metrics.isAbroad) {
+    // Nếu nhánh là "in-nuoc" (studyPath !== 'du-hoc'): ẨN HOÀN TOÀN mục Du học
+    if (metrics.studyPath !== 'du-hoc') {
         container.innerHTML = '';
         container.style.display = 'none';
         return;
     }
     container.style.display = 'block';
 
-    const country = metrics.abroadCountry || 'Mỹ / Úc / Canada';
+    const country = metrics.abroadCountry || 'Mỹ';
     const targetCareerName = topCareer ? topCareer.name : 'Chuyên ngành định hướng';
     const matchedIntl = getMatchingInternationalSchools(targetCareerName, metrics, 6);
 
@@ -7015,47 +8302,26 @@ function renderStudyAbroadSection(p, topCareer, r) {
     const riasecScores = getRiasecData(p);
     const sortedRiasec = Object.entries(riasecScores).sort((a, b) => b[1] - a[1]);
     const topRiasecLetters = sortedRiasec.slice(0, 3).map(x => x[0]).join('');
-    const riasecLabelMap = {
-        R: 'Kỹ thuật', I: 'Nghiên cứu', A: 'Nghệ thuật', S: 'Xã hội', E: 'Quản lý', C: 'Nghiệp vụ'
-    };
-    const topRiasecNames = sortedRiasec.slice(0, 3).map(x => riasecLabelMap[x[0]] || x[0]).join(' - ');
-
-    // Đọc các môn thế mạnh GDPT 2018
-    const validScores = Object.entries(p.scores || {})
-        .filter(([k, v]) => v !== '' && v != null && !isNaN(Number(v)) && Number(v) > 0)
-        .map(([k, v]) => ({ name: k, score: Number(v) }))
-        .sort((a, b) => b.score - a.score);
-
-    const strongSubjects = validScores.slice(0, 3);
-    const strongSubjStr = strongSubjects.length
-        ? strongSubjects.map(s => `${s.name} (${s.score.toFixed(1)}đ)`).join(', ')
-        : 'Toán học, Tiếng Anh, Tin học';
 
     const cLower = country.toLowerCase();
     let certList = [];
-    if (cLower.includes('nhật') || cLower.includes('japan')) {
+    if (cLower.includes('việt') || cLower.includes('vn') || cLower.includes('tại vn')) {
         certList = [
-            '<b>JLPT (Năng lực tiếng Nhật):</b> Tối thiểu N3 khi nộp hồ sơ, mục tiêu N2/N1 khi tốt nghiệp.',
-            '<b>Kỳ thi EJU (Du học Nhật Bản):</b> Ôn thi môn Tiếng Nhật, Toán học và Khoa học tự nhiên/xã hội.',
-            '<b>Chứng chỉ Tiếng Anh (IELTS >= 6.0):</b> Lợi thế lớn cho các chương trình đại học quốc tế E-Track/G30.'
+            '<b>Tiếng Anh đầu vào:</b> IELTS Academic >= 6.0 – 6.5 (hoặc dự bị tiếng Anh tại trường).',
+            '<b>GPA học bạ THPT:</b> Tối thiểu >= 7.0 – 8.5 tùy trường (VinUni/Fulbright/RMIT/BUV/USTH).',
+            '<b>Học bổng / Hỗ trợ tài chính:</b> Nộp bài luận cá nhân + phỏng vấn trước đợt xét sớm.'
         ];
-    } else if (cLower.includes('hàn') || cLower.includes('korea')) {
+    } else if (cLower.includes('singapore') || cLower.includes('châu á') || cLower.includes('nhật') || cLower.includes('hàn')) {
         certList = [
-            '<b>TOPIK (Năng lực tiếng Hàn):</b> Tối thiểu TOPIK 3-4 vào chuyên ngành, TOPIK 5-6 săn học bổng.',
-            '<b>IELTS Academic (>= 6.0 - 6.5):</b> Cần thiết cho chương trình quốc tế tại SNU, KAIST, Yonsei.',
-            '<b>GPA THPT:</b> Tối thiểu >= 8.0, ưu tiên các môn thế mạnh GDPT 2018.'
-        ];
-    } else if (cLower.includes('đức') || cLower.includes('germany')) {
-        certList = [
-            '<b>Tiếng Đức (Goethe / TestDaF):</b> Tối thiểu B1/B2 dự bị Studienkolleg hoặc C1 vào thẳng ĐH.',
-            '<b>Kỳ thi TestAS:</b> Đánh giá năng lực học thuật chuẩn hóa vào ĐH công lập Đức miễn học phí.',
-            '<b>Điểm thi THPT:</b> Đạt chuẩn quy định của DAAD.'
+            '<b>Tiếng Anh / Ngôn ngữ:</b> IELTS Academic >= 6.5 (NUS/NTU/chương trình tiếng Anh tại Nhật & Hàn).',
+            '<b>SAT / Kỳ thi chuẩn hóa:</b> SAT >= 1350 – 1450+ (NUS/NTU/KAIST/UTokyo) hoặc EJU/TOPIK nếu hệ bản ngữ.',
+            '<b>GPA THPT:</b> Duy trì >= 8.2 – 8.8 để cạnh tranh học bổng ASEAN / MEXT / KAIST.'
         ];
     } else {
         certList = [
-            '<b>Chứng chỉ Tiếng Anh:</b> IELTS Academic >= 6.5 - 7.5 (hoặc TOEFL iBT >= 85+).',
-            '<b>Bài thi SAT / ACT:</b> SAT >= 1350 - 1480+ (quan trọng cho Mỹ/Singapore & học bổng).',
-            '<b>GPA THPT:</b> Duy trì >= 8.0 - 8.5 (tương đương 3.5/4.0 quốc tế).'
+            '<b>Chứng chỉ Tiếng Anh:</b> IELTS Academic >= 6.5 – 7.5 (hoặc TOEFL iBT >= 85+).',
+            '<b>Bài thi SAT / ACT:</b> SAT >= 1350 – 1480+ (lợi thế lớn cho Mỹ & săn học bổng).',
+            '<b>GPA THPT:</b> Duy trì >= 8.0 – 8.5 kết hợp bài luận cá nhân ấn tượng.'
         ];
     }
 
@@ -7068,7 +8334,7 @@ function renderStudyAbroadSection(p, topCareer, r) {
         ];
     } else if (topRiasecLetters.includes('A')) {
         ecAdvice = [
-            '<b>Portfolio Nghệ thuật:</b> Tuyển tập 12-15 tác phẩm thiết kế, bản vẽ hoặc video xuất sắc.',
+            '<b>Portfolio Nghệ thuật:</b> Tuyển tập 12–15 tác phẩm thiết kế, bản vẽ hoặc video xuất sắc.',
             '<b>Dự án truyền thông:</b> Tổ chức triển lãm, CLB sáng tạo hoặc chiến dịch trường THPT.',
             '<b>Giải thưởng thiết kế:</b> Tham gia cuộc thi sáng tác ấn phẩm số, nhiếp ảnh.'
         ];
@@ -7087,7 +8353,7 @@ function renderStudyAbroadSection(p, topCareer, r) {
     }
 
     container.innerHTML = `
-        <div class="study-abroad-analytics-card" style="margin: 24px 0; padding: 18px; background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(99, 102, 241, 0.12)); border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+        <div class="study-abroad-analytics-card" style="margin: 24px 0; padding: 18px; background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(99, 102, 241, 0.12)); border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
                 <div>
                     <span style="font-size: 11.5px; font-weight: 700; color: #38bdf8; letter-spacing: 0.8px; text-transform: uppercase;">
@@ -7097,15 +8363,15 @@ function renderStudyAbroadSection(p, topCareer, r) {
                         🌍 Trường Quốc tế &amp; Lộ trình Du học (${country})
                     </h2>
                     <p style="color: #cbd5e1; font-size: 13px; margin: 0; line-height: 1.5;">
-                        Đối chiếu hồ sơ hiện tại (GPA: <strong>${metrics.gpaThpt != null ? metrics.gpaThpt.toFixed(1) : '--'}</strong> · IELTS: <strong>${metrics.ielts != null ? metrics.ielts : '--'}</strong>${metrics.sat ? ` · SAT: <strong>${metrics.sat}</strong>` : ''}) cho ngành <strong>${targetCareerName}</strong>.
+                        Hồ sơ: GPA <strong>${metrics.gpaThpt != null ? metrics.gpaThpt.toFixed(1) : '--'}</strong> · IELTS <strong>${metrics.ielts != null ? metrics.ielts : '--'}</strong>${metrics.sat ? ` · SAT <strong>${metrics.sat}</strong>` : ''} · Ngân sách <strong>${metrics.budgetLabel}</strong>.
                     </p>
                 </div>
                 <span style="font-size: 12px; background: rgba(14, 165, 233, 0.2); border: 1px solid rgba(56, 189, 248, 0.4); color: #7dd3fc; padding: 4px 12px; border-radius: 999px; font-weight: 600;">
-                    Du học: ${country}
+                    ✈️ ${country}
                 </span>
             </div>
 
-            <!-- DANH SÁCH TRƯỜNG QUỐC TẾ & ĐỐI CHIẾU GAP TRỰC TIẾP -->
+            <!-- DANH SÁCH TRƯỜNG QUỐC TẾ & ĐỐI CHIẾU GAP + NGÂN SÁCH -->
             <div class="abroad-schools-grid" style="margin-bottom: 16px;">
                 ${matchedIntl.map(u => `
                     <div class="abroad-school-row">
@@ -7116,9 +8382,12 @@ function renderStudyAbroadSection(p, topCareer, r) {
                         <div class="abroad-school-program">🎓 ${u.programDisplay || u.program}</div>
                         <div class="abroad-school-reqs">
                             Yêu cầu: <strong>GPA &gt;= ${u.minGpa} | IELTS &gt;= ${u.minIelts}${u.minSat ? ` | SAT &gt;= ${u.minSat}` : ''}</strong><br>
-                            Học phí: <strong style="color: #fde047;">${u.tuitionRef}</strong>
+                            Học phí: <strong style="color: #fde047;">${u.tuitionRef}</strong>${u.extracurricular ? `<br><span style="color:#a5b4fc;">Ngoại khóa: ${u.extracurricular}</span>` : ''}
                         </div>
-                        <span class="abroad-gap-badge ${u.evalRes.ok ? 'gap-ok' : 'gap-warn'}">${u.evalRes.label}</span>
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
+                            ${u.evalRes.badgeHtml}
+                            <span style="font-size:11px;color:#cbd5e1;">${u.evalRes.detail}</span>
+                        </div>
                     </div>
                 `).join('')}
             </div>
@@ -7755,21 +9024,33 @@ function switchResultsTab(tabKey) {
     });
 
     // 3. Khắc phục triệt để lỗi 0x0 pixel của Chart.js và Canvas khi mở Tab Biểu đồ (Timeout 60ms)
+    if (window._analyticsTabResizeTimer) {
+        clearTimeout(window._analyticsTabResizeTimer);
+        window._analyticsTabResizeTimer = null;
+    }
     if (tabKey === 'analytics') {
-        setTimeout(() => {
+        window._analyticsTabResizeTimer = setTimeout(() => {
+            const analyticsPanel = document.getElementById('panel-analytics');
+            if (!analyticsPanel || analyticsPanel.style.display === 'none') return;
             try {
-                if (window._riasecRadarChartInstance) {
-                    window._riasecRadarChartInstance.resize();
-                    window._riasecRadarChartInstance.update();
+                const rInst = window._riasecRadarChartInstance;
+                if (rInst && rInst.canvas && rInst.canvas.isConnected) {
+                    rInst.resize();
+                    rInst.update();
                 }
-                if (window._topCareersBarChartInstance) {
-                    window._topCareersBarChartInstance.resize();
-                    window._topCareersBarChartInstance.update();
+                const bInst = window._topCareersBarChartInstance;
+                if (bInst && bInst.canvas && bInst.canvas.isConnected) {
+                    bInst.resize();
+                    bInst.update();
+                }
+                if ((!rInst || !rInst.canvas || !rInst.canvas.isConnected) && typeof renderAnalyticsCharts === 'function') {
+                    const currP = typeof getProfile === 'function' ? getProfile() : {};
+                    const currR = typeof analyzeCareer === 'function' ? analyzeCareer() : { results: [] };
+                    renderAnalyticsCharts(currP, currR);
                 }
             } catch (err) {
                 console.warn('Cảnh báo làm mới kích thước biểu đồ:', err);
             }
-            window.dispatchEvent(new Event('resize'));
         }, 60);
     }
 }

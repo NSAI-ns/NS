@@ -105,20 +105,37 @@
     gap: 12px;
   }
   .study-path-btn {
-    min-height: 48px;
-    padding: 12px 16px;
-    border-radius: 12px;
+    min-height: 68px;
+    padding: 14px 18px;
+    border-radius: 14px;
     border: 1.5px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.04);
     color: #cbd5e1;
-    font-size: 14.5px;
-    font-weight: 700;
     cursor: pointer;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     justify-content: center;
-    gap: 8px;
+    gap: 4px;
+    text-align: left;
     transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .study-path-btn-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .study-path-btn-sub {
+    font-size: 12px;
+    font-weight: 500;
+    color: #94a3b8;
+    line-height: 1.35;
+  }
+  .study-path-btn.active .study-path-btn-sub {
+    color: #e2e8f0;
   }
   .study-path-btn:hover {
     background: rgba(255, 255, 255, 0.09);
@@ -126,15 +143,63 @@
     color: #ffffff;
   }
   .study-path-btn.active {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.34), rgba(16, 185, 129, 0.28));
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.26), rgba(99, 102, 241, 0.26));
     border-color: #34d399;
     color: #ffffff;
-    box-shadow: 0 0 16px rgba(52, 211, 153, 0.25);
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.24);
   }
+  .study-path-btn[data-study-path="du-hoc"].active,
   .study-path-btn[data-abroad="Có"].active {
-    background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(99, 102, 241, 0.32));
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.30), rgba(99, 102, 241, 0.32));
     border-color: #38bdf8;
-    box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+  }
+  .branch-abroad {
+    border-color: rgba(56, 189, 248, 0.38) !important;
+  }
+  .acad-field select {
+    margin-top: 0 !important;
+    min-height: 44px;
+    padding: 10px 14px;
+    box-sizing: border-box;
+  }
+  #admissionMethods .chip {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  .budget-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .budget-pill {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    background: rgba(15, 23, 42, 0.72);
+    color: #cbd5e1;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+  .budget-pill:hover {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .budget-pill.active {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(99, 102, 241, 0.34));
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
   }
   .abroad-fields-grid {
     display: grid;
@@ -159,6 +224,9 @@
     .abroad-fields-grid,
     .goal-fields-grid {
       grid-template-columns: 1fr;
+    }
+    .budget-pill {
+      flex: 1 1 calc(50% - 8px);
     }
   }
 </style>
@@ -208,19 +276,42 @@
 
     <h1>Xác định mục tiêu</h1>
 
-    <p class="muted">Tùy chọn — điền mục tiêu mong muốn hoặc bấm Xem kết quả luôn.</p>
+    <p class="muted">Chọn hướng đi chính để NS AI hiển thị đúng tiêu chí và trường phù hợp.</p>
 
-    <!-- ================= HỒ SƠ NĂNG LỰC & NGUYỆN VỌNG ================= -->
-    <section id="academicProfileCard" class="acad-card" aria-label="Hồ sơ Năng lực và Nguyện vọng">
-        <div class="acad-card-header">
-            <h2 class="acad-card-title">📋 Hồ sơ Năng lực &amp; Nguyện vọng</h2>
-            <span style="font-size:12px;font-weight:600;color:#6ee7b7;border:1px solid rgba(52,211,153,.4);border-radius:999px;padding:3px 10px;">Đối chiếu điểm chuẩn &amp; du học</span>
+    <!-- ================= CHỌN NHÁNH MỤC TIÊU (2 NHÁNH RÕ RỆT) ================= -->
+    <section id="studyPathCard" class="acad-card" aria-label="Chọn nhánh mục tiêu học tập">
+        <div class="acad-card-header" style="margin-bottom: 10px;">
+            <h2 class="acad-card-title">🧭 Chọn hướng đi của bạn</h2>
+            <span id="studyPathStatusPill" style="font-size:12px;font-weight:700;color:#6ee7b7;border:1px solid rgba(52,211,153,.4);border-radius:999px;padding:3px 10px;">🏠 Học trong nước</span>
         </div>
+        <div class="study-path-grid" role="group" aria-label="Chọn nhánh mục tiêu">
+            <button type="button" id="btnPathDomestic" class="study-path-btn active" data-goal-mode="in-nuoc" data-study-path="in-nuoc" data-abroad="Không" onclick="selectStudyPath('in-nuoc')" aria-pressed="true">
+                <span class="study-path-btn-title">🏠 1. Học trong nước</span>
+                <span class="study-path-btn-sub">Khối thi THPT, điểm tổ hợp, học bạ &amp; trường ĐH VN</span>
+            </button>
+            <button type="button" id="btnPathAbroad" class="study-path-btn" data-goal-mode="du-hoc" data-study-path="du-hoc" data-abroad="Có" onclick="selectStudyPath('du-hoc')" aria-pressed="false">
+                <span class="study-path-btn-title">✈️ 2. Đi du học / Quốc tế</span>
+                <span class="study-path-btn-sub">Quốc gia mục tiêu, GPA, IELTS, SAT &amp; ngân sách USD</span>
+            </button>
+        </div>
+        <!-- Select ẩn giữ tương thích ngược cho script cũ -->
+        <select id="studyAbroad" hidden style="display: none;" aria-hidden="true" tabindex="-1">
+            <option value="Không">Không</option>
+            <option value="Có">Có</option>
+            <option value="Chưa xác định">Chưa xác định</option>
+        </select>
+    </section>
 
+    <!-- ================= CHỈ SỐ HỌC LỰC DÙNG CHUNG 2 NHÁNH ================= -->
+    <section id="sharedAcademicPanel" class="acad-card" aria-label="Điểm GPA THPT và chứng chỉ IELTS">
+        <div class="acad-card-header">
+            <h2 class="acad-card-title">📚 Nền tảng học lực &amp; ngoại ngữ</h2>
+            <span id="sharedAcadBadge" style="font-size:12px;font-weight:600;color:#a5b4fc;border:1px solid rgba(129,140,248,.4);border-radius:999px;padding:3px 10px;">Dùng cho xét tuyển Trong nước</span>
+        </div>
         <div class="acad-grid">
             <div class="acad-field">
                 <label class="acad-label" for="gpaThpt">
-                    <span>🎓 GPA THPT (thang 10)</span>
+                    <span id="gpaThptLabelText">📚 Điểm TB học bạ THPT (thang 10)</span>
                 </label>
                 <input type="number" id="gpaThpt" step="0.1" min="0" max="10" placeholder="VD: 8.5">
                 <div class="acad-hint-row" id="gpaAutoHintRow" style="display: none;">
@@ -231,6 +322,56 @@
             </div>
 
             <div class="acad-field">
+                <label class="acad-label" for="ieltsScore">
+                    <span id="ieltsScoreLabelText">🌐 Chứng chỉ IELTS (nếu có — cộng điểm/quy đổi)</span>
+                </label>
+                <input type="number" id="ieltsScore" step="0.5" min="0" max="9" placeholder="IELTS (VD: 6.5)">
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= NHÁNH 1: HỌC TRONG NƯỚC ================= -->
+    <section id="domesticBranchPanel" class="acad-card" aria-label="Hồ sơ xét tuyển trong nước">
+        <div class="acad-card-header">
+            <h2 class="acad-card-title">🏠 Hồ sơ xét tuyển Trong nước</h2>
+            <span style="font-size:12px;font-weight:600;color:#6ee7b7;border:1px solid rgba(52,211,153,.4);border-radius:999px;padding:3px 10px;">Đối chiếu điểm chuẩn ĐH Việt Nam</span>
+        </div>
+
+        <div class="acad-grid">
+            <div class="acad-field" id="targetComboField">
+                <label class="acad-label" for="targetCombo">
+                    <span>🎯 Khối xét tuyển chính</span>
+                </label>
+                <select id="targetCombo">
+                    <option value="">-- Chọn khối xét tuyển --</option>
+                    <option value="A00">A00 — Toán, Vật lý, Hóa học</option>
+                    <option value="A01">A01 — Toán, Vật lý, Tiếng Anh</option>
+                    <option value="A02">A02 — Toán, Vật lý, Sinh học</option>
+                    <option value="A10">A10 — Toán, Vật lý, GDKT&amp;PL</option>
+                    <option value="B00">B00 — Toán, Hóa học, Sinh học</option>
+                    <option value="C00">C00 — Ngữ văn, Lịch sử, Địa lý</option>
+                    <option value="C01">C01 — Toán, Ngữ văn, Vật lý</option>
+                    <option value="C14">C14 — Toán, Ngữ văn, GDKT&amp;PL</option>
+                    <option value="D01">D01 — Toán, Ngữ văn, Tiếng Anh</option>
+                    <option value="D07">D07 — Toán, Hóa học, Tiếng Anh</option>
+                    <option value="D09">D09 — Toán, Lịch sử, Tiếng Anh</option>
+                    <option value="D14">D14 — Ngữ văn, Lịch sử, Tiếng Anh</option>
+                    <option value="D15">D15 — Ngữ văn, Địa lý, Tiếng Anh</option>
+                    <option value="A09">A09 — Toán, Địa lý, GDKT&amp;PL</option>
+                    <option value="X01">X01 — Toán, Ngữ văn, Tiếng Anh / Tự chọn</option>
+                    <option value="T01">T01 — Toán, Tin học, Tiếng Anh</option>
+                    <option value="T02">T02 — Toán, Vật lý, Tin học</option>
+                    <option value="CN1">CN1 — Toán, Vật lý, Công nghệ</option>
+                    <option value="CN2">CN2 — Toán, Tiếng Anh, Công nghệ</option>
+                </select>
+                <div class="acad-hint-row" id="comboAutoBtnRow" style="display: none;">
+                    <button type="button" id="btnApplyBestCombo" class="acad-hint-btn" onclick="applyBestComboFromStep2()">
+                        ✨ Chọn khối mạnh nhất (<span id="bestComboCodeSpan">--</span>)
+                    </button>
+                </div>
+            </div>
+
+            <div class="acad-field" id="expectedComboScoreField">
                 <label class="acad-label" for="expectedComboScore">
                     <span>📊 Điểm tổ hợp dự kiến (thang 30)</span>
                 </label>
@@ -240,73 +381,17 @@
                 </div>
             </div>
 
-            <div class="acad-field acad-field-full">
-                <label class="acad-label">
-                    <span>🌐 Chứng chỉ ngoại ngữ (nếu có)</span>
+            <div class="acad-field" id="langCertNoteField">
+                <label class="acad-label" for="langCertNote">
+                    <span>🏅 Chứng chỉ / thành tích cộng điểm (tùy chọn)</span>
                 </label>
-                <div class="acad-cert-row">
-                    <input type="number" id="ieltsScore" step="0.5" min="0" max="9" placeholder="IELTS (VD: 6.5)" aria-label="Điểm IELTS">
-                    <input type="number" id="satScore" step="10" min="400" max="1600" placeholder="SAT (VD: 1350)" aria-label="Điểm SAT">
-                </div>
+                <input type="text" id="langCertNote" placeholder="VD: Giải HSG tỉnh, VSTEP B2, A-Level..." aria-label="Ghi chú chứng chỉ cộng điểm">
             </div>
 
-            <div class="acad-field acad-field-full">
-                <label class="acad-label">
-                    <span>🧭 Nguyện vọng học tập</span>
+            <div class="acad-field" id="studyLocationField">
+                <label class="acad-label" for="studyLocation">
+                    <span>📍 Tỉnh / thành phố ưu tiên (trong nước)</span>
                 </label>
-                <div class="study-path-grid" role="group" aria-label="Chọn nguyện vọng học tập">
-                    <button type="button" id="btnPathDomestic" class="study-path-btn active" data-abroad="Không" onclick="selectStudyPath('Không')">
-                        🏠 Học trong nước
-                    </button>
-                    <button type="button" id="btnPathAbroad" class="study-path-btn" data-abroad="Có" onclick="selectStudyPath('Có')">
-                        ✈️ Có đi du học
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= MỤC TIÊU ================= -->
-
-    <div class="goal-profile">
-
-        <h2>🎯 Mục tiêu hiện tại <span style="font-size:12px;font-weight:600;color:#38bdf8;border:1px solid rgba(56,189,248,.4);border-radius:999px;padding:2px 10px;vertical-align:middle;">tùy chọn</span></h2>
-
-        <div class="goal-fields-grid">
-            <div class="goal-field-full">
-                <label>
-                    🏫 Trường bạn mong muốn
-                    <input
-                        type="text"
-                        id="dreamSchool"
-                        placeholder="Ví dụ: Đại học Bách khoa Hà Nội"
-                    >
-                </label>
-                <!-- Danh sách trường đã đánh dấu sao ⭐ từ Tra cứu trường học -->
-                <div id="bookmarkedSchoolsContainer" style="margin-top: 8px;"></div>
-            </div>
-
-            <label>
-                🎓 Ngành bạn mong muốn
-                <input
-                    type="text"
-                    id="dreamMajor"
-                    placeholder="Ví dụ: Công nghệ thông tin"
-                >
-            </label>
-
-            <label>
-                💼 Nghề nghiệp bạn mơ ước
-                <input
-                    type="text"
-                    id="dreamCareer"
-                    placeholder="Ví dụ: Kỹ sư AI, Bác sĩ, Giáo viên..."
-                >
-            </label>
-
-            <!-- ================= NƠI HỌC ================= -->
-            <label>
-                📍 Bạn muốn học ở đâu?
                 <input
                     type="text"
                     id="searchProvince"
@@ -315,7 +400,6 @@
                 >
                 <select id="studyLocation">
                     <option value="">-- Chọn tỉnh / thành phố --</option>
-
                     <option>Hà Nội</option>
                     <option>Cao Bằng</option>
                     <option>Tuyên Quang</option>
@@ -352,111 +436,139 @@
                     <option>Cà Mau</option>
                     <option>Chưa xác định</option>
                 </select>
-            </label>
+            </div>
 
-            <!-- ================= DU HỌC ================= -->
-            <label>
-                🌍 Bạn có mong muốn du học không?
-                <select id="studyAbroad">
-                    <option value="Không">Không</option>
-                    <option value="Có">Có</option>
-                    <option value="Chưa xác định">Chưa xác định</option>
+            <div class="acad-field acad-field-full" id="admissionMethodsField">
+                <label class="acad-label">
+                    <span>📋 Phương thức xét tuyển dự kiến</span>
+                </label>
+                <div id="admissionMethods" class="chips" style="margin: 4px 0 0;">
+                    <button type="button" class="chip" data-method="thpt">📝 Thi tốt nghiệp THPT</button>
+                    <button type="button" class="chip" data-method="hocba">📚 Xét học bạ THPT</button>
+                    <button type="button" class="chip" data-method="dgnl">🎯 Đánh giá năng lực (ĐHQG)</button>
+                    <button type="button" class="chip" data-method="dgtd">🧠 Đánh giá tư duy (BKHN)</button>
+                    <button type="button" class="chip" data-method="ielts">🌐 Quy đổi chứng chỉ quốc tế</button>
+                    <button type="button" class="chip" data-method="tuyenthang">🏅 Tuyển thẳng / Ưu tiên</button>
+                    <button type="button" class="chip" data-method="duhoc" id="chipStudyAbroad" style="display: none;">✈️ Đi du học</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= NHÁNH 2: ĐI DU HỌC / QUỐC TẾ ================= -->
+    <section id="abroadBranchPanel" class="acad-card branch-abroad" style="display: none;" aria-label="Hồ sơ du học và quốc tế">
+        <div class="acad-card-header">
+            <h2 class="acad-card-title" style="color: #7dd3fc;">✈️ Hồ sơ Du học &amp; Chương trình Quốc tế</h2>
+            <span style="font-size:12px;font-weight:600;color:#7dd3fc;border:1px solid rgba(56,189,248,.4);border-radius:999px;padding:3px 10px;">Đối chiếu điều kiện &amp; ngân sách</span>
+        </div>
+
+        <div class="acad-grid">
+            <div class="acad-field" id="studyAbroadCountryField">
+                <label class="acad-label" for="studyAbroadCountry">
+                    <span>🌐 Quốc gia / Khu vực mục tiêu</span>
+                </label>
+                <select id="studyAbroadCountry" style="display: none;">
+                    <option value="">-- Chọn quốc gia / khu vực --</option>
+                    <option value="Mỹ">🇺🇸 Mỹ</option>
+                    <option value="Úc">🇦🇺 Úc</option>
+                    <option value="Anh">🇬🇧 Anh</option>
+                    <option value="Singapore/Châu Á">🌏 Singapore/Châu Á</option>
+                    <option value="Chương trình quốc tế tại VN">🎓 Chương trình quốc tế tại VN</option>
+                    <option value="Canada">🇨🇦 Canada</option>
+                    <option value="Đức">🇩🇪 Đức</option>
+                    <option value="Nhật Bản">🇯🇵 Nhật Bản</option>
+                    <option value="Hàn Quốc">🇰🇷 Hàn Quốc</option>
                 </select>
+            </div>
+
+            <div class="acad-field" id="satScoreField">
+                <label class="acad-label" for="satScore">
+                    <span>📘 Điểm SAT (thang 1600, nếu có)</span>
+                </label>
+                <input type="number" id="satScore" step="10" min="400" max="1600" placeholder="VD: 1350" style="display: none;">
+            </div>
+
+            <div class="acad-field acad-field-full" id="abroadBudgetField">
+                <label class="acad-label" for="abroadBudget">
+                    <span>💰 Ngân sách học phí tối đa / năm (USD)</span>
+                </label>
+                <select id="abroadBudget" style="display: none;">
+                    <option value="">-- Chọn mức ngân sách dự kiến --</option>
+                    <option value="15000">≤ $15.000 / năm (Học bổng / công lập châu Á &amp; CTQT VN)</option>
+                    <option value="25000">≤ $25.000 / năm</option>
+                    <option value="35000">≤ $35.000 / năm</option>
+                    <option value="50000">≤ $50.000 / năm</option>
+                    <option value="70000">≤ $70.000 / năm</option>
+                    <option value="unlimited">Không giới hạn / &gt; $70.000</option>
+                </select>
+                <div class="budget-pills" id="abroadBudgetPills" role="group" aria-label="Chọn nhanh ngân sách USD/năm" style="display: none;">
+                    <button type="button" class="budget-pill" data-budget="15000">≤ $15.000</button>
+                    <button type="button" class="budget-pill" data-budget="25000">≤ $25.000</button>
+                    <button type="button" class="budget-pill" data-budget="35000">≤ $35.000</button>
+                    <button type="button" class="budget-pill" data-budget="50000">≤ $50.000</button>
+                    <button type="button" class="budget-pill" data-budget="70000">≤ $70.000</button>
+                    <button type="button" class="budget-pill" data-budget="unlimited">Không giới hạn</button>
+                </div>
+                <input type="text" id="studyAbroadCert" value="" style="display: none;" aria-hidden="true" tabindex="-1">
+            </div>
+        </div>
+
+        <div id="studyAbroadSection" style="margin-top: 16px; display: none;">
+            <div id="studyAbroadRoadmap" style="background: rgba(56, 189, 248, 0.08); border-left: 4px solid #38bdf8; padding: 12px 16px; border-radius: 10px;">
+                <div style="font-weight: 700; color: #7dd3fc; margin-bottom: 6px; font-size: 0.9rem;">💡 Gợi ý chuẩn bị hồ sơ theo khu vực:</div>
+                <ul id="studyAbroadTips" style="margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 0.86rem; line-height: 1.55;"></ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MỤC TIÊU ĐỊNH HƯỚNG CHUNG ================= -->
+
+    <div class="goal-profile">
+
+        <h2>🎯 Mục tiêu định hướng chung <span style="font-size:12px;font-weight:600;color:#38bdf8;border:1px solid rgba(56,189,248,.4);border-radius:999px;padding:2px 10px;vertical-align:middle;">tùy chọn</span></h2>
+
+        <div class="goal-fields-grid">
+            <div class="goal-field-full">
+                <label>
+                    🏫 Trường bạn mong muốn
+                    <input
+                        type="text"
+                        id="dreamSchool"
+                        placeholder="Ví dụ: ĐH Bách khoa Hà Nội / RMIT / NUS..."
+                    >
+                </label>
+                <!-- Danh sách trường đã đánh dấu sao ⭐ từ Tra cứu trường học -->
+                <div id="bookmarkedSchoolsContainer" style="margin-top: 8px;"></div>
+            </div>
+
+            <label>
+                🎓 Ngành bạn mong muốn
+                <input
+                    type="text"
+                    id="dreamMajor"
+                    placeholder="Ví dụ: Công nghệ thông tin"
+                >
             </label>
 
-            <!-- ================= ƯỚC MƠ ================= -->
+            <label>
+                💼 Nghề nghiệp bạn mơ ước
+                <input
+                    type="text"
+                    id="dreamCareer"
+                    placeholder="Ví dụ: Kỹ sư AI, Bác sĩ, Chuyên viên tài chính..."
+                >
+            </label>
+
             <label class="goal-field-full">
                 🌟 Ước mơ / mục tiêu tương lai
                 <textarea
                     id="dreamGoal"
-                    rows="3"
-                    placeholder="Ví dụ: Em muốn trở thành kỹ sư AI..."
+                    rows="2"
+                    placeholder="Ví dụ: Em muốn trở thành kỹ sư AI và phát triển sản phẩm công nghệ..."
                 ></textarea>
             </label>
         </div>
 
-    </div>
-
-
-    <!-- ================= PHƯƠNG THỨC XÉT TUYỂN ƯU TIÊN ================= -->
-
-    <h2>
-        📋 Phương thức xét tuyển
-    </h2>
-
-    <p class="muted">Chọn các phương thức xét tuyển dự kiến sử dụng.</p>
-
-    <div id="admissionMethods" class="chips" style="margin-bottom: 24px;">
-        <button type="button" class="chip" data-method="thpt">
-            📝 Thi tốt nghiệp THPT
-        </button>
-        <button type="button" class="chip" data-method="hocba">
-            📚 Xét học bạ THPT
-        </button>
-        <button type="button" class="chip" data-method="dgnl">
-            🎯 Đánh giá năng lực (ĐHQG)
-        </button>
-        <button type="button" class="chip" data-method="dgtd">
-            🧠 Đánh giá tư duy (BKHN)
-        </button>
-        <button type="button" class="chip" data-method="ielts">
-            🌐 Chứng chỉ quốc tế (IELTS / SAT)
-        </button>
-        <button type="button" class="chip" data-method="tuyenthang">
-            🏅 Tuyển thẳng / Ưu tiên
-        </button>
-        <button type="button" class="chip" data-method="duhoc" id="chipStudyAbroad" style="border-color: rgba(56, 189, 248, 0.4);">
-            ✈️ Đi du học
-        </button>
-    </div>
-
-    <!-- ================= KHU VỰC CHI TIẾT DU HỌC (CONDITIONAL UI) ================= -->
-    <div id="studyAbroadSection" class="glass" style="display: none; margin-bottom: 24px; padding: 22px; border-radius: 18px; border: 1.5px solid rgba(56, 189, 248, 0.35); background: rgba(15, 23, 42, 0.90); box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-            <span style="font-size: 26px;">✈️</span>
-            <div>
-                <h3 style="margin: 0; color: #38bdf8; font-size: 1.15rem; font-weight: 700;">Lộ trình Du học Quốc tế</h3>
-                <p style="margin: 3px 0 0; color: #94a3b8; font-size: 0.85rem;">Chọn quốc gia và chứng chỉ để xem gợi ý hồ sơ du học.</p>
-            </div>
-        </div>
-
-        <div class="abroad-fields-grid">
-            <div>
-                <label style="display: block; font-weight: 600; color: #e2e8f0; margin-bottom: 6px; font-size: 0.9rem;">
-                    🌐 Quốc gia mục tiêu:
-                </label>
-                <select id="studyAbroadCountry" style="width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(30,41,59,0.85); color: #fff;">
-                    <option value="">-- Chọn quốc gia --</option>
-                    <option value="Mỹ">🇺🇸 Mỹ (Hoa Kỳ)</option>
-                    <option value="Úc">🇦🇺 Úc (Australia)</option>
-                    <option value="Canada">🇨🇦 Canada</option>
-                    <option value="Anh">🇬🇧 Anh Quốc (UK)</option>
-                    <option value="Nhật Bản">🇯🇵 Nhật Bản</option>
-                    <option value="Hàn Quốc">🇰🇷 Hàn Quốc</option>
-                    <option value="Đức">🇩🇪 Đức</option>
-                    <option value="Singapore">🇸🇬 Singapore</option>
-                    <option value="Khác">🌍 Quốc gia khác</option>
-                </select>
-            </div>
-
-            <div>
-                <label style="display: block; font-weight: 600; color: #e2e8f0; margin-bottom: 6px; font-size: 0.9rem;">
-                    📜 Chứng chỉ ngoại ngữ:
-                </label>
-                <input type="text" id="studyAbroadCert" placeholder="Ví dụ: IELTS 6.5+, SAT 1350+, JLPT N2..." style="width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(30,41,59,0.85); color: #fff;">
-            </div>
-        </div>
-
-        <!-- LỘ TRÌNH GỢI Ý THEO QUỐC GIA -->
-        <div id="studyAbroadRoadmap" style="background: rgba(56, 189, 248, 0.08); border-left: 4px solid #38bdf8; padding: 14px 18px; border-radius: 8px; margin-top: 10px;">
-            <div style="font-weight: 700; color: #7dd3fc; margin-bottom: 6px; font-size: 0.92rem;">💡 Gợi ý chuẩn bị hồ sơ du học:</div>
-            <ul id="studyAbroadTips" style="margin: 0; padding-left: 20px; color: #cbd5e1; font-size: 0.88rem; line-height: 1.6;">
-                <li><strong>GPA:</strong> Duy trì từ 8.0/10 trở lên.</li>
-                <li><strong>Chứng chỉ:</strong> Thi IELTS 6.5+ hoặc SAT trước học kỳ 1 lớp 12.</li>
-                <li><strong>Ngoại khóa:</strong> Tham gia 2–3 dự án cộng đồng hoặc CLB học thuật.</li>
-                <li><strong>Bài luận:</strong> Nêu rõ động lực chọn ngành và quốc gia.</li>
-            </ul>
-        </div>
     </div>
 
 
@@ -564,7 +676,7 @@ searchProvince.addEventListener("input", function () {
 
 
 /* =========================================
-   KHÔI PHỤC DỮ LIỆU ĐÃ LƯU & HỒ SƠ NĂNG LỰC
+   KHÔI PHỤC DỮ LIỆU ĐÃ LƯU & HỒ SƠ PHÂN NHÁNH (#157)
 ========================================= */
 
 const oldGoals = read("goals") || {};
@@ -587,16 +699,91 @@ const STEP2_COMBOS = {
     D14: ['Ngữ văn', 'Lịch sử', 'Tiếng Anh'],
     D15: ['Ngữ văn', 'Địa lý', 'Tiếng Anh'],
     A09: ['Toán', 'Địa lý', 'GDKT&PL'],
+    X01: ['Toán', 'Ngữ văn', 'Tiếng Anh'],
     T01: ['Toán', 'Tin học', 'Tiếng Anh'],
     T02: ['Toán', 'Vật lý', 'Tin học'],
     CN1: ['Toán', 'Vật lý', 'Công nghệ'],
     CN2: ['Toán', 'Tiếng Anh', 'Công nghệ']
 };
 
+const VALID_COUNTRIES = [
+    'Mỹ',
+    'Úc',
+    'Anh',
+    'Singapore/Châu Á',
+    'Chương trình quốc tế tại VN',
+    'Canada',
+    'Đức',
+    'Nhật Bản',
+    'Hàn Quốc'
+];
+
+const BUDGET_PRESETS = {
+    '': { usd: null, label: '' },
+    '15000': { usd: 15000, label: '≤ $15.000/năm' },
+    '25000': { usd: 25000, label: '≤ $25.000/năm' },
+    '35000': { usd: 35000, label: '≤ $35.000/năm' },
+    '50000': { usd: 50000, label: '≤ $50.000/năm' },
+    '70000': { usd: 70000, label: '≤ $70.000/năm' },
+    'unlimited': { usd: null, label: 'Không giới hạn' }
+};
+
+function hasOwn(obj, key) {
+    return Boolean(obj && typeof obj === 'object' && Object.prototype.hasOwnProperty.call(obj, key));
+}
+
 function parseNullableNum(val) {
     if (val === "" || val === null || val === undefined) return null;
     const n = Number(val);
     return isNaN(n) ? null : n;
+}
+
+function mapLegacyCountry(country) {
+    const c = (country || "").trim();
+    if (!c) return "";
+    if (VALID_COUNTRIES.includes(c)) return c;
+    if (c === 'Singapore') return 'Singapore/Châu Á';
+    return "";
+}
+
+function inferBudgetKey(detailObj, goalsObj, acObj) {
+    const k = String((detailObj && detailObj.budgetKey) || '').trim();
+    if (k && hasOwn(BUDGET_PRESETS, k)) return k;
+    if (k === 'lt15000') return '15000';
+    if (k === '15000-30000') return '35000';
+    if (k === '30000-50000') return '50000';
+    if (k === 'gt50000') return 'unlimited';
+
+    const lbl = String((detailObj && detailObj.budgetLabel) || goalsObj.budgetLabel || acObj.budgetLabel || '').trim();
+    const rawUsd = hasOwn(detailObj, 'abroadBudget')
+        ? detailObj.abroadBudget
+        : (hasOwn(detailObj, 'budgetUsdPerYear')
+            ? detailObj.budgetUsdPerYear
+            : (hasOwn(goalsObj, 'abroadBudget')
+                ? goalsObj.abroadBudget
+                : (hasOwn(goalsObj, 'budgetUsdPerYear')
+                    ? goalsObj.budgetUsdPerYear
+                    : (hasOwn(acObj, 'abroadBudget') ? acObj.abroadBudget : acObj.budgetUsdPerYear))));
+    const usd = parseNullableNum(rawUsd);
+    if (usd === 15000) return '15000';
+    if (usd === 25000) return '25000';
+    if (usd === 30000 || usd === 35000) return '35000';
+    if (usd === 50000) return '50000';
+    if (usd === 70000) return '70000';
+    if (usd !== null && usd > 0) {
+        if (usd <= 15000) return '15000';
+        if (usd <= 25000) return '25000';
+        if (usd <= 35000) return '35000';
+        if (usd <= 50000) return '50000';
+        if (usd <= 70000) return '70000';
+        return 'unlimited';
+    }
+    if (lbl.toLowerCase().includes('không giới hạn') || lbl.includes('70.000')) return 'unlimited';
+    if (lbl.includes('15.000–30.000') || lbl.includes('15.000-30.000') || lbl.includes('35.000')) return '35000';
+    if (lbl.includes('25.000')) return '25000';
+    if (lbl.includes('30.000–50.000') || lbl.includes('30.000-50.000') || lbl.includes('50.000')) return '50000';
+    if (lbl.includes('< $15.000') || lbl.includes('<$15.000') || lbl.includes('15.000')) return '15000';
+    return '';
 }
 
 function getStep2AcademicMetrics() {
@@ -653,71 +840,58 @@ function getStep2AcademicMetrics() {
 
 const step2Metrics = getStep2AcademicMetrics();
 
-document.getElementById("dreamSchool").value =
-    oldGoals.dreamSchool || "";
-
-document.getElementById("dreamMajor").value =
-    oldGoals.dreamMajor || "";
-
-document.getElementById("dreamCareer").value =
-    oldGoals.dreamCareer || "";
-
-document.getElementById("dreamGoal").value =
-    oldGoals.dreamGoal || "";
-
-document.getElementById("studyAbroad").value =
-    oldGoals.studyAbroad || oldAcademicProfile.studyAbroad || "Không";
-
-if (oldGoals.studyLocation) {
-
-    document.getElementById("studyLocation").value =
-        oldGoals.studyLocation;
-
-}
-
+document.getElementById("dreamSchool").value = oldGoals.dreamSchool || "";
+document.getElementById("dreamMajor").value = oldGoals.dreamMajor || "";
+document.getElementById("dreamCareer").value = oldGoals.dreamCareer || "";
+document.getElementById("dreamGoal").value = oldGoals.dreamGoal || "";
 
 /* =========================================
-   NGÀNH QUAN TÂM & PHƯƠNG THỨC XÉT TUYỂN
+   KHÔI PHỤC TỪNG NHÁNH & CHỈ SỐ DÙNG CHUNG
 ========================================= */
 
-const savedMajors = oldGoals.selected || [];
-const savedMethods = oldGoals.admissionMethods || [];
-const savedAbroadDetail = oldGoals.studyAbroadDetail || {};
+const savedAbroadDetail = (oldGoals.studyAbroadDetail && typeof oldGoals.studyAbroadDetail === 'object') ? oldGoals.studyAbroadDetail : {};
+const savedDomesticSnapshot = (oldGoals.domesticSnapshot && typeof oldGoals.domesticSnapshot === 'object') ? oldGoals.domesticSnapshot : {};
 
-const gpaInputEl = document.getElementById("gpaThpt");
-const comboInputEl = document.getElementById("expectedComboScore");
-const ieltsInputEl = document.getElementById("ieltsScore");
-const satInputEl = document.getElementById("satScore");
+const targetComboEl = document.getElementById("targetCombo");
+const expectedComboEl = document.getElementById("expectedComboScore");
+const gpaThptEl = document.getElementById("gpaThpt");
+const ieltsScoreEl = document.getElementById("ieltsScore");
+const langCertNoteEl = document.getElementById("langCertNote");
+const studyLocationEl = document.getElementById("studyLocation");
 
-const savedGpa = parseNullableNum(
-    Object.prototype.hasOwnProperty.call(oldAcademicProfile, 'gpaThpt') ? oldAcademicProfile.gpaThpt : oldGoals.gpaThpt
+const countrySelectEl = document.getElementById("studyAbroadCountry");
+const satScoreEl = document.getElementById("satScore");
+const budgetSelectEl = document.getElementById("abroadBudget");
+const budgetPillsWrap = document.getElementById("abroadBudgetPills");
+const certHiddenEl = document.getElementById("studyAbroadCert");
+
+const initialPath = (typeof window.getGoalMode === 'function')
+    ? window.getGoalMode({ goals: oldGoals, academicProfile: oldAcademicProfile })
+    : ((oldGoals.goalMode === 'du-hoc' || oldGoals.studyPath === 'du-hoc' || oldGoals.studyAbroad === 'Có' || oldAcademicProfile.studyAbroad === 'Có' || Boolean(savedAbroadDetail.enabled)) ? 'du-hoc' : 'in-nuoc');
+let currentStudyPath = initialPath;
+
+// 0) Khôi phục các trường dùng chung (GPA THPT & IELTS)
+const restoredSharedGpa = parseNullableNum(
+    hasOwn(oldGoals, 'gpaThpt')
+        ? oldGoals.gpaThpt
+        : (hasOwn(oldAcademicProfile, 'gpaThpt')
+            ? oldAcademicProfile.gpaThpt
+            : (hasOwn(savedDomesticSnapshot, 'gpaThpt')
+                ? savedDomesticSnapshot.gpaThpt
+                : (hasOwn(savedDomesticSnapshot, 'gpaHocBa')
+                    ? savedDomesticSnapshot.gpaHocBa
+                    : (hasOwn(savedAbroadDetail, 'gpaThpt') ? savedAbroadDetail.gpaThpt : oldGoals.gpaHocBa))))
 );
-const hasExplicitExpectedCombo = Object.prototype.hasOwnProperty.call(oldAcademicProfile, 'expectedComboScore') || Object.prototype.hasOwnProperty.call(oldGoals, 'expectedComboScore');
-const savedExpectedCombo = parseNullableNum(
-    Object.prototype.hasOwnProperty.call(oldAcademicProfile, 'expectedComboScore') ? oldAcademicProfile.expectedComboScore : oldGoals.expectedComboScore
-);
-const hasExplicitCertProfile = ('ielts' in oldAcademicProfile) || ('ielts' in oldGoals) || ('sat' in oldAcademicProfile) || ('sat' in oldGoals);
-let savedIelts = parseNullableNum(
-    Object.prototype.hasOwnProperty.call(oldAcademicProfile, 'ielts') ? oldAcademicProfile.ielts : (Object.prototype.hasOwnProperty.call(oldGoals, 'ielts') ? oldGoals.ielts : savedAbroadDetail.ielts)
-);
-let savedSat = parseNullableNum(
-    Object.prototype.hasOwnProperty.call(oldAcademicProfile, 'sat') ? oldAcademicProfile.sat : (Object.prototype.hasOwnProperty.call(oldGoals, 'sat') ? oldGoals.sat : savedAbroadDetail.sat)
+const restoredSharedIelts = parseNullableNum(
+    hasOwn(oldGoals, 'ielts')
+        ? oldGoals.ielts
+        : (hasOwn(oldAcademicProfile, 'ielts')
+            ? oldAcademicProfile.ielts
+            : (hasOwn(savedDomesticSnapshot, 'ielts') ? savedDomesticSnapshot.ielts : savedAbroadDetail.ielts))
 );
 
-if (!hasExplicitCertProfile && savedAbroadDetail.languageCert) {
-    if (savedIelts === null) {
-        const mIelts = String(savedAbroadDetail.languageCert).match(/ielts\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
-        if (mIelts) savedIelts = parseNullableNum(mIelts[1]);
-    }
-    if (savedSat === null) {
-        const mSat = String(savedAbroadDetail.languageCert).match(/sat\s*[:=]?\s*(\d{3,4})/i);
-        if (mSat) savedSat = parseNullableNum(mSat[1]);
-    }
-}
-
-if (gpaInputEl && savedGpa !== null) gpaInputEl.value = savedGpa;
-if (ieltsInputEl && savedIelts !== null) ieltsInputEl.value = savedIelts;
-if (satInputEl && savedSat !== null) satInputEl.value = savedSat;
+if (gpaThptEl && restoredSharedGpa !== null) gpaThptEl.value = restoredSharedGpa;
+if (ieltsScoreEl && restoredSharedIelts !== null) ieltsScoreEl.value = restoredSharedIelts;
 
 if (step2Metrics.avgGpa !== null) {
     const gpaHintRow = document.getElementById("gpaAutoHintRow");
@@ -726,29 +900,123 @@ if (step2Metrics.avgGpa !== null) {
     if (autoGpaValEl) autoGpaValEl.textContent = step2Metrics.avgGpa.toFixed(1);
 }
 
-if (comboInputEl) {
+// 1) Khôi phục dữ liệu Nhánh Trong Nước (kể cả khi đang mở nhánh Du học)
+const restoredDomCombo = hasOwn(savedDomesticSnapshot, 'targetCombo')
+    ? savedDomesticSnapshot.targetCombo
+    : (hasOwn(savedDomesticSnapshot, 'admissionCombo')
+        ? savedDomesticSnapshot.admissionCombo
+        : (oldGoals.targetCombo || oldGoals.admissionCombo || oldAcademicProfile.targetCombo || oldAcademicProfile.admissionCombo || ""));
+if (targetComboEl && restoredDomCombo) {
+    targetComboEl.value = restoredDomCombo;
+}
+
+const hasExplicitDomComboScore =
+    hasOwn(savedDomesticSnapshot, 'expectedComboScore') ||
+    hasOwn(oldGoals, 'expectedComboScore') ||
+    hasOwn(oldAcademicProfile, 'expectedComboScore');
+const restoredDomComboScore = parseNullableNum(
+    hasOwn(savedDomesticSnapshot, 'expectedComboScore')
+        ? savedDomesticSnapshot.expectedComboScore
+        : (hasOwn(oldGoals, 'expectedComboScore') ? oldGoals.expectedComboScore : oldAcademicProfile.expectedComboScore)
+);
+
+const restoredDomLocation = hasOwn(savedDomesticSnapshot, 'studyLocation')
+    ? savedDomesticSnapshot.studyLocation
+    : (oldGoals.studyLocation || "");
+if (studyLocationEl && restoredDomLocation) {
+    studyLocationEl.value = restoredDomLocation;
+}
+
+const restoredDomCertNote = hasOwn(savedDomesticSnapshot, 'langCertNote')
+    ? savedDomesticSnapshot.langCertNote
+    : (oldGoals.langCertNote || oldAcademicProfile.langCertNote || "");
+if (langCertNoteEl && restoredDomCertNote) {
+    langCertNoteEl.value = restoredDomCertNote;
+}
+
+const restoredDomMethods = Array.isArray(savedDomesticSnapshot.admissionMethods)
+    ? savedDomesticSnapshot.admissionMethods
+    : (Array.isArray(oldGoals.admissionMethods) ? oldGoals.admissionMethods : []);
+
+if (expectedComboEl) {
     const comboHintEl = document.getElementById("comboSuggestHint");
-    if (savedExpectedCombo !== null) {
-        comboInputEl.value = savedExpectedCombo;
+    if (restoredDomComboScore !== null) {
+        expectedComboEl.value = restoredDomComboScore;
         if (comboHintEl && step2Metrics.bestCombo) {
             comboHintEl.textContent = `Gợi ý Bước 2 (${step2Metrics.bestCombo.code}): ${step2Metrics.bestCombo.score.toFixed(1)}đ`;
         }
-    } else if (hasExplicitExpectedCombo) {
-        comboInputEl.value = "";
+    } else if (hasExplicitDomComboScore) {
+        expectedComboEl.value = "";
         if (comboHintEl && step2Metrics.bestCombo) {
             comboHintEl.textContent = `Gợi ý Bước 2 (${step2Metrics.bestCombo.code}): ${step2Metrics.bestCombo.score.toFixed(1)}đ`;
         }
     } else if (step2Metrics.bestCombo) {
-        comboInputEl.value = step2Metrics.bestCombo.score.toFixed(1);
+        expectedComboEl.value = step2Metrics.bestCombo.score.toFixed(1);
         if (comboHintEl) {
-            comboHintEl.textContent = `✨ Gợi ý tổ hợp cao nhất Bước 2: ${step2Metrics.bestCombo.code} (${step2Metrics.bestCombo.score.toFixed(1)}đ)`;
+            comboHintEl.textContent = `✨ Gợi ý từ Bước 2: ${step2Metrics.bestCombo.code} (${step2Metrics.bestCombo.score.toFixed(1)}đ)`;
         }
     }
 }
 
+if (step2Metrics.bestCombo) {
+    const comboAutoRow = document.getElementById("comboAutoBtnRow");
+    const comboCodeSpan = document.getElementById("bestComboCodeSpan");
+    if (comboAutoRow) comboAutoRow.style.display = "flex";
+    if (comboCodeSpan) comboCodeSpan.textContent = `${step2Metrics.bestCombo.code} · ${step2Metrics.bestCombo.score.toFixed(1)}đ`;
+}
+
+// 2) Khôi phục dữ liệu Nhánh Du Học / Quốc Tế (kể cả khi đang mở nhánh Trong nước)
+const restoredAbroadCountry = mapLegacyCountry(
+    savedAbroadDetail.country ||
+    oldGoals.abroadCountry ||
+    oldGoals.studyAbroadCountry ||
+    oldAcademicProfile.abroadCountry ||
+    oldAcademicProfile.studyAbroadCountry ||
+    oldAcademicProfile.country ||
+    ""
+);
+if (countrySelectEl && restoredAbroadCountry) {
+    countrySelectEl.value = restoredAbroadCountry;
+}
+
+const restoredAbroadSat = parseNullableNum(
+    hasOwn(savedAbroadDetail, 'sat')
+        ? savedAbroadDetail.sat
+        : (hasOwn(oldGoals, 'sat') ? oldGoals.sat : oldAcademicProfile.sat)
+);
+const restoredBudgetKey = inferBudgetKey(savedAbroadDetail, oldGoals, oldAcademicProfile);
+
+if (satScoreEl && restoredAbroadSat !== null) satScoreEl.value = restoredAbroadSat;
+if (budgetSelectEl && restoredBudgetKey) budgetSelectEl.value = restoredBudgetKey;
+
+function syncBudgetPillsUI(activeKey) {
+    if (!budgetPillsWrap) return;
+    budgetPillsWrap.querySelectorAll(".budget-pill").forEach(btn => {
+        const match = (btn.dataset.budget || "") === (activeKey || "");
+        btn.classList.toggle("active", match);
+        btn.setAttribute("aria-pressed", match ? "true" : "false");
+    });
+}
+syncBudgetPillsUI(restoredBudgetKey);
+
+function applyBestComboFromStep2() {
+    if (!step2Metrics.bestCombo) return;
+    if (targetComboEl && Array.from(targetComboEl.options).some(o => o.value === step2Metrics.bestCombo.code)) {
+        targetComboEl.value = step2Metrics.bestCombo.code;
+    }
+    if (expectedComboEl) {
+        expectedComboEl.value = step2Metrics.bestCombo.score.toFixed(1);
+    }
+    updateEvaluation();
+    autoSaveGoals(true);
+    if (typeof showToast === "function") {
+        showToast(`Đã chọn khối ${step2Metrics.bestCombo.code} (${step2Metrics.bestCombo.score.toFixed(1)}đ) từ Bước 2.`, "success");
+    }
+}
+
 function applyAutoGpaFromScores() {
-    if (!gpaInputEl || step2Metrics.avgGpa === null) return;
-    gpaInputEl.value = step2Metrics.avgGpa.toFixed(1);
+    if (step2Metrics.avgGpa === null || !gpaThptEl) return;
+    gpaThptEl.value = step2Metrics.avgGpa.toFixed(1);
     updateEvaluation();
     autoSaveGoals(true);
     if (typeof showToast === "function") {
@@ -757,14 +1025,22 @@ function applyAutoGpaFromScores() {
 }
 
 /* =========================================
-   LỘ TRÌNH & ĐIỀU HƯỚNG DU HỌC (CONDITIONAL UI)
+   ĐIỀU HƯỚNG 2 NHÁNH: HỌC TRONG NƯỚC vs DU HỌC
 ========================================= */
 
-function selectStudyPath(abroadValue, options = {}) {
-    const isAbroad = abroadValue === "Có";
+function selectStudyPath(pathOrAbroadValue, options = {}) {
+    const isAbroad = (
+        pathOrAbroadValue === "du-hoc" ||
+        pathOrAbroadValue === "duhoc" ||
+        pathOrAbroadValue === "Có" ||
+        pathOrAbroadValue === true
+    );
+    currentStudyPath = isAbroad ? 'du-hoc' : 'in-nuoc';
+
     const btnDomestic = document.getElementById("btnPathDomestic");
     const btnAbroad = document.getElementById("btnPathAbroad");
     const select = document.getElementById("studyAbroad");
+    const statusPill = document.getElementById("studyPathStatusPill");
 
     if (btnDomestic) {
         btnDomestic.classList.toggle("active", !isAbroad);
@@ -773,6 +1049,11 @@ function selectStudyPath(abroadValue, options = {}) {
     if (btnAbroad) {
         btnAbroad.classList.toggle("active", isAbroad);
         btnAbroad.setAttribute("aria-pressed", isAbroad ? "true" : "false");
+    }
+    if (statusPill) {
+        statusPill.textContent = isAbroad ? "✈️ Đi du học / Quốc tế" : "🏠 Học trong nước";
+        statusPill.style.color = isAbroad ? "#7dd3fc" : "#6ee7b7";
+        statusPill.style.borderColor = isAbroad ? "rgba(56,189,248,.45)" : "rgba(52,211,153,.4)";
     }
     if (select && !options.keepSelectValue) {
         select.value = isAbroad ? "Có" : "Không";
@@ -784,20 +1065,89 @@ function selectStudyPath(abroadValue, options = {}) {
 }
 
 function toggleStudyAbroadUI(show, options = {}) {
+    const domPanel = document.getElementById("domesticBranchPanel");
+    const abroadPanel = document.getElementById("abroadBranchPanel");
     const section = document.getElementById("studyAbroadSection");
     const chip = document.getElementById("chipStudyAbroad");
     const select = document.getElementById("studyAbroad");
     const btnDomestic = document.getElementById("btnPathDomestic");
     const btnAbroad = document.getElementById("btnPathAbroad");
 
+    const sharedAcadBadge = document.getElementById("sharedAcadBadge");
+    const gpaLabelText = document.getElementById("gpaThptLabelText");
+    const ieltsLabelText = document.getElementById("ieltsScoreLabelText");
+
+    const domFieldElements = [
+        document.getElementById("targetCombo"),
+        document.getElementById("expectedComboScore"),
+        document.getElementById("langCertNote"),
+        document.getElementById("studyLocationField"),
+        document.getElementById("searchProvince"),
+        document.getElementById("studyLocation"),
+        document.getElementById("admissionMethodsField"),
+        document.getElementById("admissionMethods")
+    ];
+    const domChips = Array.from(document.querySelectorAll('#admissionMethods .chip'));
+
+    const abroadFieldElements = [
+        countrySelectEl,
+        satScoreEl,
+        budgetSelectEl
+    ];
+
     if (show) {
+        if (domPanel) domPanel.style.display = "none";
+        domFieldElements.forEach(el => { if (el) el.style.display = "none"; });
+        domChips.forEach(ch => { ch.style.display = "none"; });
+
+        if (abroadPanel) abroadPanel.style.display = "block";
         if (section) section.style.display = "block";
+        abroadFieldElements.forEach(el => { if (el) el.style.display = ""; });
+        if (budgetPillsWrap) budgetPillsWrap.style.display = "flex";
+        if (certHiddenEl) certHiddenEl.style.display = "none";
+        if (select) select.style.display = "none";
+
+        if (sharedAcadBadge) {
+            sharedAcadBadge.textContent = "Dùng cho xét tuyển Du học / Quốc tế";
+            sharedAcadBadge.style.color = "#7dd3fc";
+            sharedAcadBadge.style.borderColor = "rgba(56,189,248,.4)";
+        }
+        if (gpaLabelText) gpaLabelText.textContent = "🎓 GPA trung bình THPT (thang 10)";
+        if (ieltsLabelText) ieltsLabelText.textContent = "🌐 Điểm IELTS (nếu có)";
+
         if (chip) chip.classList.add("selected");
         if (select && select.value !== "Có") select.value = "Có";
         if (btnAbroad) { btnAbroad.classList.add("active"); btnAbroad.setAttribute("aria-pressed", "true"); }
         if (btnDomestic) { btnDomestic.classList.remove("active"); btnDomestic.setAttribute("aria-pressed", "false"); }
     } else {
+        if (domPanel) domPanel.style.display = "block";
+        if (document.getElementById("targetCombo")) document.getElementById("targetCombo").style.display = "";
+        if (document.getElementById("expectedComboScore")) document.getElementById("expectedComboScore").style.display = "";
+        if (document.getElementById("langCertNote")) document.getElementById("langCertNote").style.display = "";
+        if (document.getElementById("studyLocationField")) document.getElementById("studyLocationField").style.display = "flex";
+        if (document.getElementById("searchProvince")) document.getElementById("searchProvince").style.display = "";
+        if (document.getElementById("studyLocation")) document.getElementById("studyLocation").style.display = "";
+        if (document.getElementById("admissionMethodsField")) document.getElementById("admissionMethodsField").style.display = "flex";
+        if (document.getElementById("admissionMethods")) document.getElementById("admissionMethods").style.display = "flex";
+        domChips.forEach(ch => {
+            ch.style.display = (ch.id === "chipStudyAbroad" || ch.dataset.method === "duhoc") ? "none" : "";
+        });
+
+        if (abroadPanel) abroadPanel.style.display = "none";
         if (section) section.style.display = "none";
+        abroadFieldElements.forEach(el => { if (el) el.style.display = "none"; });
+        if (budgetPillsWrap) budgetPillsWrap.style.display = "none";
+        if (certHiddenEl) certHiddenEl.style.display = "none";
+        if (select) select.style.display = "none";
+
+        if (sharedAcadBadge) {
+            sharedAcadBadge.textContent = "Dùng cho xét tuyển Trong nước";
+            sharedAcadBadge.style.color = "#6ee7b7";
+            sharedAcadBadge.style.borderColor = "rgba(52,211,153,.4)";
+        }
+        if (gpaLabelText) gpaLabelText.textContent = "📚 Điểm TB học bạ THPT (thang 10)";
+        if (ieltsLabelText) ieltsLabelText.textContent = "🌐 Chứng chỉ IELTS (nếu có — cộng điểm/quy đổi)";
+
         if (chip) chip.classList.remove("selected");
         if (select && !options.keepSelectValue && select.value === "Có") select.value = "Không";
         if (btnDomestic) { btnDomestic.classList.add("active"); btnDomestic.setAttribute("aria-pressed", "true"); }
@@ -808,108 +1158,90 @@ function toggleStudyAbroadUI(show, options = {}) {
 }
 
 function updateStudyAbroadRoadmap() {
-    const country = document.getElementById("studyAbroadCountry") ? document.getElementById("studyAbroadCountry").value : "";
+    const country = countrySelectEl ? countrySelectEl.value : "";
     const tipsList = document.getElementById("studyAbroadTips");
     if (!tipsList) return;
 
     const roadmaps = {
         "Mỹ": [
-            "<strong>GPA THPT:</strong> Từ 8.5/10 trở lên, ưu tiên môn nâng cao.",
-            "<strong>Chuẩn hóa:</strong> SAT 1400+ hoặc ACT 30+ kèm IELTS 7.0+.",
-            "<strong>Ngoại khóa & Luận:</strong> Dự án có chiều sâu, Common App Essay và thư giới thiệu."
+            "<strong>GPA &amp; Chuẩn hóa:</strong> GPA THPT từ 8.5/10+, SAT 1350–1500+ và IELTS 7.0+.",
+            "<strong>Hồ sơ nổi bật:</strong> Hoạt động ngoại khóa có chiều sâu, Common App Essay &amp; thư giới thiệu."
         ],
         "Úc": [
-            "<strong>Học thuật:</strong> Xét thẳng điểm tốt nghiệp hoặc học bạ (GPA 8.0+ nhóm Go8).",
-            "<strong>Ngoại ngữ:</strong> IELTS Academic 6.5+ (không band nào dưới 6.0).",
-            "<strong>Visa & Ở lại:</strong> Chứng minh tài chính Visa 500; cơ hội làm việc 2–4 năm."
-        ],
-        "Canada": [
-            "<strong>GPA THPT:</strong> Từ 8.0/10; khối STEM cần vững Toán, Lý/Hóa.",
-            "<strong>Ngoại ngữ:</strong> IELTS 6.5+ (không kỹ năng dưới 6.0) hoặc Duolingo.",
-            "<strong>Visa & PGWP:</strong> Nộp Study Permit sớm 4–6 tháng; ở lại làm việc tới 3 năm."
+            "<strong>Học lực &amp; IELTS:</strong> GPA THPT từ 7.8–8.5/10 và IELTS Academic 6.5+ (không band &lt; 6.0).",
+            "<strong>Cơ hội ở lại:</strong> Visa làm việc sau tốt nghiệp 2–4 năm cùng nhiều học bổng 20–50%."
         ],
         "Anh": [
-            "<strong>Lộ trình:</strong> Học Dự bị ĐH 1 năm (Foundation) hoặc xét thẳng A-Levels/IB.",
-            "<strong>Chứng chỉ:</strong> IELTS UKVI 6.0–6.5+ và nộp tối đa 5 khóa qua UCAS.",
-            "<strong>Hạn nộp:</strong> UCAS tháng 1 hàng năm (Oxford/Cambridge/Y khoa tháng 10)."
+            "<strong>Lộ trình &amp; UCAS:</strong> Xét Foundation/tuyển thẳng, IELTS UKVI 6.0–6.5+, Personal Statement qua UCAS.",
+            "<strong>Thời gian:</strong> Cử nhân tại Anh thường 3 năm, tối ưu chi phí và ra trường sớm."
         ],
-        "Nhật Bản": [
-            "<strong>Tiếng Nhật / Anh:</strong> JLPT N3–N2 (hệ Nhật) hoặc IELTS 6.5+ & SAT (hệ Anh SGU).",
-            "<strong>Kỳ thi EJU:</strong> Thi Toán, Khoa học/Xã hội & Tiếng Nhật vào trường công.",
-            "<strong>Học bổng:</strong> Nhiều học bổng MEXT và cơ hội việc làm sau tốt nghiệp."
+        "Singapore/Châu Á": [
+            "<strong>Điểm &amp; Học bổng:</strong> Công lập top (NUS, NTU, châu Á) ưu tiên GPA 8.5+, IELTS 6.5–7.0+.",
+            "<strong>Chi phí hợp lý:</strong> Nhiều học bổng Chính phủ &amp; doanh nghiệp châu Á ($5.000–$20.000/năm)."
         ],
-        "Hàn Quốc": [
-            "<strong>Ngôn ngữ & GPA:</strong> TOPIK 3+ (vào thẳng) hoặc học tiếng D-4-1; GPA 7.0–7.5+.",
-            "<strong>Học bổng:</strong> GKS toàn phần hoặc miễn giảm 30–100% học phí theo TOPIK.",
-            "<strong>Ngành mạnh:</strong> CNTT, Bán dẫn, Thiết kế truyền thông & Quản trị."
+        "Chương trình quốc tế tại VN": [
+            "<strong>Bằng cấp quốc tế tại VN:</strong> RMIT, VinUni, BUV, Fulbright, USTH, VGU nhận GPA 7.0–8.5+ &amp; IELTS 6.0–6.5+.",
+            "<strong>Linh hoạt ngân sách:</strong> Tiết kiệm chi phí sinh hoạt nước ngoài, vẫn có cơ hội học bổng 25–100%."
+        ],
+        "Canada": [
+            "<strong>Học lực &amp; Co-op:</strong> GPA từ 8.0–8.5/10+ và IELTS 6.5+, nổi bật với chương trình vừa học vừa làm (Co-op).",
+            "<strong>Định hướng dài hạn:</strong> Chính sách PGWP cho phép ở lại làm việc sau tốt nghiệp tới 3 năm."
         ],
         "Đức": [
-            "<strong>Dự bị & Thẩm tra:</strong> Đủ chuẩn ĐH VN -> học Studienkolleg 1 năm; cần APS & TestAS.",
-            "<strong>Ngoại ngữ:</strong> Tiếng Đức B1/B2 hoặc IELTS 6.5+ (hệ tiếng Anh).",
-            "<strong>Học phí:</strong> Đa số đại học công lập Đức miễn 100% học phí."
+            "<strong>Học phí công lập €0:</strong> Đại học công lập Đức miễn học phí, chú trọng TestAS, APS và ngoại ngữ (Đức B2/C1 hoặc Anh IELTS 6.5+).",
+            "<strong>Khối ngành thế mạnh:</strong> Kỹ thuật, Cơ khí, CNTT, Khoa học Tự nhiên."
         ],
-        "Singapore": [
-            "<strong>Công lập (NUS/NTU/SMU):</strong> Điểm THPT 9.0+, IELTS 6.5–7.0+ và phỏng vấn.",
-            "<strong>Liên kết quốc tế:</strong> Yêu cầu linh hoạt hơn (GPA 7.0+, IELTS 6.0+).",
-            "<strong>Học bổng:</strong> Nhiều học bổng ASEAN danh giá, gần Việt Nam."
+        "Nhật Bản": [
+            "<strong>Học bổng MEXT / Hệ tiếng Anh:</strong> IELTS 6.0–6.5+ (hoặc JLPT N2/N1) cùng GPA từ 7.8–8.5/10+.",
+            "<strong>Học phí hợp lý:</strong> Quốc lập Nhật Bản dao động $3.500–$6.000/năm, nhiều cơ hội miễn giảm."
+        ],
+        "Hàn Quốc": [
+            "<strong>GPA &amp; Ngoại ngữ:</strong> GPA 8.0+, IELTS 6.0–6.5+ hoặc TOPIK 3–4+ để săn học bổng 30–100%.",
+            "<strong>Ngành mũi nhọn:</strong> Kỹ thuật bán dẫn, AI, Truyền thông, Kinh doanh quốc tế."
         ]
     };
 
     const tips = roadmaps[country] || [
-        "<strong>GPA THPT:</strong> Duy trì từ 8.0/10 trở lên ở các môn trọng điểm.",
-        "<strong>Chứng chỉ:</strong> Thi IELTS 6.5+ hoặc SAT trước học kỳ 1 lớp 12.",
-        "<strong>Ngoại khóa & Luận:</strong> 2–3 dự án học thuật/cộng đồng và Personal Statement rõ nét."
+        "<strong>GPA &amp; Ngoại ngữ:</strong> Duy trì GPA từ 8.0/10+ và IELTS 6.5+ (kèm SAT nếu nhắm học bổng top).",
+        "<strong>Ngân sách &amp; Quốc gia:</strong> Chọn quốc gia và mức học phí phù hợp để lọc trường chính xác."
     ];
 
     tipsList.innerHTML = tips.map(t => `<li>${t}</li>`).join('');
 }
 
-document.querySelectorAll("#majors .chip").forEach(chip => {
-    if (savedMajors.includes(chip.textContent.trim())) {
-        chip.classList.add("selected");
-    }
-    chip.addEventListener("click", function () {
-        this.classList.toggle("selected");
-        updateEvaluation();
-        autoSaveGoals(true);
-    });
-});
-
 document.querySelectorAll("#admissionMethods .chip").forEach(chip => {
     const val = chip.dataset.method || chip.textContent.trim();
-    if (savedMethods.includes(val) || savedMethods.includes(chip.textContent.trim()) || (val === "duhoc" && (oldGoals.studyAbroad === "Có" || savedAbroadDetail.enabled))) {
+    if ((val !== "duhoc" && chip.id !== "chipStudyAbroad") && (restoredDomMethods.includes(val) || restoredDomMethods.includes(chip.textContent.trim()))) {
         chip.classList.add("selected");
     }
     chip.addEventListener("click", function () {
         this.classList.toggle("selected");
         if (this.dataset.method === "duhoc" || this.id === "chipStudyAbroad") {
-            toggleStudyAbroadUI(this.classList.contains("selected"));
+            selectStudyPath(this.classList.contains("selected") ? "du-hoc" : "in-nuoc");
+            return;
         }
         updateEvaluation();
         autoSaveGoals(true);
     });
 });
 
-const countrySelectEl = document.getElementById("studyAbroadCountry");
-const certInputEl = document.getElementById("studyAbroadCert");
-
-// Khởi tạo khôi phục trạng thái du học từ LocalStorage
-const isInitialAbroad = savedMethods.includes("duhoc") ||
-    oldGoals.studyAbroad === "Có" ||
-    oldAcademicProfile.studyAbroad === "Có" ||
-    Boolean(savedAbroadDetail.enabled);
-
-if (savedAbroadDetail.country && countrySelectEl) {
-    countrySelectEl.value = savedAbroadDetail.country;
+if (budgetPillsWrap) {
+    budgetPillsWrap.querySelectorAll(".budget-pill").forEach(btn => {
+        btn.addEventListener("click", function () {
+            const bKey = this.dataset.budget || "";
+            if (budgetSelectEl) {
+                budgetSelectEl.value = (budgetSelectEl.value === bKey) ? "" : bKey;
+            }
+            syncBudgetPillsUI(budgetSelectEl ? budgetSelectEl.value : "");
+            updateEvaluation();
+            autoSaveGoals(true);
+        });
+    });
 }
-if (certInputEl) {
-    const restoredCert = savedAbroadDetail.manualLanguageCert !== undefined
-        ? savedAbroadDetail.manualLanguageCert
-        : (savedAbroadDetail.languageCert || "");
-    certInputEl.value = restoredCert;
-}
-selectStudyPath(isInitialAbroad ? "Có" : "Không", {
-    keepSelectValue: !isInitialAbroad && oldGoals.studyAbroad === "Chưa xác định",
+
+// Khởi tạo hiển thị nhánh ban đầu (không ghi đè LocalStorage khi mới mở trang)
+selectStudyPath(initialPath, {
+    keepSelectValue: initialPath === 'in-nuoc' && oldGoals.studyAbroad === "Chưa xác định",
     skipAutoSave: true
 });
 
@@ -920,172 +1252,73 @@ if (countrySelectEl) {
         autoSaveGoals(true);
     });
 }
-
-if (certInputEl) {
-    certInputEl.addEventListener("input", function () {
+if (budgetSelectEl) {
+    budgetSelectEl.addEventListener("change", function () {
+        syncBudgetPillsUI(this.value);
         updateEvaluation();
-        autoSaveGoals(false);
+        autoSaveGoals(true);
     });
-    certInputEl.addEventListener("blur", function () {
+}
+if (targetComboEl) {
+    targetComboEl.addEventListener("change", function () {
+        updateEvaluation();
         autoSaveGoals(true);
     });
 }
 
-
 /* =========================================
-   ĐÁNH GIÁ MỤC TIÊU
+   ĐÁNH GIÁ TÓM TẮT MỤC TIÊU THEO NHÁNH
 ========================================= */
 
 function updateEvaluation() {
+    const school = document.getElementById("dreamSchool").value.trim();
+    const major = document.getElementById("dreamMajor").value.trim();
+    const career = document.getElementById("dreamCareer").value.trim();
+    const location = studyLocationEl ? studyLocationEl.value : "";
+    const dream = document.getElementById("dreamGoal").value.trim();
+    const isAbroadActive = currentStudyPath === 'du-hoc';
+    const gpaVal = parseNullableNum(gpaThptEl ? gpaThptEl.value : null);
+    const ieltsVal = parseNullableNum(ieltsScoreEl ? ieltsScoreEl.value : null);
 
-    const school =
-        document.getElementById("dreamSchool").value.trim();
+    const evaluation = document.getElementById("evaluationText");
+    if (!evaluation) return;
 
-    const major =
-        document.getElementById("dreamMajor").value.trim();
+    const parts = [];
+    parts.push(`🧭 Hướng đi: <b>${isAbroadActive ? '✈️ 2. Đi du học / Quốc tế' : '🏠 1. Học trong nước'}</b>`);
 
-    const career =
-        document.getElementById("dreamCareer").value.trim();
-
-    const location =
-        document.getElementById("studyLocation").value;
-
-    const abroad =
-        document.getElementById("studyAbroad").value;
-
-    const dream =
-        document.getElementById("dreamGoal").value.trim();
-
-    const gpaVal = parseNullableNum(document.getElementById("gpaThpt") ? document.getElementById("gpaThpt").value : null);
-    const comboVal = parseNullableNum(document.getElementById("expectedComboScore") ? document.getElementById("expectedComboScore").value : null);
-    const ieltsVal = parseNullableNum(document.getElementById("ieltsScore") ? document.getElementById("ieltsScore").value : null);
-    const satVal = parseNullableNum(document.getElementById("satScore") ? document.getElementById("satScore").value : null);
-    const isAbroadActive = Boolean(
-        document.getElementById("btnPathAbroad")?.classList.contains("active") ||
-        abroad === "Có" ||
-        document.getElementById("chipStudyAbroad")?.classList.contains("selected")
-    );
-
-
-    const evaluation =
-        document.getElementById("evaluationText");
-
-
-    const goalInfo =
-        document.getElementById("goalInfo");
-
-
-    let content = "";
-
-
-    if (!school &&
-        !major &&
-        !career &&
-        !location &&
-        !dream &&
-        gpaVal === null &&
-        comboVal === null &&
-        ieltsVal === null &&
-        satVal === null &&
-        !isAbroadActive) {
-
-        content = `
-            <b>🎯 Bắt đầu xây dựng mục tiêu</b>
-            <br><br>
-            Hãy nhập học lực hoặc mục tiêu trường, ngành học của bạn.
-        `;
-
+    if (isAbroadActive) {
+        const countryVal = countrySelectEl ? countrySelectEl.value : "";
+        const satVal = parseNullableNum(satScoreEl ? satScoreEl.value : null);
+        const bKey = budgetSelectEl ? budgetSelectEl.value : "";
+        const bMeta = BUDGET_PRESETS[bKey] || BUDGET_PRESETS[''];
+        const items = [];
+        if (countryVal) items.push(`Khu vực: <b>${countryVal}</b>`);
+        if (gpaVal !== null) items.push(`GPA: <b>${gpaVal}</b>/10`);
+        if (ieltsVal !== null) items.push(`IELTS: <b>${ieltsVal}</b>`);
+        if (satVal !== null) items.push(`SAT: <b>${satVal}</b>`);
+        if (bMeta.label) items.push(`Ngân sách: <b>${bMeta.label}</b>`);
+        if (items.length) parts.push(`✈️ Hồ sơ quốc tế: ${items.join(' · ')}`);
     } else {
-
-        content = `
-            <b>🎯 Hồ sơ mục tiêu của bạn</b>
-            <br><br>
-        `;
-
-        const acadParts = [];
-        if (gpaVal !== null) acadParts.push(`GPA: <b>${gpaVal}</b>/10`);
-        if (comboVal !== null) acadParts.push(`Tổ hợp: <b>${comboVal}</b>/30`);
-        if (ieltsVal !== null) acadParts.push(`IELTS: <b>${ieltsVal}</b>`);
-        if (satVal !== null) acadParts.push(`SAT: <b>${satVal}</b>`);
-        if (acadParts.length) {
-            content += `📋 Năng lực: ${acadParts.join(' · ')}<br>`;
-        }
-
-
-        if (school) {
-
-            content +=
-                `🏫 Trường mong muốn: <b>${school}</b><br>`;
-
-        }
-
-
-        if (major) {
-
-            content +=
-                `🎓 Ngành mong muốn: <b>${major}</b><br>`;
-
-        }
-
-
-        if (career) {
-
-            content +=
-                `💼 Nghề nghiệp: <b>${career}</b><br>`;
-
-        }
-
-
-        if (location) {
-
-            content +=
-                `📍 Nơi học: <b>${location}</b><br>`;
-
-        }
-
-
-        content +=
-            `🧭 Nguyện vọng: <b>${isAbroadActive ? '✈️ Có đi du học' : '🏠 Học trong nước'}</b>`;
-
-        if (isAbroadActive) {
-            const countryVal = document.getElementById("studyAbroadCountry") ? document.getElementById("studyAbroadCountry").value : "";
-            const certVal = document.getElementById("studyAbroadCert") ? document.getElementById("studyAbroadCert").value.trim() : "";
-            if (countryVal) content += `<br>✈️ Quốc gia mục tiêu: <b>${countryVal}</b>`;
-            if (certVal) content += `<br>📜 Chứng chỉ bổ sung: <b>${certVal}</b>`;
-        }
-
-
-        if (dream) {
-
-            content += `
-                <br><br>
-                🌟 Ước mơ:
-                <b>${dream}</b>
-            `;
-
-        }
-
-        const selectedMethods = [
-            ...document.querySelectorAll("#admissionMethods .chip.selected")
-        ].map(c => c.textContent.trim().replace(/^[\uD800-\uDBFF][\uDC00-\uDFFF]\s*/, ''));
-        if (selectedMethods.length) {
-            content += `<br><br>📋 Phương thức xét tuyển: <b>${selectedMethods.join(' · ')}</b>`;
-        }
-
+        const comboVal = targetComboEl ? targetComboEl.value : "";
+        const scoreVal = parseNullableNum(expectedComboEl ? expectedComboEl.value : null);
+        const noteVal = langCertNoteEl ? langCertNoteEl.value.trim() : "";
+        const items = [];
+        if (comboVal) items.push(`Khối: <b>${comboVal}</b>`);
+        if (scoreVal !== null) items.push(`Điểm tổ hợp: <b>${scoreVal}</b>/30`);
+        if (gpaVal !== null) items.push(`Học bạ: <b>${gpaVal}</b>/10`);
+        if (ieltsVal !== null) items.push(`IELTS: <b>${ieltsVal}</b>`);
+        if (noteVal) items.push(`Chứng chỉ: <b>${noteVal}</b>`);
+        if (items.length) parts.push(`📋 Năng lực trong nước: ${items.join(' · ')}`);
     }
 
+    if (school) parts.push(`🏫 Trường: <b>${school}</b>`);
+    if (major) parts.push(`🎓 Ngành: <b>${major}</b>`);
+    if (career) parts.push(`💼 Nghề nghiệp: <b>${career}</b>`);
+    if (!isAbroadActive && location) parts.push(`📍 Tỉnh/Thành: <b>${location}</b>`);
+    if (dream) parts.push(`🌟 Ước mơ: <b>${dream}</b>`);
 
-    evaluation.innerHTML = content;
-
-    if (goalInfo) {
-        goalInfo.innerHTML = `
-            <strong>🎯 NS AI đang ghi nhận mục tiêu của bạn</strong>
-            <p>Hệ thống sẽ kết hợp mục tiêu với điểm số, sở thích và tính cách để hỗ trợ định hướng ngành nghề.</p>
-        `;
-    }
-
+    evaluation.innerHTML = `<b>🎯 Tóm tắt mục tiêu của bạn</b><br><br>${parts.join('<br>')}`;
 }
-
 
 /* =========================================
    DANH SÁCH TRƯỜNG ĐÃ LƯU (BOOKMARK INTEGRATION)
@@ -1132,8 +1365,8 @@ function renderBookmarkedSchools() {
     container.innerHTML = `
         <div style="margin-top: 8px; padding: 10px 14px; background: rgba(245, 158, 11, 0.07); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 10px;">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
-                <span style="font-size: 0.85rem; color: #fbbf24; font-weight: 600;">⭐ Các trường bạn đã quan tâm tại trang Tra cứu:</span>
-                <a href="truonghoc.html" style="font-size: 0.8rem; color: #38bdf8; text-decoration: none;">🔍 Tra cứu thêm trường →</a>
+                <span style="font-size: 0.85rem; color: #fbbf24; font-weight: 600;">⭐ Các trường bạn đã quan tâm:</span>
+                <a href="truonghoc.html" style="font-size: 0.8rem; color: #38bdf8; text-decoration: none;">🔍 Tra cứu thêm →</a>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px;">
                 ${bookmarks.map(name => {
@@ -1146,7 +1379,6 @@ function renderBookmarkedSchools() {
                     `;
                 }).join('')}
             </div>
-            <p style="margin: 6px 0 0; font-size: 0.75rem; color: #94a3b8;">💡 Bấm vào một trường ở trên để tự động chọn làm trường mục tiêu mơ ước.</p>
         </div>
     `;
 }
@@ -1156,100 +1388,134 @@ function selectBookmarkedSchool(schoolName) {
     if (!input) return;
     input.value = schoolName;
     updateEvaluation();
-
-    // Tự động lưu vào ns_goals
-    try {
-        const goals = (typeof read === 'function' ? read('goals') : null) || {};
-        goals.dreamSchool = schoolName;
-        goals.noGoal = false;
-        if (typeof save === 'function') {
-            save('goals', goals);
-        } else {
-            localStorage.setItem('ns_goals', JSON.stringify(goals));
-        }
-        if (typeof showToast === 'function') {
-            showToast(`Đã chọn "${schoolName}" làm trường mục tiêu!`, 'success');
-        }
-    } catch (e) {}
-
+    autoSaveGoals(true);
+    if (typeof showToast === 'function') {
+        showToast(`Đã chọn "${schoolName}" làm trường mục tiêu!`, 'success');
+    }
     renderBookmarkedSchools();
 }
 
-
 /* =========================================
-   CẬP NHẬT KHI NHẬP & AUTO-SAVE HỒ SƠ MỤC TIÊU
+   CẬP NHẬT KHI NHẬP & AUTO-SAVE HỒ SƠ 2 NHÁNH
 ========================================= */
 
 let goalsAutoSaveTimer = null;
 
 function collectGoalsPayload() {
     const currentSavedGoals = (typeof read === 'function' ? read('goals') : null) || oldGoals || {};
-    const gpaEl = document.getElementById("gpaThpt");
-    const comboEl = document.getElementById("expectedComboScore");
-    const ieltsEl = document.getElementById("ieltsScore");
-    const satEl = document.getElementById("satScore");
 
-    const gpaThpt = parseNullableNum(gpaEl ? gpaEl.value : null);
-    const expectedComboScore = parseNullableNum(comboEl ? comboEl.value : null);
-    const ieltsVal = parseNullableNum(ieltsEl ? ieltsEl.value : null);
-    const satValRaw = parseNullableNum(satEl ? satEl.value : null);
-    const satVal = satValRaw !== null ? Math.round(satValRaw) : null;
+    // Chỉ số dùng chung
+    const sharedGpa = parseNullableNum(gpaThptEl ? gpaThptEl.value : null);
+    const sharedIelts = parseNullableNum(ieltsScoreEl ? ieltsScoreEl.value : null);
 
-    const selectedMajors = [
-        ...document.querySelectorAll("#majors .chip.selected")
-    ].map(chip => chip.textContent.trim());
-
-    const selectedMethods = [
+    // Nhánh 1: Trong nước
+    const domCombo = targetComboEl ? targetComboEl.value : "";
+    const domComboScore = parseNullableNum(expectedComboEl ? expectedComboEl.value : null);
+    const domCertNote = langCertNoteEl ? langCertNoteEl.value.trim() : "";
+    const domLocation = studyLocationEl ? studyLocationEl.value : "";
+    const domMethods = [
         ...document.querySelectorAll("#admissionMethods .chip.selected")
-    ].map(chip => chip.dataset.method || chip.textContent.trim());
+    ]
+        .map(chip => chip.dataset.method || chip.textContent.trim())
+        .filter(m => m && m !== 'duhoc');
 
-    const studyAbroadSelectVal = document.getElementById("studyAbroad") ? document.getElementById("studyAbroad").value : "Không";
-    const isAbroadSelected = Boolean(
-        document.getElementById("btnPathAbroad")?.classList.contains("active") ||
-        selectedMethods.includes("duhoc") ||
-        studyAbroadSelectVal === "Có"
-    );
-    const studyAbroadValue = isAbroadSelected ? "Có" : (studyAbroadSelectVal === "Chưa xác định" ? "Chưa xác định" : "Không");
-    const abroadCountry = document.getElementById("studyAbroadCountry") ? document.getElementById("studyAbroadCountry").value : "";
-    const manualCertText = document.getElementById("studyAbroadCert") ? document.getElementById("studyAbroadCert").value.trim() : "";
+    // Nhánh 2: Du học / Quốc tế
+    const abroadCountry = countrySelectEl ? countrySelectEl.value : "";
+    const abroadSatRaw = parseNullableNum(satScoreEl ? satScoreEl.value : null);
+    const abroadSat = abroadSatRaw !== null ? Math.round(abroadSatRaw) : null;
+    const budgetKey = budgetSelectEl ? budgetSelectEl.value : "";
+    const budgetPreset = BUDGET_PRESETS[budgetKey] || BUDGET_PRESETS[''];
+
+    const isAbroadSelected = currentStudyPath === 'du-hoc';
+    const studyAbroadValue = isAbroadSelected ? "Có" : "Không";
+    const selectedMethods = isAbroadSelected ? ['duhoc'] : domMethods;
 
     const certParts = [];
-    if (ieltsVal !== null) certParts.push(`IELTS ${ieltsVal}`);
-    if (satVal !== null) certParts.push(`SAT ${satVal}`);
-    const abroadCert = manualCertText || certParts.join(" · ");
+    if (sharedIelts !== null) certParts.push(`IELTS ${sharedIelts}`);
+    if (abroadSat !== null) certParts.push(`SAT ${abroadSat}`);
+    const abroadCertStr = certParts.join(" · ");
+    if (certHiddenEl) certHiddenEl.value = abroadCertStr;
+
+    // Giữ nguyên toàn bộ nháp của nhánh không active để F5 không mất trường ẩn
+    const domesticSnapshot = {
+        targetCombo: domCombo,
+        admissionCombo: domCombo,
+        expectedComboScore: domComboScore,
+        gpaThpt: sharedGpa,
+        gpaHocBa: sharedGpa,
+        ielts: sharedIelts,
+        langCertNote: domCertNote,
+        studyLocation: domLocation,
+        admissionMethods: domMethods
+    };
+
+    const studyAbroadDetail = {
+        enabled: isAbroadSelected,
+        country: abroadCountry,
+        gpaThpt: sharedGpa,
+        ielts: sharedIelts,
+        sat: abroadSat,
+        abroadBudget: budgetPreset.usd,
+        budgetUsdPerYear: budgetPreset.usd,
+        budgetLabel: budgetPreset.label,
+        budgetKey: budgetKey,
+        languageCert: abroadCertStr
+    };
 
     const data = {
+        goalMode: currentStudyPath,
+        studyPath: currentStudyPath,
+        studyAbroad: studyAbroadValue,
         dreamSchool: document.getElementById("dreamSchool") ? document.getElementById("dreamSchool").value.trim() : "",
         dreamMajor: document.getElementById("dreamMajor") ? document.getElementById("dreamMajor").value.trim() : "",
         dreamCareer: document.getElementById("dreamCareer") ? document.getElementById("dreamCareer").value.trim() : "",
-        studyLocation: document.getElementById("studyLocation") ? document.getElementById("studyLocation").value : "",
-        gpaThpt: gpaThpt,
-        expectedComboScore: expectedComboScore,
-        ielts: ieltsVal,
-        sat: satVal,
-        studyAbroad: studyAbroadValue,
+        studyLocation: isAbroadSelected ? "" : domLocation,
         dreamGoal: document.getElementById("dreamGoal") ? document.getElementById("dreamGoal").value.trim() : "",
+
+        // Chỉ số dùng chung
+        gpaThpt: sharedGpa,
+        gpaHocBa: sharedGpa,
+        ielts: sharedIelts,
+
+        // Trường theo nhánh active (nhánh còn lại bảo toàn trong Snapshot/Detail)
+        targetCombo: isAbroadSelected ? "" : domCombo,
+        admissionCombo: isAbroadSelected ? "" : domCombo,
+        expectedComboScore: isAbroadSelected ? null : domComboScore,
+        langCertNote: isAbroadSelected ? "" : domCertNote,
+        sat: isAbroadSelected ? abroadSat : null,
+        abroadCountry: isAbroadSelected ? abroadCountry : "",
+        studyAbroadCountry: isAbroadSelected ? abroadCountry : "",
+        abroadBudget: isAbroadSelected ? budgetPreset.usd : null,
+        budgetUsdPerYear: isAbroadSelected ? budgetPreset.usd : null,
+        budgetLabel: isAbroadSelected ? budgetPreset.label : "",
+
         admissionMethods: selectedMethods,
-        studyAbroadDetail: {
-            enabled: isAbroadSelected,
-            country: abroadCountry,
-            languageCert: abroadCert,
-            manualLanguageCert: manualCertText,
-            ielts: ieltsVal,
-            sat: satVal
-        },
-        selected: selectedMajors.length ? selectedMajors : (Array.isArray(currentSavedGoals.selected) ? currentSavedGoals.selected : []),
+        domesticSnapshot: domesticSnapshot,
+        studyAbroadDetail: studyAbroadDetail,
+        selected: Array.isArray(currentSavedGoals.selected) ? currentSavedGoals.selected : [],
         other: document.getElementById("other")
             ? document.getElementById("other").value.trim()
             : (currentSavedGoals.other || "")
     };
 
     const academicProfileData = {
-        gpaThpt: gpaThpt,
-        expectedComboScore: expectedComboScore,
-        ielts: ieltsVal,
-        sat: satVal,
-        studyAbroad: isAbroadSelected ? "Có" : "Không"
+        goalMode: currentStudyPath,
+        studyPath: currentStudyPath,
+        studyAbroad: studyAbroadValue,
+        targetCombo: isAbroadSelected ? "" : domCombo,
+        admissionCombo: isAbroadSelected ? "" : domCombo,
+        gpaThpt: sharedGpa,
+        gpaHocBa: sharedGpa,
+        expectedComboScore: isAbroadSelected ? null : domComboScore,
+        ielts: sharedIelts,
+        sat: isAbroadSelected ? abroadSat : null,
+        langCertNote: isAbroadSelected ? "" : domCertNote,
+        abroadCountry: isAbroadSelected ? abroadCountry : "",
+        studyAbroadCountry: isAbroadSelected ? abroadCountry : "",
+        country: isAbroadSelected ? abroadCountry : "",
+        abroadBudget: isAbroadSelected ? budgetPreset.usd : null,
+        budgetUsdPerYear: isAbroadSelected ? budgetPreset.usd : null,
+        budgetLabel: isAbroadSelected ? budgetPreset.label : ""
     };
 
     const hasAnyGoal = Boolean(
@@ -1257,15 +1523,13 @@ function collectGoalsPayload() {
         data.dreamSchool ||
         data.dreamCareer ||
         data.dreamGoal ||
-        gpaThpt !== null ||
-        expectedComboScore !== null ||
-        ieltsVal !== null ||
-        satVal !== null ||
+        sharedGpa !== null ||
+        sharedIelts !== null ||
+        (!isAbroadSelected && (domCombo || domComboScore !== null || domCertNote || domLocation || domMethods.length > 0)) ||
+        (isAbroadSelected && (abroadSat !== null || abroadCountry || budgetKey)) ||
         isAbroadSelected ||
-        (data.admissionMethods && data.admissionMethods.length) ||
         (data.selected && data.selected.length) ||
-        data.other ||
-        (data.studyAbroadDetail && data.studyAbroadDetail.enabled)
+        data.other
     );
     data.noGoal = !hasAnyGoal;
 
@@ -1273,10 +1537,10 @@ function collectGoalsPayload() {
         data,
         academicProfileData,
         hasAnyGoal,
-        gpaEl,
-        comboEl,
-        ieltsEl,
-        satEl
+        domComboScore,
+        sharedGpa,
+        sharedIelts,
+        abroadSat
     };
 }
 
@@ -1316,9 +1580,10 @@ window.addEventListener("pagehide", function () {
     "dreamMajor",
     "dreamCareer",
     "dreamGoal",
-    "gpaThpt",
     "expectedComboScore",
+    "gpaThpt",
     "ieltsScore",
+    "langCertNote",
     "satScore"
 ].forEach(id => {
     const el = document.getElementById(id);
@@ -1338,30 +1603,21 @@ window.addEventListener("pagehide", function () {
     });
 });
 
+if (studyLocationEl) {
+    studyLocationEl.addEventListener("change", function() {
+        updateEvaluation();
+        autoSaveGoals(true);
+    });
+}
 
-document
-    .getElementById("studyLocation")
-    .addEventListener(
-        "change",
-        function() {
-            updateEvaluation();
-            autoSaveGoals(true);
-        }
-    );
-
-
-document
-    .getElementById("studyAbroad")
-    .addEventListener(
-        "change",
-        function() {
-            selectStudyPath(this.value === "Có" ? "Có" : "Không", {
-                keepSelectValue: this.value === "Chưa xác định"
-            });
-            autoSaveGoals(true);
-        }
-    );
-
+const hiddenStudyAbroadEl = document.getElementById("studyAbroad");
+if (hiddenStudyAbroadEl) {
+    hiddenStudyAbroadEl.addEventListener("change", function() {
+        selectStudyPath(this.value === "Có" ? "du-hoc" : "in-nuoc", {
+            keepSelectValue: this.value === "Chưa xác định"
+        });
+    });
+}
 
 /* =========================================
    LƯU MỤC TIÊU & HỒ SƠ NĂNG LỰC
@@ -1374,27 +1630,30 @@ function saveGoals(redirect = true) {
     }
 
     const payload = collectGoalsPayload();
-    const { gpaThpt, expectedComboScore, ielts: ieltsVal, sat: satVal } = payload.academicProfileData;
 
-    if (gpaThpt !== null && (gpaThpt < 0 || gpaThpt > 10)) {
-        if (typeof showToast === "function") showToast("GPA THPT phải nằm trong khoảng 0 – 10.", "error");
-        if (payload.gpaEl) payload.gpaEl.focus();
+    if (payload.sharedGpa !== null && (payload.sharedGpa < 0 || payload.sharedGpa > 10)) {
+        if (typeof showToast === "function") showToast("Điểm GPA THPT phải nằm trong khoảng 0 – 10.", "error");
+        if (gpaThptEl) gpaThptEl.focus();
         return false;
     }
-    if (expectedComboScore !== null && (expectedComboScore < 0 || expectedComboScore > 30)) {
-        if (typeof showToast === "function") showToast("Điểm tổ hợp dự kiến phải nằm trong khoảng 0 – 30.", "error");
-        if (payload.comboEl) payload.comboEl.focus();
-        return false;
-    }
-    if (ieltsVal !== null && (ieltsVal < 0 || ieltsVal > 9)) {
+    if (payload.sharedIelts !== null && (payload.sharedIelts < 0 || payload.sharedIelts > 9)) {
         if (typeof showToast === "function") showToast("Điểm IELTS phải nằm trong khoảng 0 – 9.0.", "error");
-        if (payload.ieltsEl) payload.ieltsEl.focus();
+        if (ieltsScoreEl) ieltsScoreEl.focus();
         return false;
     }
-    if (satVal !== null && (satVal < 400 || satVal > 1600)) {
-        if (typeof showToast === "function") showToast("Điểm SAT phải nằm trong khoảng 400 – 1600.", "error");
-        if (payload.satEl) payload.satEl.focus();
-        return false;
+
+    if (currentStudyPath === 'in-nuoc') {
+        if (payload.domComboScore !== null && (payload.domComboScore < 0 || payload.domComboScore > 30)) {
+            if (typeof showToast === "function") showToast("Điểm tổ hợp dự kiến phải nằm trong khoảng 0 – 30.", "error");
+            if (expectedComboEl) expectedComboEl.focus();
+            return false;
+        }
+    } else {
+        if (payload.abroadSat !== null && (payload.abroadSat < 400 || payload.abroadSat > 1600)) {
+            if (typeof showToast === "function") showToast("Điểm SAT phải nằm trong khoảng 400 – 1600.", "error");
+            if (satScoreEl) satScoreEl.focus();
+            return false;
+        }
     }
 
     persistGoalsPayloads(payload);
@@ -1416,7 +1675,6 @@ function saveGoalsAndContinue(event) {
     saveGoals(true);
     return false;
 }
-
 
 /* =========================================
    KHỞI TẠO

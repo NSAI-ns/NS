@@ -178,6 +178,16 @@
       color: #ffffff;
       box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
     }
+    .admin-chart-box canvas {
+      max-width: 100%;
+      height: auto;
+    }
+    @media (max-width: 767px) {
+      .admin-page { padding: 14px 12px 48px; }
+      .admin-charts-grid { grid-template-columns: 1fr; gap: 16px; }
+      .admin-table { font-size: 14px; }
+      .filter-btn { font-size: 14px; min-height: 44px; }
+    }
   </style>
 </head>
 <body>
@@ -823,7 +833,7 @@
         ctx.stroke();
 
         ctx.fillStyle = '#64748b';
-        ctx.font = '11px sans-serif';
+        ctx.font = '12px "Times New Roman", Times, serif';
         ctx.textAlign = 'right';
         ctx.fillText(val, padLeft - 8, y + 4);
       }
@@ -854,7 +864,7 @@
 
           if (v > 0 && barW >= 8) {
             ctx.fillStyle = '#cbd5e1';
-            ctx.font = '9px sans-serif';
+            ctx.font = '10.5px "Times New Roman", Times, serif';
             ctx.textAlign = 'center';
             ctx.fillText(v, bX + barW / 2, bY - 3);
           }
@@ -862,7 +872,7 @@
 
         // Nhãn trục X (2 điểm -> 10 điểm)
         ctx.fillStyle = '#94a3b8';
-        ctx.font = '12px sans-serif';
+        ctx.font = '13px "Times New Roman", Times, serif';
         ctx.textAlign = 'center';
         ctx.fillText(scoreLevels[star] + ' điểm', groupX + groupW / 2, h - 10);
       }
@@ -918,12 +928,12 @@
 
       const posPct = (((count10 + count8) / total) * 100).toFixed(1);
       ctx.fillStyle = '#fff';
-      ctx.font = 'bold 22px sans-serif';
+      ctx.font = 'bold 23px "Times New Roman", Times, serif';
       ctx.textAlign = 'center';
       ctx.fillText(posPct + '%', cX, cY + 2);
 
       ctx.fillStyle = '#94a3b8';
-      ctx.font = '11px sans-serif';
+      ctx.font = '12.5px "Times New Roman", Times, serif';
       ctx.fillText('Hài lòng', cX, cY + 20);
 
       const legendEl = document.getElementById('donutLegend');

@@ -30,25 +30,153 @@ const NS_PREFIX = 'ns_';
 const UNIFIED_PROFILE_KEY = 'ns_ai_user_profile';
 const ALT_PROFILE_KEY = 'ns_test_user_profile';
 const ACADEMIC_PROFILE_SNAKE_KEY = 'ns_academic_profile';
-const PROFILE_KEYS = ['info', 'scores', 'hobbies', 'personalityAnswers', 'personalityCustomAnswers', 'customPersonalityAnswers', 'personalitySelfReflect', 'mbtiType', 'mbti4', 'mbtiData', 'riasecScores', 'riasecTopCode', 'techOrientation', 'choicePressure', 'goals', 'academicProfile'];
+const PROFILE_KEYS = ['info', 'scores', 'hobbies', 'personalityAnswers', 'personalityCustomAnswers', 'customPersonalityAnswers', 'personalitySelfReflect', 'mbtiType', 'mbti4', 'mbtiAxes', 'mbtiData', 'riasecScores', 'riasecTopCode', 'techOrientation', 'choicePressure', 'goals', 'academicProfile'];
 
 const MBTI_INFO = {
-  'INTJ': { title: 'Nhà chiến lược', desc: 'Tư duy chiến lược sắc bén, độc lập, tầm nhìn xa trông rộng và quyết đoán.' },
-  'INTP': { title: 'Nhà tư duy logic', desc: 'Phân tích logic sắc sảo, đam mê tìm tòi lý thuyết và giải mã quy luật phức tạp.' },
-  'ENTJ': { title: 'Nhà chỉ huy', desc: 'Quyết đoán, có tài lãnh đạo, tư duy cấu trúc và định hướng mục tiêu mạnh mẽ.' },
-  'ENTP': { title: 'Người nhìn xa sáng tạo', desc: 'Thông minh, thích tranh luận, sáng tạo không giới hạn và giàu ý tưởng đột phá.' },
-  'INFJ': { title: 'Người cố vấn thấu cảm', desc: 'Giàu lòng trắc ẩn, trực giác sâu sắc, luôn hướng đến các giá trị nhân văn cao đẹp.' },
-  'INFP': { title: 'Người hòa giải lý tưởng', desc: 'Sáng tạo, giàu lòng đồng cảm, sống chân thành và trung thành với giá trị nội tâm.' },
-  'ENFJ': { title: 'Người truyền cảm hứng', desc: 'Nhiệt huyết, thu hút, giỏi kết nối và dẫn dắt người khác phát triển.' },
-  'ENFP': { title: 'Người khám phá tự do', desc: 'Năng động, giàu cảm xúc, sáng tạo linh hoạt và luôn tràn đầy năng lượng tích cực.' },
-  'ISTJ': { title: 'Người trách nhiệm', desc: 'Thực tế, cẩn trọng, tôn trọng quy tắc và luôn hoàn thành cam kết mẫu mực.' },
-  'ISFJ': { title: 'Người bảo vệ chu đáo', desc: 'Tận tụy, ấm áp, kiên nhẫn và luôn chăm sóc người khác một cách chu toàn.' },
-  'ESTJ': { title: 'Nhà điều hành thực tế', desc: 'Tổ chức kỷ luật, thực tế, rõ ràng và giỏi quản lý điều hành quy trình.' },
-  'ESFJ': { title: 'Người chăm sóc tận tâm', desc: 'Nhiệt tình, hòa đồng, chu đáo và luôn tạo ra bầu không khí gắn kết tập thể.' },
-  'ISTP': { title: 'Nhà kỹ thuật điêu luyện', desc: 'Quan sát nhạy bén, thích làm việc thực tế với công cụ máy móc và xử lý sự cố.' },
-  'ISFP': { title: 'Nghệ sĩ phóng khoáng', desc: 'Tinh tế, giàu thẩm mỹ, yêu tự do và có năng khiếu nghệ thuật biểu đạt.' },
-  'ESTP': { title: 'Người khởi xướng thực tế', desc: 'Táo bạo, năng động, hành động thực tế và nhạy bén với cơ hội thị trường.' },
-  'ESFP': { title: 'Người trình diễn hoạt náo', desc: 'Vui vẻ, hào phóng, yêu đời và luôn là tâm điểm kết nối mọi người.' }
+  'INTJ': {
+    title: 'Nhà chiến lược',
+    desc: 'Tư duy hệ thống sắc bén, độc lập, tầm nhìn dài hạn và quyết đoán.',
+    strengths: [
+      'Phân tích vấn đề phức tạp và vạch kế hoạch dài hạn chuẩn xác.',
+      'Tự học nhanh, làm việc độc lập và giữ tiêu chuẩn chuyên môn cao.'
+    ],
+    boredomEnv: 'Công việc lặp đi lặp lại hành chính, thiếu mục tiêu chiến lược rõ ràng.'
+  },
+  'INTP': {
+    title: 'Nhà phân tích',
+    desc: 'Ham tìm tòi quy luật logic, khách quan và giải mã bài toán khó.',
+    strengths: [
+      'Đào sâu bản chất, tư duy phản biện sắc bén và giải quyết bài toán logic.',
+      'Cởi mở với ý tưởng mới và giỏi tự nghiên cứu chuyên sâu.'
+    ],
+    boredomEnv: 'Môi trường gò bó theo khuôn mẫu cứng nhắc, nặng thủ tục giấy tờ.'
+  },
+  'ENTJ': {
+    title: 'Nhà chỉ huy',
+    desc: 'Quyết đoán, có tầm nhìn tổ chức và dẫn dắt tập thể đạt mục tiêu lớn.',
+    strengths: [
+      'Tổ chức nguồn lực khoa học, ra quyết định nhanh và dứt khoát.',
+      'Truyền động lực hiệu suất, giữ tiến độ đội nhóm đi đúng quỹ đạo.'
+    ],
+    boredomEnv: 'Tổ chức trì trệ, thiếu quyết đoán hoặc công việc vụn vặt không có quyền chủ động.'
+  },
+  'ENTP': {
+    title: 'Người kiến tạo',
+    desc: 'Nhạy bén ý tưởng đột phá, thích tranh luận đa chiều và thử thách mới.',
+    strengths: [
+      'Sáng tạo nhiều giải pháp độc đáo, ứng biến linh hoạt trước tình huống khó.',
+      'Thuyết trình, phản biện sắc sảo và kết nối các góc nhìn mới mẻ.'
+    ],
+    boredomEnv: 'Quy trình rập khuôn kéo dài, phải chăm chút chi tiết nhỏ liên tục không được đổi mới.'
+  },
+  'INFJ': {
+    title: 'Người cố vấn thấu cảm',
+    desc: 'Trực giác sâu sắc, giàu lòng trắc ẩn và kiên định với giá trị nhân văn.',
+    strengths: [
+      'Thấu hiểu tâm lý người khác, lắng nghe tinh tế và định hướng sâu sắc.',
+      'Kết hợp hài hòa giữa tầm nhìn dài hạn và sự tận tâm với cộng đồng.'
+    ],
+    boredomEnv: 'Môi trường cạnh tranh gay gắt, thiếu ý nghĩa nhân văn hoặc quá ồn ào xô bồ.'
+  },
+  'INFP': {
+    title: 'Người hòa giải lý tưởng',
+    desc: 'Giàu trí tưởng tượng, sống chân thành và luôn bảo vệ giá trị nội tâm.',
+    strengths: [
+      'Sáng tạo nội dung giàu cảm xúc, đồng cảm sâu với câu chuyện con người.',
+      'Kiên trì theo đuổi công việc có ý nghĩa và tôn trọng bản sắc riêng.'
+    ],
+    boredomEnv: 'Môi trường khô khan nặng ép doanh số, mâu thuẫn gay gắt hoặc thiếu không gian sáng tạo.'
+  },
+  'ENFJ': {
+    title: 'Người truyền cảm hứng',
+    desc: 'Nhiệt huyết, tinh tế trong giao tiếp và giỏi phát triển tiềm năng mọi người.',
+    strengths: [
+      'Kết nối đội nhóm ăn ý, truyền cảm hứng và điều phối xung đột khéo léo.',
+      'Nhạy bén nhu cầu tập thể, lập kế hoạch gắn kết con người hiệu quả.'
+    ],
+    boredomEnv: 'Làm việc cô lập một mình với dữ liệu khô cứng, ít cơ hội tương tác con người.'
+  },
+  'ENFP': {
+    title: 'Người khám phá tự do',
+    desc: 'Năng động, giàu nhiệt huyết, giàu ý tưởng và kết nối mọi người tự nhiên.',
+    strengths: [
+      'Khơi gợi ý tưởng sáng tạo, giao tiếp cuốn hút và dễ hòa nhập môi trường mới.',
+      'Lan tỏa năng lượng tích cực, linh hoạt xoay xở đa nhiệm tốt.'
+    ],
+    boredomEnv: 'Bàn giấy cố định đơn điệu, kiểm soát từng bước nhỏ và thiếu không gian thử nghiệm.'
+  },
+  'ISTJ': {
+    title: 'Người trách nhiệm',
+    desc: 'Cẩn trọng, thực tế, tôn trọng chuẩn mực và luôn giữ đúng cam kết.',
+    strengths: [
+      'Làm việc ngăn nắp, chính xác cao với số liệu, quy trình và deadline.',
+      'Đáng tin cậy, kiên nhẫn hoàn thành nhiệm vụ từ đầu đến cuối.'
+    ],
+    boredomEnv: 'Môi trường thay đổi kế hoạch liên tục, thiếu quy tắc rõ ràng và làm việc cảm tính.'
+  },
+  'ISFJ': {
+    title: 'Người bảo vệ chu đáo',
+    desc: 'Tận tụy, ấm áp, tỉ mỉ và luôn âm thầm chăm lo sự ổn định chung.',
+    strengths: [
+      'Quan sát tinh tế chi tiết thực tế, hỗ trợ đồng đội và học viên chu toàn.',
+      'Kiên trì, tận tâm và duy trì nề nếp công việc bền vững.'
+    ],
+    boredomEnv: 'Môi trường biến động bất ngờ liên tục hoặc tranh đấu cá nhân gay gắt.'
+  },
+  'ESTJ': {
+    title: 'Nhà điều hành thực tế',
+    desc: 'Kỷ luật, rõ ràng, coi trọng hiệu quả thực tế và khả năng tổ chức.',
+    strengths: [
+      'Quản lý tiến độ chặt chẽ, phân công rành mạch và tối ưu vận hành.',
+      'Giải quyết vấn đề dứt điểm dựa trên quy chuẩn và kinh nghiệm thực tế.'
+    ],
+    boredomEnv: 'Thảo luận lý thuyết dài dòng thiếu hành động cụ thể, đội nhóm thiếu kỷ luật.'
+  },
+  'ESFJ': {
+    title: 'Người kết nối tận tâm',
+    desc: 'Hòa đồng, chu đáo, thực tế và luôn tạo bầu không khí gắn kết tập thể.',
+    strengths: [
+      'Chăm sóc, điều phối tập thể khéo léo và thấu hiểu nhu cầu xung quanh.',
+      'Tổ chức sự kiện, hoạt động nhóm chu toàn và giữ tinh thần hợp tác.'
+    ],
+    boredomEnv: 'Làm việc tách biệt hoàn toàn với mọi người hoặc môi trường lạnh lùng thiếu ghi nhận.'
+  },
+  'ISTP': {
+    title: 'Nhà kỹ thuật điêu luyện',
+    desc: 'Bình tĩnh, quan sát nhạy bén và giải quyết sự cố thực tế cực nhanh.',
+    strengths: [
+      'Thực hành nhanh với máy móc, công cụ, code và xử lý lỗi thực tế hiệu quả.',
+      'Giữ cái đầu lạnh dưới áp lực, tối giản bước làm để đạt kết quả ngay.'
+    ],
+    boredomEnv: 'Họp hành lý thuyết dài dòng, quy tắc gò bó không được trực tiếp bắt tay thực hành.'
+  },
+  'ISFP': {
+    title: 'Nghệ sĩ phóng khoáng',
+    desc: 'Tinh tế thẩm mỹ, linh hoạt, yêu tự do trải nghiệm và nhạy cảm cái đẹp.',
+    strengths: [
+      'Gu thẩm mỹ tự nhiên, tinh tế màu sắc, hình ảnh và cảm nhận thực tế.',
+      'Thích nghi nhẹ nhàng, làm việc hiệu quả khi được tự do sáng tạo sản phẩm.'
+    ],
+    boredomEnv: 'Môi trường kỷ luật sắt, áp đặt chặt chẽ và thiếu tính nghệ thuật hay trải nghiệm mới.'
+  },
+  'ESTP': {
+    title: 'Người khởi xướng thực tế',
+    desc: 'Táo bạo, nhanh nhạy cơ hội, thích hành động trực diện và thử thách thực tế.',
+    strengths: [
+      'Phản xạ nhanh trước biến động, đàm phán thực tế và chốt việc dứt khoát.',
+      'Năng lượng dồi dào, học nhanh qua trải nghiệm trực tiếp tại hiện trường.'
+    ],
+    boredomEnv: 'Nghiên cứu lý thuyết trừu tượng kéo dài hoặc ngồi bàn giấy một chỗ suốt ngày.'
+  },
+  'ESFP': {
+    title: 'Người trình diễn hoạt náo',
+    desc: 'Vui vẻ, hào phóng, tự nhiên trước đám đông và giàu năng lượng kết nối.',
+    strengths: [
+      'Tạo không khí sôi nổi, truyền năng lượng tích cực và giao tiếp tự nhiên.',
+      'Nhạy bén thị hiếu con người, linh hoạt ứng xử trong tình huống trực tiếp.'
+    ],
+    boredomEnv: 'Công việc một mình với bảng tính khô khan, gò bó và ít tương tác trực tiếp.'
+  }
 };
 if (typeof window !== 'undefined') window.MBTI_INFO = MBTI_INFO;
 
@@ -67,24 +195,189 @@ function normalizeMbti4(code) {
   return /^[EI][SN][TF][JP]$/.test(clean) ? clean : null;
 }
 
+function normalizeMbtiAxes(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const specs = [
+    { key: 'EI', left: 'E', right: 'I' },
+    { key: 'SN', left: 'S', right: 'N' },
+    { key: 'TF', left: 'T', right: 'F' },
+    { key: 'JP', left: 'J', right: 'P' }
+  ];
+  const out = {};
+  let validCount = 0;
+  specs.forEach(sp => {
+    const item = raw[sp.key];
+    if (!item || typeof item !== 'object') return;
+    const letter = typeof item.letter === 'string' ? item.letter.trim().toUpperCase() : '';
+    if (letter !== sp.left && letter !== sp.right) return;
+    const totalNum = safeNumber(item.total, 3) > 0 ? Math.round(safeNumber(item.total, 3)) : 3;
+    const countNum = safeNumber(item.count, 0);
+    const clampedCount = Math.max(0, Math.min(totalNum, Math.round(countNum)));
+    let pct = safeNumber(item.pct, NaN);
+    if (isNaN(pct) || pct <= 0) {
+      pct = clampedCount > 0 ? Math.round((clampedCount / totalNum) * 100) : 0;
+    }
+    pct = Math.max(0, Math.min(100, Math.round(pct)));
+    if (pct > 0) {
+      out[sp.key] = {
+        letter,
+        pct,
+        count: clampedCount || (pct >= 100 ? totalNum : Math.round((pct / 100) * totalNum)),
+        total: totalNum
+      };
+      validCount++;
+    }
+  });
+  return validCount === 4 ? out : null;
+}
+if (typeof window !== 'undefined') window.normalizeMbtiAxes = normalizeMbtiAxes;
+
 function normalizeNullableNumber(val) {
   if (val === '' || val === null || val === undefined) return null;
   const num = Number(val);
   return isNaN(num) ? null : num;
 }
 
+function normalizeStudyPathValue(val) {
+  if (val === 'du-hoc' || val === 'duhoc' || val === 'Có' || val === true) return 'du-hoc';
+  if (val === 'in-nuoc' || val === 'innuoc' || val === 'Không' || val === false) return 'in-nuoc';
+  return null;
+}
+
+function resolveStudyPath(goalsObj = null, academicObj = null, rootObj = null) {
+  const g = (goalsObj && typeof goalsObj === 'object') ? goalsObj : {};
+  const ac = (academicObj && typeof academicObj === 'object') ? academicObj : {};
+  const r = (rootObj && typeof rootObj === 'object') ? rootObj : {};
+
+  const explicit =
+    normalizeStudyPathValue(r.goalMode) ||
+    normalizeStudyPathValue(r.studyPath) ||
+    normalizeStudyPathValue(g.goalMode) ||
+    normalizeStudyPathValue(g.studyPath) ||
+    normalizeStudyPathValue(ac.goalMode) ||
+    normalizeStudyPathValue(ac.studyPath);
+  if (explicit) return explicit;
+
+  if (
+    g.studyAbroad === 'Có' ||
+    ac.studyAbroad === 'Có' ||
+    r.studyAbroad === 'Có' ||
+    Boolean(g.studyAbroadDetail && g.studyAbroadDetail.enabled) ||
+    Boolean(r.studyAbroadDetail && r.studyAbroadDetail.enabled) ||
+    (Array.isArray(g.admissionMethods) && g.admissionMethods.includes('duhoc'))
+  ) {
+    return 'du-hoc';
+  }
+  return 'in-nuoc';
+}
+
+function getStudyPath(overrideProfile = null) {
+  try {
+    if (overrideProfile && typeof overrideProfile === 'object') {
+      return resolveStudyPath(overrideProfile.goals, overrideProfile.academicProfile, overrideProfile);
+    }
+
+    // Hỗ trợ chế độ xem hồ sơ chia sẻ (?share=) ở ketqua.html
+    if (typeof window !== 'undefined') {
+      const hasShareParam = window.location && ((window.location.search || '').includes('share=') || (window.location.hash || '').includes('share='));
+      if (typeof window.getProfile === 'function' && window.getProfile !== getProfile) {
+        try {
+          const p = window.getProfile();
+          if (p && typeof p === 'object' && (hasShareParam || p._isShared === true || (typeof _isSharedModeActive !== 'undefined' && _isSharedModeActive === true))) {
+            return resolveStudyPath(p.goals, p.academicProfile, p);
+          }
+        } catch (e) {}
+      }
+      if (hasShareParam && window.NS_ShareProfile && typeof window.NS_ShareProfile.decode === 'function') {
+        const decoded = window.NS_ShareProfile.decode(window.location.search || window.location.hash);
+        if (decoded && typeof decoded === 'object') {
+          return resolveStudyPath(decoded.goals, decoded.academicProfile, decoded);
+        }
+      }
+    }
+
+    const g = (typeof read === 'function' ? read('goals') : null) || {};
+    const ac = (typeof read === 'function' ? read('academicProfile') : null) || {};
+    return resolveStudyPath(g, ac, null);
+  } catch (e) {
+    return 'in-nuoc';
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.getStudyPath = getStudyPath;
+  window.getGoalMode = getStudyPath;
+}
+
 function normalizeAcademicProfile(rawObj, fallbackGoals = null) {
   const src = (rawObj && typeof rawObj === 'object' && !Array.isArray(rawObj)) ? rawObj : {};
   const g = (fallbackGoals && typeof fallbackGoals === 'object' && !Array.isArray(fallbackGoals)) ? fallbackGoals : {};
   const pick = (key) => (Object.prototype.hasOwnProperty.call(src, key) ? src[key] : g[key]);
-  const abroadRaw = pick('studyAbroad');
-  const studyAbroad = (abroadRaw === 'Có') ? 'Có' : 'Không';
+  const studyPath = resolveStudyPath(g, src, null);
+  const studyAbroad = studyPath === 'du-hoc' ? 'Có' : 'Không';
+  const gpaThptVal = normalizeNullableNumber(
+    Object.prototype.hasOwnProperty.call(src, 'gpaThpt')
+      ? src.gpaThpt
+      : (Object.prototype.hasOwnProperty.call(src, 'gpaHocBa')
+          ? src.gpaHocBa
+          : (Object.prototype.hasOwnProperty.call(g, 'gpaThpt') ? g.gpaThpt : g.gpaHocBa))
+  );
+  const gpaHocBaVal = normalizeNullableNumber(
+    Object.prototype.hasOwnProperty.call(src, 'gpaHocBa')
+      ? src.gpaHocBa
+      : (Object.prototype.hasOwnProperty.call(g, 'gpaHocBa') ? g.gpaHocBa : gpaThptVal)
+  );
+  const detail = (studyPath === 'du-hoc' && g.studyAbroadDetail && typeof g.studyAbroadDetail === 'object') ? g.studyAbroadDetail : {};
+  const comboVal = safeString(
+    Object.prototype.hasOwnProperty.call(src, 'targetCombo')
+      ? src.targetCombo
+      : (Object.prototype.hasOwnProperty.call(src, 'admissionCombo')
+          ? src.admissionCombo
+          : (Object.prototype.hasOwnProperty.call(g, 'targetCombo') ? g.targetCombo : g.admissionCombo)),
+    ''
+  );
+  const countryVal = safeString(
+    Object.prototype.hasOwnProperty.call(src, 'abroadCountry')
+      ? src.abroadCountry
+      : (Object.prototype.hasOwnProperty.call(src, 'studyAbroadCountry')
+          ? src.studyAbroadCountry
+          : (Object.prototype.hasOwnProperty.call(src, 'country')
+              ? src.country
+              : (g.abroadCountry || g.studyAbroadCountry || detail.country))),
+    ''
+  );
+  const budgetVal = normalizeNullableNumber(
+    Object.prototype.hasOwnProperty.call(src, 'abroadBudget')
+      ? src.abroadBudget
+      : (Object.prototype.hasOwnProperty.call(src, 'budgetUsdPerYear')
+          ? src.budgetUsdPerYear
+          : (Object.prototype.hasOwnProperty.call(g, 'abroadBudget')
+              ? g.abroadBudget
+              : (Object.prototype.hasOwnProperty.call(g, 'budgetUsdPerYear') ? g.budgetUsdPerYear : detail.budgetUsdPerYear)))
+  );
   return {
-    gpaThpt: normalizeNullableNumber(pick('gpaThpt')),
+    goalMode: studyPath,
+    studyPath: studyPath,
+    targetCombo: comboVal,
+    admissionCombo: comboVal,
+    gpaThpt: gpaThptVal,
+    gpaHocBa: gpaHocBaVal,
     expectedComboScore: normalizeNullableNumber(pick('expectedComboScore')),
     ielts: normalizeNullableNumber(pick('ielts')),
     sat: normalizeNullableNumber(pick('sat')),
-    studyAbroad: studyAbroad
+    langCertNote: safeString(pick('langCertNote'), ''),
+    studyAbroad: studyAbroad,
+    abroadCountry: countryVal,
+    studyAbroadCountry: countryVal,
+    country: countryVal,
+    abroadBudget: budgetVal,
+    budgetUsdPerYear: budgetVal,
+    budgetLabel: safeString(
+      Object.prototype.hasOwnProperty.call(src, 'budgetLabel')
+        ? src.budgetLabel
+        : (Object.prototype.hasOwnProperty.call(g, 'budgetLabel') ? g.budgetLabel : detail.budgetLabel),
+      ''
+    )
   };
 }
 
@@ -120,25 +413,126 @@ function normalizeGoalsSafe(rawGoals, academicFallback = null) {
   const src = (rawGoals && typeof rawGoals === 'object' && !Array.isArray(rawGoals)) ? rawGoals : {};
   const ac = (academicFallback && typeof academicFallback === 'object') ? academicFallback : {};
   const out = Object.assign({
+    goalMode: 'in-nuoc',
+    studyPath: 'in-nuoc',
     dreamSchool: '',
     dreamMajor: '',
     dreamCareer: '',
     studyLocation: '',
     dreamGoal: '',
+    targetCombo: '',
+    admissionCombo: '',
+    expectedComboScore: null,
+    gpaHocBa: null,
+    gpaThpt: null,
+    ielts: null,
+    sat: null,
+    langCertNote: '',
+    abroadCountry: '',
+    studyAbroadCountry: '',
+    abroadBudget: null,
+    budgetUsdPerYear: null,
+    budgetLabel: '',
     studyAbroad: 'Không',
     selected: [],
     admissionMethods: [],
     other: ''
   }, src);
+  const resolvedPath = resolveStudyPath(src, ac, null);
+  out.goalMode = resolvedPath;
+  out.studyPath = resolvedPath;
   out.dreamSchool = safeString(out.dreamSchool, '');
   out.dreamMajor = safeString(out.dreamMajor, '');
   out.dreamCareer = safeString(out.dreamCareer, '');
   out.studyLocation = safeString(out.studyLocation, '');
   out.dreamGoal = safeString(out.dreamGoal, '');
   out.other = safeString(out.other, '');
-  out.studyAbroad = (out.studyAbroad === 'Có' || out.studyAbroad === 'Chưa xác định' || out.studyAbroad === 'Không')
-    ? out.studyAbroad
-    : (ac.studyAbroad === 'Có' ? 'Có' : 'Không');
+  const resolvedCombo = safeString(
+    Object.prototype.hasOwnProperty.call(src, 'targetCombo')
+      ? src.targetCombo
+      : (Object.prototype.hasOwnProperty.call(src, 'admissionCombo')
+          ? src.admissionCombo
+          : (ac.targetCombo || ac.admissionCombo)),
+    ''
+  );
+  out.targetCombo = resolvedCombo;
+  out.admissionCombo = resolvedCombo;
+  out.langCertNote = safeString(Object.prototype.hasOwnProperty.call(src, 'langCertNote') ? src.langCertNote : ac.langCertNote, '');
+  out.expectedComboScore = normalizeNullableNumber(Object.prototype.hasOwnProperty.call(src, 'expectedComboScore') ? src.expectedComboScore : ac.expectedComboScore);
+  out.gpaThpt = normalizeNullableNumber(Object.prototype.hasOwnProperty.call(src, 'gpaThpt') ? src.gpaThpt : (Object.prototype.hasOwnProperty.call(src, 'gpaHocBa') ? src.gpaHocBa : ac.gpaThpt));
+  out.gpaHocBa = normalizeNullableNumber(Object.prototype.hasOwnProperty.call(src, 'gpaHocBa') ? src.gpaHocBa : (Object.prototype.hasOwnProperty.call(ac, 'gpaHocBa') ? ac.gpaHocBa : out.gpaThpt));
+  out.ielts = normalizeNullableNumber(Object.prototype.hasOwnProperty.call(src, 'ielts') ? src.ielts : ac.ielts);
+  out.sat = normalizeNullableNumber(Object.prototype.hasOwnProperty.call(src, 'sat') ? src.sat : ac.sat);
+
+  const rawDetail = (src.studyAbroadDetail && typeof src.studyAbroadDetail === 'object') ? src.studyAbroadDetail : {};
+  const preservedDetailCountry = safeString(rawDetail.country, '');
+  const resolvedCountry = resolvedPath === 'du-hoc'
+    ? safeString(
+        Object.prototype.hasOwnProperty.call(src, 'abroadCountry') && src.abroadCountry
+          ? src.abroadCountry
+          : (Object.prototype.hasOwnProperty.call(src, 'studyAbroadCountry') && src.studyAbroadCountry
+              ? src.studyAbroadCountry
+              : (preservedDetailCountry || ac.abroadCountry || ac.country)),
+        ''
+      )
+    : safeString(
+        Object.prototype.hasOwnProperty.call(src, 'abroadCountry')
+          ? src.abroadCountry
+          : (Object.prototype.hasOwnProperty.call(src, 'studyAbroadCountry') ? src.studyAbroadCountry : ''),
+        ''
+      );
+  out.abroadCountry = resolvedCountry;
+  out.studyAbroadCountry = resolvedCountry;
+  const resolvedBudget = resolvedPath === 'du-hoc'
+    ? normalizeNullableNumber(
+        Object.prototype.hasOwnProperty.call(src, 'abroadBudget')
+          ? src.abroadBudget
+          : (Object.prototype.hasOwnProperty.call(src, 'budgetUsdPerYear')
+              ? src.budgetUsdPerYear
+              : (Object.prototype.hasOwnProperty.call(rawDetail, 'abroadBudget')
+                  ? rawDetail.abroadBudget
+                  : (Object.prototype.hasOwnProperty.call(rawDetail, 'budgetUsdPerYear')
+                      ? rawDetail.budgetUsdPerYear
+                      : (Object.prototype.hasOwnProperty.call(ac, 'abroadBudget') ? ac.abroadBudget : ac.budgetUsdPerYear))))
+      )
+    : null;
+  out.abroadBudget = resolvedBudget;
+  out.budgetUsdPerYear = resolvedBudget;
+  out.budgetLabel = resolvedPath === 'du-hoc'
+    ? safeString(
+        Object.prototype.hasOwnProperty.call(src, 'budgetLabel')
+          ? src.budgetLabel
+          : (rawDetail.budgetLabel || ac.budgetLabel),
+        ''
+      )
+    : '';
+  out.studyAbroad = resolvedPath === 'du-hoc'
+    ? 'Có'
+    : (src.studyAbroad === 'Chưa xác định' ? 'Chưa xác định' : 'Không');
+  const detailBudget = Object.prototype.hasOwnProperty.call(rawDetail, 'abroadBudget')
+    ? normalizeNullableNumber(rawDetail.abroadBudget)
+    : (Object.prototype.hasOwnProperty.call(rawDetail, 'budgetUsdPerYear')
+        ? normalizeNullableNumber(rawDetail.budgetUsdPerYear)
+        : resolvedBudget);
+  const detailCountry = preservedDetailCountry || (resolvedPath === 'du-hoc' ? resolvedCountry : '');
+  const detailLabel = safeString(rawDetail.budgetLabel, '') || (resolvedPath === 'du-hoc' ? out.budgetLabel : '');
+  out.studyAbroadDetail = Object.assign({
+    enabled: resolvedPath === 'du-hoc',
+    country: detailCountry,
+    languageCert: safeString(rawDetail.languageCert, ''),
+    manualLanguageCert: safeString(rawDetail.manualLanguageCert, ''),
+    ielts: out.ielts,
+    sat: Object.prototype.hasOwnProperty.call(rawDetail, 'sat') ? normalizeNullableNumber(rawDetail.sat) : out.sat,
+    abroadBudget: detailBudget,
+    budgetUsdPerYear: detailBudget,
+    budgetLabel: detailLabel
+  }, rawDetail, {
+    enabled: resolvedPath === 'du-hoc',
+    country: resolvedPath === 'du-hoc' ? resolvedCountry : detailCountry,
+    abroadBudget: resolvedPath === 'du-hoc' ? resolvedBudget : detailBudget,
+    budgetUsdPerYear: resolvedPath === 'du-hoc' ? resolvedBudget : detailBudget,
+    budgetLabel: resolvedPath === 'du-hoc' ? out.budgetLabel : detailLabel
+  });
   out.selected = Array.isArray(out.selected) ? out.selected.slice() : [];
   out.admissionMethods = Array.isArray(out.admissionMethods) ? out.admissionMethods.slice() : [];
   return out;
@@ -231,8 +625,9 @@ function syncUnifiedProfile(updatedKey, updatedValue) {
     if (!profile.info || typeof profile.info !== 'object') profile.info = normalizeInfoSafe(null);
     if (!profile.scores || typeof profile.scores !== 'object' || Array.isArray(profile.scores)) profile.scores = {};
     if (!profile.hobbies || typeof profile.hobbies !== 'object') profile.hobbies = normalizeHobbiesSafe(null);
-    if (!profile.personality || typeof profile.personality !== 'object') profile.personality = { answers: [], customAnswers: {}, customPersonalityAnswers: [], selfReflect: {}, mbtiType: null, mbti4: null, mbtiData: null, riasecScores: null, riasecTopCode: null };
+    if (!profile.personality || typeof profile.personality !== 'object') profile.personality = { answers: [], customAnswers: {}, customPersonalityAnswers: [], selfReflect: {}, mbtiType: null, mbti4: null, mbtiAxes: null, mbtiData: null, riasecScores: null, riasecTopCode: null };
     if (profile.mbti4 === undefined) profile.mbti4 = profile.personality.mbti4 || null;
+    if (profile.mbtiAxes === undefined) profile.mbtiAxes = profile.personality.mbtiAxes || null;
     if (profile.riasecTopCode === undefined) profile.riasecTopCode = profile.personality.riasecTopCode || null;
     if (!profile.goals || typeof profile.goals !== 'object') profile.goals = normalizeGoalsSafe(null);
     if (!profile.academicProfile || typeof profile.academicProfile !== 'object') profile.academicProfile = normalizeAcademicProfile(null, profile.goals);
@@ -248,6 +643,11 @@ function syncUnifiedProfile(updatedKey, updatedValue) {
       const valid4 = normalizeMbti4(updatedValue);
       profile.personality.mbti4 = valid4;
       profile.mbti4 = valid4;
+    }
+    else if (canonicalKey === 'mbtiAxes') {
+      const validAxes = normalizeMbtiAxes(updatedValue);
+      profile.personality.mbtiAxes = validAxes;
+      profile.mbtiAxes = validAxes;
     }
     else if (canonicalKey === 'mbtiType') {
       profile.personality.mbtiType = updatedValue || null;
@@ -267,6 +667,13 @@ function syncUnifiedProfile(updatedKey, updatedValue) {
           if (valid4) {
             profile.personality.mbti4 = valid4;
             profile.mbti4 = valid4;
+          }
+        }
+        if (updatedValue.mbtiAxes) {
+          const validAxes = normalizeMbtiAxes(updatedValue.mbtiAxes);
+          if (validAxes) {
+            profile.personality.mbtiAxes = validAxes;
+            profile.mbtiAxes = validAxes;
           }
         }
         if (updatedValue.type) {
@@ -297,15 +704,30 @@ function syncUnifiedProfile(updatedKey, updatedValue) {
     else if (canonicalKey === 'choicePressure') profile.personality.choicePressure = updatedValue || null;
     else if (canonicalKey === 'goals') {
       profile.goals = normalizeGoalsSafe(updatedValue, profile.academicProfile);
+      profile.goalMode = profile.goals.goalMode;
+      profile.studyPath = profile.goals.studyPath;
       if (updatedValue && typeof updatedValue === 'object') {
-        const hasAcadKeys = ['gpaThpt', 'expectedComboScore', 'ielts', 'sat', 'studyAbroad'].some(f => Object.prototype.hasOwnProperty.call(updatedValue, f));
+        const acadFields = ['goalMode', 'studyPath', 'targetCombo', 'admissionCombo', 'gpaThpt', 'gpaHocBa', 'expectedComboScore', 'ielts', 'sat', 'langCertNote', 'studyAbroad', 'abroadCountry', 'studyAbroadCountry', 'abroadBudget', 'budgetUsdPerYear', 'budgetLabel'];
+        const hasAcadKeys = acadFields.some(f => Object.prototype.hasOwnProperty.call(updatedValue, f));
         if (hasAcadKeys) {
           const mergedAc = Object.assign({}, profile.academicProfile);
-          ['gpaThpt', 'expectedComboScore', 'ielts', 'sat', 'studyAbroad'].forEach(f => {
+          acadFields.forEach(f => {
             if (Object.prototype.hasOwnProperty.call(updatedValue, f)) {
               mergedAc[f] = updatedValue[f];
             }
           });
+          if (profile.goals.goalMode === 'du-hoc' && updatedValue.studyAbroadDetail && typeof updatedValue.studyAbroadDetail === 'object') {
+            if (updatedValue.studyAbroadDetail.country !== undefined) {
+              mergedAc.country = updatedValue.studyAbroadDetail.country;
+              mergedAc.abroadCountry = updatedValue.studyAbroadDetail.country;
+              mergedAc.studyAbroadCountry = updatedValue.studyAbroadDetail.country;
+            }
+            if (updatedValue.studyAbroadDetail.budgetUsdPerYear !== undefined && !Object.prototype.hasOwnProperty.call(updatedValue, 'abroadBudget')) {
+              mergedAc.budgetUsdPerYear = updatedValue.studyAbroadDetail.budgetUsdPerYear;
+              mergedAc.abroadBudget = updatedValue.studyAbroadDetail.budgetUsdPerYear;
+            }
+            if (updatedValue.studyAbroadDetail.budgetLabel !== undefined) mergedAc.budgetLabel = updatedValue.studyAbroadDetail.budgetLabel;
+          }
           profile.academicProfile = normalizeAcademicProfile(mergedAc, profile.goals);
           const serAc = JSON.stringify(profile.academicProfile);
           localStorage.setItem(NS_PREFIX + 'academicProfile', serAc);
@@ -322,6 +744,9 @@ function syncUnifiedProfile(updatedKey, updatedValue) {
         localStorage.setItem(NS_PREFIX + 'academicProfile', serAc);
         localStorage.setItem(ACADEMIC_PROFILE_SNAKE_KEY, serAc);
       }
+      const sp = resolveStudyPath(profile.goals, profile.academicProfile, profile);
+      profile.goalMode = sp;
+      profile.studyPath = sp;
     }
     else if (!canonicalKey) {
       // Nếu không truyền key, đọc và đồng bộ toàn bộ từ các key riêng lẻ vào
@@ -340,6 +765,11 @@ function syncUnifiedProfile(updatedKey, updatedValue) {
             profile.personality.mbti4 = valid4;
             profile.mbti4 = valid4;
           }
+          else if (k === 'mbtiAxes') {
+            const validAxes = normalizeMbtiAxes(val);
+            profile.personality.mbtiAxes = validAxes;
+            profile.mbtiAxes = validAxes;
+          }
           else if (k === 'mbtiType') { profile.personality.mbtiType = val; profile.mbtiType = val; }
           else if (k === 'mbtiData') { profile.personality.mbtiData = val; profile.mbtiData = val; }
           else if (k === 'riasecScores') { profile.personality.riasecScores = val; profile.riasecScores = val; }
@@ -350,8 +780,16 @@ function syncUnifiedProfile(updatedKey, updatedValue) {
           else if (k === 'academicProfile') profile.academicProfile = normalizeAcademicProfile(val, profile.goals);
         }
       });
+      const sp = resolveStudyPath(profile.goals, profile.academicProfile, profile);
+      profile.goalMode = sp;
+      profile.studyPath = sp;
     }
 
+    if (!profile.studyPath || !profile.goalMode) {
+      const sp = resolveStudyPath(profile.goals, profile.academicProfile, profile);
+      profile.goalMode = sp;
+      profile.studyPath = sp;
+    }
     profile.lastUpdated = new Date().toISOString();
     const jsonStr = JSON.stringify(profile);
     localStorage.setItem(UNIFIED_PROFILE_KEY, jsonStr);
@@ -383,6 +821,7 @@ function getUnifiedProfile() {
   const directGoals = read('goals');
   const directAcad = readRawAcademicStorage() || (base.academicProfile && typeof base.academicProfile === 'object' ? base.academicProfile : null);
   const directMbti4 = normalizeMbti4(read('mbti4')) || normalizeMbti4(base.mbti4) || normalizeMbti4(base.personality && base.personality.mbti4) || normalizeMbti4(read('mbtiType')) || null;
+  const directMbtiAxes = normalizeMbtiAxes(read('mbtiAxes')) || normalizeMbtiAxes(base.mbtiAxes) || normalizeMbtiAxes(base.personality && base.personality.mbtiAxes) || null;
   const directRiasecCode = safeString(read('riasecTopCode') || (base.personality && base.personality.riasecTopCode) || base.riasecTopCode, '') || null;
 
   const info = normalizeInfoSafe(directInfo || base.info);
@@ -401,17 +840,23 @@ function getUnifiedProfile() {
     selfReflect: read('personalitySelfReflect') || basePers.selfReflect || { strengths: '', idealEnv: '', vision: '' },
     mbtiType: read('mbtiType') || basePers.mbtiType || base.mbtiType || directMbti4 || null,
     mbti4: directMbti4,
+    mbtiAxes: directMbtiAxes,
     mbtiData: read('mbtiData') || basePers.mbtiData || base.mbtiData || null,
     riasecScores: read('riasecScores') || basePers.riasecScores || base.riasecScores || null,
     riasecTopCode: directRiasecCode
   };
+
+  const resolvedStudyPath = resolveStudyPath(goals, academicProfile, base);
 
   return {
     info,
     scores,
     hobbies,
     mbti4: directMbti4,
+    mbtiAxes: directMbtiAxes,
     riasecTopCode: directRiasecCode,
+    goalMode: resolvedStudyPath,
+    studyPath: resolvedStudyPath,
     personality,
     goals,
     academicProfile,
@@ -425,6 +870,8 @@ function save(key, value, syncToAccount = true) {
     let valToStore = value;
     if (canonicalKey === 'mbti4') {
       valToStore = value ? normalizeMbti4(value) : null;
+    } else if (canonicalKey === 'mbtiAxes') {
+      valToStore = value ? normalizeMbtiAxes(value) : null;
     } else if (canonicalKey === 'academicProfile' && value !== null && value !== undefined) {
       valToStore = normalizeAcademicProfile(value);
     }
@@ -491,6 +938,7 @@ function read(key) {
         if (canonicalKey === 'customPersonalityAnswers' && u.personality && u.personality.customPersonalityAnswers) return u.personality.customPersonalityAnswers;
         if (canonicalKey === 'personalitySelfReflect' && u.personality && u.personality.selfReflect) return u.personality.selfReflect;
         if (canonicalKey === 'mbti4') return normalizeMbti4((u.personality && u.personality.mbti4) || u.mbti4) || null;
+        if (canonicalKey === 'mbtiAxes') return normalizeMbtiAxes((u.personality && u.personality.mbtiAxes) || u.mbtiAxes) || null;
         if (canonicalKey === 'mbtiType') return (u.personality && u.personality.mbtiType) || u.mbtiType || null;
         if (canonicalKey === 'mbtiData') return (u.personality && u.personality.mbtiData) || u.mbtiData || null;
         if (canonicalKey === 'riasecScores') return (u.personality && u.personality.riasecScores) || u.riasecScores || null;
@@ -1174,27 +1622,52 @@ function getStepGateStatus() {
   const dreamSchool = typeof goals.dreamSchool === 'string' ? goals.dreamSchool.trim() : '';
   const dreamCareer = typeof goals.dreamCareer === 'string' ? goals.dreamCareer.trim() : '';
   const dreamGoal = typeof goals.dreamGoal === 'string' ? goals.dreamGoal.trim() : '';
+  const admissionCombo = safeString(goals.targetCombo || goals.admissionCombo || academicProfile.targetCombo || academicProfile.admissionCombo, '');
+  const langCertNote = safeString(goals.langCertNote || academicProfile.langCertNote, '');
+  const budgetLabel = safeString(goals.budgetLabel || (goals.studyAbroadDetail && goals.studyAbroadDetail.budgetLabel) || academicProfile.budgetLabel, '');
+  const budgetUsd = normalizeNullableNumber(
+    goals.abroadBudget !== undefined
+      ? goals.abroadBudget
+      : (academicProfile.abroadBudget !== undefined
+          ? academicProfile.abroadBudget
+          : (goals.budgetUsdPerYear !== undefined ? goals.budgetUsdPerYear : academicProfile.budgetUsdPerYear))
+  );
   const admissionMethods = Array.isArray(goals.admissionMethods) ? goals.admissionMethods : [];
   const selectedMajors = Array.isArray(goals.selected) ? goals.selected : [];
   const goalsOther = typeof goals.other === 'string' ? goals.other.trim() : '';
   const studyAbroadDetail = goals.studyAbroadDetail || {};
-  const gpaThpt = normalizeNullableNumber(academicProfile.gpaThpt != null ? academicProfile.gpaThpt : goals.gpaThpt);
+  const resolvedStudyPath = resolveStudyPath(goals, academicProfile, null);
+  const isAbroad = resolvedStudyPath === 'du-hoc';
+  const abroadCountry = isAbroad
+    ? safeString(
+        goals.abroadCountry ||
+        goals.studyAbroadCountry ||
+        academicProfile.abroadCountry ||
+        academicProfile.studyAbroadCountry ||
+        academicProfile.country ||
+        studyAbroadDetail.country,
+        ''
+      )
+    : '';
+  const gpaThpt = normalizeNullableNumber(academicProfile.gpaThpt != null ? academicProfile.gpaThpt : (goals.gpaThpt != null ? goals.gpaThpt : goals.gpaHocBa));
   const expectedComboScore = normalizeNullableNumber(academicProfile.expectedComboScore != null ? academicProfile.expectedComboScore : goals.expectedComboScore);
   const ieltsVal = normalizeNullableNumber(academicProfile.ielts != null ? academicProfile.ielts : goals.ielts);
   const satVal = normalizeNullableNumber(academicProfile.sat != null ? academicProfile.sat : goals.sat);
-  const hasAcademicInput = Boolean(gpaThpt !== null || expectedComboScore !== null || ieltsVal !== null || satVal !== null);
-  const isAbroad = goals.studyAbroad === 'Có' || academicProfile.studyAbroad === 'Có' || Boolean(studyAbroadDetail.enabled) || admissionMethods.includes('duhoc');
+  const hasAcademicInput = Boolean(gpaThpt !== null || (!isAbroad && (expectedComboScore !== null || admissionCombo || langCertNote)) || ieltsVal !== null || (isAbroad && (satVal !== null || abroadCountry || budgetLabel || budgetUsd !== null)));
   // Bước 5 là TUỲ CHỌN: học sinh chưa có mục tiêu vẫn phải xem được kết quả.
   // Đánh dấu hoàn thành khi đã có mục tiêu HOẶC hồ sơ năng lực HOẶC khi trang Mục tiêu đã được lưu với cờ noGoal.
   const step5Done = Boolean(dreamMajor || dreamSchool || dreamCareer || dreamGoal || admissionMethods.length > 0 || selectedMajors.length > 0 || goalsOther || isAbroad || hasAcademicInput) || goals.noGoal === true;
   let step5Detail = 'Chưa đặt mục tiêu ngành nghề';
   if (step5Done) {
-    const abroadText = isAbroad ? (studyAbroadDetail.country ? `Du học ${studyAbroadDetail.country}` : 'Có đi du học') : '';
+    const abroadText = isAbroad ? (abroadCountry ? `Du học ${abroadCountry}` : 'Đi du học / Quốc tế') : 'Học trong nước';
     const academicParts = [];
+    if (isAbroad) academicParts.push(abroadText);
+    if (!isAbroad && admissionCombo) academicParts.push(`Khối ${admissionCombo}`);
     if (gpaThpt !== null) academicParts.push(`GPA ${gpaThpt}`);
-    if (expectedComboScore !== null) academicParts.push(`Tổ hợp ${expectedComboScore}đ`);
+    if (!isAbroad && expectedComboScore !== null) academicParts.push(`Tổ hợp ${expectedComboScore}đ`);
     if (ieltsVal !== null) academicParts.push(`IELTS ${ieltsVal}`);
-    if (satVal !== null) academicParts.push(`SAT ${satVal}`);
+    if (isAbroad && satVal !== null) academicParts.push(`SAT ${satVal}`);
+    if (isAbroad && budgetLabel) academicParts.push(budgetLabel);
     const primary = dreamMajor || dreamCareer || (selectedMajors.length ? selectedMajors[0] : '') || dreamSchool || abroadText || (academicParts.length ? academicParts.join(' · ') : 'Đã cập nhật hồ sơ');
     const extras = [];
     if (dreamSchool && primary !== dreamSchool) extras.push(dreamSchool);
@@ -1958,12 +2431,18 @@ function getGroupNameByKey(key) {
 
 function getUserMBTI4(overrideProfile = null) {
   let code = null;
+  let axes = null;
   if (overrideProfile && typeof overrideProfile === 'object') {
     code = normalizeMbti4(
       overrideProfile.mbti4 ||
       (overrideProfile.personality && overrideProfile.personality.mbti4) ||
       (overrideProfile.mbti && (overrideProfile.mbti.mbti4 || overrideProfile.mbti.type)) ||
       overrideProfile.mbtiType
+    );
+    axes = normalizeMbtiAxes(
+      overrideProfile.mbtiAxes ||
+      (overrideProfile.personality && overrideProfile.personality.mbtiAxes) ||
+      (overrideProfile.mbti && overrideProfile.mbti.mbtiAxes)
     );
   }
   if (!code && typeof read === 'function') {
@@ -1978,14 +2457,26 @@ function getUserMBTI4(overrideProfile = null) {
       code = normalizeMbti4(read('mbtiType'));
     }
   }
+  if (!axes && typeof read === 'function') {
+    axes = normalizeMbtiAxes(read('mbtiAxes'));
+    if (!axes) {
+      const md = read('mbtiData');
+      if (md && typeof md === 'object') {
+        axes = normalizeMbtiAxes(md.mbtiAxes);
+      }
+    }
+  }
   if (!code) return null;
   const info = (typeof MBTI_INFO !== 'undefined' && MBTI_INFO[code])
     ? MBTI_INFO[code]
-    : { title: `Nhóm tính cách ${code}`, desc: '' };
+    : { title: `Nhóm tính cách ${code}`, desc: '', strengths: [], boredomEnv: '' };
   return {
     type: code,
     title: info.title,
-    desc: info.desc
+    desc: info.desc,
+    strengths: Array.isArray(info.strengths) ? info.strengths.slice(0, 2) : [],
+    boredomEnv: typeof info.boredomEnv === 'string' ? info.boredomEnv : '',
+    axes: axes || null
   };
 }
 
@@ -2267,6 +2758,7 @@ function getProfile() {
   // 1. ƯU TIÊN SỐ 1: Sử dụng trực tiếp mbti4 và mbtiData đã lưu từ tinhcach.html
   const mbti4Info = getUserMBTI4();
   const mbti4 = mbti4Info ? mbti4Info.type : null;
+  const savedMbtiAxes = normalizeMbtiAxes(read('mbtiAxes')) || (mbti4Info && mbti4Info.axes) || null;
   const savedMbtiData = read('mbtiData');
   const savedMbtiType = read('mbtiType');
   const savedRiasecScores = read('riasecScores');
@@ -2391,10 +2883,13 @@ function getProfile() {
     selfReflect,
     goals,
     academicProfile,
+    goalMode: resolveStudyPath(goals, academicProfile, null),
+    studyPath: resolveStudyPath(goals, academicProfile, null),
     avg,
     personality,
     mbti4,
     mbti4Info,
+    mbtiAxes: savedMbtiAxes,
     mbti,
     riasec: riasec || (mbti ? mbti.riasec : null),
     riasecTopCode: resolvedHollandCode,
@@ -3201,16 +3696,11 @@ if (typeof window !== 'undefined') {
     const selfReflect = (typeof read === 'function' ? read('personalitySelfReflect') : null) || { strengths: '', idealEnv: '', vision: '' };
     const goals = (typeof read === 'function' ? read('goals') : null) || { selected: [], admissionMethods: [], other: '' };
     const savedAcademicProfile = (typeof read === 'function' ? read('academicProfile') : null) || {};
-    const academicProfile = {
-      gpaThpt: normalizeNullableNumber(savedAcademicProfile.gpaThpt != null ? savedAcademicProfile.gpaThpt : goals.gpaThpt),
-      expectedComboScore: normalizeNullableNumber(savedAcademicProfile.expectedComboScore != null ? savedAcademicProfile.expectedComboScore : goals.expectedComboScore),
-      ielts: normalizeNullableNumber(savedAcademicProfile.ielts != null ? savedAcademicProfile.ielts : goals.ielts),
-      sat: normalizeNullableNumber(savedAcademicProfile.sat != null ? savedAcademicProfile.sat : goals.sat),
-      studyAbroad: savedAcademicProfile.studyAbroad || goals.studyAbroad || 'Không'
-    };
+    const academicProfile = normalizeAcademicProfile(savedAcademicProfile, goals);
 
     const userMbti4Info = typeof getUserMBTI4 === 'function' ? getUserMBTI4() : null;
     let mbti4 = userMbti4Info ? userMbti4Info.type : normalizeMbti4(typeof read === 'function' ? read('mbti4') : null);
+    let mbtiAxes = normalizeMbtiAxes(typeof read === 'function' ? read('mbtiAxes') : null) || (userMbti4Info && userMbti4Info.axes) || null;
     let hollandCode = typeof read === 'function' ? read('riasecTopCode') : null;
     let mbtiType = typeof read === 'function' ? read('mbtiType') : null;
     let riasecScores = typeof read === 'function' ? read('riasecScores') : null;
@@ -3260,17 +3750,21 @@ if (typeof window !== 'undefined') {
       riasecTopCode: hollandCode || 'RIA',
       riasecScores: riasecScores || null,
       mbti4: mbti4 || null,
+      mbtiAxes: mbtiAxes || null,
       mbtiType: mbti4 || mbtiType || null,
       mbti: mbti4 || mbtiType || null,
       personality: {
         mbti4: mbti4 || null,
+        mbtiAxes: mbtiAxes || null,
         riasecTopCode: hollandCode || 'RIA'
       },
       interests: hobbies.selected || [],
       customInterests: hobbies.custom || '',
       hobbies: hobbies,
-      goals: goals,
-      academicProfile: academicProfile,
+      goalMode: resolveStudyPath(goals, academicProfile, null),
+      studyPath: resolveStudyPath(goals, academicProfile, null),
+      goals: normalizeGoalsSafe(goals, academicProfile),
+      academicProfile: normalizeAcademicProfile(savedAcademicProfile, goals),
       personalityAnswers: answers,
       personalityCustomAnswers: customPersonalityAnswers,
       selfReflect: selfReflect,
@@ -3380,31 +3874,26 @@ if (typeof window !== 'undefined') {
         else localStorage.setItem(NS_PREFIX + 'hobbies', JSON.stringify(h));
       }
 
+      const importedStudyPath = resolveStudyPath(profileData.goals, profileData.academicProfile, profileData);
       if (profileData.goals && typeof profileData.goals === 'object') {
-        if (typeof save === 'function') save('goals', profileData.goals);
-        else localStorage.setItem(NS_PREFIX + 'goals', JSON.stringify(profileData.goals));
+        const gObj = Object.assign({}, profileData.goals, {
+          goalMode: importedStudyPath,
+          studyPath: importedStudyPath,
+          studyAbroad: importedStudyPath === 'du-hoc' ? 'Có' : (profileData.goals.studyAbroad || 'Không')
+        });
+        if (typeof save === 'function') save('goals', gObj);
+        else localStorage.setItem(NS_PREFIX + 'goals', JSON.stringify(gObj));
       }
 
       const importedAcad = (profileData.academicProfile && typeof profileData.academicProfile === 'object')
-        ? profileData.academicProfile
-        : (profileData.goals && (
-            profileData.goals.gpaThpt != null ||
-            profileData.goals.expectedComboScore != null ||
-            profileData.goals.ielts != null ||
-            profileData.goals.sat != null ||
-            profileData.goals.studyAbroad != null
-          ) ? {
-            gpaThpt: normalizeNullableNumber(profileData.goals.gpaThpt),
-            expectedComboScore: normalizeNullableNumber(profileData.goals.expectedComboScore),
-            ielts: normalizeNullableNumber(profileData.goals.ielts),
-            sat: normalizeNullableNumber(profileData.goals.sat),
-            studyAbroad: profileData.goals.studyAbroad || 'Không'
-          } : null);
+        ? Object.assign({}, profileData.academicProfile, { goalMode: importedStudyPath, studyPath: importedStudyPath })
+        : (profileData.goals ? normalizeAcademicProfile(null, Object.assign({}, profileData.goals, { goalMode: importedStudyPath, studyPath: importedStudyPath })) : null);
 
       if (importedAcad) {
-        if (typeof save === 'function') save('academicProfile', importedAcad);
+        const normImportedAcad = normalizeAcademicProfile(importedAcad, profileData.goals);
+        if (typeof save === 'function') save('academicProfile', normImportedAcad);
         else {
-          const ser = JSON.stringify(importedAcad);
+          const ser = JSON.stringify(normImportedAcad);
           localStorage.setItem(NS_PREFIX + 'academicProfile', ser);
           localStorage.setItem(ACADEMIC_PROFILE_SNAKE_KEY, ser);
         }
@@ -3434,6 +3923,18 @@ if (typeof window !== 'undefined') {
       if (importedMbti4) {
         if (typeof save === 'function') save('mbti4', importedMbti4);
         else localStorage.setItem(NS_PREFIX + 'mbti4', JSON.stringify(importedMbti4));
+      }
+
+      const importedMbtiAxes = normalizeMbtiAxes(
+        profileData.mbtiAxes ||
+        (profileData.personality && profileData.personality.mbtiAxes)
+      );
+      if (importedMbtiAxes) {
+        if (typeof save === 'function') save('mbtiAxes', importedMbtiAxes);
+        else localStorage.setItem(NS_PREFIX + 'mbtiAxes', JSON.stringify(importedMbtiAxes));
+      } else {
+        if (typeof save === 'function') save('mbtiAxes', null);
+        else localStorage.removeItem(NS_PREFIX + 'mbtiAxes');
       }
 
       if (profileData.mbtiType) {
@@ -3869,13 +4370,7 @@ function generateShareableUrl(copyToClipboard = true) {
     const hobbies = (typeof read === 'function' ? read('hobbies') : null) || { selected: [], custom: '' };
     const goals = (typeof read === 'function' ? read('goals') : null) || {};
     const savedAcademicProfile = (typeof read === 'function' ? read('academicProfile') : null) || {};
-    const academicProfile = {
-      gpaThpt: normalizeNullableNumber(savedAcademicProfile.gpaThpt != null ? savedAcademicProfile.gpaThpt : goals.gpaThpt),
-      expectedComboScore: normalizeNullableNumber(savedAcademicProfile.expectedComboScore != null ? savedAcademicProfile.expectedComboScore : goals.expectedComboScore),
-      ielts: normalizeNullableNumber(savedAcademicProfile.ielts != null ? savedAcademicProfile.ielts : goals.ielts),
-      sat: normalizeNullableNumber(savedAcademicProfile.sat != null ? savedAcademicProfile.sat : goals.sat),
-      studyAbroad: savedAcademicProfile.studyAbroad || goals.studyAbroad || 'Không'
-    };
+    const academicProfile = normalizeAcademicProfile(savedAcademicProfile, goals);
     let bookmarked = [];
     try {
       const rawBm = localStorage.getItem('ns_bookmarked_schools') || localStorage.getItem('ns_bookmarked_school_ids');
@@ -3884,6 +4379,7 @@ function generateShareableUrl(copyToClipboard = true) {
 
     const userMbti4Info = typeof getUserMBTI4 === 'function' ? getUserMBTI4() : null;
     let mbti4 = userMbti4Info ? userMbti4Info.type : normalizeMbti4(typeof read === 'function' ? read('mbti4') : null);
+    let mbtiAxes = normalizeMbtiAxes(typeof read === 'function' ? read('mbtiAxes') : null) || (userMbti4Info && userMbti4Info.axes) || null;
     let hollandCode = typeof read === 'function' ? read('riasecTopCode') : null;
     let mbtiType = typeof read === 'function' ? read('mbtiType') : null;
     const answers = (typeof read === 'function' ? read('personalityAnswers') : null) || [];
