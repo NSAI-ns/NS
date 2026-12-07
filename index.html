@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 
 <head>
@@ -6,7 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="auth-guard.js"></script>
   <title>NS AI</title>
-  <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -19,7 +23,7 @@
     <nav>
       <a class="active" href="index.html">Trang chủ</a>
       <div class="nav-dropdown">
-        <button class="nav-dropdown-trigger">📊 Đánh giá năng lực ▾</button>
+        <button class="nav-dropdown-trigger"><i data-lucide="bar-chart-2"></i> Đánh giá năng lực ▾</button>
         <div class="nav-dropdown-menu">
           <a href="dangnhap.html?redirect=thongtin.html" data-target="thongtin.html">📝 Bước 1: Thông tin</a>
           <a href="dangnhap.html?redirect=diemso.html" data-target="diemso.html">📊 Bước 2: Điểm số</a>
@@ -32,8 +36,8 @@
       <a href="dangnhap.html?redirect=ketqua.html" data-target="ketqua.html">Kết quả</a>
       <a href="dangnhap.html?redirect=chatbot.html" data-target="chatbot.html">Chatbot</a>
       <div class="nav-auth-static auth-nav-item">
-        <a href="dangnhap.html?tab=login" class="auth-login-link">🔑 Đăng nhập</a>
-        <a href="dangnhap.html?tab=register" class="auth-register-link">✨ Đăng ký</a>
+        <a href="dangnhap.html?tab=login" class="auth-login-link"><i data-lucide="key-round"></i> Đăng nhập</a>
+        <a href="dangnhap.html?tab=register" class="auth-register-link"><i data-lucide="sparkles"></i> Đăng ký</a>
       </div>
 
     </nav>
@@ -46,10 +50,9 @@
       <p class="lead">Phân tích điểm số, sở thích và tính cách để gợi ý ngành, trường đại học phù hợp nhất.</p>
 
       <div class="actions">
-        <a class="btn primary" href="dangnhap.html?redirect=thongtin.html" data-target="thongtin.html">🚀 Bắt đầu định hướng</a>
-        <a class="btn secondary" href="dangnhap.html?redirect=ketqua.html" data-target="ketqua.html">📊 Xem kết quả</a>
-        <a class="btn secondary" href="dangnhap.html?redirect=truonghoc.html" data-target="truonghoc.html">🏫 Tìm trường</a>
-        <a class="btn secondary" href="dangnhap.html?redirect=chatbot.html" data-target="chatbot.html">💬 Hỏi NS AI</a>
+        <a class="btn primary btn-primary" href="dangnhap.html?redirect=thongtin.html" data-target="thongtin.html"><i data-lucide="rocket"></i> Bắt đầu định hướng</a>
+        <a class="btn secondary btn-secondary" href="dangnhap.html?redirect=ketqua.html" data-target="ketqua.html"><i data-lucide="bar-chart-2"></i> Xem kết quả</a>
+        <a class="btn secondary btn-secondary" href="dangnhap.html?redirect=truonghoc.html" data-target="truonghoc.html"><i data-lucide="school"></i> Tìm trường</a>
       </div>
     </section>
 
@@ -68,7 +71,7 @@
               <span
                 style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #a78bfa; font-weight: 600;">Hồ sơ</span>
               <span id="homeUserBadge"
-                style="font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); font-weight: 500;">Yêu cầu đăng nhập</span>
+                style="font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); font-weight: 500;">Lưu cục bộ • Chưa đồng bộ</span>
             </div>
             <div style="display: flex; align-items: center; gap: 8px; margin-top: 3px;">
               <h3 id="homeProfileUsername"
@@ -135,7 +138,7 @@
       <!-- Overall Progress Bar -->
       <div id="overallProgressBar" style="max-width:800px;margin:0 auto 24px;padding:0 20px;display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <span style="color:#a78bfa;font-weight:600;font-size:0.95rem;">📊 Tiến độ hồ sơ</span>
+          <span style="color:#a78bfa;font-weight:600;font-size:0.95rem;display:inline-flex;align-items:center;gap:6px;"><i data-lucide="bar-chart-2"></i> Tiến độ hồ sơ</span>
           <span id="progressPercent" style="color:#7c3aed;font-weight:700;font-size:1.1rem;">0%</span>
         </div>
         <div style="background:rgba(255,255,255,0.1);border-radius:50px;height:12px;overflow:hidden;">
@@ -163,7 +166,7 @@
         <strong>NS AI</strong> — Kết quả mang tính tham khảo, không thay thế tư vấn chuyên gia.
       </p>
       <p class="footer-disclaimer">
-        🔒 Dữ liệu được lưu cục bộ trên trình duyệt của bạn, không gửi lên máy chủ.
+        <i data-lucide="lock"></i> Dữ liệu được lưu cục bộ trên trình duyệt của bạn, không gửi lên máy chủ.
       </p>
     </div>
   </footer>
@@ -267,7 +270,7 @@
       if (!current) {
         nameEl.textContent = 'Chưa đăng nhập';
         if (badgeEl) {
-          badgeEl.textContent = 'Yêu cầu đăng nhập';
+          badgeEl.textContent = 'Lưu cục bộ • Chưa đồng bộ';
           badgeEl.style.color = '#fbbf24';
           badgeEl.style.borderColor = 'rgba(245, 158, 11, 0.35)';
           badgeEl.style.background = 'rgba(245, 158, 11, 0.14)';

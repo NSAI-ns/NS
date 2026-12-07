@@ -1,11 +1,15 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="auth-guard.js"></script>
     <title>NS AI</title>
-    <link rel="stylesheet" href="style.css">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -21,7 +25,7 @@
     <nav>
         <a href="index.html">Trang chủ</a>
         <div class="nav-dropdown">
-          <button class="nav-dropdown-trigger">📊 Đánh giá năng lực ▾</button>
+          <button class="nav-dropdown-trigger"><i data-lucide="bar-chart-2"></i> Đánh giá năng lực ▾</button>
           <div class="nav-dropdown-menu">
             <a href="thongtin.html">📝 Bước 1: Thông tin</a>
             <a href="diemso.html">📊 Bước 2: Điểm số</a>
@@ -45,17 +49,17 @@
                 <div class="user-avatar-big">👤</div>
                 <div>
                     <h2 id="profileUsername">Tài khoản</h2>
-                    <p>✅ Đã đồng bộ hồ sơ</p>
+                    <p style="display:inline-flex;align-items:center;gap:6px;"><i data-lucide="check-circle-2"></i> Đã đồng bộ hồ sơ</p>
                 </div>
             </div>
 
             <div class="profile-stats-grid">
                 <div class="stat-item">
-                    <div class="stat-label">📍 Tỉnh thành & Lớp</div>
+                    <div class="stat-label"><i data-lucide="map-pin"></i> Tỉnh thành & Lớp</div>
                     <div class="stat-val" id="statProvinceGrade">Chưa cập nhật</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-label">📊 Điểm số học tập</div>
+                    <div class="stat-label"><i data-lucide="bar-chart-2"></i> Điểm số học tập</div>
                     <div class="stat-val" id="statScores">Chưa nhập điểm</div>
                 </div>
                 <div class="stat-item">
@@ -69,14 +73,14 @@
             </div>
 
             <div class="actions" style="margin-top: 24px; display: flex; flex-direction: column; gap: 10px;">
-                <a class="btn primary" href="ketqua.html" style="width: 100%; text-align: center;">
-                    📊 Xem kết quả phân tích
+                <a class="btn primary btn-primary" href="ketqua.html" style="width: 100%; text-align: center;">
+                    <i data-lucide="bar-chart-2"></i> Xem kết quả phân tích
                 </a>
                 <div style="display: flex; gap: 10px; width: 100%;">
-                    <a class="btn secondary" href="thongtin.html" style="flex: 1; text-align: center; min-height: 44px;">
+                    <a class="btn secondary btn-secondary" href="thongtin.html" style="flex: 1; text-align: center; min-height: 44px;">
                         ✏️ Cập nhật hồ sơ
                     </a>
-                    <button type="button" class="btn secondary" onclick="if (typeof logoutUser === 'function') logoutUser();" style="flex: 1; text-align: center; min-height: 44px; color: #ff9d9d; border-color: rgba(255,100,100,0.3);">
+                    <button type="button" class="btn secondary btn-secondary" onclick="if (typeof logoutUser === 'function') logoutUser();" style="flex: 1; text-align: center; min-height: 44px; color: #ff9d9d; border-color: rgba(255,100,100,0.3);">
                         🚪 Đăng xuất
                     </button>
                 </div>
@@ -123,12 +127,12 @@
                     <label for="loginPass">Mật khẩu</label>
                     <div class="pass-wrap">
                         <input type="password" id="loginPass" value="" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
-                        <button type="button" class="pass-toggle" data-target="loginPass" title="Hiện / ẩn mật khẩu" aria-label="Hiện hoặc ẩn mật khẩu">👁️</button>
+                        <button type="button" class="pass-toggle" data-target="loginPass" title="Hiện / ẩn mật khẩu" aria-label="Hiện hoặc ẩn mật khẩu"><i data-lucide="eye"></i></button>
                     </div>
                 </div>
 
-                <button type="submit" class="btn primary auth-btn-full" style="min-height: 44px;">
-                    🚀 Đăng nhập
+                <button type="submit" class="btn primary btn-primary auth-btn-full" style="min-height: 44px;">
+                    <i data-lucide="rocket"></i> Đăng nhập
                 </button>
             </form>
 
@@ -143,7 +147,7 @@
                     <label for="regPass">Mật khẩu</label>
                     <div class="pass-wrap">
                         <input type="password" id="regPass" value="" placeholder="Mật khẩu (tối thiểu 3 ký tự)" autocomplete="new-password" required>
-                        <button type="button" class="pass-toggle" data-target="regPass" title="Hiện / ẩn mật khẩu" aria-label="Hiện hoặc ẩn mật khẩu">👁️</button>
+                        <button type="button" class="pass-toggle" data-target="regPass" title="Hiện / ẩn mật khẩu" aria-label="Hiện hoặc ẩn mật khẩu"><i data-lucide="eye"></i></button>
                     </div>
                 </div>
 
@@ -151,8 +155,8 @@
                     ✨ Chỉ cần tên đăng nhập &amp; mật khẩu — không cần email hay số điện thoại.
                 </div>
 
-                <button type="submit" class="btn primary auth-btn-full" style="min-height: 44px;">
-                    ✨ Đăng ký &amp; Lưu hồ sơ
+                <button type="submit" class="btn primary btn-primary auth-btn-full" style="min-height: 44px;">
+                    <i data-lucide="sparkles"></i> Đăng ký &amp; Lưu hồ sơ
                 </button>
             </form>
         </section>
@@ -253,7 +257,7 @@ function renderRedirectNotice() {
     };
     const basePage = dest.split(/[?#]/)[0].toLowerCase();
     const label = labels[basePage] || basePage;
-    notice.textContent = `🔒 Vui lòng đăng nhập hoặc đăng ký để tiếp tục vào "${label}".`;
+    notice.innerHTML = `<i data-lucide="lock"></i> Vui lòng đăng nhập hoặc đăng ký để tiếp tục vào "${label}".`; if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
     notice.style.display = 'block';
 }
 
@@ -392,7 +396,7 @@ document.querySelectorAll('.pass-toggle').forEach(function (btn) {
         if (!input) return;
         const showing = input.type === 'text';
         input.type = showing ? 'password' : 'text';
-        btn.textContent = showing ? '👁️' : '🙈';
+        btn.innerHTML = showing ? '<i data-lucide="eye"></i>' : '<i data-lucide="eye-off"></i>'; if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
         btn.classList.toggle('is-showing', !showing);
         btn.setAttribute('aria-pressed', String(!showing));
         input.focus();

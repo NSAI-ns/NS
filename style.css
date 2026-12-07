@@ -1,5 +1,6 @@
 
 :root {
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
   --chat-bg-main: transparent;
   --chat-bg-sidebar: rgba(17, 20, 42, 0.55);
   --chat-bg-card: rgba(24, 28, 58, 0.65);
@@ -51,7 +52,7 @@ html,
 body{
     margin:0;
     min-height:100%;
-    font-family:"Times New Roman", Times, serif;
+    font-family:var(--font-sans);
     font-size:16px;
     line-height:1.6;
     color:#f6f8ff;
@@ -60,14 +61,32 @@ body{
 }
 
 h1, h2, h3, h4, h5, h6, p, span, a, li, label, button, input, select, textarea, .btn{
-    font-family:"Times New Roman", Times, serif;
+    font-family:inherit;
 }
 
 button,
 input,
 select,
 textarea{
-    font-family:"Times New Roman", Times, serif;
+    font-family:inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    outline:none;
+    border-color:#7c3aed !important;
+    box-shadow:0 0 0 3px rgba(124, 58, 237, 0.28) !important;
+    transition:border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+svg.lucide,
+[data-lucide] {
+    width: 17px;
+    height: 17px;
+    stroke-width: 2;
+    vertical-align: -3px;
+    flex-shrink: 0;
 }
 
 body{
@@ -432,16 +451,62 @@ h1 span{
     font-size:14px;
 }
 
-.btn.primary{
-    background:
-        linear-gradient(135deg,#6979ff,#a858ff);
-
-    box-shadow:
-        0 10px 30px rgba(119,91,255,.3);
+.btn,
+.btn-primary,
+.btn-secondary{
+    font-family:inherit;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    border-radius:12px;
+    transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.btn.secondary{
-    border:1px solid rgba(255,255,255,.15);
+.btn.primary,
+.btn-primary{
+    background:linear-gradient(135deg,#7c3aed,#4f46e5);
+    color:#ffffff;
+    border:none;
+    border-radius:12px;
+    box-shadow:0 4px 16px rgba(124, 58, 237, 0.4);
+}
+
+.btn.primary:hover,
+.btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 24px rgba(124, 58, 237, 0.55);
+}
+
+.btn.primary:active,
+.btn-primary:active,
+.btn-secondary:active,
+.btn.secondary:active{
+    transform:scale(0.97);
+}
+
+.btn.secondary,
+.btn-secondary{
+    background:rgba(255, 255, 255, 0.05);
+    border:1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-radius:12px;
+    color:#f1f5f9;
+}
+
+.btn.secondary:hover,
+.btn-secondary:hover{
+    background:rgba(255, 255, 255, 0.1);
+    border-color:rgba(167, 139, 250, 0.45);
+    transform:translateY(-1px);
+}
+
+.pill-badge,
+.grade-badge,
+.ns-flow-pct,
+#homeUserBadge {
+    border-radius: 9999px !important;
 }
 
 .btn.small{
@@ -4855,7 +4920,7 @@ body.chat-body .nav-dropdown-menu a:hover {
     html, body {
         background: #ffffff !important;
         color: #0f172a !important;
-        font-family: "Times New Roman", Times, serif !important;
+        font-family: var(--font-sans) !important;
         font-size: 11.5pt !important;
         line-height: 1.55 !important;
         margin: 0 !important;
@@ -4863,7 +4928,7 @@ body.chat-body .nav-dropdown-menu a:hover {
     }
 
     h1, h2, h3, h4, h5, h6, p, span, a, li, label, button, input, select, textarea, .btn {
-        font-family: "Times New Roman", Times, serif !important;
+        font-family: var(--font-sans) !important;
     }
 
     body:before,

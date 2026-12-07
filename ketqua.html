@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -8,7 +8,11 @@
 
     <title>NS AI</title>
 
-    <link rel="stylesheet" href="style.css">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+<link rel="stylesheet" href="style.css">
     <style>
 /* ==========================================================================
    CSS CHO CÁC TÍNH NĂNG NÂNG CẤP KẾT QUẢ (CAREER DECISION ENGINE UPGRADES):
@@ -20,12 +24,12 @@
 
 /* Global Times New Roman Typography */
 html, body {
-    font-family: "Times New Roman", Times, serif;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 16px;
     line-height: 1.6;
 }
 h1, h2, h3, h4, h5, h6, p, span, a, li, label, div, button, input, select, textarea, strong, em, small, th, td, code, pre, summary, details, .btn, .badge, .pill, .chip, .mbti-career-tag {
-    font-family: "Times New Roman", Times, serif;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* 1. Portable URL Profile Banner */
@@ -131,7 +135,7 @@ h1, h2, h3, h4, h5, h6, p, span, a, li, label, div, button, input, select, texta
     padding: 10px 14px;
     font-size: 13px;
     color: #67e8f9;
-    font-family: "Times New Roman", Times, serif;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
     outline: none;
 }
 .share-url-input:focus {
@@ -1567,7 +1571,7 @@ details.scientific-accordion[open] > summary {
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
     font-size: 13px;
-    font-family: "Times New Roman", Times, serif;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 700;
     color: #fde047;
 }
@@ -3843,7 +3847,7 @@ function exportResultHtml() {
     const doc = '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8">'
         + '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
         + '<title>NS AI</title>' + styleTag
-        + '<style>body{padding:24px;font-family:"Times New Roman",Times,serif;font-size:16px;line-height:1.6;}.result-toolbar,.actions,.account-status-banner,.print-btn,#resultProgressBanner,.results-tabs-nav{display:none!important;}.results-tab-panel{display:block!important;margin-bottom:24px;}</style>'
+        + '<style>body{padding:24px;font-family:"Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;font-size:16px;line-height:1.6;}.result-toolbar,.actions,.account-status-banner,.print-btn,#resultProgressBanner,.results-tabs-nav{display:none!important;}.results-tab-panel{display:block!important;margin-bottom:24px;}</style>'
         + closeHead + openBody + body + closeBody;
     const name = 'ns-ai-phieu-ket-qua-' + new Date().toISOString().slice(0, 10) + '.html';
     downloadBlob(name, doc, 'text/html;charset=utf-8');
@@ -5507,6 +5511,7 @@ function getMatchingInternationalSchools(careerName, metrics, limit = 5) {
 
 // Điểm trung bình CHỈ tính trên các môn có điểm > 0 (tránh môn bị điền 0 làm sai TB)
 function renderUnlockedCareerAnalysis() {
+try { localStorage.setItem('ns_step6_viewed', 'true'); } catch (e) {}
 const r = analyzeCareer();
 const topCareer = r.results && r.results.length ? r.results[0] : null;
 const p = enrichProfileWithHollandAndMbti(typeof getProfile === 'function' ? getProfile() : {});
@@ -8047,7 +8052,7 @@ function renderAnalyticsCharts(p, r) {
             const labelR = maxRadius + 16;
             const lx = cx + labelR * Math.cos(angle);
             const ly = cy + labelR * Math.sin(angle);
-            ctx.font = 'bold 11px "Times New Roman", Times, serif';
+            ctx.font = 'bold 11px "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif';
             ctx.fillStyle = '#cbd5e1';
             ctx.textAlign = Math.abs(Math.cos(angle)) < 0.2 ? 'center' : (Math.cos(angle) > 0 ? 'left' : 'right');
             ctx.textBaseline = Math.abs(Math.sin(angle)) < 0.2 ? 'middle' : (Math.sin(angle) > 0 ? 'top' : 'bottom');
@@ -8104,7 +8109,7 @@ function renderAnalyticsCharts(p, r) {
             ctx.stroke();
         });
 
-        ctx.font = '10px "Times New Roman", Times, serif';
+        ctx.font = '10px "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif';
         ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
         ctx.textAlign = 'right';
         ctx.fillText('⚡ Native Canvas 2D', width - 8, height - 6);
@@ -8132,7 +8137,7 @@ function renderAnalyticsCharts(p, r) {
 
         const count = Math.min(careers.length, 5);
         if (count === 0) {
-            ctx.font = '14px "Times New Roman", Times, serif';
+            ctx.font = '14px "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif';
             ctx.fillStyle = '#94a3b8';
             ctx.textAlign = 'center';
             ctx.fillText('Đang nạp dữ liệu ngành...', width / 2, height / 2);
@@ -8153,7 +8158,7 @@ function renderAnalyticsCharts(p, r) {
             const y = startY + i * rowHeight;
 
             // Name
-            ctx.font = 'bold 12.5px "Times New Roman", Times, serif';
+            ctx.font = 'bold 12.5px "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif';
             ctx.fillStyle = i === 0 ? '#6ee7b7' : '#e2e8f0';
             ctx.textAlign = 'left';
             ctx.textBaseline = 'middle';
@@ -8192,14 +8197,14 @@ function renderAnalyticsCharts(p, r) {
             ctx.fill();
 
             // Score text
-            ctx.font = 'bold 12.5px "Times New Roman", Times, serif';
+            ctx.font = 'bold 12.5px "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif';
             ctx.fillStyle = i === 0 ? '#34d399' : '#c7d2fe';
             ctx.textAlign = 'left';
             ctx.fillText(`${sc}%`, barX + barMaxW + 8, y + rowHeight / 2);
         }
 
         // Offline Native Badge
-        ctx.font = '10.5px "Times New Roman", Times, serif';
+        ctx.font = '10.5px "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif';
         ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
         ctx.textAlign = 'right';
         ctx.fillText('⚡ Native Canvas 2D (Offline Mode)', width - 8, height - 4);
@@ -8249,7 +8254,7 @@ function renderAnalyticsCharts(p, r) {
     if (typeof Chart !== 'undefined') {
         try {
             if (Chart.defaults && Chart.defaults.font) {
-                Chart.defaults.font.family = '"Times New Roman", Times, serif';
+                Chart.defaults.font.family = '"Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif';
             }
             if (window._riasecRadarChartInstance) {
                 window._riasecRadarChartInstance.destroy();
@@ -8314,7 +8319,7 @@ function renderAnalyticsCharts(p, r) {
                                     color: '#cbd5e1',
                                     boxWidth: 12,
                                     padding: 10,
-                                    font: { size: 11.5, weight: '600', family: '"Times New Roman", Times, serif' }
+                                    font: { size: 11.5, weight: '600', family: '"Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif' }
                                 }
                             },
                             tooltip: {
@@ -8336,7 +8341,7 @@ function renderAnalyticsCharts(p, r) {
                                 grid: { color: 'rgba(255, 255, 255, 0.1)' },
                                 pointLabels: {
                                     color: '#e2e8f0',
-                                    font: { size: 12, weight: '600', family: '"Times New Roman", Times, serif' }
+                                    font: { size: 12, weight: '600', family: '"Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif' }
                                 },
                                 ticks: {
                                     display: true,
@@ -8419,7 +8424,7 @@ function renderAnalyticsCharts(p, r) {
                                 grid: { color: 'rgba(255, 255, 255, 0.08)' },
                                 ticks: {
                                     color: '#94a3b8',
-                                    font: { size: 12, family: '"Times New Roman", Times, serif' },
+                                    font: { size: 12, family: '"Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif' },
                                     callback: function(val) { return val + '%'; }
                                 }
                             },
@@ -8427,7 +8432,7 @@ function renderAnalyticsCharts(p, r) {
                                 grid: { display: false },
                                 ticks: {
                                     color: '#f1f5f9',
-                                    font: { size: 13, weight: '600', family: '"Times New Roman", Times, serif' }
+                                    font: { size: 13, weight: '600', family: '"Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif' }
                                 }
                             }
                         }
@@ -8761,7 +8766,7 @@ function renderGapAnalysisSection(p, topCareer, r) {
                                 color: '#cbd5e1',
                                 boxWidth: 12,
                                 padding: 10,
-                                font: { size: 11.5, weight: '600', family: '"Times New Roman", Times, serif' }
+                                font: { size: 11.5, weight: '600', family: '"Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif' }
                             }
                         },
                         tooltip: {
@@ -8781,7 +8786,7 @@ function renderGapAnalysisSection(p, topCareer, r) {
                             grid: { color: 'rgba(255, 255, 255, 0.1)' },
                             pointLabels: {
                                 color: '#e2e8f0',
-                                font: { size: 12, weight: '600', family: '"Times New Roman", Times, serif' }
+                                font: { size: 12, weight: '600', family: '"Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif' }
                             },
                             ticks: {
                                 display: true,

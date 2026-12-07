@@ -1628,6 +1628,10 @@ function getStepGateStatus() {
     step5Detail = `Mục tiêu: ${primary}${extras.length ? ' • ' + extras.join(' • ') : ''}`;
   }
 
+  const step6Done = (() => {
+    try { return localStorage.getItem('ns_step6_viewed') === 'true'; } catch (e) { return false; }
+  })();
+
   const steps = [
     {
       step: 1,
@@ -1678,11 +1682,22 @@ function getStepGateStatus() {
       completed: step5Done,
       done: step5Done,
       detail: step5Detail
+    },
+    {
+      step: 6,
+      id: 'step_result',
+      title: 'Bước 6: Kết quả AI',
+      subtitle: 'Xem gợi ý ngành, trường đại học & lộ trình phát triển',
+      url: 'ketqua.html',
+      completed: step6Done,
+      done: step6Done,
+      detail: step6Done ? 'Đã xem báo cáo phân tích kết quả AI' : 'Chưa xem báo cáo kết quả AI'
     }
   ];
 
   const completedCount = steps.filter(s => s.completed).length;
-  const isAllCompleted = completedCount === 5;
+  const totalStepsCount = steps.length; // 6 bước định hướng
+  const isAllCompleted = completedCount === totalStepsCount;
   const isMinRequired = Boolean(step1Done && step2Done && step4Done);
   const firstIncompleteStep = steps.find(s => !s.completed) || null;
 
@@ -1690,8 +1705,8 @@ function getStepGateStatus() {
     isAllCompleted,
     isMinRequired,
     completedCount,
-    totalSteps: 5,
-    percentage: Math.round((completedCount / 5) * 100),
+    totalSteps: totalStepsCount,
+    percentage: Math.round((completedCount / totalStepsCount) * 100),
     firstIncompleteStep,
     steps
   };
@@ -1814,25 +1829,26 @@ function updateStepGateNavUI() {
     const status = getStepGateStatus();
 
     // 1. Cập nhật trên tất cả các thẻ menu (<nav>)
+    const total = status.totalSteps || 6;
     const navLinks = document.querySelectorAll('header.topbar nav a, nav a');
     navLinks.forEach(link => {
       const href = (link.getAttribute('href') || '').toLowerCase();
       if (href.endsWith('ketqua.html') || href.endsWith('ket-qua.html')) {
         if (!status.isMinRequired) {
-          link.innerHTML = '🔒 Kết quả';
+          link.innerHTML = '<i data-lucide="lock"></i> Kết quả';
           link.classList.add('nav-gate-locked');
           link.classList.remove('nav-gate-unlocked');
-          link.title = `Chưa mở khóa kết quả: Cần hoàn thành tối thiểu 3 bước (1, 2, 4) (Hiện tại: ${status.completedCount}/5 bước)`;
+          link.title = `Chưa mở khóa kết quả: Cần hoàn thành tối thiểu 3 bước (1, 2, 4) (Hiện tại: ${status.completedCount}/${total} bước)`;
         } else if (!status.isAllCompleted) {
-          link.innerHTML = '⚡ Kết quả';
+          link.innerHTML = '<i data-lucide="bar-chart-2"></i> Kết quả';
           link.classList.add('nav-gate-unlocked');
           link.classList.remove('nav-gate-locked');
-          link.title = `Đã đạt điều kiện tối thiểu (${status.completedCount}/5 bước) - Sẵn sàng xem kết quả`;
+          link.title = `Đã đạt điều kiện tối thiểu (${status.completedCount}/${total} bước) - Sẵn sàng xem kết quả`;
         } else {
-          link.innerHTML = '✅ Kết quả';
+          link.innerHTML = '<i data-lucide="check-circle-2"></i> Kết quả';
           link.classList.add('nav-gate-unlocked');
           link.classList.remove('nav-gate-locked');
-          link.title = 'Đã hoàn thành đủ 5 bước - Sẵn sàng xem kết quả phân tích AI';
+          link.title = `Đã hoàn thành đủ ${total} bước - Sẵn sàng xem kết quả phân tích AI`;
         }
       }
     });
@@ -1841,17 +1857,17 @@ function updateStepGateNavUI() {
     const homeProcessLink = document.querySelector('.process-grid a[href*="ketqua.html"], .process-grid a[href*="ket-qua.html"]');
     if (homeProcessLink) {
       if (!status.isMinRequired) {
-        homeProcessLink.innerHTML = `<strong>🔒 06</strong><span>Kết quả (Cần 3 bước)</span>`;
+        homeProcessLink.innerHTML = `<strong><i data-lucide="lock"></i> 06</strong><span>Kết quả (Cần 3 bước)</span>`;
         homeProcessLink.classList.add('home-gate-locked');
         homeProcessLink.classList.remove('home-gate-unlocked');
-        homeProcessLink.title = `Chưa mở khóa: Hoàn thành tối thiểu 3 bước (1, 2, 4) để xem kết quả (${status.completedCount}/5 bước)`;
+        homeProcessLink.title = `Chưa mở khóa: Hoàn thành tối thiểu 3 bước (1, 2, 4) để xem kết quả (${status.completedCount}/${total} bước)`;
       } else if (!status.isAllCompleted) {
-        homeProcessLink.innerHTML = `<strong>⚡ 06</strong><span>Kết quả (${status.completedCount}/5)</span>`;
+        homeProcessLink.innerHTML = `<strong>06</strong><span>Kết quả (${status.completedCount}/${total})</span>`;
         homeProcessLink.classList.add('home-gate-unlocked');
         homeProcessLink.classList.remove('home-gate-locked');
-        homeProcessLink.title = `Đã mở khóa kết quả: Hoàn thành ${status.completedCount}/5 bước (Đã đủ 3 bước tối thiểu)!`;
+        homeProcessLink.title = `Đã mở khóa kết quả: Hoàn thành ${status.completedCount}/${total} bước (Đã đủ 3 bước tối thiểu)!`;
       } else {
-        homeProcessLink.innerHTML = `<strong>✅ 06</strong><span>Kết quả từ AI</span>`;
+        homeProcessLink.innerHTML = `<strong>06 <span style="color: #10b981; font-size: 13px;" title="Đã hoàn thành">✓</span></strong><span>Kết quả AI</span>`;
         homeProcessLink.classList.add('home-gate-unlocked');
         homeProcessLink.classList.remove('home-gate-locked');
         homeProcessLink.title = 'Đã mở khóa toàn bộ kết quả phân tích!';
@@ -1859,9 +1875,11 @@ function updateStepGateNavUI() {
     }
 
     // 3. Hiển thị tiến độ hoàn thành trên các bước 01 - 05 trong .process-grid của index.html
-    const stepHrefs = ['thongtin', 'diemso', 'sothich', 'tinhcach', 'muc-tieu', 'muctieu'];
-    status.steps.forEach((st, idx) => {
-      const gridItem = document.querySelector(`.process-grid a[href*="${stepHrefs[idx]}"]`);
+    const stepHrefs = ['thongtin', 'diemso', 'sothich', 'tinhcach', 'muctieu'];
+    stepHrefs.forEach((hrefKey, idx) => {
+      const st = status.steps[idx];
+      if (!st) return;
+      const gridItem = document.querySelector(`.process-grid a[href*="${hrefKey}"]`);
       if (gridItem) {
         const strong = gridItem.querySelector('strong');
         if (strong) {
@@ -1876,6 +1894,9 @@ function updateStepGateNavUI() {
         }
       }
     });
+    if (typeof window !== 'undefined' && window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
 
     // 4. Cập nhật Overall Progress Bar trên index.html nếu có
     renderIndexProgressBar();
@@ -1891,8 +1912,9 @@ function renderIndexProgressBar() {
   var bar = document.getElementById('overallProgressBar');
   if (!bar) return;
   var status = getStepGateStatus();
+  var total = status.totalSteps || 6;
   var completed = status.steps.filter(function(s) { return s.done || s.completed; }).length;
-  var pct = Math.round((completed / 5) * 100);
+  var pct = Math.round((completed / total) * 100);
   bar.style.display = 'block';
   var fillEl = document.getElementById('progressFill');
   var percentEl = document.getElementById('progressPercent');
@@ -1901,16 +1923,18 @@ function renderIndexProgressBar() {
   if (percentEl) percentEl.textContent = pct + '%';
   var note = '';
   if (pct === 0) note = 'Hãy bắt đầu với Bước 1: Nhập thông tin cơ bản';
-  else if (pct < 60) note = 'Bạn đã hoàn thành ' + completed + '/5 bước. Tiếp tục nhé!';
-  else if (pct < 100) note = 'Gần xong rồi! Hoàn thành ' + (5 - completed) + ' bước còn lại để xem kết quả đầy đủ.';
+  else if (completed < total) note = 'Bạn đã hoàn thành ' + completed + '/' + total + ' bước. Hoàn thành ' + (total - completed) + ' bước còn lại để đạt 100%!';
   else {
-    note = '🎉 Chúc mừng bạn đã hoàn tất 5/5 bước! ' +
+    note = '🎉 Chúc mừng bạn đã hoàn tất ' + total + '/' + total + ' bước! ' +
       '<div style="margin-top: 10px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">' +
-      '<button type="button" onclick="generateShareableUrl()" style="background: linear-gradient(135deg, #0284c7, #6366f1); color: #fff; border: 1px solid rgba(56, 189, 248, 0.5); padding: 7px 16px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);">🔗 Tạo link chia sẻ kết quả</button>' +
-      '<a href="ketqua.html" style="background: linear-gradient(135deg, #059669, #10b981); color: #fff; text-decoration: none; padding: 7px 18px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);">🚀 Xem kết quả phân tích →</a>' +
+      '<button type="button" onclick="generateShareableUrl()" class="btn-secondary" style="padding: 7px 16px; border-radius: 10px; font-weight: 600; font-size: 0.85rem; cursor: pointer;">🔗 Tạo link chia sẻ kết quả</button>' +
+      '<a href="ketqua.html" class="btn-primary" style="text-decoration: none; padding: 7px 18px; border-radius: 10px; font-weight: 600; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px;"><i data-lucide="rocket"></i> Xem kết quả phân tích →</a>' +
       '</div>';
   }
   if (noteEl) noteEl.innerHTML = note;
+  if (typeof window !== 'undefined' && window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
 
   // Cập nhật trạng thái nút chia sẻ trên toolbar trang chủ
   updateHomeShareButtonState();
@@ -1923,11 +1947,12 @@ function updateHomeShareButtonState() {
   const btn = document.getElementById('homeShareBtn');
   if (!btn) return;
 
-  const status = typeof getStepGateStatus === 'function' ? getStepGateStatus() : { isMinRequired: false, isAllCompleted: false, completedCount: 0 };
+  const status = typeof getStepGateStatus === 'function' ? getStepGateStatus() : { isMinRequired: false, isAllCompleted: false, completedCount: 0, totalSteps: 6 };
+  const total = status.totalSteps || 6;
 
   if (!status.isMinRequired || status.completedCount < 3) {
-    btn.innerHTML = '🔒 Tạo link kết quả';
-    btn.title = `Chưa hoàn thành đủ bước: Cần tối thiểu 3 bước (1, 2, 4) để tạo link chia sẻ kết quả. Hiện bạn mới hoàn thành ${status.completedCount}/5 bước. Bấm để xem hướng dẫn.`;
+    btn.innerHTML = '<i data-lucide="lock"></i> Tạo link kết quả';
+    btn.title = `Chưa hoàn thành đủ bước: Cần tối thiểu 3 bước (1, 2, 4) để tạo link chia sẻ kết quả. Hiện bạn mới hoàn thành ${status.completedCount}/${total} bước. Bấm để xem hướng dẫn.`;
     btn.style.opacity = '0.65';
     btn.style.background = 'rgba(255, 255, 255, 0.08)';
     btn.style.borderColor = 'rgba(255, 255, 255, 0.2)';
@@ -1935,12 +1960,15 @@ function updateHomeShareButtonState() {
   } else {
     btn.innerHTML = '🔗 Tạo link chia sẻ kết quả';
     btn.title = status.isAllCompleted
-      ? 'Đã hoàn tất trọn vẹn 5/5 bước - Bấm để tạo link chia sẻ kết quả đầy đủ!'
-      : `Đã hoàn thành ${status.completedCount}/5 bước - Bấm để tạo link chia sẻ kết quả`;
+      ? `Đã hoàn tất trọn vẹn ${total}/${total} bước - Bấm để tạo link chia sẻ kết quả đầy đủ!`
+      : `Đã hoàn thành ${status.completedCount}/${total} bước - Bấm để tạo link chia sẻ kết quả`;
     btn.style.opacity = '1';
     btn.style.background = 'linear-gradient(135deg, #0284c7, #6366f1)';
     btn.style.borderColor = 'rgba(56, 189, 248, 0.6)';
     btn.style.boxShadow = '0 4px 16px rgba(14, 165, 233, 0.4)';
+  }
+  if (typeof window !== 'undefined' && window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
   }
 }
 
@@ -4806,10 +4834,16 @@ if (typeof window !== 'undefined') {
 
   if (typeof window !== 'undefined') {
     window.renderFlowProgressBar = renderFlowProgressBar;
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', renderFlowProgressBar);
-    } else {
+    const initProgressAndIcons = () => {
       renderFlowProgressBar();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initProgressAndIcons);
+    } else {
+      initProgressAndIcons();
     }
   }
 })();
