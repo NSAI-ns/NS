@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="auth-guard.js"></script>
 
     <title>NS AI</title>
 
@@ -606,7 +607,43 @@ details.scientific-accordion[open] > summary {
 }
 
 /* @media print Hook */
+@page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+}
 @media print {
+    html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .bg-grid,
+    .bg-beam,
+    .nav,
+    header,
+    .ns-flow-progress-bar,
+    .result-toolbar,
+    .results-tabs-nav,
+    .no-print,
+    .print-btn,
+    #chatbotFloatBtn,
+    .chatbot-fab,
+    #chatbotWidget,
+    #gapCareerSelect,
+    #empiricalSurveyContainer,
+    #whatIfSimulatorContainer,
+    .btn,
+    button {
+        display: none !important;
+    }
+    #printReportHeader {
+        display: block !important;
+        border-bottom: 2px solid #1e293b;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+    }
     .results-tab-panel {
         display: block !important;
         visibility: visible !important;
@@ -617,8 +654,22 @@ details.scientific-accordion[open] > summary {
         page-break-inside: avoid !important;
         break-inside: avoid !important;
     }
-    .results-tabs-nav {
-        display: none !important;
+    .career-v2-card,
+    .analytics-charts-card,
+    .alignment-score-card,
+    .exec-card {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    .career-v2-card *,
+    .analytics-charts-card *,
+    .alignment-score-card * {
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
     }
     details.scientific-accordion,
     details.whitebox-card {
@@ -2470,7 +2521,7 @@ button, .btn, a.btn, .scale-pill-btn, .bifurcated-tab-btn, .tier-filter-btn, .pi
             <!-- Thanh công cụ tinh gọn 1 hàng -->
             <div class="result-toolbar" style="display: flex; gap: 10px; margin: 14px 0 18px; flex-wrap: wrap; align-items: center;">
                 <button type="button" class="btn primary print-btn" id="exportPdfBtnTop" onclick="printCareerReport()" style="cursor: pointer; background: linear-gradient(135deg, #2563eb, #7c3aed); box-shadow: 0 4px 15px rgba(37, 99, 235, 0.35); font-weight: 600;">
-                    🖨️ Xuất phiếu (PDF)
+                    🖨️ Tải báo cáo PDF / In kết quả
                 </button>
                 <button type="button" class="btn secondary" id="btnShareProfileTop" onclick="openShareProfileModal()" style="cursor: pointer; background: rgba(14, 165, 233, 0.22); border: 1.5px solid rgba(56, 189, 248, 0.55); color: #7dd3fc; font-weight: 700; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.25);">
                     🔗 Chia sẻ nhanh
@@ -2522,6 +2573,9 @@ button, .btn, a.btn, .scale-pill-btn, .bifurcated-tab-btn, .tier-filter-btn, .pi
 
                 <!-- 1a. BIỂU ĐỒ PHÂN TÍCH TRỰC QUAN (RADAR HOLLAND RIASEC & BAR TOP NGÀNH) -->
                 <div id="analyticsChartsContainer"></div>
+
+                <!-- 1a-2. PHÂN TÍCH LỖ HỔNG NĂNG LỰC (GAP ANALYSIS) & LỘ TRÌNH 3 GIAI ĐOẠN -->
+                <div id="gapAnalysisContainer"></div>
 
                 <!-- 1b. ĐIỂM TỔ HỢP CHÍNH CỦA BẠN (điểm 3 môn theo tổ hợp ngành phù hợp nhất) -->
                 <div id="comboScoreContainer"></div>
@@ -3843,6 +3897,10 @@ function printCareerReport() {
             window._riasecRadarChartInstance.resize();
             window._riasecRadarChartInstance.update();
         }
+        if (window._gap6RadarChartInstance && window._gap6RadarChartInstance.canvas && window._gap6RadarChartInstance.canvas.isConnected) {
+            window._gap6RadarChartInstance.resize();
+            window._gap6RadarChartInstance.update();
+        }
         if (window._topCareersBarChartInstance && window._topCareersBarChartInstance.canvas && window._topCareersBarChartInstance.canvas.isConnected) {
             window._topCareersBarChartInstance.resize();
             window._topCareersBarChartInstance.update();
@@ -3876,43 +3934,29 @@ function renderKetQuaAccountBanner() {
     const bannerEl = document.getElementById("accountBanner");
     if (!bannerEl) return;
 
-    if (currentUser) {
-        const safeUser = typeof escapeHtml === 'function' ? escapeHtml(currentUser) : currentUser;
-        bannerEl.className = "account-status-banner logged-in";
-        bannerEl.innerHTML = `
-            <div class="banner-left">
-                <div class="banner-icon">🛡️</div>
-                <div class="banner-content">
-                    <strong>Đã đăng nhập tài khoản: ${safeUser}</strong>
-                    <p>Toàn bộ điểm số, tính cách và định hướng đang được lưu riêng cho tài khoản này.</p>
-                </div>
-            </div>
-            <div class="banner-actions">
-                <a href="dangnhap.html" class="banner-btn">👤 Quản lý tài khoản</a>
-                <button type="button" class="banner-btn danger" onclick="if(typeof logoutUser==='function') logoutUser();">🚪 Đăng xuất</button>
-            </div>
-        `;
-    } else {
-        bannerEl.className = "account-status-banner guest";
-        bannerEl.innerHTML = `
-            <div class="banner-left">
-                <div class="banner-icon">💡</div>
-                <div class="banner-content">
-                    <strong>Chế độ Khách (Chưa đăng nhập) — Dữ liệu tạm trên trình duyệt này</strong>
-                    <p>Muốn giữ hồ sơ riêng tư hoặc chuyển thiết bị? Tải kết quả hoặc đăng nhập / đăng ký ngay.</p>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-                        <button type="button" class="banner-btn" onclick="exportResultJson()">⬇️ Tải kết quả (.json)</button>
-                        <button type="button" class="banner-btn" onclick="exportResultHtml()">📄 Tải phiếu kết quả (.html)</button>
-                        <button type="button" class="banner-btn danger" onclick="confirmDeleteMyData()">🗑️ Xóa dữ liệu của tôi</button>
-                    </div>
-                </div>
-            </div>
-            <div class="banner-actions">
-                <a href="dangnhap.html?tab=login" class="banner-btn">🔑 Đăng nhập</a>
-                <a href="dangnhap.html?tab=register" class="banner-btn primary">✨ Đăng ký để lưu hồ sơ</a>
-            </div>
-        `;
+    if (!currentUser) {
+        bannerEl.innerHTML = "";
+        bannerEl.className = "account-status-banner";
+        bannerEl.style.display = "none";
+        return;
     }
+
+    const safeUser = typeof escapeHtml === 'function' ? escapeHtml(currentUser) : currentUser;
+    bannerEl.style.display = "";
+    bannerEl.className = "account-status-banner logged-in";
+    bannerEl.innerHTML = `
+        <div class="banner-left">
+            <div class="banner-icon">🛡️</div>
+            <div class="banner-content">
+                <strong>Đã đăng nhập tài khoản: ${safeUser}</strong>
+                <p>Toàn bộ điểm số, tính cách và định hướng đang được lưu riêng cho tài khoản này.</p>
+            </div>
+        </div>
+        <div class="banner-actions">
+            <a href="dangnhap.html" class="banner-btn">👤 Quản lý tài khoản</a>
+            <button type="button" class="banner-btn danger" onclick="if(typeof logoutUser==='function') logoutUser();">🚪 Đăng xuất</button>
+        </div>
+    `;
 }
 window.renderKetQuaAccountBanner = renderKetQuaAccountBanner;
 
@@ -6204,6 +6248,41 @@ function render5BlockCareerCard(x, i, p, userProvince, allSchools) {
                 <span class="evidence-desc">${isAbroadPath ? acadShort : `Điểm ${acadShort}`} · ${traitShort}</span>
             </div>
 
+            ${(() => {
+                const xai = x.xaiBreakdown || { academicPct: 30, personalityPct: 45, interestPct: 25 };
+                const cosPct = x.cosinePercent != null ? x.cosinePercent : scoreVal;
+                const reasons = Array.isArray(x.xaiReasons) && x.xaiReasons.length ? x.xaiReasons : [x.reason || 'Phù hợp với hồ sơ năng lực hiện tại của bạn.'];
+                return `
+                <div class="career-xai-box" style="margin: 12px 0 14px; padding: 13px 15px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(129, 140, 248, 0.35); border-radius: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+                        <span style="font-size: 12px; font-weight: 800; color: #a5b4fc; text-transform: uppercase; letter-spacing: 0.5px;">
+                            🤖 Giải thích AI (Explainable AI · XAI)
+                        </span>
+                        <span style="font-size: 11.5px; font-weight: 700; color: #6ee7b7; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.4); padding: 2px 9px; border-radius: 999px;">
+                            Cosine Similarity: ${cosPct}%
+                        </span>
+                    </div>
+
+                    <div style="font-size: 11.5px; color: #94a3b8; margin-bottom: 5px; font-weight: 600;">
+                        Tỷ trọng đóng góp vào điểm khớp (${scoreVal}%):
+                    </div>
+                    <div style="display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,0.08); margin-bottom: 7px;" title="Học thuật ${xai.academicPct}% · Tính cách ${xai.personalityPct}% · Sở thích & Mục tiêu ${xai.interestPct}%">
+                        <div style="width: ${xai.academicPct}%; background: #38bdf8;" title="Điểm học thuật: ${xai.academicPct}%"></div>
+                        <div style="width: ${xai.personalityPct}%; background: #a855f7;" title="Tính cách RIASEC & MBTI: ${xai.personalityPct}%"></div>
+                        <div style="width: ${xai.interestPct}%; background: #34d399;" title="Sở thích & Mục tiêu: ${xai.interestPct}%"></div>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: #cbd5e1; margin-bottom: 10px;">
+                        <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#38bdf8;margin-right:4px;"></span>Học thuật: <strong>${xai.academicPct}%</strong></span>
+                        <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#a855f7;margin-right:4px;"></span>RIASEC &amp; MBTI: <strong>${xai.personalityPct}%</strong></span>
+                        <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;margin-right:4px;"></span>Sở thích &amp; Mục tiêu: <strong>${xai.interestPct}%</strong></span>
+                    </div>
+
+                    <ul style="margin: 0; padding-left: 18px; font-size: 12.5px; color: #e2e8f0; line-height: 1.55;">
+                        ${reasons.map(rs => `<li style="margin-bottom: 4px;">${rs}</li>`).join('')}
+                    </ul>
+                </div>`;
+            })()}
+
             ${block1Html}
             ${block2Html}
 
@@ -7715,25 +7794,39 @@ function renderAnalyticsCharts(p, r) {
             </div>
 
             <div class="analytics-holland-mbti-grid">
-                <!-- CỘT 1: RADAR CHART RIASEC (HOLLAND) -->
+                <!-- CỘT 1: BIỂU ĐỒ RADAR PHÂN TÍCH LỖ HỔNG NĂNG LỰC (COSINE SIMILARITY 9 CHIỀU) -->
                 <div class="analytics-subpanel">
-                    <div style="margin-bottom: 12px;">
-                        <h3 style="font-size: 16px; color: #67e8f9; margin: 0 0 4px; display: flex; align-items: center; gap: 6px;">
-                            <span>🧬</span> 6 Nhóm Thiên hướng Holland (RIASEC)
-                        </h3>
-                        <p style="font-size: 12.5px; color: #94a3b8; margin: 0;">
-                            Biểu đồ mạng nhện thể hiện độ phân hóa giữa 6 nhóm năng lực &amp; phong cách làm việc.
-                        </p>
+                    <div style="margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px;">
+                        <div>
+                            <h3 style="font-size: 16px; color: #67e8f9; margin: 0 0 4px; display: flex; align-items: center; gap: 6px;">
+                                <span>🕸️</span> Radar Phân tích Lỗ hổng Năng lực (9 Chiều)
+                            </h3>
+                            <p style="font-size: 12.5px; color: #94a3b8; margin: 0;">
+                                Đối chiếu hồ sơ của bạn với chuẩn ngành mục tiêu bằng <strong style="color:#a5b4fc;">Cosine Similarity</strong>.
+                            </p>
+                        </div>
+                        <span id="radarCosineBadge" style="font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7;">
+                            Cosine: ${topCareer && topCareer.cosinePercent != null ? topCareer.cosinePercent : 88}%
+                        </span>
                     </div>
 
-                    <div id="radarChartWrapper" style="position: relative; flex: 1; min-height: 260px; display: flex; align-items: center; justify-content: center;">
-                        <canvas id="riasecRadarCanvas" style="max-height: 270px; width: 100%;"></canvas>
+                    ${topCareers.length ? `
+                    <div style="margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <label for="gapCareerSelect" style="font-size: 12px; color: #cbd5e1; font-weight: 600;">So sánh với chuẩn ngành:</label>
+                        <select id="gapCareerSelect" style="flex: 1; min-width: 180px; background: rgba(15, 23, 42, 0.85); color: #f8fafc; border: 1px solid rgba(129, 140, 248, 0.45); border-radius: 8px; padding: 5px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;">
+                            ${topCareers.map((c, i) => `<option value="${i}">#${i + 1} ${c.name} (${c.score}% · Cosine ${c.cosinePercent != null ? c.cosinePercent : c.score}%)</option>`).join('')}
+                        </select>
+                    </div>` : ''}
+
+                    <div id="radarChartWrapper" style="position: relative; flex: 1; min-height: 290px; display: flex; align-items: center; justify-content: center;">
+                        <canvas id="riasecRadarCanvas" style="max-height: 300px; width: 100%;"></canvas>
                         <div id="riasecFallbackBox" style="display: none; width: 100%;"></div>
                     </div>
 
-                    <div id="riasecTopInsight" style="margin-top: 14px; padding: 10px 12px; background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(99, 102, 241, 0.25); border-radius: 10px; font-size: 12.5px; color: #cbd5e1; line-height: 1.5;">
+                    <div id="competencyGapSummary" style="margin-top: 12px; padding: 11px 13px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(129, 140, 248, 0.3); border-radius: 10px; font-size: 12.5px; color: #cbd5e1; line-height: 1.55;"></div>
+
+                    <div id="riasecTopInsight" style="margin-top: 10px; padding: 10px 12px; background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(99, 102, 241, 0.25); border-radius: 10px; font-size: 12.5px; color: #cbd5e1; line-height: 1.5;">
                         💡 <strong>Mã Holland nổi trội: <span style="color: #6ee7b7; font-weight: 700; font-size: 13.5px;">${topHollandCode}</span></strong> (Top 3: <strong>${t1}</strong>, <strong>${t2}</strong>, <strong>${t3}</strong>).
-                        Sự kết hợp này mang lại nền tảng vững chắc để phát triển trong các ngành nghề đòi hỏi sự tập trung, phân tích logic và thực hành kỹ thuật.
                     </div>
                 </div>
 
@@ -7819,15 +7912,92 @@ function renderAnalyticsCharts(p, r) {
         }
     }
 
-    // NATIVE HTML5 CANVAS 2D RENDERERS (OFFLINE / CDN BLOCKED ZERO-CRASH GUARANTEE)
-    function drawNativeRiasecRadar(canvas, scores) {
+    // Chuẩn bị dữ liệu 9 chiều (User Vector vs Career Benchmark) cho Radar Lỗ hổng Năng lực
+    const gapAxes = (r.competencyAxes && r.competencyAxes.length) ? r.competencyAxes : [
+        { key: 'R', label: 'Kỹ thuật (R)', short: 'Kỹ thuật' },
+        { key: 'I', label: 'Nghiên cứu (I)', short: 'Nghiên cứu' },
+        { key: 'A', label: 'Nghệ thuật (A)', short: 'Nghệ thuật' },
+        { key: 'S', label: 'Xã hội (S)', short: 'Xã hội' },
+        { key: 'E', label: 'Quản lý (E)', short: 'Quản lý' },
+        { key: 'C', label: 'Nghiệp vụ (C)', short: 'Nghiệp vụ' },
+        { key: 'STEM', label: 'Toán - Lý - Tin', short: 'Toán-Lý-Tin' },
+        { key: 'BIO', label: 'Hóa - Sinh', short: 'Hóa-Sinh' },
+        { key: 'LANG', label: 'Ngôn ngữ - XH', short: 'Ngôn ngữ-XH' }
+    ];
+
+    const fallbackUserVec = (() => {
+        if (r.userVector) return r.userVector;
+        const rMax = Math.max(riasecScores.R || 0, riasecScores.I || 0, riasecScores.A || 0, riasecScores.S || 0, riasecScores.E || 0, riasecScores.C || 0, 10);
+        const div = rMax <= 1 ? 1 : (rMax <= 10 ? 10 : rMax);
+        return {
+            R: (riasecScores.R || 5) / div, I: (riasecScores.I || 5) / div, A: (riasecScores.A || 5) / div,
+            S: (riasecScores.S || 5) / div, E: (riasecScores.E || 5) / div, C: (riasecScores.C || 5) / div,
+            STEM: 0.6, BIO: 0.55, LANG: 0.6
+        };
+    })();
+
+    function getCareerRadarPayload(careerIdx) {
+        const c = topCareers[careerIdx] || topCareers[0] || null;
+        const cVec = (c && c.careerVector) ? c.careerVector : { R: 0.7, I: 0.8, A: 0.5, S: 0.6, E: 0.6, C: 0.7, STEM: 0.75, BIO: 0.5, LANG: 0.65 };
+        const uVec = (c && c.userVector) ? c.userVector : fallbackUserVec;
+        const gapsInfo = (c && c.competencyGaps) ? c.competencyGaps : (
+            typeof analyzeCompetencyGaps === 'function' ? analyzeCompetencyGaps(uVec, cVec) : {
+                axes: gapAxes.map(a => {
+                    const us = Number(((uVec[a.key] || 0) * 10).toFixed(1));
+                    const ts = Number(((cVec[a.key] || 0.5) * 10).toFixed(1));
+                    return { key: a.key, label: a.label, short: a.short, userScore10: us, targetScore10: ts, gap: Number((ts - us).toFixed(1)) };
+                }),
+                topGaps: [],
+                topStrengths: []
+            }
+        );
+        const cosPct = (c && c.cosinePercent != null)
+            ? c.cosinePercent
+            : Math.round((typeof calculateCosineSimilarity === 'function' ? calculateCosineSimilarity(uVec, cVec) : 0.85) * 100);
+        return { career: c, uVec, cVec, gapsInfo, cosPct };
+    }
+
+    function renderGapSummaryBox(payload) {
+        const summaryEl = document.getElementById('competencyGapSummary');
+        const badgeEl = document.getElementById('radarCosineBadge');
+        if (badgeEl) badgeEl.textContent = `Cosine: ${payload.cosPct}%`;
+        if (!summaryEl) return;
+
+        const axesList = payload.gapsInfo.axes || [];
+        const gaps = axesList.filter(x => x.gap > 0.3).sort((a, b) => b.gap - a.gap).slice(0, 3);
+        const strengths = axesList.filter(x => x.gap <= 0.3).sort((a, b) => a.gap - b.gap).slice(0, 3);
+
+        const gapsHtml = gaps.length
+            ? gaps.map(g => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:4px 8px; background:rgba(244,63,94,0.12); border:1px solid rgba(244,63,94,0.28); border-radius:6px; margin-top:4px;">
+                    <span style="color:#fecdd3; font-weight:600;">⚠️ ${g.label}</span>
+                    <span style="color:#fda4af; font-weight:700;">${g.userScore10} / ${g.targetScore10} <span style="font-size:11px;">(Thiếu -${g.gap.toFixed(1)}đ)</span></span>
+                </div>`).join('')
+            : `<div style="color:#6ee7b7; font-weight:600; margin-top:4px;">✅ Năng lực hiện tại của bạn đã đáp ứng hoặc vượt chuẩn tất cả 9 trục của ngành này!</div>`;
+
+        const strHtml = strengths.length
+            ? strengths.map(s => `<span style="display:inline-block; padding:2px 8px; border-radius:999px; background:rgba(16,185,129,0.16); border:1px solid rgba(52,211,153,0.35); color:#6ee7b7; font-size:11.5px; font-weight:600; margin:3px 4px 0 0;">✓ ${s.short} (${s.userScore10}/${s.targetScore10})</span>`).join('')
+            : '';
+
+        summaryEl.innerHTML = `
+            <div style="font-weight:700; color:#f8fafc; margin-bottom:4px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span>🎯 Phân tích Lỗ hổng Năng lực: ${payload.career ? payload.career.name : 'Ngành mục tiêu'}</span>
+                <span style="font-size:11.5px; color:#93c5fd;">cos(θ) = ${(payload.cosPct / 100).toFixed(2)}</span>
+            </div>
+            ${gapsHtml}
+            ${strHtml ? `<div style="margin-top:8px;"><span style="font-size:11.5px; color:#94a3b8; font-weight:600;">Thế mạnh đạt chuẩn:</span><br/>${strHtml}</div>` : ''}
+        `;
+    }
+
+    // NATIVE HTML5 CANVAS 2D RENDERER (DUAL-LAYER COMPETENCY GAP RADAR - OFFLINE FALLBACK)
+    function drawNativeRiasecRadar(canvas, payload) {
         if (!canvas || !canvas.getContext) return false;
         const ctx = canvas.getContext('2d');
         if (!ctx) return false;
 
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const width = canvas.parentElement ? Math.min(canvas.parentElement.clientWidth, 380) : 340;
-        const height = 280;
+        const width = canvas.parentElement ? Math.min(canvas.parentElement.clientWidth, 420) : 360;
+        const height = 295;
 
         canvas.width = width * dpr;
         canvas.height = height * dpr;
@@ -7839,28 +8009,20 @@ function renderAnalyticsCharts(p, r) {
         ctx.clearRect(0, 0, width, height);
 
         const cx = width / 2;
-        const cy = height / 2;
-        const maxRadius = Math.min(width / 2 - 46, height / 2 - 28);
+        const cy = height / 2 + 4;
+        const maxRadius = Math.min(width / 2 - 58, height / 2 - 36);
+        const n = gapAxes.length;
+        const axesList = payload.gapsInfo.axes || [];
+        const userVals = axesList.map(a => a.userScore10);
+        const targetVals = axesList.map(a => a.targetScore10);
 
-        const axes = [
-            { key: 'R', label: 'Kỹ thuật (R)' },
-            { key: 'I', label: 'Nghiên cứu (I)' },
-            { key: 'A', label: 'Nghệ thuật (A)' },
-            { key: 'S', label: 'Xã hội (S)' },
-            { key: 'E', label: 'Quản lý (E)' },
-            { key: 'C', label: 'Nghiệp vụ (C)' }
-        ];
-
-        const rawVals = axes.map(a => Number(scores[a.key]) || 0);
-        const maxVal = Math.max(...rawVals, 8);
-
-        // 5 Concentric Hexagons
+        // 5 Concentric Polygons (Scale 0..10)
         const levels = 5;
         for (let lvl = 1; lvl <= levels; lvl++) {
             const r = (maxRadius / levels) * lvl;
             ctx.beginPath();
-            for (let i = 0; i < 6; i++) {
-                const angle = -Math.PI / 2 + (i * 2 * Math.PI) / 6;
+            for (let i = 0; i < n; i++) {
+                const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
                 const x = cx + r * Math.cos(angle);
                 const y = cy + r * Math.sin(angle);
                 if (i === 0) ctx.moveTo(x, y);
@@ -7872,79 +8034,80 @@ function renderAnalyticsCharts(p, r) {
             ctx.stroke();
         }
 
-        // 6 Radial Spokes & Labels
-        for (let i = 0; i < 6; i++) {
-            const angle = -Math.PI / 2 + (i * 2 * Math.PI) / 6;
-            const x = cx + maxRadius * Math.cos(angle);
-            const y = cy + maxRadius * Math.sin(angle);
-
+        // Radial Spokes & Axis Labels
+        for (let i = 0; i < n; i++) {
+            const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
             ctx.beginPath();
             ctx.moveTo(cx, cy);
-            ctx.lineTo(x, y);
+            ctx.lineTo(cx + maxRadius * Math.cos(angle), cy + maxRadius * Math.sin(angle));
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
             ctx.lineWidth = 1;
             ctx.stroke();
 
-            // Label text
-            const labelR = maxRadius + 18;
+            const labelR = maxRadius + 16;
             const lx = cx + labelR * Math.cos(angle);
             const ly = cy + labelR * Math.sin(angle);
-
-            ctx.font = 'bold 12px "Times New Roman", Times, serif';
+            ctx.font = 'bold 11px "Times New Roman", Times, serif';
             ctx.fillStyle = '#cbd5e1';
             ctx.textAlign = Math.abs(Math.cos(angle)) < 0.2 ? 'center' : (Math.cos(angle) > 0 ? 'left' : 'right');
             ctx.textBaseline = Math.abs(Math.sin(angle)) < 0.2 ? 'middle' : (Math.sin(angle) > 0 ? 'top' : 'bottom');
-            ctx.fillText(axes[i].label, lx, ly);
+            ctx.fillText(gapAxes[i].short, lx, ly);
         }
 
-        // Student RIASEC Polygon
+        // Target Career Benchmark Polygon (Emerald dashed)
+        ctx.save();
         ctx.beginPath();
-        const polyPoints = [];
-        for (let i = 0; i < 6; i++) {
-            const angle = -Math.PI / 2 + (i * 2 * Math.PI) / 6;
-            const val = rawVals[i];
-            const rVal = Math.max(0.08, val / maxVal) * maxRadius;
+        for (let i = 0; i < n; i++) {
+            const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+            const rVal = Math.max(0.08, targetVals[i] / 10) * maxRadius;
             const px = cx + rVal * Math.cos(angle);
             const py = cy + rVal * Math.sin(angle);
-            polyPoints.push({ x: px, y: py, val: val, angle: angle });
             if (i === 0) ctx.moveTo(px, py);
             else ctx.lineTo(px, py);
         }
         ctx.closePath();
-
-        ctx.fillStyle = 'rgba(99, 102, 241, 0.35)';
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
         ctx.fill();
-        ctx.strokeStyle = '#818cf8';
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+
+        // Student Current Competency Polygon (Indigo/Cyan)
+        ctx.beginPath();
+        const polyPoints = [];
+        for (let i = 0; i < n; i++) {
+            const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+            const rVal = Math.max(0.08, userVals[i] / 10) * maxRadius;
+            const px = cx + rVal * Math.cos(angle);
+            const py = cy + rVal * Math.sin(angle);
+            polyPoints.push({ x: px, y: py, gap: targetVals[i] - userVals[i] });
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+        ctx.fill();
+        ctx.strokeStyle = '#38bdf8';
         ctx.lineWidth = 2.4;
         ctx.stroke();
 
-        // Vertex dots & score badges
+        // Vertex dots (Red if significant gap > 0.3, Cyan otherwise)
         polyPoints.forEach((pt) => {
             ctx.beginPath();
             ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
-            ctx.fillStyle = '#c084fc';
+            ctx.fillStyle = pt.gap > 0.3 ? '#fb7185' : '#38bdf8';
             ctx.fill();
             ctx.strokeStyle = '#ffffff';
             ctx.lineWidth = 1.5;
             ctx.stroke();
-
-            // Score label
-            ctx.font = 'bold 11px "Times New Roman", Times, serif';
-            ctx.fillStyle = '#6ee7b7';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            const offsetDist = 12;
-            const tx = pt.x + offsetDist * Math.cos(pt.angle);
-            const ty = pt.y + offsetDist * Math.sin(pt.angle);
-            ctx.fillText(pt.val + 'đ', tx, ty);
         });
 
-        // Offline Native Badge
-        ctx.font = '10.5px "Times New Roman", Times, serif';
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
+        ctx.font = '10px "Times New Roman", Times, serif';
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
         ctx.textAlign = 'right';
-        ctx.fillText('⚡ Native Canvas 2D (Offline Mode)', width - 8, height - 6);
-
+        ctx.fillText('⚡ Native Canvas 2D', width - 8, height - 6);
         ctx.restore();
         return true;
     }
@@ -8054,10 +8217,13 @@ function renderAnalyticsCharts(p, r) {
         let radarOk = false;
         let barOk = false;
 
+        const initialPayload = getCareerRadarPayload(0);
+        renderGapSummaryBox(initialPayload);
+
         if (radarCanvas) {
             radarCanvas.style.display = 'block';
             if (riasecFallback) riasecFallback.style.display = 'none';
-            radarOk = drawNativeRiasecRadar(radarCanvas, riasecScores);
+            radarOk = drawNativeRiasecRadar(radarCanvas, initialPayload);
         }
         if (barCanvas) {
             barCanvas.style.display = 'block';
@@ -8067,6 +8233,16 @@ function renderAnalyticsCharts(p, r) {
 
         if (!radarOk || !barOk) {
             renderFallbackBars();
+        }
+        const gapSelectNative = document.getElementById('gapCareerSelect');
+        if (gapSelectNative && !gapSelectNative.dataset.nativeBound) {
+            gapSelectNative.dataset.nativeBound = '1';
+            gapSelectNative.addEventListener('change', function() {
+                const idx = parseInt(this.value, 10) || 0;
+                const nextPayload = getCareerRadarPayload(idx);
+                renderGapSummaryBox(nextPayload);
+                if (radarCanvas) drawNativeRiasecRadar(radarCanvas, nextPayload);
+            });
         }
     }
 
@@ -8084,41 +8260,46 @@ function renderAnalyticsCharts(p, r) {
                 window._topCareersBarChartInstance = null;
             }
 
+            const initialPayload = getCareerRadarPayload(0);
+            renderGapSummaryBox(initialPayload);
+
             const radarCanvas = document.getElementById('riasecRadarCanvas');
             if (radarCanvas) {
-                const maxVal = Math.max(riasecScores.R || 0, riasecScores.I || 0, riasecScores.A || 0, riasecScores.S || 0, riasecScores.E || 0, riasecScores.C || 0, 8);
+                const buildChartData = (pl) => {
+                    const axesList = pl.gapsInfo.axes || [];
+                    return {
+                        labels: axesList.map(a => a.short),
+                        datasets: [
+                            {
+                                label: 'Năng lực của bạn',
+                                data: axesList.map(a => a.userScore10),
+                                backgroundColor: 'rgba(56, 189, 248, 0.28)',
+                                borderColor: '#38bdf8',
+                                borderWidth: 2.3,
+                                pointBackgroundColor: axesList.map(a => a.gap > 0.3 ? '#fb7185' : '#38bdf8'),
+                                pointBorderColor: '#ffffff',
+                                pointRadius: 4,
+                                pointHoverRadius: 6
+                            },
+                            {
+                                label: 'Chuẩn: ' + (pl.career ? pl.career.name : 'Ngành mục tiêu'),
+                                data: axesList.map(a => a.targetScore10),
+                                backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                                borderColor: '#34d399',
+                                borderWidth: 2,
+                                borderDash: [5, 4],
+                                pointBackgroundColor: '#34d399',
+                                pointBorderColor: '#0f172a',
+                                pointRadius: 3.5,
+                                pointHoverRadius: 5.5
+                            }
+                        ]
+                    };
+                };
+
                 window._riasecRadarChartInstance = new Chart(radarCanvas, {
                     type: 'radar',
-                    data: {
-                        labels: [
-                            'Kỹ thuật (R)',
-                            'Nghiên cứu (I)',
-                            'Nghệ thuật (A)',
-                            'Xã hội (S)',
-                            'Quản lý (E)',
-                            'Nghiệp vụ (C)'
-                        ],
-                        datasets: [{
-                            label: 'Điểm RIASEC',
-                            data: [
-                                riasecScores.R || 0,
-                                riasecScores.I || 0,
-                                riasecScores.A || 0,
-                                riasecScores.S || 0,
-                                riasecScores.E || 0,
-                                riasecScores.C || 0
-                            ],
-                            backgroundColor: 'rgba(99, 102, 241, 0.28)',
-                            borderColor: '#818cf8',
-                            borderWidth: 2.2,
-                            pointBackgroundColor: '#c084fc',
-                            pointBorderColor: '#ffffff',
-                            pointHoverBackgroundColor: '#ffffff',
-                            pointHoverBorderColor: '#a855f7',
-                            pointRadius: 4,
-                            pointHoverRadius: 6
-                        }]
-                    },
+                    data: buildChartData(initialPayload),
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
@@ -8126,7 +8307,16 @@ function renderAnalyticsCharts(p, r) {
                         resizeDelay: 200,
                         animation: isMobile ? false : { duration: 600, easing: 'easeOutQuart' },
                         plugins: {
-                            legend: { display: false },
+                            legend: {
+                                display: true,
+                                position: 'bottom',
+                                labels: {
+                                    color: '#cbd5e1',
+                                    boxWidth: 12,
+                                    padding: 10,
+                                    font: { size: 11.5, weight: '600', family: '"Times New Roman", Times, serif' }
+                                }
+                            },
                             tooltip: {
                                 backgroundColor: 'rgba(15, 23, 42, 0.95)',
                                 borderColor: 'rgba(129, 140, 248, 0.4)',
@@ -8134,29 +8324,44 @@ function renderAnalyticsCharts(p, r) {
                                 titleColor: '#f8fafc',
                                 bodyColor: '#cbd5e1',
                                 callbacks: {
-                                    label: function(ctx) { return ' Điểm: ' + ctx.raw + ' đ'; }
+                                    label: function(ctx) { return ' ' + ctx.dataset.label + ': ' + ctx.raw + ' / 10 đ'; }
                                 }
                             }
                         },
                         scales: {
                             r: {
-                                angleLines: { color: 'rgba(255, 255, 255, 0.12)' },
+                                min: 0,
+                                max: 10,
+                                angleLines: { color: 'rgba(255, 255, 255, 0.14)' },
                                 grid: { color: 'rgba(255, 255, 255, 0.1)' },
                                 pointLabels: {
                                     color: '#e2e8f0',
-                                    font: { size: 13, weight: '600', family: '"Times New Roman", Times, serif' }
+                                    font: { size: 12, weight: '600', family: '"Times New Roman", Times, serif' }
                                 },
                                 ticks: {
-                                    display: false,
+                                    display: true,
+                                    stepSize: 2,
+                                    color: 'rgba(148, 163, 184, 0.7)',
                                     backdropColor: 'transparent',
-                                    stepSize: 2
-                                },
-                                suggestedMin: 0,
-                                suggestedMax: maxVal + 1
+                                    font: { size: 9.5 }
+                                }
                             }
                         }
                     }
                 });
+
+                const gapSelect = document.getElementById('gapCareerSelect');
+                if (gapSelect) {
+                    gapSelect.addEventListener('change', function() {
+                        const idx = parseInt(this.value, 10) || 0;
+                        const nextPayload = getCareerRadarPayload(idx);
+                        renderGapSummaryBox(nextPayload);
+                        if (window._riasecRadarChartInstance) {
+                            window._riasecRadarChartInstance.data = buildChartData(nextPayload);
+                            window._riasecRadarChartInstance.update();
+                        }
+                    });
+                }
             }
 
             const barCanvas = document.getElementById('topCareersBarCanvas');
@@ -8239,6 +8444,381 @@ function renderAnalyticsCharts(p, r) {
 }
 
 
+// ==========================================
+// 1a-2. PHÂN TÍCH LỖ HỔNG NĂNG LỰC (GAP ANALYSIS) & LỘ TRÌNH 3 GIAI ĐOẠN (1 - 3 - 6 THÁNG)
+// ==========================================
+function renderGapAnalysisSection(p, topCareer, r) {
+    const container = document.getElementById('gapAnalysisContainer');
+    if (!container) return;
+
+    const isMobile = (window.innerWidth <= 768);
+    const maxDpr = Math.min(window.devicePixelRatio || 1, 2);
+    const careerName = (topCareer && topCareer.name) ? topCareer.name : 'Ngành mục tiêu Top 1';
+    const scores = (p && p.scores) ? p.scores : {};
+    const riasec = getRiasecData(p);
+    const metrics = parseProfileMetrics(p);
+    const uVec = (r && r.userVector) ? r.userVector : {};
+    const cVec = (topCareer && topCareer.careerVector) ? topCareer.careerVector : {
+        R: 0.70, I: 0.85, A: 0.45, S: 0.55, E: 0.60, C: 0.75, STEM: 0.82, BIO: 0.50, LANG: 0.68
+    };
+
+    const to10 = (v, fb = 5.5) => {
+        const n = Number(v);
+        if (!Number.isFinite(n)) return fb;
+        return Math.min(10, Math.max(0, Number((n <= 1 ? n * 10 : n).toFixed(1))));
+    };
+
+    // Chuẩn hóa RIASEC user về thang 0..10
+    const rMax = Math.max(riasec.R || 0, riasec.I || 0, riasec.A || 0, riasec.S || 0, riasec.E || 0, riasec.C || 0, 10);
+    const rDiv = rMax <= 1 ? 0.1 : (rMax <= 10 ? 1 : rMax / 10);
+    const r10 = (k) => Math.min(10, Math.max(1, Number(((Number(riasec[k]) || 5) / rDiv).toFixed(1))));
+
+    const mbtiStr = String(metrics.mbti4 || (p && p.mbti && p.mbti.type) || '').toUpperCase();
+    const validScoreVals = Object.values(scores).filter(v => v !== '' && v != null && !isNaN(Number(v))).map(Number);
+    const genAvg10 = validScoreVals.length ? (validScoreVals.reduce((a, b) => a + b, 0) / validScoreVals.length) : 6.0;
+
+    const getSubj = (name, fb) => {
+        const v = scores[name];
+        return (v !== '' && v != null && !isNaN(Number(v))) ? Number(v) : fb;
+    };
+
+    // 6 tiêu chí Radar Gap Analysis: Năng lực hiện tại vs Yêu cầu chuẩn ngành Top 1
+    const criteria = [
+        {
+            label: 'Tư duy logic / Toán',
+            user: Number(((getSubj('Toán', uVec.STEM ? uVec.STEM * 10 : genAvg10) * 0.6) + (r10('I') * 0.4)).toFixed(1)),
+            target: Number((((cVec.STEM || 0.75) * 10 * 0.55) + ((cVec.I || 0.8) * 10 * 0.45)).toFixed(1))
+        },
+        {
+            label: 'Ngôn ngữ',
+            user: Number((((getSubj('Ngữ văn', genAvg10) + getSubj('Tiếng Anh', genAvg10)) / 2 * 0.75) + ((uVec.LANG ? uVec.LANG * 10 : genAvg10) * 0.25)).toFixed(1)),
+            target: Number(((cVec.LANG || 0.7) * 10).toFixed(1))
+        },
+        {
+            label: 'Sáng tạo',
+            user: Number(((r10('A') * 0.75) + ((mbtiStr.includes('N') ? 8.2 : 6.0) * 0.25)).toFixed(1)),
+            target: Number(Math.max(4.5, ((cVec.A || 0.5) * 10)).toFixed(1))
+        },
+        {
+            label: 'Kỹ thuật / Thực hành',
+            user: Number(((r10('R') * 0.6) + (getSubj('Tin học', getSubj('Vật lý', genAvg10)) * 0.4)).toFixed(1)),
+            target: Number((((cVec.R || 0.6) * 10 * 0.65) + ((cVec.STEM || 0.65) * 10 * 0.35)).toFixed(1))
+        },
+        {
+            label: 'Giao tiếp / Xã hội',
+            user: Number((((r10('S') + r10('E')) / 2 * 0.75) + ((mbtiStr.includes('E') ? 8.0 : 5.8) * 0.25)).toFixed(1)),
+            target: Number((((((cVec.S || 0.6) + (cVec.E || 0.6)) / 2) * 10)).toFixed(1))
+        },
+        {
+            label: 'Tự học / Kỷ luật',
+            user: Number(((r10('C') * 0.5) + (genAvg10 * 0.35) + ((mbtiStr.includes('J') ? 8.2 : 6.2) * 0.15)).toFixed(1)),
+            target: Number((((cVec.C || 0.75) * 10 * 0.6) + (8.0 * 0.4)).toFixed(1))
+        }
+    ].map(item => ({
+        label: item.label,
+        user: Math.min(10, Math.max(1, item.user)),
+        target: Math.min(10, Math.max(4, item.target)),
+        gap: Number((Math.min(10, Math.max(4, item.target)) - Math.min(10, Math.max(1, item.user))).toFixed(1))
+    }));
+
+    // 2. So sánh điểm số (diemso.html) với điểm chuẩn / tổ hợp môn mục tiêu
+    const rawCombo = String((topCareer && topCareer.bestCombo) || 'A00').split(' ')[0].toUpperCase();
+    const comboCode = (metrics.studyPath === 'in-nuoc' && metrics.admissionCombo) ? metrics.admissionCombo : rawCombo;
+    const comboSubs = (typeof COMBO_SUBJECTS !== 'undefined' && COMBO_SUBJECTS[comboCode]) ? COMBO_SUBJECTS[comboCode] : ['Toán', 'Vật lý', 'Hóa học'];
+
+    // Lấy điểm chuẩn tham chiếu từ trường gợi ý Top 1 hoặc mục tiêu học sinh hoặc mốc chuẩn 24.0đ
+    const topSchools = (typeof getSchoolsForCareer === 'function' && topCareer) ? getSchoolsForCareer(topCareer.name, (r && r.province) || '', 3) : [];
+    let benchmarkTotal = 24.0;
+    let benchmarkSource = 'Mốc chuẩn an toàn khối ĐH (24.0đ)';
+    if (metrics.expectedComboScore && metrics.expectedComboScore > 15) {
+        benchmarkTotal = metrics.expectedComboScore;
+        benchmarkSource = `Mục tiêu tổ hợp bạn đặt (${benchmarkTotal.toFixed(1)}đ)`;
+    } else if (topSchools.length && typeof schoolBenchForCombo === 'function') {
+        const sb = schoolBenchForCombo(topSchools[0], comboCode);
+        if (sb && Number.isFinite(sb.score)) {
+            benchmarkTotal = sb.score;
+            benchmarkSource = `Điểm chuẩn ${topSchools[0].name} (${benchmarkTotal.toFixed(1)}đ)`;
+        }
+    }
+    const targetPerSubj = Math.min(9.5, Math.max(7.0, Number((benchmarkTotal / 3).toFixed(1))));
+
+    const subjectGaps = comboSubs.map(subjName => {
+        const rawVal = scores[subjName];
+        const hasVal = rawVal !== '' && rawVal != null && !isNaN(Number(rawVal));
+        const curr = hasVal ? Number(rawVal) : null;
+        const diff = hasVal ? Number((targetPerSubj - curr).toFixed(1)) : targetPerSubj;
+        return {
+            name: subjName,
+            hasVal,
+            curr,
+            target: targetPerSubj,
+            gap: diff,
+            isCombo: true
+        };
+    });
+
+    // Bổ sung các môn khác đã nhập nhưng đang yếu (< targetPerSubj - 0.5)
+    Object.entries(scores).forEach(([k, v]) => {
+        if (comboSubs.includes(k)) return;
+        if (v !== '' && v != null && !isNaN(Number(v))) {
+            const num = Number(v);
+            if (num < targetPerSubj - 0.5) {
+                subjectGaps.push({
+                    name: k,
+                    hasVal: true,
+                    curr: num,
+                    target: targetPerSubj,
+                    gap: Number((targetPerSubj - num).toFixed(1)),
+                    isCombo: false
+                });
+            }
+        }
+    });
+
+    const missingSubjs = subjectGaps.filter(s => !s.hasVal);
+    const weakSubjs = subjectGaps.filter(s => s.hasVal && s.gap > 0.2).sort((a, b) => b.gap - a.gap);
+    const primaryWeakSubj = weakSubjs[0] || missingSubjs[0] || null;
+    const secondaryWeakSubj = weakSubjs[1] || missingSubjs[1] || null;
+    const weakAxes = criteria.filter(c => c.gap > 0.3).sort((a, b) => b.gap - a.gap);
+    const primaryWeakAxis = weakAxes[0] || criteria.slice().sort((a, b) => a.user - b.user)[0];
+    const secondaryWeakAxis = weakAxes[1] || criteria.slice().sort((a, b) => a.user - b.user)[1];
+
+    // 3. Sinh lộ trình cải thiện đề xuất 3 giai đoạn (1 tháng - 3 tháng - 6 tháng)
+    const phase1SubjText = primaryWeakSubj
+        ? (primaryWeakSubj.hasVal
+            ? `Tập trung vá lỗ hổng môn <strong>${primaryWeakSubj.name}</strong> (hiện ${primaryWeakSubj.curr.toFixed(1)}đ → mục tiêu ${primaryWeakSubj.target.toFixed(1)}đ, cần bù +${primaryWeakSubj.gap.toFixed(1)}đ).`
+            : `Nhập đầy đủ điểm và đánh giá năng lực nền tảng môn <strong>${primaryWeakSubj.name}</strong> (mục tiêu ${primaryWeakSubj.target.toFixed(1)}đ trong tổ hợp ${comboCode}).`)
+        : `Duy trì phong độ các môn tổ hợp <strong>${comboCode}</strong> và rà soát lại các chuyên đề dễ mất điểm.`;
+
+    const phase2SubjText = secondaryWeakSubj
+        ? `Nâng điểm môn <strong>${secondaryWeakSubj.name}</strong> thêm ${secondaryWeakSubj.hasVal ? `+${secondaryWeakSubj.gap.toFixed(1)}đ` : 'lên mốc chuẩn'} và luyện đề tổ hợp <strong>${comboCode}</strong> bấm giờ 2 lần/tuần.`
+        : `Tăng tốc giải đề tổng hợp khối <strong>${comboCode}</strong> (tập trung câu vận dụng) để tiệm cận mốc ${benchmarkTotal.toFixed(1)}đ.`;
+
+    const phase3TargetText = `Hoàn thiện tối thiểu 10 đề thi thử chuẩn GDPT 2018 khối <strong>${comboCode}</strong> đạt ≥ <strong>${benchmarkTotal.toFixed(1)}đ</strong>, sẵn sàng hồ sơ xét tuyển ngành <strong>${careerName}</strong>.`;
+
+    // Hủy instance Chart.js cũ nếu có
+    try {
+        if (window._gap6RadarChartInstance) {
+            window._gap6RadarChartInstance.destroy();
+            window._gap6RadarChartInstance = null;
+        }
+    } catch (e) {}
+
+    container.innerHTML = `
+        <div class="analytics-charts-card" style="margin: 24px 0; padding: 22px; background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(30, 41, 59, 0.78)); border: 1.5px solid rgba(251, 191, 36, 0.38); border-radius: 18px; box-shadow: 0 12px 32px rgba(0,0,0,0.32);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
+                <div>
+                    <div style="font-size: 11.5px; font-weight: 700; color: #fcd34d; letter-spacing: 0.8px; text-transform: uppercase;">
+                        🎯 COMPETENCY &amp; SCORE GAP ANALYSIS
+                    </div>
+                    <h2 style="font-size: 20px; color: #ffffff; margin: 5px 0 4px;">
+                        Phân tích Lỗ hổng Năng lực (Gap Analysis) — Ngành Top 1: ${careerName}
+                    </h2>
+                    <p style="color: #94a3b8; font-size: 13px; margin: 0;">
+                        Đối chiếu 6 năng lực cốt lõi và điểm tổ hợp <strong>${comboCode}</strong> (${benchmarkSource}) để phát hiện điểm yếu và đề xuất lộ trình 1 – 3 – 6 tháng.
+                    </p>
+                </div>
+                <span style="font-size: 12px; background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(251, 191, 36, 0.45); color: #fde68a; padding: 4px 12px; border-radius: 999px; font-weight: 700;">
+                    Chart.js · 6 Tiêu chí
+                </span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: stretch;">
+                <!-- CỘT TRÁI: BIỂU ĐỒ RADAR 6 TIÊU CHÍ -->
+                <div class="analytics-subpanel" style="display: flex; flex-direction: column;">
+                    <h3 style="font-size: 15.5px; color: #38bdf8; margin: 0 0 6px;">🕸️ Biểu đồ Radar 6 Tiêu chí Năng lực</h3>
+                    <p style="font-size: 12px; color: #94a3b8; margin: 0 0 10px;">
+                        So sánh trực tiếp <strong>Năng lực hiện tại của bạn</strong> với <strong>Yêu cầu chuẩn của ngành Top 1</strong>.
+                    </p>
+                    <div style="position: relative; flex: 1; min-height: 290px; display: flex; align-items: center; justify-content: center;">
+                        <canvas id="competencyGap6RadarCanvas" style="max-height: 310px; width: 100%;"></canvas>
+                        <div id="gap6FallbackBox" style="display: none; width: 100%;"></div>
+                    </div>
+                </div>
+
+                <!-- CỘT PHẢI: SO SÁNH ĐIỂM SỐ VỚI ĐIỂM CHUẨN / TỔ HỢP MỤC TIÊU -->
+                <div class="analytics-subpanel" style="display: flex; flex-direction: column;">
+                    <h3 style="font-size: 15.5px; color: #fbbf24; margin: 0 0 6px;">📊 Đối chiếu Điểm số (diemso.html) vs Mục tiêu ${comboCode}</h3>
+                    <p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px;">
+                        Mức chuẩn trung bình mỗi môn: <strong style="color: #fde68a;">${targetPerSubj.toFixed(1)} đ/môn</strong> (${benchmarkSource}).
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 9px;">
+                        ${subjectGaps.map(s => {
+                            if (!s.hasVal) {
+                                return `
+                                    <div style="padding: 9px 12px; border-radius: 10px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                        <div>
+                                            <strong style="color: #fef3c7; font-size: 13px;">${s.name}</strong>
+                                            <span style="font-size: 11px; color: #cbd5e1; margin-left: 6px;">(Môn tổ hợp ${comboCode})</span>
+                                        </div>
+                                        <span style="font-size: 12px; font-weight: 700; color: #fbbf24;">⚠️ Chưa nhập điểm (Mục tiêu ${s.target.toFixed(1)}đ)</span>
+                                    </div>
+                                `;
+                            }
+                            const isWeak = s.gap > 0.2;
+                            return `
+                                <div style="padding: 9px 12px; border-radius: 10px; background: ${isWeak ? 'rgba(244, 63, 94, 0.12)' : 'rgba(16, 185, 129, 0.12)'}; border: 1px solid ${isWeak ? 'rgba(244, 63, 94, 0.35)' : 'rgba(52, 211, 153, 0.35)'};">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                        <strong style="color: #f8fafc; font-size: 13px;">${s.name} ${s.isCombo ? `<span style="font-size:11px;color:#94a3b8;">(${comboCode})</span>` : ''}</strong>
+                                        <span style="font-size: 12px; font-weight: 700; color: ${isWeak ? '#fda4af' : '#6ee7b7'};">
+                                            ${s.curr.toFixed(1)}đ / ${s.target.toFixed(1)}đ · ${isWeak ? `🔻 Thiếu -${s.gap.toFixed(1)}đ` : `✅ Đạt (+${Math.abs(s.gap).toFixed(1)}đ)`}
+                                        </span>
+                                    </div>
+                                    <div style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; margin-top: 6px;">
+                                        <div style="width: ${Math.min(100, Math.round((s.curr / 10) * 100))}%; height: 100%; background: ${isWeak ? '#fb7185' : '#34d399'}; border-radius: 999px;"></div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            </div>
+
+            <!-- LỘ TRÌNH CẢI THIỆN ĐỀ XUẤT 3 GIAI ĐOẠN -->
+            <div style="margin-top: 20px;">
+                <h3 style="font-size: 16px; color: #6ee7b7; margin: 0 0 12px; display: flex; align-items: center; gap: 8px;">
+                    <span>🗺️</span> Lộ trình Cải thiện Đề xuất (3 Giai đoạn khắc phục lỗ hổng)
+                </h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+                    <div style="padding: 14px; border-radius: 12px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.32);">
+                        <div style="font-size: 11.5px; font-weight: 800; color: #38bdf8; text-transform: uppercase; margin-bottom: 6px;">
+                            ⏱️ Giai đoạn 1 · Ngắn hạn (1 Tháng)
+                        </div>
+                        <ul style="margin: 0; padding-left: 16px; font-size: 12.5px; color: #e2e8f0; line-height: 1.55;">
+                            <li style="margin-bottom: 4px;">${phase1SubjText}</li>
+                            <li>Rèn trục <strong>${primaryWeakAxis.label}</strong> (hiện ${primaryWeakAxis.user}/10 → ${primaryWeakAxis.target}/10) bằng bài tập nền tảng 30 phút/ngày.</li>
+                        </ul>
+                    </div>
+
+                    <div style="padding: 14px; border-radius: 12px; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.32);">
+                        <div style="font-size: 11.5px; font-weight: 800; color: #c084fc; text-transform: uppercase; margin-bottom: 6px;">
+                            🚀 Giai đoạn 2 · Trung hạn (3 Tháng)
+                        </div>
+                        <ul style="margin: 0; padding-left: 16px; font-size: 12.5px; color: #e2e8f0; line-height: 1.55;">
+                            <li style="margin-bottom: 4px;">${phase2SubjText}</li>
+                            <li>Nâng cao năng lực <strong>${secondaryWeakAxis.label}</strong> thông qua dự án nhỏ, thảo luận nhóm hoặc CLB học thuật.</li>
+                        </ul>
+                    </div>
+
+                    <div style="padding: 14px; border-radius: 12px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(52, 211, 153, 0.32);">
+                        <div style="font-size: 11.5px; font-weight: 800; color: #34d399; text-transform: uppercase; margin-bottom: 6px;">
+                            🏆 Giai đoạn 3 · Dài hạn (6 Tháng)
+                        </div>
+                        <ul style="margin: 0; padding-left: 16px; font-size: 12.5px; color: #e2e8f0; line-height: 1.55;">
+                            <li style="margin-bottom: 4px;">${phase3TargetText}</li>
+                            <li>Hoàn thiện kỹ năng mềm &amp; định hướng chuyên ngành phù hợp với môi trường làm việc của <strong>${careerName}</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    const canvas6 = document.getElementById('competencyGap6RadarCanvas');
+    if (typeof Chart !== 'undefined' && canvas6) {
+        try {
+            window._gap6RadarChartInstance = new Chart(canvas6, {
+                type: 'radar',
+                data: {
+                    labels: criteria.map(c => c.label),
+                    datasets: [
+                        {
+                            label: 'Năng lực hiện tại của bạn',
+                            data: criteria.map(c => c.user),
+                            backgroundColor: 'rgba(56, 189, 248, 0.28)',
+                            borderColor: '#38bdf8',
+                            borderWidth: 2.3,
+                            pointBackgroundColor: criteria.map(c => c.gap > 0.3 ? '#fb7185' : '#38bdf8'),
+                            pointBorderColor: '#ffffff',
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: 'Yêu cầu chuẩn của ngành Top 1',
+                            data: criteria.map(c => c.target),
+                            backgroundColor: 'rgba(251, 191, 36, 0.14)',
+                            borderColor: '#fbbf24',
+                            borderWidth: 2,
+                            borderDash: [6, 4],
+                            pointBackgroundColor: '#fbbf24',
+                            pointBorderColor: '#0f172a',
+                            pointRadius: 3.5,
+                            pointHoverRadius: 5.5
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    devicePixelRatio: maxDpr,
+                    resizeDelay: 200,
+                    animation: isMobile ? false : { duration: 600, easing: 'easeOutQuart' },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom',
+                            labels: {
+                                color: '#cbd5e1',
+                                boxWidth: 12,
+                                padding: 10,
+                                font: { size: 11.5, weight: '600', family: '"Times New Roman", Times, serif' }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                            borderColor: 'rgba(251, 191, 36, 0.45)',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function(ctx) { return ' ' + ctx.dataset.label + ': ' + ctx.raw + ' / 10 đ'; }
+                            }
+                        }
+                    },
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 10,
+                            angleLines: { color: 'rgba(255, 255, 255, 0.14)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            pointLabels: {
+                                color: '#e2e8f0',
+                                font: { size: 12, weight: '600', family: '"Times New Roman", Times, serif' }
+                            },
+                            ticks: {
+                                display: true,
+                                stepSize: 2,
+                                color: 'rgba(148, 163, 184, 0.75)',
+                                backdropColor: 'transparent',
+                                font: { size: 9.5 }
+                            }
+                        }
+                    }
+                }
+            });
+            return;
+        } catch (err) {
+            console.warn('Gap 6-axis Chart.js err:', err);
+        }
+    }
+
+    // Fallback thanh tiến độ nếu Chart.js chưa sẵn sàng (offline)
+    const fbBox = document.getElementById('gap6FallbackBox');
+    if (canvas6) canvas6.style.display = 'none';
+    if (fbBox) {
+        fbBox.style.display = 'block';
+        fbBox.innerHTML = criteria.map(c => `
+            <div style="margin-bottom: 8px;">
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
+                    <span style="color:#e2e8f0; font-weight:600;">${c.label}</span>
+                    <span style="color:${c.gap > 0.3 ? '#fda4af' : '#6ee7b7'}; font-weight:700;">Bạn: ${c.user} / Chuẩn: ${c.target}</span>
+                </div>
+                <div style="height:7px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden;">
+                    <div style="width:${Math.round(c.user * 10)}%; height:100%; background:${c.gap > 0.3 ? '#fb7185' : '#38bdf8'}; border-radius:999px;"></div>
+                </div>
+            </div>
+        `).join('');
+    }
+}
+
 // ==========================================================================
 // TỐI ƯU RESIZE BIỂU ĐỒ TRÊN MOBILE (CHẶN VẼ LẠI KHI CUỘN TRANG TRÊN ĐIỆN THOẠI)
 // ==========================================================================
@@ -8261,6 +8841,10 @@ window.addEventListener('resize', function() {
         const currR = typeof analyzeCareer === 'function' ? analyzeCareer() : { results: [] };
         if (typeof renderAnalyticsCharts === 'function' && document.getElementById('analyticsChartsContainer')) {
             renderAnalyticsCharts(currP, currR);
+        }
+        if (typeof renderGapAnalysisSection === 'function' && document.getElementById('gapAnalysisContainer')) {
+            const currTop = (currR.results && currR.results[0]) ? currR.results[0] : null;
+            renderGapAnalysisSection(currP, currTop, currR);
         }
     }, 200);
 }, { passive: true });
@@ -8495,20 +9079,24 @@ function getCareerRiasecVector(careerName) {
     return { R: 0.50, I: 0.70, A: 0.50, S: 0.60, E: 0.60, C: 0.60 };
 }
 
-function calculateCosineSimilarity(u, m) {
-    const keys = ['R', 'I', 'A', 'S', 'E', 'C'];
+function calculateCosineSimilarity(u, m, keys) {
+    const axisKeys = Array.isArray(keys) && keys.length
+        ? keys
+        : ((u && u.STEM !== undefined && m && m.STEM !== undefined)
+            ? ['R', 'I', 'A', 'S', 'E', 'C', 'STEM', 'BIO', 'LANG']
+            : ['R', 'I', 'A', 'S', 'E', 'C']);
     let dot = 0;
     let normU = 0;
     let normM = 0;
-    for (const k of keys) {
-        const uk = Number(u[k]) || 0;
-        const mk = Number(m[k]) || 0;
+    for (const k of axisKeys) {
+        const uk = Number(u && u[k]) || 0;
+        const mk = Number(m && m[k]) || 0;
         dot += uk * mk;
         normU += uk * uk;
         normM += mk * mk;
     }
     const denom = Math.sqrt(normU) * Math.sqrt(normM);
-    if (denom <= 0.00001) return 0.5;
+    if (denom <= 1e-6) return 0.5;
     return Math.min(1.0, Math.max(0.0, dot / denom));
 }
 
@@ -8985,6 +9573,7 @@ function renderEmpiricalSurvey(p, topCareer, r) {
     try { if (typeof renderAlignmentScoreBreakdown === 'function') renderAlignmentScoreBreakdown(p, topCareer, r); } catch (e) { console.warn('Alignment err:', e); }
     try { if (typeof renderSecondOrderThinking === 'function') renderSecondOrderThinking(p, topCareer, r); } catch (e) { console.warn('SecondOrder err:', e); }
     try { if (typeof renderAnalyticsCharts === 'function') renderAnalyticsCharts(p, r); } catch (e) { console.warn('Charts err:', e); }
+    try { if (typeof renderGapAnalysisSection === 'function') renderGapAnalysisSection(p, topCareer, r); } catch (e) { console.warn('GapAnalysis err:', e); }
     try { if (typeof renderComboScoreCard === 'function') renderComboScoreCard(p, r); } catch (e) { console.warn('Combo err:', e); }
     try { if (typeof renderExpectationGapIndex === 'function') renderExpectationGapIndex(p, topCareer, r); } catch (e) { console.warn('Expectation err:', e); }
     try { if (typeof renderWishlistStrategy === 'function') renderWishlistStrategy(p, r, userProvince); } catch (e) { console.warn('Wishlist err:', e); }
@@ -9038,6 +9627,11 @@ function switchResultsTab(tabKey) {
                     rInst.resize();
                     rInst.update();
                 }
+                const gInst = window._gap6RadarChartInstance;
+                if (gInst && gInst.canvas && gInst.canvas.isConnected) {
+                    gInst.resize();
+                    gInst.update();
+                }
                 const bInst = window._topCareersBarChartInstance;
                 if (bInst && bInst.canvas && bInst.canvas.isConnected) {
                     bInst.resize();
@@ -9047,6 +9641,12 @@ function switchResultsTab(tabKey) {
                     const currP = typeof getProfile === 'function' ? getProfile() : {};
                     const currR = typeof analyzeCareer === 'function' ? analyzeCareer() : { results: [] };
                     renderAnalyticsCharts(currP, currR);
+                }
+                if ((!gInst || !gInst.canvas || !gInst.canvas.isConnected) && typeof renderGapAnalysisSection === 'function') {
+                    const currP = typeof getProfile === 'function' ? getProfile() : {};
+                    const currR = typeof analyzeCareer === 'function' ? analyzeCareer() : { results: [] };
+                    const currTop = (currR.results && currR.results[0]) ? currR.results[0] : null;
+                    renderGapAnalysisSection(currP, currTop, currR);
                 }
             } catch (err) {
                 console.warn('Cảnh báo làm mới kích thước biểu đồ:', err);

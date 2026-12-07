@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="auth-guard.js"></script>
     <title>NS AI</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -95,7 +96,9 @@
         <section id="authFormSection" class="glass auth-card">
             <p class="eyebrow">TÀI KHOẢN</p>
             <h1 id="authTitle">Đăng nhập tài khoản</h1>
-            <p class="muted" style="font-size: 13px;">Lưu hồ sơ điểm số, tính cách và nguyện vọng ngay trên máy này.</p>
+            <p class="muted" style="font-size: 14px; line-height: 1.55;">Đăng nhập hoặc đăng ký để sử dụng đầy đủ tính năng và lưu hồ sơ trên máy này.</p>
+
+            <div id="redirectNotice" style="display: none; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd; padding: 11px 14px; border-radius: 10px; font-size: 14px; line-height: 1.5; margin-bottom: 14px; text-align: left;"></div>
 
             <div class="auth-tabs">
                 <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')" style="min-height: 44px;">
@@ -152,17 +155,6 @@
                     ✨ Đăng ký &amp; Lưu hồ sơ
                 </button>
             </form>
-
-            <!-- DÙNG THỬ CHẾ ĐỘ KHÁCH -->
-            <div class="auth-guest-wrap" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center;">
-                <button type="button" id="btnGuestTrial" class="auth-guest-btn"
-                    onclick="if (typeof startGuestTrial === 'function') startGuestTrial('thongtin.html'); else location.href='thongtin.html';">
-                    🧭 Dùng thử chế độ Khách (không cần tài khoản)
-                </button>
-                <p class="muted" style="font-size: 12px; margin: 8px 0 0; line-height: 1.4;">
-                    Dữ liệu Khách chỉ dùng tạm trên trình duyệt này, tách biệt với tài khoản khác.
-                </p>
-            </div>
         </section>
     </div>
 </main>
@@ -213,12 +205,56 @@ function switchAuthTab(tab) {
 }
 
 function getDestinationUrl() {
+    if (typeof getAuthRedirectUrl === 'function') {
+        return getAuthRedirectUrl();
+    }
     const urlParams = new URLSearchParams(window.location.search);
-    const redirectParam = urlParams.get('redirect');
-    if (redirectParam) {
-        return decodeURIComponent(redirectParam);
+    const redirectParam = urlParams.get('redirect') || '';
+    const stored = (() => { try { return sessionStorage.getItem('ns_redirect_after_login') || ''; } catch (e) { return ''; } })();
+    const raw = redirectParam || stored;
+    if (raw) {
+        try {
+            const clean = decodeURIComponent(raw).trim();
+            if (/^[a-z0-9_-]+\.html([?#].*)?$/i.test(clean) && !/^dang-?nhap\.html/i.test(clean)) {
+                return clean;
+            }
+        } catch (e) {}
     }
     return 'index.html';
+}
+
+function renderRedirectNotice() {
+    const notice = document.getElementById('redirectNotice');
+    if (!notice) return;
+    const urlParams = new URLSearchParams(window.location.search);
+    const hasParam = Boolean(urlParams.get('redirect'));
+    let hasStored = false;
+    try { hasStored = Boolean(sessionStorage.getItem('ns_redirect_after_login')); } catch (e) {}
+    if (!hasParam && !hasStored) {
+        notice.style.display = 'none';
+        return;
+    }
+    const dest = getDestinationUrl();
+    if (!dest || /^dang-?nhap\.html/i.test(dest)) {
+        notice.style.display = 'none';
+        return;
+    }
+    const labels = {
+        'thongtin.html': 'Bước 1: Thông tin',
+        'diemso.html': 'Bước 2: Điểm số',
+        'sothich.html': 'Bước 3: Sở thích',
+        'tinhcach.html': 'Bước 4: Tính cách',
+        'muctieu.html': 'Bước 5: Mục tiêu',
+        'ketqua.html': 'Kết quả phân tích',
+        'truonghoc.html': 'Tra cứu trường học',
+        'chatbot.html': 'Chatbot NS AI',
+        'admin.html': 'Quản trị',
+        'index.html': 'Trang chủ'
+    };
+    const basePage = dest.split(/[?#]/)[0].toLowerCase();
+    const label = labels[basePage] || basePage;
+    notice.textContent = `🔒 Vui lòng đăng nhập hoặc đăng ký để tiếp tục vào "${label}".`;
+    notice.style.display = 'block';
 }
 
 function handleLoginSubmit(e) {
@@ -234,12 +270,13 @@ function handleLoginSubmit(e) {
         return;
     }
 
-    const dest = getDestinationUrl();
-    showAlert(`${res.message} Đang chuyển hướng vào hệ thống...`, 'success');
-    renderAuthTopbar();
-    setTimeout(() => {
-        window.location.href = dest;
-    }, 600);
+    const targetUrl = typeof consumeAuthRedirectUrl === 'function'
+        ? consumeAuthRedirectUrl()
+        : getDestinationUrl();
+    try { sessionStorage.removeItem('ns_redirect_after_login'); } catch (err) {}
+    showAlert(`${res.message} Đang chuyển hướng...`, 'success');
+    if (typeof renderAuthTopbar === 'function') renderAuthTopbar();
+    window.location.replace(targetUrl || 'index.html');
 }
 
 function handleRegisterSubmit(e) {
@@ -255,12 +292,13 @@ function handleRegisterSubmit(e) {
         return;
     }
 
-    const dest = getDestinationUrl();
-    showAlert(`${res.message} Đang chuyển hướng vào hệ thống...`, 'success');
-    renderAuthTopbar();
-    setTimeout(() => {
-        window.location.href = dest;
-    }, 700);
+    const targetUrl = typeof consumeAuthRedirectUrl === 'function'
+        ? consumeAuthRedirectUrl()
+        : getDestinationUrl();
+    try { sessionStorage.removeItem('ns_redirect_after_login'); } catch (err) {}
+    showAlert(`${res.message} Đang chuyển hướng...`, 'success');
+    if (typeof renderAuthTopbar === 'function') renderAuthTopbar();
+    window.location.replace(targetUrl || 'index.html');
 }
 
 function checkUserSession() {
@@ -342,6 +380,7 @@ document.addEventListener('DOMContentLoaded', () => {
         switchAuthTab('login');
     }
     checkUserSession();
+    renderRedirectNotice();
 });
 
 // ==========================================

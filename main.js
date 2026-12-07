@@ -1054,7 +1054,8 @@ function getCurrentUser() {
       try {
         const parsed = JSON.parse(trimmedRaw);
         if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
-        if (parsed.isGuest === true || parsed.role === 'guest') return null;
+        if (parsed.role && parsed.role !== 'user' && parsed.role !== 'student' && parsed.role !== 'admin') return null;
+        if (Object.keys(parsed).some(k => /^is/i.test(k) && parsed[k] === true)) return null;
         candidate = typeof parsed.username === 'string' ? parsed.username.trim() : null;
       } catch (e) {
         return null;
@@ -1163,50 +1164,19 @@ function registerUser(username, password, options = {}) {
     return { success: false, message: 'Tên đăng nhập này đã được sử dụng. Vui lòng chọn tên khác.' };
   }
 
-  // Nếu đang đăng nhập tài khoản trước đó, lưu lại tài khoản cũ rồi dọn sạch phiên trước khi tạo tài khoản mới
+  // Luôn lưu lại tài khoản đang đăng nhập trước đó (nếu có) và dọn sạch phiên cũ trước khi tạo tài khoản mới
   const prevUser = getCurrentUser();
   if (prevUser) {
     syncCurrentProfileToAccount();
-    clearActiveSessionData();
-  } else if (options && options.cleanStart) {
-    clearActiveSessionData();
   }
+  clearActiveSessionData();
 
-  // Nếu đang từ chế độ Khách (prevUser === null) và không cleanStart -> giữ dữ liệu Khách vừa nhập cho tài khoản mới
+  // Tài khoản mới luôn khởi tạo hồ sơ sạch từ đầu, không kế thừa dữ liệu phiên trước
   const currentProfile = {};
-  PROFILE_KEYS.forEach(k => {
-    const val = read(k);
-    if (val !== null && val !== undefined) {
-      currentProfile[k] = val;
-    }
-  });
-
-  let bmIds = [];
-  let bmNames = [];
-  try {
-    const rawIds = localStorage.getItem('ns_bookmarked_school_ids') || localStorage.getItem('ns_favorite_school_ids');
-    if (rawIds) {
-      const parsedIds = JSON.parse(rawIds);
-      if (Array.isArray(parsedIds)) bmIds = parsedIds;
-    }
-  } catch (e) {}
-  try {
-    const rawNames = localStorage.getItem('ns_bookmarked_schools');
-    if (rawNames) {
-      const parsedNames = JSON.parse(rawNames);
-      if (Array.isArray(parsedNames)) bmNames = parsedNames;
-    }
-  } catch (e) {}
-
-  let chatSessions = [];
-  try {
-    const rawSessions = localStorage.getItem('ns_chat_sessions');
-    if (rawSessions) {
-      const parsedSessions = JSON.parse(rawSessions);
-      if (Array.isArray(parsedSessions)) chatSessions = parsedSessions;
-    }
-  } catch (e) {}
-  const currentChatId = localStorage.getItem('ns_current_chat_id') || null;
+  const bmIds = [];
+  const bmNames = [];
+  const chatSessions = [];
+  const currentChatId = null;
 
   accounts[username] = {
     username: username,
@@ -1305,41 +1275,25 @@ function logoutUser(redirectTo = 'dangnhap.html') {
   }
   localStorage.removeItem('ns_current_user');
   if (typeof window !== 'undefined') window.currentUser = null;
+  try {
+    sessionStorage.removeItem('ns_redirect_after_login');
+  } catch (e) {}
   clearActiveSessionData();
 
   if (typeof renderAuthTopbar === 'function') renderAuthTopbar();
   if (typeof renderHomeAuthState === 'function') renderHomeAuthState();
   if (typeof renderSidebarUserProfile === 'function') renderSidebarUserProfile();
 
-  if (redirectTo !== false && typeof redirectTo === 'string' && redirectTo.trim()) {
-    location.href = redirectTo;
-  }
-}
-
-// BẮT ĐẦU PHIÊN DÙNG THỬ CHẾ ĐỘ KHÁCH (KHÔNG ĐĂNG NHẬP)
-function startGuestTrial(redirectUrl = 'thongtin.html', options = {}) {
-  if (getCurrentUser()) {
-    logoutUser(false);
-  } else {
-    localStorage.removeItem('ns_current_user');
-    if (typeof window !== 'undefined') window.currentUser = null;
-    if (options && options.cleanStart) {
-      clearActiveSessionData();
-    }
-    if (typeof renderAuthTopbar === 'function') renderAuthTopbar();
-    if (typeof renderHomeAuthState === 'function') renderHomeAuthState();
-    if (typeof renderSidebarUserProfile === 'function') renderSidebarUserProfile();
-  }
-
-  if (redirectUrl && typeof redirectUrl === 'string' && redirectUrl.trim()) {
-    location.href = redirectUrl;
+  if (redirectTo !== false) {
+    const target = (typeof redirectTo === 'string' && redirectTo.trim()) ? redirectTo.trim() : 'dangnhap.html';
+    window.location.replace(target);
   }
 }
 
 /**
- * BẢO VỆ & CHUẨN HÓA TRẠNG THÁI XÁC THỰC (NO AUTO GUEST LOGIN)
+ * BẢO VỆ & CHUẨN HÓA TRẠNG THÁI XÁC THỰC (BẮT BUỘC ĐĂNG NHẬP)
  * Mặc định khi mới vào web: chưa đăng nhập (currentUser === null).
- * Tự động dọn ns_current_user kiểu guest cũ hoặc username không còn trong ns_accounts.
+ * Tự động dọn ns_current_user không hợp lệ hoặc username không còn trong ns_accounts.
  */
 function enforceAuthGuard() {
   try {
@@ -1356,7 +1310,7 @@ function enforceAuthGuard() {
   }
 }
 
-// Khởi chạy kiểm tra sạch phiên auth (không tạo tài khoản khách giả)
+// Khởi chạy kiểm tra sạch phiên auth (không tự tạo phiên giả)
 if (typeof window !== 'undefined') {
   enforceAuthGuard();
 }
@@ -1405,7 +1359,6 @@ if (typeof window !== 'undefined') {
   window.registerUser = registerUser;
   window.loginUser = loginUser;
   window.logoutUser = logoutUser;
-  window.startGuestTrial = startGuestTrial;
   window.enforceAuthGuard = enforceAuthGuard;
   window.quickRenameProfile = quickRenameProfile;
   window.confirmResetProfile = confirmResetProfile;
@@ -2956,6 +2909,173 @@ function keywordHit(haystackNorm, keywordRaw) {
   return hay.indexOf(kw) !== -1;
 }
 
+// ============================================================================
+// MÔ HÌNH CHẤM ĐIỂM & SO KHỚP COSINE SIMILARITY 9 CHIỀU + PHÂN TÍCH LỖ HỔNG NĂNG LỰC
+// ============================================================================
+const COMPETENCY_AXES = [
+  { key: 'R', label: 'Kỹ thuật (R)', short: 'Kỹ thuật', group: 'riasec' },
+  { key: 'I', label: 'Nghiên cứu (I)', short: 'Nghiên cứu', group: 'riasec' },
+  { key: 'A', label: 'Nghệ thuật (A)', short: 'Nghệ thuật', group: 'riasec' },
+  { key: 'S', label: 'Xã hội (S)', short: 'Xã hội', group: 'riasec' },
+  { key: 'E', label: 'Quản lý (E)', short: 'Quản lý', group: 'riasec' },
+  { key: 'C', label: 'Nghiệp vụ (C)', short: 'Nghiệp vụ', group: 'riasec' },
+  { key: 'STEM', label: 'Toán - Lý - Tin', short: 'Toán-Lý-Tin', group: 'academic' },
+  { key: 'BIO', label: 'Hóa - Sinh', short: 'Hóa-Sinh', group: 'academic' },
+  { key: 'LANG', label: 'Ngôn ngữ - XH', short: 'Ngôn ngữ-XH', group: 'academic' }
+];
+
+const CAREER_COMPETENCY_BENCHMARKS = {
+  'Công nghệ thông tin & Lập trình phần mềm':        { R: 0.72, I: 0.94, A: 0.42, S: 0.25, E: 0.50, C: 0.80, STEM: 0.90, BIO: 0.35, LANG: 0.65 },
+  'Khoa học máy tính & Trí tuệ nhân tạo (AI)':       { R: 0.65, I: 0.98, A: 0.38, S: 0.25, E: 0.52, C: 0.84, STEM: 0.96, BIO: 0.35, LANG: 0.68 },
+  'Kinh tế / Quản trị kinh doanh & Marketing':       { R: 0.24, I: 0.60, A: 0.55, S: 0.82, E: 0.96, C: 0.72, STEM: 0.68, BIO: 0.25, LANG: 0.84 },
+  'Tài chính - Ngân hàng & Kế toán - Kiểm toán':     { R: 0.22, I: 0.74, A: 0.20, S: 0.42, E: 0.84, C: 0.96, STEM: 0.82, BIO: 0.25, LANG: 0.70 },
+  'Y khoa / Dược học & Khoa học sức khỏe':           { R: 0.62, I: 0.96, A: 0.24, S: 0.88, E: 0.40, C: 0.78, STEM: 0.76, BIO: 0.96, LANG: 0.62 },
+  'Điều dưỡng & Kỹ thuật Y sinh':                    { R: 0.58, I: 0.72, A: 0.25, S: 0.95, E: 0.38, C: 0.76, STEM: 0.64, BIO: 0.88, LANG: 0.64 },
+  'Kỹ thuật / Cơ điện tử & Tự động hóa':             { R: 0.96, I: 0.88, A: 0.30, S: 0.22, E: 0.45, C: 0.75, STEM: 0.92, BIO: 0.40, LANG: 0.52 },
+  'Điện - Điện tử & Năng lượng tái tạo':             { R: 0.92, I: 0.86, A: 0.24, S: 0.25, E: 0.44, C: 0.76, STEM: 0.90, BIO: 0.45, LANG: 0.52 },
+  'Kiến trúc & Thiết kế nội thất':                   { R: 0.74, I: 0.68, A: 0.96, S: 0.45, E: 0.55, C: 0.62, STEM: 0.76, BIO: 0.25, LANG: 0.62 },
+  'Xây dựng & Quản lý dự án':                        { R: 0.90, I: 0.74, A: 0.42, S: 0.45, E: 0.76, C: 0.78, STEM: 0.84, BIO: 0.35, LANG: 0.55 },
+  'Nông nghiệp công nghệ cao & Công nghệ thực phẩm': { R: 0.82, I: 0.86, A: 0.25, S: 0.42, E: 0.50, C: 0.70, STEM: 0.66, BIO: 0.92, LANG: 0.50 },
+  'Môi trường & Khoa học bền vững':                  { R: 0.76, I: 0.88, A: 0.32, S: 0.62, E: 0.48, C: 0.66, STEM: 0.65, BIO: 0.88, LANG: 0.62 },
+  'Luật / Ngoại giao & Khoa học xã hội':             { R: 0.18, I: 0.82, A: 0.40, S: 0.84, E: 0.90, C: 0.82, STEM: 0.42, BIO: 0.20, LANG: 0.95 },
+  'Công an & Quân đội':                              { R: 0.86, I: 0.65, A: 0.18, S: 0.68, E: 0.84, C: 0.88, STEM: 0.74, BIO: 0.45, LANG: 0.74 },
+  'Sư phạm & Quản lý giáo dục':                      { R: 0.28, I: 0.76, A: 0.58, S: 0.96, E: 0.60, C: 0.70, STEM: 0.66, BIO: 0.55, LANG: 0.88 },
+  'Tâm lý học & Dịch vụ tham vấn / Xã hội':          { R: 0.18, I: 0.86, A: 0.52, S: 0.98, E: 0.52, C: 0.48, STEM: 0.40, BIO: 0.55, LANG: 0.88 },
+  'Truyền thông / Báo chí & Quan hệ công chúng (PR)': { R: 0.25, I: 0.58, A: 0.86, S: 0.90, E: 0.88, C: 0.48, STEM: 0.35, BIO: 0.20, LANG: 0.94 },
+  'Thiết kế đồ họa / Mỹ thuật số & Đa phương tiện':  { R: 0.46, I: 0.45, A: 0.98, S: 0.52, E: 0.54, C: 0.42, STEM: 0.45, BIO: 0.20, LANG: 0.72 },
+  'Âm nhạc, Biểu diễn & Nghệ thuật sân khấu':        { R: 0.35, I: 0.35, A: 0.98, S: 0.74, E: 0.66, C: 0.32, STEM: 0.25, BIO: 0.20, LANG: 0.76 },
+  'Thể thao & Khoa học vận động':                    { R: 0.90, I: 0.55, A: 0.35, S: 0.82, E: 0.72, C: 0.48, STEM: 0.45, BIO: 0.74, LANG: 0.52 },
+  'Du lịch / Quản trị khách sạn & Dịch vụ F&B':      { R: 0.34, I: 0.40, A: 0.58, S: 0.95, E: 0.90, C: 0.64, STEM: 0.38, BIO: 0.25, LANG: 0.86 },
+  'Ngôn ngữ học & Biên phiên dịch quốc tế':          { R: 0.18, I: 0.72, A: 0.68, S: 0.82, E: 0.64, C: 0.62, STEM: 0.35, BIO: 0.20, LANG: 0.98 },
+  'Logistics & Quản trị chuỗi cung ứng':             { R: 0.52, I: 0.74, A: 0.22, S: 0.62, E: 0.90, C: 0.90, STEM: 0.76, BIO: 0.25, LANG: 0.80 },
+  'Hàng không & Hàng hải':                           { R: 0.90, I: 0.78, A: 0.24, S: 0.52, E: 0.72, C: 0.82, STEM: 0.86, BIO: 0.35, LANG: 0.76 }
+};
+
+function calculateCosineSimilarity(vecA, vecB, keys = null) {
+  const axisKeys = Array.isArray(keys) && keys.length
+    ? keys
+    : COMPETENCY_AXES.map(a => a.key);
+  let dot = 0;
+  let normA = 0;
+  let normB = 0;
+  for (let i = 0; i < axisKeys.length; i++) {
+    const k = axisKeys[i];
+    const a = Number(vecA && vecA[k]) || 0;
+    const b = Number(vecB && vecB[k]) || 0;
+    dot += a * b;
+    normA += a * a;
+    normB += b * b;
+  }
+  const denom = Math.sqrt(normA) * Math.sqrt(normB);
+  if (denom <= 1e-6) return 0.5;
+  return Math.min(1.0, Math.max(0.0, dot / denom));
+}
+
+function buildUserCompetencyVector(scores, rawRiasec, riasecTopCode, mbti, generalAvg) {
+  const safeScores = scores || {};
+  const avgOrDefault = (subjList, fallback) => {
+    const found = [];
+    subjList.forEach(s => {
+      if (safeScores[s] != null && safeScores[s] !== '' && !isNaN(Number(safeScores[s]))) {
+        found.push(Number(safeScores[s]));
+      }
+    });
+    if (found.length) {
+      const avg = found.reduce((a, b) => a + b, 0) / found.length;
+      return Math.min(1, Math.max(0, avg / 10));
+    }
+    return fallback;
+  };
+
+  const genFallback = generalAvg != null ? Math.min(1, Math.max(0, generalAvg / 10)) : 0.55;
+  const stemVal = avgOrDefault(['Toán', 'Vật lý', 'Tin học', 'Công nghệ công nghiệp'], genFallback);
+  const bioVal = avgOrDefault(['Hóa học', 'Sinh học', 'Công nghệ nông nghiệp'], genFallback);
+  const langVal = avgOrDefault(['Ngữ văn', 'Tiếng Anh', 'Lịch sử', 'Địa lý', 'GDKT&PL', 'Giáo dục công dân'], genFallback);
+
+  const vec = { R: 0.5, I: 0.5, A: 0.5, S: 0.5, E: 0.5, C: 0.5, STEM: stemVal, BIO: bioVal, LANG: langVal };
+
+  if (rawRiasec && typeof rawRiasec === 'object') {
+    const rKeys = ['R', 'I', 'A', 'S', 'E', 'C'];
+    const rawVals = rKeys.map(k => Math.max(0, Number(rawRiasec[k]) || 0));
+    const maxR = Math.max(...rawVals, 0);
+    if (maxR > 0) {
+      const divisor = maxR <= 1 ? 1 : (maxR <= 10 ? 10 : maxR);
+      rKeys.forEach((k, idx) => {
+        vec[k] = Math.min(1, Math.max(0.08, Number((rawVals[idx] / divisor).toFixed(3))));
+      });
+      return vec;
+    }
+  }
+
+  if (riasecTopCode && typeof riasecTopCode === 'string' && /^[RIASEC]{3}$/i.test(riasecTopCode.trim())) {
+    const code = riasecTopCode.trim().toUpperCase();
+    vec[code[0]] = 0.92;
+    vec[code[1]] = 0.80;
+    vec[code[2]] = 0.68;
+    return vec;
+  }
+
+  // Nếu học sinh chưa làm bài test RIASEC, ước lượng mềm từ MBTI + điểm học tập
+  if (mbti && mbti.type) {
+    const t = String(mbti.type).toUpperCase();
+    if (t.includes('I')) vec.I += 0.12;
+    if (t.includes('E')) { vec.E += 0.14; vec.S += 0.10; }
+    if (t.includes('N')) { vec.I += 0.12; vec.A += 0.12; }
+    if (t.includes('S')) { vec.R += 0.10; vec.C += 0.10; }
+    if (t.includes('T')) { vec.I += 0.10; vec.R += 0.08; }
+    if (t.includes('F')) { vec.S += 0.16; vec.A += 0.10; }
+    if (t.includes('J')) { vec.C += 0.14; vec.E += 0.08; }
+    if (t.includes('P')) { vec.A += 0.10; vec.R += 0.06; }
+  }
+  vec.I = Math.min(0.95, (vec.I * 0.7) + (stemVal * 0.3));
+  vec.R = Math.min(0.95, (vec.R * 0.75) + (stemVal * 0.25));
+  vec.A = Math.min(0.95, (vec.A * 0.8) + (langVal * 0.2));
+  vec.S = Math.min(0.95, (vec.S * 0.8) + (langVal * 0.2));
+
+  ['R', 'I', 'A', 'S', 'E', 'C'].forEach(k => {
+    vec[k] = Math.min(1, Math.max(0.1, Number(vec[k].toFixed(3))));
+  });
+  return vec;
+}
+
+function analyzeCompetencyGaps(userVec, careerVec) {
+  const details = COMPETENCY_AXES.map(axis => {
+    const userVal = Number(userVec[axis.key]) || 0;
+    const targetVal = Number(careerVec[axis.key]) || 0.5;
+    const userScore10 = Number((userVal * 10).toFixed(1));
+    const targetScore10 = Number((targetVal * 10).toFixed(1));
+    const gap = Number((targetScore10 - userScore10).toFixed(1)); // > 0: thiếu hụt; <= 0: đạt/vượt chuẩn
+    return {
+      key: axis.key,
+      label: axis.label,
+      short: axis.short,
+      group: axis.group,
+      userScore10,
+      targetScore10,
+      gap
+    };
+  });
+
+  const gaps = details.filter(d => d.gap > 0.3).sort((a, b) => b.gap - a.gap);
+  const strengths = details.filter(d => d.gap <= 0.3).sort((a, b) => a.gap - b.gap);
+  const avgGap = Number((details.reduce((sum, d) => sum + Math.max(0, d.gap), 0) / details.length).toFixed(2));
+
+  return {
+    axes: details,
+    topGaps: gaps.slice(0, 3),
+    topStrengths: strengths.slice(0, 3),
+    avgGap
+  };
+}
+
+if (typeof window !== 'undefined') {
+  window.COMPETENCY_AXES = COMPETENCY_AXES;
+  window.CAREER_COMPETENCY_BENCHMARKS = CAREER_COMPETENCY_BENCHMARKS;
+  window.calculateCosineSimilarity = calculateCosineSimilarity;
+  window.buildUserCompetencyVector = buildUserCompetencyVector;
+  window.analyzeCompetencyGaps = analyzeCompetencyGaps;
+}
+
 function analyzeCareer(overrideScores = null, overrideProfile = null) {
   const profileToUse = overrideProfile || (typeof window !== 'undefined' ? window._currentSharedProfile : null) || null;
   const info = (profileToUse && profileToUse.info) ? profileToUse.info : (typeof read === 'function' ? (read('info') || {}) : {});
@@ -2988,10 +3108,21 @@ function analyzeCareer(overrideScores = null, overrideProfile = null) {
   ].join(' ');
   const wantedGoalTextNorm = normalizeVi(wantedGoalText);
 
+  const savedMbtiData = (typeof read === 'function' ? read('mbtiData') : null) || null;
+  const rawRiasec = (profileToUse && (profileToUse.riasecScores || (profileToUse.mbti && profileToUse.mbti.riasec && profileToUse.mbti.riasec.scores)))
+    || (typeof read === 'function' ? read('riasecScores') : null)
+    || (savedMbtiData && (savedMbtiData.riasecScores || (savedMbtiData.riasec && savedMbtiData.riasec.scores)))
+    || null;
+  const riasecTopCode = (profileToUse && profileToUse.riasecTopCode)
+    || (typeof read === 'function' ? read('riasecTopCode') : null)
+    || (savedMbtiData && (savedMbtiData.riasecTopCode || (savedMbtiData.riasec && savedMbtiData.riasec.topCode)))
+    || null;
+
   // Kiểm tra xem người dùng đã thực sự cung cấp dữ liệu định hướng chưa
   const hasUserScores = vals.length > 0;
   const hasUserHobbies = (hobbies.selected && hobbies.selected.length > 0) || !!(hobbies.custom && hobbies.custom.trim());
   const hasUserGoals = (goals.selected && goals.selected.length > 0) || !!(goals.dreamMajor && goals.dreamMajor.trim()) || !!(goals.dreamCareer && goals.dreamCareer.trim()) || !!(goals.dreamGoal && goals.dreamGoal.trim());
+  const hasUserRiasec = Boolean(rawRiasec && Object.values(rawRiasec).some(v => Number(v) > 0)) || Boolean(riasecTopCode);
   const userMbti4 = getUserMBTI4(profileToUse);
   const isLikertAnswers = Array.isArray(answers) && (
     answers.length > 12 ||
@@ -3002,7 +3133,10 @@ function analyzeCareer(overrideScores = null, overrideProfile = null) {
     ? Object.assign({}, computedMbti || {}, userMbti4)
     : (computedMbti || (typeof computeMBTI === 'function' ? computeMBTI() : null));
   const hasUserMbti = Boolean(userMbti4) || (!!computedMbti && Array.isArray(answers) && answers.length >= 4);
-  const isDefaultOverview = !hasUserScores && !hasUserHobbies && !hasUserGoals && !hasUserMbti;
+  const isDefaultOverview = !hasUserScores && !hasUserHobbies && !hasUserGoals && !hasUserMbti && !hasUserRiasec;
+
+  // Vector năng lực 9 chiều của học sinh (chuẩn hóa [0, 1])
+  const userVector = buildUserCompetencyVector(scores, rawRiasec, riasecTopCode, mbti, generalAvg);
 
   // 1. Tính điểm học lực theo môn xét tuyển thực tế (Tối đa 22 điểm)
   function calcAcademicFit(subjectGroupList) {
@@ -3404,21 +3538,75 @@ function analyzeCareer(overrideScores = null, overrideProfile = null) {
     }
   ];
 
-  // Tính điểm tổng hợp cho từng ngành nghề
+  // Tính điểm tổng hợp bằng thuật toán Cosine Similarity 9 chiều + MCDA (Chuẩn hóa [35..98])
   const result = careersDefinition.map(c => {
-    const academicFit = calcAcademicFit(c.subjectGroups);
-    const hobbyFit = calcHobbyFit(c.hobbyKeys, c.entHobbyKeys);
-    const goalFit = calcGoalFit(c.goalKeys);
-    const mbtiFit = calcMBTI(c.mbtiPairs);
-    const reflectFit = calcReflectFit(c.reflectKeys);
+    const academicFit = calcAcademicFit(c.subjectGroups); // [0..22]
+    const hobbyFit = calcHobbyFit(c.hobbyKeys, c.entHobbyKeys); // [0..20]
+    const goalFit = calcGoalFit(c.goalKeys); // [0..25]
+    const mbtiFit = calcMBTI(c.mbtiPairs); // [0..12]
+    const reflectFit = calcReflectFit(c.reflectKeys); // [0..10]
 
-    const totalRaw = c.base + academicFit + hobbyFit + goalFit + mbtiFit + reflectFit;
-    const finalScore = Math.max(35, Math.min(98, Math.round(totalRaw)));
+    const careerVector = CAREER_COMPETENCY_BENCHMARKS[c.name] || {
+      R: 0.5, I: 0.6, A: 0.5, S: 0.6, E: 0.6, C: 0.6, STEM: 0.6, BIO: 0.5, LANG: 0.6
+    };
+    const cosineSimilarity = calculateCosineSimilarity(userVector, careerVector);
+    const cosinePercent = Math.round(cosineSimilarity * 100);
+    const competencyGaps = analyzeCompetencyGaps(userVector, careerVector);
+
+    // Chuẩn hóa các trụ cột về [0, 1]
+    const academicNorm = Math.min(1, Math.max(0, academicFit / 22));
+    const hobbyNorm = Math.min(1, Math.max(0, hobbyFit / 20));
+    const goalNorm = Math.min(1, Math.max(0, goalFit / 25));
+    const mbtiNorm = Math.min(1, Math.max(0, mbtiFit / 12));
+    const reflectNorm = Math.min(1, Math.max(0, reflectFit / 10));
+
+    // Trọng số đa tiêu chí (MCDA) kết hợp Cosine Similarity:
+    // - 44% Độ tương đồng góc Cosine 9 chiều (RIASEC + Học thuật nền tảng)
+    // - 22% Năng lực học tập theo tổ hợp môn thực tế (chống bẫy bất biến độ lớn của Cosine thuần)
+    // - 22% Sở thích, Mục tiêu & Tự bộc lộ cá nhân
+    // - 12% Độ tương thích tính cách MBTI
+    const interestNorm = (goalNorm * 0.50) + (hobbyNorm * 0.35) + (reflectNorm * 0.15);
+    const wCosine = cosineSimilarity * 0.44;
+    const wAcademic = academicNorm * 0.22;
+    const wInterest = interestNorm * 0.22;
+    const wMbti = mbtiNorm * 0.12;
+    const blendedFit = wCosine + wAcademic + wInterest + wMbti;
+
+    // Tỷ trọng đóng góp XAI (Explainable AI) quy về tổng 100%
+    const rawAcadShare = wAcademic + (cosineSimilarity * 0.10);
+    const rawPersShare = (cosineSimilarity * 0.34) + wMbti;
+    const rawIntShare = wInterest;
+    const totalShare = Math.max(1e-6, rawAcadShare + rawPersShare + rawIntShare);
+    const academicPct = Math.round((rawAcadShare / totalShare) * 100);
+    const personalityPct = Math.round((rawPersShare / totalShare) * 100);
+    const interestPct = Math.max(0, 100 - academicPct - personalityPct);
+
+    // Ánh xạ sang thang điểm hiển thị [35..98]
+    const finalScore = Math.max(35, Math.min(98, Math.round(35 + blendedFit * 63)));
 
     return {
       name: c.name,
       base: c.base,
       score: finalScore,
+      cosineSimilarity: Number(cosineSimilarity.toFixed(4)),
+      cosinePercent,
+      userVector,
+      careerVector,
+      competencyGaps,
+      xaiBreakdown: {
+        academicPct,
+        personalityPct,
+        interestPct,
+        normalizedPillars: {
+          academic: Number(academicNorm.toFixed(2)),
+          riasecCosine: Number(cosineSimilarity.toFixed(2)),
+          hobby: Number(hobbyNorm.toFixed(2)),
+          goal: Number(goalNorm.toFixed(2)),
+          mbti: Number(mbtiNorm.toFixed(2))
+        }
+      },
+      matchedHobbyKeys: c.hobbyKeys.filter(k => allHobbyText && keywordHit(allHobbyText, k)),
+      matchedGoalKeys: c.goalKeys.filter(k => wantedGoalTextNorm && keywordHit(wantedGoalTextNorm, k)),
       academicFit,
       hobbyFit,
       goalFit,
@@ -3434,13 +3622,10 @@ function analyzeCareer(overrideScores = null, overrideProfile = null) {
   // Sắp xếp giảm dần theo điểm số phù hợp với cơ chế giải quyết đồng điểm khoa học & khách quan
   result.sort((a, b) => {
     if (b.score !== a.score) return b.score - a.score;
-    // 1. Ưu tiên mục tiêu rõ ràng của học sinh
+    if (b.cosineSimilarity !== a.cosineSimilarity) return b.cosineSimilarity - a.cosineSimilarity;
     if (b.goalFit !== a.goalFit) return b.goalFit - a.goalFit;
-    // 2. Ưu tiên đam mê sở thích thực tế
     if (b.hobbyFit !== a.hobbyFit) return b.hobbyFit - a.hobbyFit;
-    // 3. Ưu tiên năng lực học tập theo môn thế mạnh
     if (b.academicFit !== a.academicFit) return b.academicFit - a.academicFit;
-    // 4. Ưu tiên độ tương thích MBTI
     if (b.mbtiFit !== a.mbtiFit) return b.mbtiFit - a.mbtiFit;
     return 0;
   });
@@ -3521,7 +3706,32 @@ function analyzeCareer(overrideScores = null, overrideProfile = null) {
       hasSelfReflect: !!hasAnyReflect
     };
 
-    x.reason = `Điểm phù hợp được tổng hợp công bằng từ: ${relevantSubjects.length ? relevantSubjects.join(', ') : (generalAvg ? `Điểm TB ${generalAvg.toFixed(1)}` : 'Năng lực học tập')}, nhóm tính cách [${mbti ? mbti.type : 'MBTI'}], sở thích tự nhiên và định hướng cá nhân.`;
+    // Giải thích AI (Explainable AI - XAI): 3 lý do cụ thể bằng tiếng Việt
+    const topStrAxes = (x.competencyGaps && x.competencyGaps.topStrengths && x.competencyGaps.topStrengths.length)
+      ? x.competencyGaps.topStrengths.map(s => `${s.short} (${s.userScore10}/10)`).slice(0, 2).join(', ')
+      : 'tư duy nền tảng ổn định';
+    const xaiReason1 = relevantSubjects.length
+      ? `Năng lực học thuật: Bạn có điểm thế mạnh ở ${relevantSubjects.join(', ')}, phù hợp xét tuyển tổ hợp ${x.bestCombo}.`
+      : (vals.length
+        ? `Năng lực học thuật: Điểm trung bình ${generalAvg.toFixed(1)}/10 tạo nền tảng tốt để theo đuổi tổ hợp ${x.bestCombo}.`
+        : `Năng lực học thuật: Ngành xét tuyển linh hoạt qua các tổ hợp ${x.bestCombo} (hãy nhập thêm điểm ở Bước 2 để AI chấm chuẩn hơn).`);
+
+    const mbtiTag = (mbti && mbti.type) ? ` kết hợp nhóm tính cách ${mbti.type}` : '';
+    const xaiReason2 = `Độ tương đồng Vector (Cosine ${x.cosinePercent}%): Hồ sơ RIASEC${mbtiTag} của bạn khớp cao với chuẩn ngành ở các trục ${topStrAxes}.`;
+
+    let xaiReason3 = '';
+    if (x.matchedGoalKeys && x.matchedGoalKeys.length && x.matchedHobbyKeys && x.matchedHobbyKeys.length) {
+      xaiReason3 = `Sở thích & Mục tiêu: Trùng khớp trực tiếp với định hướng "${x.matchedGoalKeys[0]}" và sở thích "${x.matchedHobbyKeys.slice(0, 2).join(', ')}" bạn đã chọn.`;
+    } else if (x.matchedGoalKeys && x.matchedGoalKeys.length) {
+      xaiReason3 = `Mục tiêu định hướng: Ngành này đáp ứng trực tiếp mong muốn "${x.matchedGoalKeys[0]}" bạn đã đặt ra ở bước Mục tiêu.`;
+    } else if (x.matchedHobbyKeys && x.matchedHobbyKeys.length) {
+      xaiReason3 = `Đam mê & Sở thích: Các sở thích "${x.matchedHobbyKeys.slice(0, 2).join(', ')}" giúp bạn có động lực học tập bền bỉ với ngành này.`;
+    } else {
+      xaiReason3 = `Tiềm năng phát triển: Cấu trúc năng lực hiện tại của bạn có độ lệch thấp so với chuẩn đầu vào của ngành ${x.name}.`;
+    }
+    x.xaiReasons = [xaiReason1, xaiReason2, xaiReason3];
+
+    x.reason = `Điểm phù hợp (${x.score}% · Cosine ${x.cosinePercent}%) được tổng hợp minh bạch từ Học thuật (${x.xaiBreakdown.academicPct}%), Tính cách RIASEC/MBTI (${x.xaiBreakdown.personalityPct}%) và Sở thích/Mục tiêu (${x.xaiBreakdown.interestPct}%).`;
   });
 
   const displayGoal = goals.dreamMajor
@@ -3540,6 +3750,9 @@ function analyzeCareer(overrideScores = null, overrideProfile = null) {
     goalText: displayGoal,
     selfReflect: selfReflect,
     isDefaultOverview: isDefaultOverview,
+    algorithm: 'CosineSimilarity-9D-v2',
+    competencyAxes: COMPETENCY_AXES,
+    userVector: userVector,
     results: result.slice(0, 6)
   };
 }
@@ -4517,4 +4730,87 @@ if (typeof window !== 'undefined') {
   window.importSharedProfileToCurrentDevice = importSharedProfileToCurrentDevice;
   window.dismissSharedProfileBanner = dismissSharedProfileBanner;
 }
+
+// ============================================================================
+// THANH TIẾN TRÌNH 6 BƯỚC ĐỊNH HƯỚNG (PROGRESS BAR) CHO CÁC TRANG LÀM BÀI
+// ============================================================================
+(function initFlowProgressBarModule() {
+  const FLOW_STEPS = [
+    { file: 'thongtin.html', step: 1, title: 'Thông tin', icon: '👤' },
+    { file: 'diemso.html', step: 2, title: 'Điểm số', icon: '📊' },
+    { file: 'sothich.html', step: 3, title: 'Sở thích', icon: '🎨' },
+    { file: 'tinhcach.html', step: 4, title: 'Tính cách', icon: '🧠' },
+    { file: 'muctieu.html', step: 5, title: 'Mục tiêu', icon: '🎯' },
+    { file: 'ketqua.html', step: 6, title: 'Kết quả', icon: '🌟' }
+  ];
+
+  function renderFlowProgressBar() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    const path = (window.location.pathname || '').toLowerCase();
+    const currentIdx = FLOW_STEPS.findIndex(s => path.endsWith('/' + s.file) || path.endsWith(s.file));
+    if (currentIdx === -1) return;
+    if (document.getElementById('nsFlowProgressBar')) return;
+
+    const currentStep = FLOW_STEPS[currentIdx];
+    const pct = Math.round(((currentIdx + 1) / FLOW_STEPS.length) * 100);
+
+    const bar = document.createElement('nav');
+    bar.id = 'nsFlowProgressBar';
+    bar.className = 'ns-flow-progress-bar no-print';
+    bar.setAttribute('aria-label', 'Tiến trình định hướng nghề nghiệp');
+
+    bar.innerHTML = `
+      <div class="ns-flow-top">
+        <span class="ns-flow-label">🧭 Bước <strong>${currentStep.step}/${FLOW_STEPS.length}</strong>: ${currentStep.icon} ${currentStep.title}</span>
+        <span class="ns-flow-pct">${pct}% hoàn thành</span>
+      </div>
+      <div class="ns-flow-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+        <div class="ns-flow-fill" style="width: ${pct}%;"></div>
+      </div>
+      <div class="ns-flow-steps">
+        ${FLOW_STEPS.map((st, idx) => {
+          const isCurrent = idx === currentIdx;
+          const isDone = idx < currentIdx;
+          const cls = isCurrent ? 'is-current' : (isDone ? 'is-done' : 'is-upcoming');
+          return `<a href="${st.file}" class="ns-flow-pill ${cls}" data-step-file="${st.file}" title="Chuyển tới Bước ${st.step}: ${st.title}">
+            <span class="ns-pill-num">${isDone ? '✓' : st.step}</span>
+            <span class="ns-pill-text">${st.title}</span>
+          </a>`;
+        }).join('')}
+      </div>
+    `;
+
+    // Gắn sự kiện bảo toàn dữ liệu trước khi chuyển bước
+    bar.querySelectorAll('.ns-flow-pill').forEach(link => {
+      link.addEventListener('click', function() {
+        try {
+          const activeEl = document.activeElement;
+          if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT' || activeEl.tagName === 'TEXTAREA')) {
+            activeEl.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          if (typeof syncUnifiedProfile === 'function') syncUnifiedProfile();
+        } catch (e) {}
+      });
+    });
+
+    const targetHost = document.querySelector('main') || document.querySelector('.container') || document.body;
+    if (targetHost) {
+      const firstHeader = targetHost.querySelector('header, .page-header, .topbar, .nav');
+      if (firstHeader && firstHeader.parentNode === targetHost) {
+        firstHeader.insertAdjacentElement('afterend', bar);
+      } else {
+        targetHost.insertBefore(bar, targetHost.firstChild);
+      }
+    }
+  }
+
+  if (typeof window !== 'undefined') {
+    window.renderFlowProgressBar = renderFlowProgressBar;
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderFlowProgressBar);
+    } else {
+      renderFlowProgressBar();
+    }
+  }
+})();
 

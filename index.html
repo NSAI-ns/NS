@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="auth-guard.js"></script>
   <title>NS AI</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -20,16 +21,16 @@
       <div class="nav-dropdown">
         <button class="nav-dropdown-trigger">📊 Đánh giá năng lực ▾</button>
         <div class="nav-dropdown-menu">
-          <a href="thongtin.html">📝 Bước 1: Thông tin</a>
-          <a href="diemso.html">📊 Bước 2: Điểm số</a>
-          <a href="sothich.html">❤️ Bước 3: Sở thích</a>
-          <a href="tinhcach.html">🧠 Bước 4: Tính cách</a>
-          <a href="muctieu.html">🎯 Bước 5: Mục tiêu</a>
+          <a href="dangnhap.html?redirect=thongtin.html" data-target="thongtin.html">📝 Bước 1: Thông tin</a>
+          <a href="dangnhap.html?redirect=diemso.html" data-target="diemso.html">📊 Bước 2: Điểm số</a>
+          <a href="dangnhap.html?redirect=sothich.html" data-target="sothich.html">❤️ Bước 3: Sở thích</a>
+          <a href="dangnhap.html?redirect=tinhcach.html" data-target="tinhcach.html">🧠 Bước 4: Tính cách</a>
+          <a href="dangnhap.html?redirect=muctieu.html" data-target="muctieu.html">🎯 Bước 5: Mục tiêu</a>
         </div>
       </div>
-      <a href="truonghoc.html">Trường học</a>
-      <a href="ketqua.html">Kết quả</a>
-      <a href="chatbot.html">Chatbot</a>
+      <a href="dangnhap.html?redirect=truonghoc.html" data-target="truonghoc.html">Trường học</a>
+      <a href="dangnhap.html?redirect=ketqua.html" data-target="ketqua.html">Kết quả</a>
+      <a href="dangnhap.html?redirect=chatbot.html" data-target="chatbot.html">Chatbot</a>
       <div class="nav-auth-static auth-nav-item">
         <a href="dangnhap.html?tab=login" class="auth-login-link">🔑 Đăng nhập</a>
         <a href="dangnhap.html?tab=register" class="auth-register-link">✨ Đăng ký</a>
@@ -45,10 +46,10 @@
       <p class="lead">Phân tích điểm số, sở thích và tính cách để gợi ý ngành, trường đại học phù hợp nhất.</p>
 
       <div class="actions">
-        <a class="btn primary" href="thongtin.html">🚀 Bắt đầu định hướng</a>
-        <a class="btn secondary" href="ketqua.html">📊 Xem kết quả</a>
-        <a class="btn secondary" href="truonghoc.html">🏫 Tìm trường</a>
-        <a class="btn secondary" href="chatbot.html">💬 Hỏi NS AI</a>
+        <a class="btn primary" href="dangnhap.html?redirect=thongtin.html" data-target="thongtin.html">🚀 Bắt đầu định hướng</a>
+        <a class="btn secondary" href="dangnhap.html?redirect=ketqua.html" data-target="ketqua.html">📊 Xem kết quả</a>
+        <a class="btn secondary" href="dangnhap.html?redirect=truonghoc.html" data-target="truonghoc.html">🏫 Tìm trường</a>
+        <a class="btn secondary" href="dangnhap.html?redirect=chatbot.html" data-target="chatbot.html">💬 Hỏi NS AI</a>
       </div>
     </section>
 
@@ -67,7 +68,7 @@
               <span
                 style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #a78bfa; font-weight: 600;">Hồ sơ</span>
               <span id="homeUserBadge"
-                style="font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-weight: 500;">Chế độ Khách</span>
+                style="font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); font-weight: 500;">Yêu cầu đăng nhập</span>
             </div>
             <div style="display: flex; align-items: center; gap: 8px; margin-top: 3px;">
               <h3 id="homeProfileUsername"
@@ -101,13 +102,6 @@
             style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fecaca; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px;"
             title="Xóa toàn bộ dữ liệu trên máy này">
             🗑️ Xóa hết
-          </button>
-          <button type="button" id="homeGuestTrialBtn"
-            onclick="if(typeof startGuestTrial==='function') startGuestTrial('thongtin.html'); else location.href='thongtin.html';"
-            class="home-auth-btn"
-            style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(56, 189, 248, 0.12); border: 1px dashed rgba(56, 189, 248, 0.45); color: #7dd3fc; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px;"
-            title="Dùng thử ngay không cần đăng nhập">
-            🧭 Dùng thử (Khách)
           </button>
           <a id="homeLoginBtn" href="dangnhap.html?tab=login" class="home-auth-btn"
             style="min-height: 44px; padding: 0 14px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(99, 102, 241, 0.2); border: 1px solid rgba(129, 140, 248, 0.45); color: #e0e7ff; text-decoration: none; white-space: nowrap; transition: 0.2s; gap: 5px;"
@@ -153,12 +147,12 @@
       </div>
 
       <div class="process-grid">
-        <a href="thongtin.html"><strong>01</strong><span>Thông tin</span></a>
-        <a href="diemso.html"><strong>02</strong><span>Điểm số</span></a>
-        <a href="sothich.html"><strong>03</strong><span>Sở thích</span></a>
-        <a href="tinhcach.html"><strong>04</strong><span>Tính cách</span></a>
-        <a href="muctieu.html"><strong>05</strong><span>Mục tiêu</span></a>
-        <a href="ketqua.html"><strong>06</strong><span>Kết quả AI</span></a>
+        <a href="dangnhap.html?redirect=thongtin.html" data-target="thongtin.html"><strong>01</strong><span>Thông tin</span></a>
+        <a href="dangnhap.html?redirect=diemso.html" data-target="diemso.html"><strong>02</strong><span>Điểm số</span></a>
+        <a href="dangnhap.html?redirect=sothich.html" data-target="sothich.html"><strong>03</strong><span>Sở thích</span></a>
+        <a href="dangnhap.html?redirect=tinhcach.html" data-target="tinhcach.html"><strong>04</strong><span>Tính cách</span></a>
+        <a href="dangnhap.html?redirect=muctieu.html" data-target="muctieu.html"><strong>05</strong><span>Mục tiêu</span></a>
+        <a href="dangnhap.html?redirect=ketqua.html" data-target="ketqua.html"><strong>06</strong><span>Kết quả AI</span></a>
       </div>
     </section>
   </main>
@@ -212,7 +206,7 @@
   </script>
 
   <!-- NÚT CHATBOT NỔI (FLOATING ACTION BUTTON) -->
-  <a href="chatbot.html" class="floating-chat-btn" aria-label="Hỏi NS AI"
+  <a href="dangnhap.html?redirect=chatbot.html" data-target="chatbot.html" class="floating-chat-btn" aria-label="Hỏi NS AI"
     title="Hỏi NS AI">
     <span class="chat-icon">🤖</span>
     <span class="chat-label">Hỏi NS AI</span>
@@ -222,13 +216,24 @@
   <script src="main.js"></script>
 
   <script>
+    function syncHomeProtectedLinks(isLoggedIn) {
+      document.querySelectorAll('a[data-target]').forEach(function (link) {
+        const target = link.getAttribute('data-target');
+        if (!target) return;
+        if (isLoggedIn) {
+          link.setAttribute('href', target);
+        } else {
+          link.setAttribute('href', 'dangnhap.html?redirect=' + encodeURIComponent(target));
+        }
+      });
+    }
+
     function renderHomeAuthState() {
       const nameEl = document.getElementById('homeProfileUsername');
       const badgeEl = document.getElementById('homeUserBadge');
       const renameBtn = document.getElementById('homeRenameBtn');
       const loginBtn = document.getElementById('homeLoginBtn');
       const registerBtn = document.getElementById('homeRegisterBtn');
-      const guestTrialBtn = document.getElementById('homeGuestTrialBtn');
       const accountBtn = document.getElementById('homeAccountBtn');
       const logoutBtn = document.getElementById('homeLogoutBtn');
       if (!nameEl) return;
@@ -245,9 +250,9 @@
         if (renameBtn) renameBtn.style.display = 'none';
         if (loginBtn) loginBtn.style.display = 'inline-flex';
         if (registerBtn) registerBtn.style.display = 'inline-flex';
-        if (guestTrialBtn) guestTrialBtn.style.display = 'none';
         if (accountBtn) accountBtn.style.display = 'none';
         if (logoutBtn) logoutBtn.style.display = 'none';
+        syncHomeProtectedLinks(false);
         return;
       }
 
@@ -260,27 +265,19 @@
       }
 
       if (!current) {
-        let guestName = '';
-        try {
-          const info = typeof read === 'function' ? read('info') : JSON.parse(localStorage.getItem('ns_info') || 'null');
-          if (info && typeof info.name === 'string' && info.name.trim()) {
-            guestName = info.name.trim();
-          }
-        } catch (e) {}
-
-        nameEl.textContent = guestName || 'Chưa đăng nhập';
+        nameEl.textContent = 'Chưa đăng nhập';
         if (badgeEl) {
-          badgeEl.textContent = 'Chế độ Khách';
-          badgeEl.style.color = '#38bdf8';
-          badgeEl.style.borderColor = 'rgba(56, 189, 248, 0.3)';
-          badgeEl.style.background = 'rgba(56, 189, 248, 0.12)';
+          badgeEl.textContent = 'Yêu cầu đăng nhập';
+          badgeEl.style.color = '#fbbf24';
+          badgeEl.style.borderColor = 'rgba(245, 158, 11, 0.35)';
+          badgeEl.style.background = 'rgba(245, 158, 11, 0.14)';
         }
         if (renameBtn) renameBtn.style.display = 'none';
         if (loginBtn) loginBtn.style.display = 'inline-flex';
         if (registerBtn) registerBtn.style.display = 'inline-flex';
-        if (guestTrialBtn) guestTrialBtn.style.display = 'inline-flex';
         if (accountBtn) accountBtn.style.display = 'none';
         if (logoutBtn) logoutBtn.style.display = 'none';
+        syncHomeProtectedLinks(false);
       } else {
         nameEl.textContent = current;
         if (badgeEl) {
@@ -292,9 +289,9 @@
         if (renameBtn) renameBtn.style.display = 'inline-flex';
         if (loginBtn) loginBtn.style.display = 'none';
         if (registerBtn) registerBtn.style.display = 'none';
-        if (guestTrialBtn) guestTrialBtn.style.display = 'none';
         if (accountBtn) accountBtn.style.display = 'inline-flex';
         if (logoutBtn) logoutBtn.style.display = 'inline-flex';
+        syncHomeProtectedLinks(true);
       }
     }
 

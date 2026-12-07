@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Báo Cáo Thực Nghiệm KHKT (Chương 4) · NS AI System</title>
+  <script src="auth-guard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <title>Bảng Điều Khiển Thống Kê Hướng Nghiệp · NS AI System</title>
   <link rel="stylesheet" href="style.css">
   <style>
     .admin-page {
@@ -195,7 +197,105 @@
   <div class="bg-beam"></div>
 
   <div class="admin-page">
-    <!-- Header Topbar -->
+    <!-- ===================================================================== -->
+    <!-- PHÂN HỆ 1: BẢNG ĐIỀU KHIỂN THỐNG KÊ HƯỚNG NGHIỆP (GIÁO VIÊN & NHÀ TRƯỜNG) -->
+    <!-- ===================================================================== -->
+    <section id="teacherAnalyticsDashboard" style="margin-bottom: 42px;">
+      <header class="admin-header" style="margin-bottom: 22px;">
+        <div>
+          <span class="admin-badge" style="background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.4); color: #6ee7b7;">🏫 DÀNH CHO GIÁO VIÊN &amp; NHÀ TRƯỜNG</span>
+          <h1 style="font-size: 1.85rem; font-weight: 800; margin: 0; color: #fff;">
+            Bảng Điều Khiển Thống Kê Hướng Nghiệp (Analytics Dashboard)
+          </h1>
+          <p style="margin: 6px 0 0; color: #94a3b8; font-size: 0.9rem;">
+            Tổng hợp xu hướng chọn ngành, nhóm tính cách RIASEC và năng lực học tập của học sinh (tự động cộng dồn hồ sơ mới trên trình duyệt).
+          </p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+          <button type="button" onclick="exportCareerAnalyticsCSV()" class="btn primary" style="background: linear-gradient(135deg, #0284c7, #2563eb); border: none; color: #fff; font-weight: 700; font-size: 0.88rem; padding: 10px 18px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);">
+            📥 Xuất dữ liệu báo cáo (.CSV)
+          </button>
+          <a href="index.html" class="btn secondary" style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.35); color: #c7d2fe; text-decoration: none; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;">
+            🏠 Về trang chủ
+          </a>
+        </div>
+      </header>
+
+      <!-- 4 KPI CARDS -->
+      <div class="admin-grid-overview">
+        <div class="admin-stat-card">
+          <span style="color: #94a3b8; font-size: 0.82rem; font-weight: 600; text-transform: uppercase;">Tổng số học sinh đã khảo sát</span>
+          <div id="kpiTotalStudents" class="admin-stat-num" style="color: #38bdf8;">42</div>
+          <span id="kpiTotalSub" style="color: #64748b; font-size: 0.8rem;">Bao gồm dữ liệu mẫu &amp; hồ sơ thực tế</span>
+        </div>
+
+        <div class="admin-stat-card">
+          <span style="color: #94a3b8; font-size: 0.82rem; font-weight: 600; text-transform: uppercase;">Nhóm ngành chọn nhiều nhất</span>
+          <div id="kpiTopCareerGroup" class="admin-stat-num" style="color: #34d399; font-size: 1.35rem; line-height: 1.25;">CNTT &amp; Trí tuệ nhân tạo</div>
+          <span id="kpiTopCareerSub" style="color: #10b981; font-size: 0.8rem;">Chiếm tỷ trọng cao nhất toàn khối</span>
+        </div>
+
+        <div class="admin-stat-card">
+          <span style="color: #94a3b8; font-size: 0.82rem; font-weight: 600; text-transform: uppercase;">Nhóm RIASEC phổ biến nhất</span>
+          <div id="kpiTopRiasec" class="admin-stat-num" style="color: #c084fc; font-size: 1.55rem;">I · Nghiên cứu</div>
+          <span id="kpiTopRiasecSub" style="color: #a78bfa; font-size: 0.8rem;">Thiên hướng nổi trội của học sinh</span>
+        </div>
+
+        <div class="admin-stat-card">
+          <span style="color: #94a3b8; font-size: 0.82rem; font-weight: 600; text-transform: uppercase;">Điểm TB mức độ sẵn sàng</span>
+          <div id="kpiAvgReadiness" class="admin-stat-num" style="color: #fbbf24;">78.5%</div>
+          <span id="kpiAvgReadinessSub" style="color: #f59e0b; font-size: 0.8rem;">Trung bình độ khớp &amp; học lực tổ hợp</span>
+        </div>
+      </div>
+
+      <!-- 2 BIỂU ĐỒ TRỰC QUAN (CHART.JS: DOUGHNUT + BAR) -->
+      <div class="admin-charts-grid">
+        <div class="admin-chart-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;">
+            <h3 style="margin: 0; font-size: 1.05rem; color: #f8fafc;">🍩 Phân bố Nhóm ngành nghề của Học sinh</h3>
+            <span style="font-size: 0.78rem; color: #94a3b8;">Chart.js · Doughnut</span>
+          </div>
+          <div style="position: relative; height: 280px; width: 100%;">
+            <canvas id="careerDistChartCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="admin-chart-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;">
+            <h3 style="margin: 0; font-size: 1.05rem; color: #f8fafc;">📊 Năng lực Trung bình theo Nhóm kỹ năng / Môn học</h3>
+            <span style="font-size: 0.78rem; color: #94a3b8;">Chart.js · Thang điểm 10</span>
+          </div>
+          <div style="position: relative; height: 280px; width: 100%;">
+            <canvas id="skillAvgChartCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG DANH SÁCH HỌC SINH GẦN NHẤT -->
+      <div class="admin-table-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <h3 style="margin: 0; font-size: 1.05rem; color: #f8fafc;">📋 Danh sách Kết quả Định hướng Học sinh (15 hồ sơ gần nhất)</h3>
+          <span id="teacherStudentCountBadge" style="font-size: 0.8rem; color: #7dd3fc; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); padding: 3px 10px; border-radius: 999px; font-weight: 600;">42 hồ sơ</span>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Họ và tên</th>
+              <th>Khối lớp</th>
+              <th>RIASEC</th>
+              <th>MBTI</th>
+              <th>Nhóm ngành Top 1</th>
+              <th>Mức sẵn sàng</th>
+              <th>Nguồn</th>
+            </tr>
+          </thead>
+          <tbody id="studentCareerTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Header Topbar Chương 4 -->
     <header class="admin-header">
       <div>
         <span class="admin-badge">📊 NGHIÊN CỨU THỰC NGHIỆM ĐỀ TÀI KHKT</span>
@@ -1075,8 +1175,343 @@
     window.resetEmpiricalData = resetEmpiricalData;
     window.setGradeFilter = setGradeFilter;
 
+    // =========================================================================
+    // PHÂN HỆ ANALYTICS DASHBOARD DÀNH CHO GIÁO VIÊN & NHÀ TRƯỜNG (CHART.JS)
+    // =========================================================================
+    const TEACHER_RECORDS_KEY = 'ns_teacher_student_records';
+    const RIASEC_LABELS_VI = {
+      R: 'R · Kỹ thuật',
+      I: 'I · Nghiên cứu',
+      A: 'A · Nghệ thuật',
+      S: 'S · Xã hội',
+      E: 'E · Quản lý',
+      C: 'C · Nghiệp vụ'
+    };
+
+    function buildMockCareerStudents() {
+      const groups = [
+        { career: 'CNTT & Trí tuệ nhân tạo', riasec: 'I', mbti: 'INTJ', stem: 8.6, bio: 6.9, van: 7.2, anh: 8.1, tech: 8.8, soft: 7.3 },
+        { career: 'Kinh tế & Quản trị kinh doanh', riasec: 'E', mbti: 'ENTJ', stem: 7.6, bio: 6.4, van: 7.9, anh: 8.4, tech: 7.0, soft: 8.7 },
+        { career: 'Y Dược & Khoa học sức khỏe', riasec: 'I', mbti: 'ISFJ', stem: 8.1, bio: 8.9, van: 7.5, anh: 7.7, tech: 6.8, soft: 8.2 },
+        { career: 'Kỹ thuật & Tự động hóa', riasec: 'R', mbti: 'ISTP', stem: 8.5, bio: 6.8, van: 6.7, anh: 7.2, tech: 8.9, soft: 7.0 },
+        { career: 'Nghệ thuật, Thiết kế & Truyền thông', riasec: 'A', mbti: 'ENFP', stem: 6.8, bio: 6.2, van: 8.4, anh: 8.2, tech: 7.6, soft: 8.8 },
+        { career: 'Sư phạm, Luật & Khoa học xã hội', riasec: 'S', mbti: 'INFJ', stem: 7.0, bio: 6.7, van: 8.6, anh: 8.0, tech: 6.6, soft: 8.9 }
+      ];
+      const weights = [11, 9, 7, 6, 5, 4]; // Tổng = 42 học sinh mẫu
+      const firstNames = ['Nguyễn Minh', 'Trần Thị', 'Lê Hoàng', 'Phạm Gia', 'Hoàng Ngọc', 'Vũ Đức', 'Đặng Thu', 'Bùi Quang', 'Đỗ Khánh', 'Võ Thảo', 'Phan Anh', 'Hồ Bảo'];
+      const lastNames = ['Anh', 'Bình', 'Châu', 'Dũng', 'Hà', 'Huy', 'Khang', 'Linh', 'Long', 'My', 'Nam', 'Nhi', 'Phúc', 'Quân', 'Trang', 'Tú', 'Vy'];
+      const grades = ['Lớp 10', 'Lớp 11', 'Lớp 12'];
+      const list = [];
+      let idx = 0;
+
+      groups.forEach((g, gIdx) => {
+        const count = weights[gIdx];
+        for (let k = 0; k < count; k++) {
+          idx++;
+          const jitter = ((idx * 7) % 11 - 5) * 0.14;
+          const clamp = v => Number(Math.min(9.8, Math.max(5.2, v + jitter)).toFixed(1));
+          const readiness = Math.min(96, Math.max(62, Math.round(73 + (idx % 17) + (gIdx === 0 ? 4 : 0))));
+          list.push({
+            id: 'mock_stu_' + idx,
+            name: `${firstNames[idx % firstNames.length]} ${lastNames[(idx * 3) % lastNames.length]}`,
+            grade: grades[idx % grades.length],
+            province: idx % 3 === 0 ? 'Thừa Thiên Huế' : (idx % 3 === 1 ? 'Hà Nội' : 'TP. Hồ Chí Minh'),
+            riasec: g.riasec,
+            mbti: g.mbti,
+            careerGroup: g.career,
+            readiness,
+            skills: {
+              stem: clamp(g.stem),
+              bio: clamp(g.bio),
+              van: clamp(g.van),
+              anh: clamp(g.anh),
+              tech: clamp(g.tech),
+              soft: clamp(g.soft)
+            },
+            source: 'Mẫu chuẩn hóa'
+          });
+        }
+      });
+      return list;
+    }
+
+    function mapCareerNameToGroup(name) {
+      const n = String(name || '').toLowerCase();
+      if (n.includes('công nghệ thông tin') || n.includes('trí tuệ nhân tạo') || n.includes('máy tính')) return 'CNTT & Trí tuệ nhân tạo';
+      if (n.includes('kinh tế') || n.includes('quản trị') || n.includes('tài chính') || n.includes('kế toán') || n.includes('logistics') || n.includes('du lịch')) return 'Kinh tế & Quản trị kinh doanh';
+      if (n.includes('y khoa') || n.includes('dược') || n.includes('điều dưỡng') || n.includes('y sinh')) return 'Y Dược & Khoa học sức khỏe';
+      if (n.includes('kỹ thuật') || n.includes('điện') || n.includes('xây dựng') || n.includes('hàng không') || n.includes('nông nghiệp') || n.includes('môi trường')) return 'Kỹ thuật & Tự động hóa';
+      if (n.includes('thiết kế') || n.includes('kiến trúc') || n.includes('truyền thông') || n.includes('âm nhạc')) return 'Nghệ thuật, Thiết kế & Truyền thông';
+      return 'Sư phạm, Luật & Khoa học xã hội';
+    }
+
+    function collectLiveStudentRecord() {
+      try {
+        if (typeof analyzeCareer !== 'function') return null;
+        const r = analyzeCareer();
+        if (!r || r.isDefaultOverview || !Array.isArray(r.results) || !r.results.length) return null;
+
+        const top = r.results[0];
+        const scores = (typeof read === 'function' ? read('scores') : null) || {};
+        const info = (typeof read === 'function' ? read('info') : null) || {};
+        const riasecTop = (typeof read === 'function' ? read('riasecTopCode') : null) || '';
+        const mbti4 = (typeof read === 'function' ? read('mbti4') : null) || (typeof read === 'function' ? read('mbtiType') : null) || 'INTJ';
+
+        const uv = r.userVector || {};
+        const num = (v, fb) => (v !== '' && v != null && !isNaN(Number(v))) ? Number(v) : fb;
+        const rEntries = ['R', 'I', 'A', 'S', 'E', 'C'].map(k => ({ k, v: Number(uv[k]) || 0 })).sort((a, b) => b.v - a.v);
+        const topRiasec = (riasecTop && /^[RIASEC]/i.test(riasecTop)) ? riasecTop[0].toUpperCase() : (rEntries[0] ? rEntries[0].k : 'I');
+
+        const stemAvg = Number((((num(scores['Toán'], (uv.STEM || 0.7) * 10) + num(scores['Vật lý'], (uv.STEM || 0.7) * 10)) / 2)).toFixed(1));
+        const bioAvg = Number((((num(scores['Hóa học'], (uv.BIO || 0.65) * 10) + num(scores['Sinh học'], (uv.BIO || 0.65) * 10)) / 2)).toFixed(1));
+        const vanScore = num(scores['Ngữ văn'], (uv.LANG || 0.7) * 10);
+        const anhScore = num(scores['Tiếng Anh'], (uv.LANG || 0.7) * 10);
+        const techScore = num(scores['Tin học'], num(scores['Công nghệ công nghiệp'], (uv.R || 0.7) * 10));
+        const softScore = Number((((Number(uv.S || 0.7) + Number(uv.E || 0.65)) / 2) * 10).toFixed(1));
+
+        const studentName = (info.name && info.name.trim()) ? info.name.trim() : ((typeof getCurrentUser === 'function' && getCurrentUser()) || 'Học sinh thực tế');
+        const liveRecord = {
+          id: 'live_' + studentName.toLowerCase().replace(/\s+/g, '_'),
+          name: studentName,
+          grade: info.grade ? (String(info.grade).includes('Lớp') ? info.grade : 'Lớp ' + info.grade) : 'Lớp 12',
+          province: info.province || 'Việt Nam',
+          riasec: topRiasec,
+          mbti: String(mbti4).slice(0, 4).toUpperCase(),
+          careerGroup: mapCareerNameToGroup(top.name),
+          topCareerFull: top.name,
+          readiness: Number(top.score) || 80,
+          skills: {
+            stem: stemAvg,
+            bio: bioAvg,
+            van: Number(vanScore.toFixed(1)),
+            anh: Number(anhScore.toFixed(1)),
+            tech: Number(techScore.toFixed(1)),
+            soft: softScore
+          },
+          source: 'Học sinh thực tế (Trình duyệt)'
+        };
+
+        let savedList = [];
+        try {
+          const rawSaved = localStorage.getItem(TEACHER_RECORDS_KEY);
+          if (rawSaved) savedList = JSON.parse(rawSaved);
+          if (!Array.isArray(savedList)) savedList = [];
+        } catch (e) { savedList = []; }
+
+        const existingIdx = savedList.findIndex(item => item.id === liveRecord.id);
+        if (existingIdx >= 0) savedList[existingIdx] = liveRecord;
+        else savedList.unshift(liveRecord);
+
+        try {
+          localStorage.setItem(TEACHER_RECORDS_KEY, JSON.stringify(savedList.slice(0, 100)));
+        } catch (e) {}
+
+        return savedList;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getAllTeacherAnalyticsStudents() {
+      const mocks = buildMockCareerStudents();
+      const liveSaved = collectLiveStudentRecord();
+      let storedLive = Array.isArray(liveSaved) ? liveSaved : [];
+      if (!storedLive.length) {
+        try {
+          const raw = localStorage.getItem(TEACHER_RECORDS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) storedLive = parsed;
+          }
+        } catch (e) {}
+      }
+      return [...storedLive, ...mocks];
+    }
+
+    let _teacherCareerPieChart = null;
+    let _teacherSkillBarChart = null;
+
+    function renderTeacherAnalyticsDashboard() {
+      const students = getAllTeacherAnalyticsStudents();
+      const total = students.length;
+
+      const careerCounts = {};
+      const riasecCounts = {};
+      let sumReadiness = 0;
+      const skillSums = { stem: 0, bio: 0, van: 0, anh: 0, tech: 0, soft: 0 };
+
+      students.forEach(st => {
+        careerCounts[st.careerGroup] = (careerCounts[st.careerGroup] || 0) + 1;
+        riasecCounts[st.riasec] = (riasecCounts[st.riasec] || 0) + 1;
+        sumReadiness += Number(st.readiness) || 0;
+        skillSums.stem += Number(st.skills && st.skills.stem) || 0;
+        skillSums.bio += Number(st.skills && st.skills.bio) || 0;
+        skillSums.van += Number(st.skills && st.skills.van) || 0;
+        skillSums.anh += Number(st.skills && st.skills.anh) || 0;
+        skillSums.tech += Number(st.skills && st.skills.tech) || 0;
+        skillSums.soft += Number(st.skills && st.skills.soft) || 0;
+      });
+
+      const topCareerEntry = Object.entries(careerCounts).sort((a, b) => b[1] - a[1])[0] || ['CNTT & Trí tuệ nhân tạo', 0];
+      const topRiasecEntry = Object.entries(riasecCounts).sort((a, b) => b[1] - a[1])[0] || ['I', 0];
+      const avgReadiness = total ? (sumReadiness / total).toFixed(1) : '0.0';
+      const liveCount = students.filter(s => String(s.source || '').includes('thực tế')).length;
+
+      const elTotal = document.getElementById('kpiTotalStudents');
+      const elTotalSub = document.getElementById('kpiTotalSub');
+      const elTopCareer = document.getElementById('kpiTopCareerGroup');
+      const elTopCareerSub = document.getElementById('kpiTopCareerSub');
+      const elTopRiasec = document.getElementById('kpiTopRiasec');
+      const elTopRiasecSub = document.getElementById('kpiTopRiasecSub');
+      const elAvgReady = document.getElementById('kpiAvgReadiness');
+      const elBadge = document.getElementById('teacherStudentCountBadge');
+
+      if (elTotal) elTotal.textContent = total;
+      if (elTotalSub) elTotalSub.textContent = `${liveCount} hồ sơ thực tế + ${total - liveCount} mẫu chuẩn hóa`;
+      if (elTopCareer) elTopCareer.textContent = topCareerEntry[0];
+      if (elTopCareerSub) elTopCareerSub.textContent = `${topCareerEntry[1]} học sinh (${Math.round((topCareerEntry[1] / Math.max(1, total)) * 100)}%)`;
+      if (elTopRiasec) elTopRiasec.textContent = RIASEC_LABELS_VI[topRiasecEntry[0]] || topRiasecEntry[0];
+      if (elTopRiasecSub) elTopRiasecSub.textContent = `${topRiasecEntry[1]} học sinh (${Math.round((topRiasecEntry[1] / Math.max(1, total)) * 100)}%)`;
+      if (elAvgReady) elAvgReady.textContent = `${avgReadiness}%`;
+      if (elBadge) elBadge.textContent = `${total} hồ sơ`;
+
+      const tbody = document.getElementById('studentCareerTableBody');
+      if (tbody) {
+        tbody.innerHTML = students.slice(0, 15).map((st, idx) => {
+          const isLive = String(st.source || '').includes('thực tế');
+          return `
+            <tr>
+              <td style="color:#64748b; font-weight:600;">${idx + 1}</td>
+              <td style="font-weight:600; color:#f8fafc;">${escapeHtml(st.name)}</td>
+              <td><span class="grade-badge">${escapeHtml(st.grade)}</span></td>
+              <td><span style="font-weight:700; color:#c084fc;">${escapeHtml(st.riasec)}</span></td>
+              <td style="color:#93c5fd; font-weight:600;">${escapeHtml(st.mbti)}</td>
+              <td style="color:#e2e8f0;">${escapeHtml(st.topCareerFull || st.careerGroup)}</td>
+              <td><span class="star-badge">${st.readiness}%</span></td>
+              <td><span style="font-size:0.75rem; padding:2px 8px; border-radius:999px; ${isLive ? 'background:rgba(16,185,129,0.2); color:#6ee7b7; border:1px solid rgba(52,211,153,0.4);' : 'background:rgba(148,163,184,0.14); color:#cbd5e1;'}">${escapeHtml(st.source)}</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      if (typeof Chart !== 'undefined') {
+        try {
+          if (_teacherCareerPieChart) _teacherCareerPieChart.destroy();
+          if (_teacherSkillBarChart) _teacherSkillBarChart.destroy();
+
+          const pieCanvas = document.getElementById('careerDistChartCanvas');
+          if (pieCanvas) {
+            _teacherCareerPieChart = new Chart(pieCanvas, {
+              type: 'doughnut',
+              data: {
+                labels: Object.keys(careerCounts),
+                datasets: [{
+                  data: Object.values(careerCounts),
+                  backgroundColor: ['#38bdf8', '#10b981', '#a855f7', '#f59e0b', '#ec4899', '#6366f1'],
+                  borderColor: 'rgba(15, 23, 42, 0.9)',
+                  borderWidth: 2
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                  legend: {
+                    position: 'bottom',
+                    labels: { color: '#cbd5e1', boxWidth: 12, padding: 10, font: { size: 11.5 } }
+                  }
+                }
+              }
+            });
+          }
+
+          const barCanvas = document.getElementById('skillAvgChartCanvas');
+          if (barCanvas) {
+            const avgArr = [
+              Number((skillSums.stem / Math.max(1, total)).toFixed(2)),
+              Number((skillSums.bio / Math.max(1, total)).toFixed(2)),
+              Number((skillSums.van / Math.max(1, total)).toFixed(2)),
+              Number((skillSums.anh / Math.max(1, total)).toFixed(2)),
+              Number((skillSums.tech / Math.max(1, total)).toFixed(2)),
+              Number((skillSums.soft / Math.max(1, total)).toFixed(2))
+            ];
+            _teacherSkillBarChart = new Chart(barCanvas, {
+              type: 'bar',
+              data: {
+                labels: ['Toán - Lý - Tin', 'Hóa - Sinh', 'Ngữ văn', 'Tiếng Anh', 'Tin học & CN', 'Kỹ năng mềm'],
+                datasets: [{
+                  label: 'Điểm năng lực trung bình (thang 10)',
+                  data: avgArr,
+                  backgroundColor: [
+                    'rgba(56, 189, 248, 0.8)',
+                    'rgba(52, 211, 153, 0.8)',
+                    'rgba(244, 114, 182, 0.8)',
+                    'rgba(167, 139, 250, 0.8)',
+                    'rgba(251, 191, 36, 0.8)',
+                    'rgba(99, 102, 241, 0.8)'
+                  ],
+                  borderRadius: 6
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                  y: { min: 0, max: 10, grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: '#94a3b8' } },
+                  x: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 11 } } }
+                }
+              }
+            });
+          }
+        } catch (err) {
+          console.warn('Teacher dashboard Chart.js error:', err);
+        }
+      }
+    }
+
+    function exportCareerAnalyticsCSV() {
+      const students = getAllTeacherAnalyticsStudents();
+      let csv = '\uFEFF';
+      csv += 'STT,Ho_va_ten,Khoi_lop,Tinh_TP,Nhom_RIASEC,MBTI,Nhom_nganh_dinh_huong,Muc_san_sang_%,Toan_Ly_Tin,Hoa_Sinh,Ngu_van,Tieng_Anh,Tin_hoc_CN,Ky_nang_mem,Nguon_du_lieu\n';
+      students.forEach((st, idx) => {
+        const clean = v => `"${String(v || '').replace(/"/g, '""')}"`;
+        const sk = st.skills || {};
+        csv += [
+          idx + 1,
+          clean(st.name),
+          clean(st.grade),
+          clean(st.province),
+          clean(st.riasec),
+          clean(st.mbti),
+          clean(st.topCareerFull || st.careerGroup),
+          st.readiness,
+          sk.stem ?? '',
+          sk.bio ?? '',
+          sk.van ?? '',
+          sk.anh ?? '',
+          sk.tech ?? '',
+          sk.soft ?? '',
+          clean(st.source)
+        ].join(',') + '\n';
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bao_cao_dinh_huong_hoc_sinh_ns_ai.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+    window.exportCareerAnalyticsCSV = exportCareerAnalyticsCSV;
+
     // Khởi tạo trang
-    document.addEventListener('DOMContentLoaded', renderDashboard);
+    document.addEventListener('DOMContentLoaded', function() {
+      renderDashboard();
+      renderTeacherAnalyticsDashboard();
+    });
   </script>
 </body>
 </html>

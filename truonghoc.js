@@ -8,8 +8,8 @@ let vnSchoolList = [];
 let globalSchoolList = [];
 let filteredSchoolList = [];
 let currentSchoolPage = 1;
-const SCHOOLS_PER_PAGE = 24; // 24 thẻ mỗi trang / chunk (chia đều lưới 2, 3, 4 cột)
-let visibleSchoolCount = 24;
+const SCHOOLS_PER_PAGE = 20; // 20 trường mỗi trang (tối ưu hiệu năng mobile & phân trang)
+let visibleSchoolCount = 20;
 let schoolFilterDebounceTimer = null;
 
 // Quản lý trạng thái lazy-load dữ liệu thế giới
@@ -2385,7 +2385,7 @@ function applySchoolFilters() {
  * Debounce bộ lọc và tìm kiếm (250ms - 300ms)
  * Tránh giật lag và giảm thiểu thao tác lọc/vẽ DOM lặp lại liên tục khi người dùng gõ phím hoặc đổi dropdown
  */
-function debouncedApplySchoolFilters(delay = 250) {
+function debouncedApplySchoolFilters(delay = 300) {
   clearTimeout(schoolFilterDebounceTimer);
   schoolFilterDebounceTimer = setTimeout(() => {
     currentSchoolPage = 1;
@@ -3023,11 +3023,11 @@ function updateProfileHint() {
  * Khởi tạo toàn bộ trang Tra cứu trường học
  */
 function initSchoolSearchEngine() {
-  // Gắn sự kiện debounce tìm kiếm 250ms cho ô nhập từ khóa
+  // Gắn sự kiện debounce tìm kiếm 300ms cho ô nhập từ khóa
   const qInput = document.getElementById('q');
   if (qInput) {
     qInput.addEventListener('input', () => {
-      debouncedApplySchoolFilters(250);
+      debouncedApplySchoolFilters(300);
     });
     qInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
@@ -3040,16 +3040,16 @@ function initSchoolSearchEngine() {
     });
   }
 
-  // Gắn sự kiện debounce 250ms cho tất cả các select bộ lọc VN
+  // Gắn sự kiện debounce 300ms cho tất cả các select bộ lọc VN
   ['filterRegion', 'filterTypeVN', 'filterCombo', 'filterScoreRange'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener('change', () => debouncedApplySchoolFilters(250));
+    if (el) el.addEventListener('change', () => debouncedApplySchoolFilters(300));
   });
 
-  // Gắn sự kiện debounce 250ms cho tất cả các select bộ lọc Global
+  // Gắn sự kiện debounce 300ms cho tất cả các select bộ lọc Global
   ['filterCountry', 'filterRank', 'filterStrength'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener('change', () => debouncedApplySchoolFilters(250));
+    if (el) el.addEventListener('change', () => debouncedApplySchoolFilters(300));
   });
 
   // Modal chi tiết trường: backdrop click và phím ESC

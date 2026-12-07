@@ -129,120 +129,202 @@ function formatMsg(text) {
   return html;
 }
 
-// =================== XỬ LÝ LẮNG NGHE GIỌNG NÓI & ĐỌC THÀNH TIẾNG ===================
+// =================== XỬ LÝ LẮNG NGHE GIỌNG NÓI & ĐỌC THÀNH TIẾNG (vi-VN) ===================
 let speechRecogInstance = null;
+let speechRecogCtorRef = null;
 let isRecogListening = false;
+let manualRecogStop = false;
+let receivedFinalSpeech = false;
+let hadRecogError = false;
 let autoReadBotReply = false;
+let voiceStatusTimer = null;
+let voiceSendTimer = null;
+let cachedVietnameseVoice = null;
+let lastSpeechSynthRef = null;
+let activeSpeakingBtn = null;
+let pendingSpeechToken = 0;
+let pendingSpeakTimer = null;
+let pendingVoicesChangeCleanup = null;
+
+function sanitizeVoiceHtml(str) {
+  if (typeof escapeHtml === 'function') return escapeHtml(str);
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+function getSpeechRecognitionCtor() {
+  if (typeof window === 'undefined') return null;
+  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+}
 
 function checkWebSpeechSupport() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const SpeechRecog = getSpeechRecognitionCtor();
   const btnMic = document.getElementById('btnMic');
   if (!btnMic) return;
-  if (!SpeechRecognition) {
-    btnMic.disabled = true;
-    btnMic.style.opacity = '0.5';
+  // Giữ nút #btnMic luôn có thể bấm để người dùng nhận thông báo rõ ràng khi thiếu hỗ trợ
+  btnMic.disabled = false;
+  if (!SpeechRecog) {
+    btnMic.classList.add('unsupported');
+    btnMic.setAttribute('aria-disabled', 'true');
+    btnMic.style.opacity = '0.6';
     btnMic.style.cursor = 'not-allowed';
-    btnMic.title = 'Trình duyệt không hỗ trợ micro, vui lòng nhập văn bản hoặc dùng Chrome/Edge';
+    btnMic.title = 'Trình duyệt không hỗ trợ nhận diện giọng nói';
+  } else {
+    btnMic.classList.remove('unsupported');
+    btnMic.setAttribute('aria-disabled', 'false');
+    btnMic.style.opacity = '';
+    btnMic.style.cursor = '';
+    btnMic.title = 'Bấm để nói tiếng Việt (Nhận diện giọng nói)';
   }
 }
 
 function initSpeechRecognition() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) return null;
+  const SpeechRecog = getSpeechRecognitionCtor();
+  if (!SpeechRecog) return null;
 
-  const recog = new SpeechRecognition();
+  const recog = new SpeechRecog();
   recog.lang = 'vi-VN';
   recog.continuous = false;
   recog.interimResults = true;
+  speechRecogCtorRef = SpeechRecog;
 
   recog.onstart = () => {
     isRecogListening = true;
+    manualRecogStop = false;
+    receivedFinalSpeech = false;
+    hadRecogError = false;
     updateMicButtonUI(true);
-    setVoiceStatus('🎙️ <strong>Đang lắng nghe bạn nói...</strong> Bạn hãy nói câu hỏi hoặc tâm sự của mình nhé!');
+    setVoiceStatus('🎙️ <strong>Đang nghe...</strong> Bạn hãy nói câu hỏi hoặc tâm sự nhé!');
   };
 
   recog.onresult = (event) => {
     let interim = '';
     let finalTranscript = '';
-    for (let i = event.resultIndex; i < event.results.length; i++) {
-      const trans = event.results[i][0].transcript;
-      if (event.results[i].isFinal) {
+    const results = (event && event.results) ? event.results : [];
+    const startIdx = (event && typeof event.resultIndex === 'number') ? event.resultIndex : 0;
+    for (let i = startIdx; i < results.length; i++) {
+      const item = results[i];
+      const trans = (item && item[0] && item[0].transcript) ? String(item[0].transcript) : '';
+      if (item && item.isFinal) {
         finalTranscript += trans;
       } else {
         interim += trans;
       }
     }
 
+    const trimmedFinal = finalTranscript.trim();
+    const trimmedInterim = interim.trim();
     const inputEl = document.getElementById('input');
-    if (inputEl) {
-      inputEl.value = finalTranscript || interim;
+    if (inputEl && (trimmedFinal || trimmedInterim)) {
+      inputEl.value = trimmedFinal || trimmedInterim;
     }
 
-    if (finalTranscript) {
-      setVoiceStatus(`✅ <em>Đã nghe được:</em> "${finalTranscript}"`);
-      setTimeout(() => {
+    if (trimmedFinal) {
+      receivedFinalSpeech = true;
+      const safeFinal = sanitizeVoiceHtml(trimmedFinal);
+      setVoiceStatus(`✅ <em>Đã nghe được:</em> "${safeFinal}"`);
+      if (voiceSendTimer) clearTimeout(voiceSendTimer);
+      voiceSendTimer = setTimeout(() => {
+        voiceSendTimer = null;
         clearVoiceStatus();
+        if (inputEl && !inputEl.value.trim()) {
+          inputEl.value = trimmedFinal;
+        }
         send();
       }, 650);
     }
   };
 
   recog.onerror = (event) => {
-    console.warn('Speech recognition error:', event.error);
+    const errCode = event && event.error ? String(event.error) : '';
+    console.warn('Speech recognition error:', errCode || 'unknown');
+    hadRecogError = true;
     isRecogListening = false;
     updateMicButtonUI(false);
-    let errMsg = 'Không thể nhận diện giọng nói lúc này.';
-    if (event.error === 'not-allowed') {
-      errMsg = 'Quyền truy cập micro bị từ chối. Vui lòng cấp quyền trong cài đặt trình duyệt.';
-    } else if (event.error === 'no-speech') {
-      errMsg = 'Chưa nhận diện được giọng nói. Vui lòng thử lại.';
-    } else if (event.error === 'network') {
-      errMsg = 'Lỗi kết nối khi nhận diện giọng nói.';
+
+    if (manualRecogStop && errCode === 'aborted') {
+      clearVoiceStatus();
+      return;
     }
-    setVoiceStatus('⚠️ ' + errMsg);
-    setTimeout(clearVoiceStatus, 3500);
+
+    let errMsg = 'Không nghe rõ, vui lòng thử lại';
+    if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
+      errMsg = 'Quyền truy cập micro bị từ chối. Vui lòng cấp quyền trong cài đặt trình duyệt.';
+    } else if (errCode === 'no-speech' || errCode === 'audio-capture') {
+      errMsg = 'Không nghe rõ, vui lòng thử lại';
+    } else if (errCode === 'network') {
+      errMsg = 'Lỗi kết nối khi nhận diện giọng nói. Vui lòng thử lại.';
+    }
+    setVoiceStatus('⚠️ ' + sanitizeVoiceHtml(errMsg), 3500);
   };
 
   recog.onend = () => {
     isRecogListening = false;
     updateMicButtonUI(false);
+    if (!manualRecogStop && !receivedFinalSpeech && !hadRecogError) {
+      setVoiceStatus('⚠️ Không nghe rõ, vui lòng thử lại', 3500);
+    }
   };
 
   return recog;
 }
 
 function toggleSpeechRecognition() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) {
-    const tip = 'Trình duyệt không hỗ trợ micro, vui lòng nhập văn bản hoặc dùng Chrome/Edge';
-    setVoiceStatus('⚠️ ' + tip);
-    setTimeout(clearVoiceStatus, 3500);
+  const SpeechRecog = getSpeechRecognitionCtor();
+  if (!SpeechRecog) {
+    isRecogListening = false;
+    speechRecogInstance = null;
+    speechRecogCtorRef = null;
+    updateMicButtonUI(false);
+    setVoiceStatus('⚠️ Trình duyệt không hỗ trợ nhận diện giọng nói', 4000);
     if (typeof showToast === 'function') {
-      showToast(tip, 'info');
-    } else {
-      console.warn(tip);
+      showToast('Trình duyệt không hỗ trợ nhận diện giọng nói', 'info');
     }
     return;
   }
 
-  if (!speechRecogInstance) {
-    speechRecogInstance = initSpeechRecognition();
-  }
-
-  if (!speechRecogInstance) return;
-
-  if (isRecogListening) {
+  if (isRecogListening && speechRecogInstance) {
+    manualRecogStop = true;
     try { speechRecogInstance.stop(); } catch (e) { }
     isRecogListening = false;
     updateMicButtonUI(false);
     clearVoiceStatus();
-  } else {
+    return;
+  }
+
+  // Luôn dừng giọng đọc TTS trước khi bật micro nghe
+  stopSpeaking();
+  if (voiceSendTimer) {
+    clearTimeout(voiceSendTimer);
+    voiceSendTimer = null;
+  }
+
+  if (!speechRecogInstance || speechRecogCtorRef !== SpeechRecog) {
+    speechRecogInstance = initSpeechRecognition();
+  }
+  if (!speechRecogInstance) return;
+
+  manualRecogStop = false;
+  receivedFinalSpeech = false;
+  hadRecogError = false;
+
+  try {
+    speechRecogInstance.start();
+  } catch (e) {
+    console.warn('Speech start caught, restarting...', e);
+    speechRecogInstance = initSpeechRecognition();
     try {
-      speechRecogInstance.start();
-    } catch (e) {
-      console.warn('Speech start caught, restarting...', e);
-      speechRecogInstance = initSpeechRecognition();
-      try { speechRecogInstance.start(); } catch (err) { console.error(err); }
+      if (speechRecogInstance) speechRecogInstance.start();
+    } catch (err) {
+      console.warn('Speech restart failed:', err);
+      isRecogListening = false;
+      updateMicButtonUI(false);
+      setVoiceStatus('⚠️ Không nghe rõ, vui lòng thử lại', 3500);
     }
   }
 }
@@ -252,56 +334,296 @@ function updateMicButtonUI(listening) {
   if (!btn) return;
   if (listening) {
     btn.classList.add('listening');
-    btn.title = 'Đang nghe bạn nói... Bấm để dừng';
+    btn.title = 'Đang nghe... Bấm để dừng';
   } else {
     btn.classList.remove('listening');
-    btn.title = 'Bấm để nói (Lắng nghe bằng giọng nói)';
+    btn.title = getSpeechRecognitionCtor()
+      ? 'Bấm để nói tiếng Việt (Nhận diện giọng nói)'
+      : 'Trình duyệt không hỗ trợ nhận diện giọng nói';
   }
 }
 
-function setVoiceStatus(msg) {
+function setVoiceStatus(msg, autoClearMs = 0) {
+  if (voiceStatusTimer) {
+    clearTimeout(voiceStatusTimer);
+    voiceStatusTimer = null;
+  }
   const el = document.getElementById('voiceStatus');
   if (!el) return;
   el.innerHTML = msg;
   el.style.display = 'flex';
+  if (autoClearMs > 0) {
+    voiceStatusTimer = setTimeout(() => {
+      voiceStatusTimer = null;
+      clearVoiceStatus();
+    }, autoClearMs);
+  }
 }
 
 function clearVoiceStatus() {
+  if (voiceStatusTimer) {
+    clearTimeout(voiceStatusTimer);
+    voiceStatusTimer = null;
+  }
   const el = document.getElementById('voiceStatus');
   if (el) el.style.display = 'none';
 }
 
-// ĐỌC THÀNH TIẾNG (TEXT TO SPEECH)
-function speakText(text) {
-  if (!('speechSynthesis' in window)) return;
+// CHỌN GIỌNG TIẾNG VIỆT & ĐỌC VĂN BẢN THÀNH TIẾNG (TEXT-TO-SPEECH vi-VN)
+function cleanTextForSpeech(text) {
+  if (text == null) return '';
+  let clean = String(text);
+  // 1. Chuyển ![alt](url) và [text](url) -> giữ nguyên text, bỏ đường dẫn
+  clean = clean.replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1');
+  clean = clean.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+  // 2. Xóa các URL trần (http://, https://, www.)
+  clean = clean.replace(/(?:https?:\/\/|www\.)[^\s<>"')\]]+/gi, ' ');
+  // 3. Loại bỏ emoji & ký tự biểu tượng để đọc mượt mà bằng tiếng Việt
+  clean = clean.replace(/[\u{1F000}-\u{1FAFF}\u{2300}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE00}-\u{FE0F}\u{200D}\u{20E3}]/gu, ' ');
+  // 4. Loại bỏ ký tự Markdown & dấu đầu dòng/mũi tên
+  clean = clean.replace(/^\s*[-—–]{3,}\s*$/gm, ' ');
+  clean = clean.replace(/[•→>]+/g, ' ');
+  clean = clean.replace(/[*#_`~]/g, '');
+  // 5. Chuẩn hóa khoảng trắng
+  return clean.replace(/\s+/g, ' ').trim();
+}
+
+function normalizeVoiceLang(lang) {
+  return String(lang || '').trim().toLowerCase().replace(/_/g, '-');
+}
+
+function pickVietnameseVoice(voicesArg) {
+  const synth = (typeof window !== 'undefined' && 'speechSynthesis' in window) ? window.speechSynthesis : null;
+  const list = Array.isArray(voicesArg)
+    ? voicesArg
+    : ((synth && typeof synth.getVoices === 'function') ? (synth.getVoices() || []) : []);
+  if (!Array.isArray(list) || list.length === 0) return null;
+
+  const viVoices = list.filter(v => v && normalizeVoiceLang(v.lang).startsWith('vi'));
+  if (viVoices.length === 0) return null;
+
+  // Ưu tiên 1: Google Tiếng Việt
+  const googleVi = viVoices.find(v => {
+    const name = String(v.name || '').toLowerCase();
+    const normLang = normalizeVoiceLang(v.lang);
+    return name.includes('google') && (
+      name.includes('tiếng việt') ||
+      name.includes('tieng viet') ||
+      name.includes('vietnam') ||
+      name.includes('vietnamese') ||
+      normLang === 'vi-vn'
+    );
+  });
+  if (googleVi) return googleVi;
+
+  // Ưu tiên 2: Microsoft HoaiMy / NamMinh
+  const msHoaiMy = viVoices.find(v => String(v.name || '').toLowerCase().replace(/\s+/g, '').includes('hoaimy'));
+  if (msHoaiMy) return msHoaiMy;
+  const msNamMinh = viVoices.find(v => String(v.name || '').toLowerCase().replace(/\s+/g, '').includes('namminh'));
+  if (msNamMinh) return msNamMinh;
+
+  // Ưu tiên 3: Giọng vi-VN hoặc bất kỳ giọng vi* nào có sẵn
+  const exactViVn = viVoices.find(v => normalizeVoiceLang(v.lang) === 'vi-vn');
+  return exactViVn || viVoices[0];
+}
+
+function refreshVietnameseVoiceCache() {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis) return null;
+  const synth = window.speechSynthesis;
+  if (lastSpeechSynthRef !== synth) {
+    cachedVietnameseVoice = null;
+    lastSpeechSynthRef = synth;
+  }
+  const picked = pickVietnameseVoice();
+  if (picked) {
+    cachedVietnameseVoice = picked;
+  }
+  return picked;
+}
+
+function resetSpeakingButtonUI() {
+  if (!activeSpeakingBtn) return;
+  activeSpeakingBtn.classList.remove('speaking');
+  activeSpeakingBtn.innerHTML = '🔊 Nghe đọc';
+  activeSpeakingBtn.title = 'Nghe đọc đoạn này';
+  activeSpeakingBtn = null;
+}
+
+function stopSpeaking() {
+  pendingSpeechToken++;
+  if (pendingSpeakTimer) {
+    clearTimeout(pendingSpeakTimer);
+    pendingSpeakTimer = null;
+  }
+  if (typeof pendingVoicesChangeCleanup === 'function') {
+    try { pendingVoicesChangeCleanup(); } catch (e) { }
+    pendingVoicesChangeCleanup = null;
+  }
+  resetSpeakingButtonUI();
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis && typeof window.speechSynthesis.cancel === 'function') {
+    try { window.speechSynthesis.cancel(); } catch (e) { }
+  }
+}
+
+function initSpeechSynthesisVoices() {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis) return;
+  const synth = window.speechSynthesis;
+  refreshVietnameseVoiceCache();
+  if (typeof synth.addEventListener === 'function' && !synth.__nsVoicesListenerBound) {
+    synth.__nsVoicesListenerBound = true;
+    synth.addEventListener('voiceschanged', refreshVietnameseVoiceCache);
+  }
+  if ('onvoiceschanged' in synth && typeof synth.onvoiceschanged !== 'function') {
+    synth.onvoiceschanged = refreshVietnameseVoiceCache;
+  }
+  if (!window.__nsVoiceUnloadBound) {
+    window.__nsVoiceUnloadBound = true;
+    window.addEventListener('beforeunload', () => {
+      stopSpeaking();
+      if (isRecogListening && speechRecogInstance) {
+        manualRecogStop = true;
+        try {
+          if (typeof speechRecogInstance.abort === 'function') speechRecogInstance.abort();
+          else if (typeof speechRecogInstance.stop === 'function') speechRecogInstance.stop();
+        } catch (e) { }
+      }
+    });
+  }
+}
+
+function speakText(text, options = {}) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis) {
+    if (options && typeof options.onEnd === 'function') options.onEnd();
+    return;
+  }
+  if (typeof SpeechSynthesisUtterance === 'undefined') {
+    if (options && typeof options.onEnd === 'function') options.onEnd();
+    return;
+  }
+
   try {
-    window.speechSynthesis.cancel();
+    const synth = window.speechSynthesis;
+    if (lastSpeechSynthRef !== synth) {
+      cachedVietnameseVoice = null;
+      lastSpeechSynthRef = synth;
+    }
 
-    // Làm sạch ký tự markdown, bullets, emojis để đọc mượt mà
-    let clean = text
-      .replace(/\*\*(.*?)\*\*/g, '$1')
-      .replace(/•/g, '')
-      .replace(/[*#_`~>→]/g, '')
-      .replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '')
-      .replace(/\s+/g, ' ')
-      .trim();
+    if (!options || !options.onEnd) {
+      resetSpeakingButtonUI();
+    }
 
-    if (!clean) return;
+    // Dừng phát cũ và hủy mọi lịch chờ cũ trước khi đọc câu mới
+    pendingSpeechToken++;
+    const myToken = pendingSpeechToken;
+    if (pendingSpeakTimer) {
+      clearTimeout(pendingSpeakTimer);
+      pendingSpeakTimer = null;
+    }
+    if (typeof pendingVoicesChangeCleanup === 'function') {
+      try { pendingVoicesChangeCleanup(); } catch (e) { }
+      pendingVoicesChangeCleanup = null;
+    }
+    if (typeof synth.cancel === 'function') {
+      synth.cancel();
+    }
+
+    const clean = cleanTextForSpeech(text);
+    if (!clean) {
+      if (options && typeof options.onEnd === 'function') options.onEnd();
+      return;
+    }
 
     const utter = new SpeechSynthesisUtterance(clean);
     utter.lang = 'vi-VN';
-    utter.rate = 1.02;
-    utter.pitch = 1.0;
+    utter.rate = (options && typeof options.rate === 'number') ? options.rate : 1.0;
+    utter.pitch = (options && typeof options.pitch === 'number') ? options.pitch : 1.0;
 
-    const voices = window.speechSynthesis.getVoices();
-    const viVoice = voices.find(v => v.lang.includes('vi') || v.lang.includes('VI'));
-    if (viVoice) {
-      utter.voice = viVoice;
+    const handleFinish = () => {
+      if (options && typeof options.onEnd === 'function') {
+        options.onEnd();
+      } else if (activeSpeakingBtn && !options.preserveButton) {
+        resetSpeakingButtonUI();
+      }
+    };
+    utter.onend = handleFinish;
+    utter.onerror = handleFinish;
+
+    const voices = (typeof synth.getVoices === 'function') ? (synth.getVoices() || []) : [];
+    const directVoice = pickVietnameseVoice(voices);
+    if (voices.length > 0) {
+      if (directVoice) {
+        cachedVietnameseVoice = directVoice;
+        utter.voice = directVoice;
+      } else if (cachedVietnameseVoice) {
+        utter.voice = cachedVietnameseVoice;
+      }
+      synth.speak(utter);
+      return;
     }
 
-    window.speechSynthesis.speak(utter);
+    // Nếu getVoices() rỗng ở lần đầu (Chrome/Edge đang nạp async): đăng ký chờ voiceschanged một lần + fallback ngắn
+    let settled = false;
+    const prevOnVoicesChanged = synth.onvoiceschanged;
+
+    const onVoicesLoaded = () => {
+      refreshVietnameseVoiceCache();
+      dispatchSpeech();
+    };
+
+    const onVoicesWrapper = function (ev) {
+      if (typeof prevOnVoicesChanged === 'function' && prevOnVoicesChanged !== onVoicesWrapper) {
+        try { prevOnVoicesChanged.call(this, ev); } catch (e) { }
+      }
+      onVoicesLoaded();
+    };
+
+    const cleanupWait = () => {
+      if (pendingSpeakTimer) {
+        clearTimeout(pendingSpeakTimer);
+        pendingSpeakTimer = null;
+      }
+      if (typeof synth.removeEventListener === 'function') {
+        try { synth.removeEventListener('voiceschanged', onVoicesLoaded); } catch (e) { }
+      }
+      if (synth.onvoiceschanged === onVoicesWrapper) {
+        synth.onvoiceschanged = (typeof prevOnVoicesChanged === 'function' && prevOnVoicesChanged !== onVoicesWrapper)
+          ? prevOnVoicesChanged
+          : null;
+      }
+      if (pendingVoicesChangeCleanup === cleanupWait) {
+        pendingVoicesChangeCleanup = null;
+      }
+    };
+
+    const dispatchSpeech = () => {
+      if (settled || myToken !== pendingSpeechToken) {
+        cleanupWait();
+        return;
+      }
+      settled = true;
+      cleanupWait();
+      const loadedVoices = (typeof synth.getVoices === 'function') ? (synth.getVoices() || []) : [];
+      const picked = pickVietnameseVoice(loadedVoices);
+      if (picked) {
+        cachedVietnameseVoice = picked;
+        utter.voice = picked;
+      } else if (cachedVietnameseVoice) {
+        utter.voice = cachedVietnameseVoice;
+      }
+      synth.speak(utter);
+    };
+
+    pendingVoicesChangeCleanup = cleanupWait;
+    if (typeof synth.addEventListener === 'function') {
+      synth.addEventListener('voiceschanged', onVoicesLoaded);
+    }
+    if ('onvoiceschanged' in synth || synth.onvoiceschanged === null || synth.onvoiceschanged === undefined) {
+      synth.onvoiceschanged = onVoicesWrapper;
+    }
+    pendingSpeakTimer = setTimeout(dispatchSpeech, 280);
   } catch (err) {
     console.warn('TTS error:', err);
+    if (options && typeof options.onEnd === 'function') options.onEnd();
   }
 }
 
@@ -312,25 +634,63 @@ function toggleAutoSpeak() {
     if (autoReadBotReply) {
       btn.innerHTML = '🔊';
       btn.classList.add('active');
-      btn.title = 'Đang BẬT đọc tự động câu trả lời (Bấm để tắt)';
-      speakText('Đã bật tính năng đọc câu trả lời bằng giọng nói.');
+      btn.setAttribute('aria-pressed', 'true');
+      btn.title = 'Đang BẬT tự động đọc câu trả lời (Bấm để tắt)';
+      speakText('Đã bật tính năng đọc câu trả lời bằng giọng nói tiếng Việt.');
     } else {
       btn.innerHTML = '🔇';
       btn.classList.remove('active');
-      btn.title = 'Đang TẮT đọc tự động câu trả lời (Bấm để bật)';
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      btn.setAttribute('aria-pressed', 'false');
+      btn.title = 'Đang TẮT tự động đọc câu trả lời (Bấm để bật)';
+      stopSpeaking();
     }
+  } else if (!autoReadBotReply) {
+    stopSpeaking();
   }
 }
 
 function speakMessage(btn) {
+  if (!btn) return;
+  if (activeSpeakingBtn === btn || btn.classList.contains('speaking')) {
+    stopSpeaking();
+    return;
+  }
+
   const msgEl = btn.closest('.msg');
   if (!msgEl) return;
   const clone = msgEl.cloneNode(true);
   const tools = clone.querySelector('.msg-tools');
   if (tools) tools.remove();
-  const text = clone.innerText.trim();
-  speakText(text);
+  const text = (clone.innerText || clone.textContent || '').trim();
+  if (!text) return;
+
+  stopSpeaking();
+  activeSpeakingBtn = btn;
+  btn.classList.add('speaking');
+  btn.innerHTML = '⏹️ Dừng đọc';
+  btn.title = 'Bấm để dừng đọc';
+
+  speakText(text, {
+    onEnd: () => {
+      if (activeSpeakingBtn === btn) {
+        resetSpeakingButtonUI();
+      } else {
+        btn.classList.remove('speaking');
+        btn.innerHTML = '🔊 Nghe đọc';
+        btn.title = 'Nghe đọc đoạn này';
+      }
+    }
+  });
+}
+
+if (typeof window !== 'undefined') {
+  window.cleanTextForSpeech = cleanTextForSpeech;
+  window.pickVietnameseVoice = pickVietnameseVoice;
+  window.speakText = speakText;
+  window.speakMessage = speakMessage;
+  window.stopSpeaking = stopSpeaking;
+  window.toggleAutoSpeak = toggleAutoSpeak;
+  window.toggleSpeechRecognition = toggleSpeechRecognition;
 }
 
 function addMsg(text, who = 'bot') {
@@ -822,7 +1182,7 @@ function loadInjectedUserProfile() {
       }
     }
 
-    // 4. Đọc tài khoản đang đăng nhập hợp lệ (tuyệt đối bỏ qua guest object giả)
+    // 4. Đọc tài khoản đang đăng nhập hợp lệ từ getCurrentUser() / ns_current_user
     let currentUser = null;
     const validUser = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
     if (validUser && typeof validUser === 'string' && validUser.trim()) {
@@ -832,16 +1192,16 @@ function loadInjectedUserProfile() {
       if (rawUser) {
         try {
           const parsedUser = JSON.parse(rawUser);
-          if (parsedUser && typeof parsedUser === 'object') {
-            if (!parsedUser.isGuest && parsedUser.role !== 'guest' && parsedUser.username && !/^Học sinh\s+\d+$/i.test(parsedUser.username)) {
-              currentUser = parsedUser;
-            }
-          } else if (typeof parsedUser === 'string' && parsedUser.trim() && !/^Học sinh\s+\d+$/i.test(parsedUser.trim())) {
-            currentUser = { username: parsedUser.trim(), name: parsedUser.trim() };
+          const candidateName = (parsedUser && typeof parsedUser === 'object')
+            ? String(parsedUser.username || '').trim()
+            : (typeof parsedUser === 'string' ? parsedUser.trim() : '');
+          if (candidateName && candidateName !== 'Khách' && !/^Học sinh\s+\d+$/i.test(candidateName)) {
+            currentUser = { username: candidateName, name: candidateName };
           }
         } catch (e) {
-          if (typeof rawUser === 'string' && rawUser.trim() && !/^Học sinh\s+\d+$/i.test(rawUser.trim())) {
-            currentUser = { username: rawUser.trim(), name: rawUser.trim() };
+          const cleanRaw = typeof rawUser === 'string' ? rawUser.trim() : '';
+          if (cleanRaw && cleanRaw !== 'Khách' && !/^Học sinh\s+\d+$/i.test(cleanRaw)) {
+            currentUser = { username: cleanRaw, name: cleanRaw };
           }
         }
       }
@@ -3130,6 +3490,187 @@ function generateCareerConsultation5Blocks(careerName, options = {}) {
     `• **[4 · MỨC LƯƠNG]:** ${b5}`;
 }
 
+// =========================================================================
+// LOCAL RAG ENGINE: TRA CỨU DỮ LIỆU CỤC BỘ (schools_vn.json & schools_global_top1000.json)
+// =========================================================================
+let _localRagLoadPromise = null;
+
+function ensureLocalRagDataLoaded() {
+  if (typeof window === 'undefined' || typeof fetch !== 'function') return Promise.resolve();
+  if (window.location && window.location.protocol === 'file:') return Promise.resolve();
+
+  const hasVn = Array.isArray(window.DEFAULT_SCHOOLS_DATA) && window.DEFAULT_SCHOOLS_DATA.length > 0;
+  const hasGlobal = Array.isArray(window.DEFAULT_GLOBAL_SCHOOLS_DATA) && window.DEFAULT_GLOBAL_SCHOOLS_DATA.length > 0;
+  if (hasVn && hasGlobal) return Promise.resolve();
+  if (_localRagLoadPromise) return _localRagLoadPromise;
+
+  const jobs = [];
+  if (!hasVn) {
+    jobs.push(
+      fetch('data/schools_vn.json')
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => { if (Array.isArray(data) && data.length > 0) window.DEFAULT_SCHOOLS_DATA = data; })
+        .catch(() => {})
+    );
+  }
+  if (!hasGlobal) {
+    jobs.push(
+      fetch('data/schools_global_top1000.json')
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => { if (Array.isArray(data) && data.length > 0) window.DEFAULT_GLOBAL_SCHOOLS_DATA = data; })
+        .catch(() => {})
+    );
+  }
+
+  _localRagLoadPromise = Promise.all(jobs).finally(() => { _localRagLoadPromise = null; });
+  return _localRagLoadPromise;
+}
+
+function normalizeRagText(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const RAG_STOP_WORDS = new Set([
+  'truong', 'dai', 'hoc', 'dh', 'vien', 'phan', 'hieu', 'cao', 'dang',
+  'diem', 'chuan', 'phi', 'bong', 'nganh', 'nao', 'o', 'tai', 'cua', 'la',
+  'gi', 'nhung', 'tra', 'cuu', 'cho', 'minh', 'hoi', 'em', 'toi', 'ban',
+  'bao', 'nhieu', 'co', 'khong', 'va', 'hay', 'top', 'dau', 'vao', 'xet',
+  'tuyen', 'nam', 'nay', 've', 'thong', 'tin', 'nhu', 'the', 'tot', 'nhat'
+]);
+
+function isSchoolLookupQuery(rawQuery, normQuery) {
+  const qNorm = normalizeRagText(rawQuery || normQuery);
+  return /(truong|dai hoc|hoc vien|diem chuan|hoc phi|hoc bong|tra cuu|top 1000|university|college|institute|bka|qhi|neu|ftu|hust|uit|ueh|hue|da nang|can tho|harvard|stanford|mit|oxford|cambridge|nus|ntu)/.test(qNorm);
+}
+
+function searchLocalSchoolsRAG(rawQuery, limit = 5) {
+  const qNorm = normalizeRagText(rawQuery);
+  if (!qNorm) return [];
+
+  const tokens = qNorm.split(' ').filter(t => t.length >= 2 && !RAG_STOP_WORDS.has(t));
+  const vnList = (typeof window !== 'undefined' && Array.isArray(window.DEFAULT_SCHOOLS_DATA)) ? window.DEFAULT_SCHOOLS_DATA : [];
+  const globalList = (typeof window !== 'undefined' && Array.isArray(window.DEFAULT_GLOBAL_SCHOOLS_DATA)) ? window.DEFAULT_GLOBAL_SCHOOLS_DATA : [];
+
+  const wantGlobal = /(du hoc|quoc te|global|top 1000|my|anh|uc|nhat|han|singapore|canada|duc|phap|university|mit|harvard|stanford|oxford|cambridge)/.test(qNorm);
+  const wantVn = /(diem chuan|to hop|khoi|viet nam|ha noi|tphcm|sai gon|hue|da nang|can tho|hoc ba|thpt)/.test(qNorm);
+
+  const scored = [];
+
+  vnList.forEach(sch => {
+    if (!sch || !sch.name) return;
+    const nameNorm = normalizeRagText(sch.name);
+    const codeNorm = normalizeRagText(sch.code || '');
+    const provNorm = normalizeRagText(sch.province || '');
+    const majorsNorm = normalizeRagText(Array.isArray(sch.majors) ? sch.majors.join(' ') : '');
+    const hay = `${nameNorm} ${codeNorm} ${provNorm} ${majorsNorm}`;
+
+    let score = 0;
+    if (codeNorm && qNorm.split(' ').includes(codeNorm)) score += 35;
+    if (nameNorm && qNorm.includes(nameNorm)) score += 45;
+    if (provNorm && qNorm.includes(provNorm)) score += 22;
+
+    let tokenHits = 0;
+    tokens.forEach(tk => {
+      if (nameNorm.includes(tk)) { score += 10; tokenHits++; }
+      else if (provNorm.includes(tk)) { score += 9; tokenHits++; }
+      else if (majorsNorm.includes(tk)) { score += 6; tokenHits++; }
+      else if (hay.includes(tk)) { score += 4; tokenHits++; }
+    });
+
+    if (wantVn && !wantGlobal) score += 4;
+    if (score >= 12 && (tokenHits > 0 || (provNorm && qNorm.includes(provNorm)))) {
+      scored.push({ source: 'vn', score, record: sch });
+    }
+  });
+
+  globalList.forEach(sch => {
+    if (!sch || !sch.name) return;
+    const nameNorm = normalizeRagText(sch.name);
+    const cityNorm = normalizeRagText(sch.city || '');
+    const countryNorm = normalizeRagText(sch.country || '');
+    const strNorm = normalizeRagText(Array.isArray(sch.strengths) ? sch.strengths.join(' ') : '');
+    const hay = `${nameNorm} ${cityNorm} ${countryNorm} ${strNorm}`;
+
+    let score = 0;
+    if (nameNorm && qNorm.includes(nameNorm)) score += 48;
+    if (countryNorm && countryNorm.length >= 2 && qNorm.includes(countryNorm)) score += 16;
+    if (cityNorm && cityNorm.length >= 3 && qNorm.includes(cityNorm)) score += 16;
+
+    let tokenHits = 0;
+    tokens.forEach(tk => {
+      if (nameNorm.includes(tk)) { score += 11; tokenHits++; }
+      else if (countryNorm.includes(tk) || cityNorm.includes(tk)) { score += 8; tokenHits++; }
+      else if (strNorm.includes(tk)) { score += 5; tokenHits++; }
+      else if (hay.includes(tk)) { score += 3; tokenHits++; }
+    });
+
+    if (wantGlobal) score += 6;
+    if (score >= 14 && tokenHits > 0) {
+      scored.push({ source: 'global', score, record: sch });
+    }
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit);
+}
+
+function buildRagContextString(matches) {
+  if (!Array.isArray(matches) || matches.length === 0) {
+    return `\n[NGỮ CẢNH TRA CỨU CỤC BỘ (LOCAL RAG)]: Không tìm thấy bản ghi trường học nào khớp trong schools_vn.json và schools_global_top1000.json. Nếu người dùng hỏi về thông tin/điểm chuẩn/học phí của một trường cụ thể không có trong dữ liệu, BẮT BUỘC trả lời trung thực: "Chưa có dữ liệu về trường này trong hệ thống" và tuyệt đối không tự bịa số liệu.`;
+  }
+  const lines = matches.map((m, idx) => {
+    const s = m.record;
+    if (m.source === 'vn') {
+      const majors = Array.isArray(s.majors) ? s.majors.slice(0, 5).join(', ') : '';
+      const combos = Array.isArray(s.combinations) ? s.combinations.join(', ') : '';
+      const methods = Array.isArray(s.admission_methods) ? s.admission_methods.join(', ') : '';
+      return `${idx + 1}. [VN] ${s.name} (Mã: ${s.code || 'N/A'} | Tỉnh/TP: ${s.province || 'N/A'} | Loại: ${s.type || 'N/A'}) — Điểm chuẩn tham khảo: ${s.score_range || 'Chưa cập nhật'} | Tổ hợp: ${combos || 'N/A'} | Ngành nổi bật: ${majors || 'N/A'} | Phương thức: ${methods || 'N/A'} | Website: ${s.website || 'N/A'}`;
+    }
+    const strengths = Array.isArray(s.strengths) ? s.strengths.slice(0, 4).join(', ') : '';
+    return `${idx + 1}. [GLOBAL Top #${s.rank || 'N/A'}] ${s.name} (${s.city || ''}, ${s.country || ''}) — Thế mạnh: ${strengths || 'N/A'} | Yêu cầu/Học phí: ${s.requirements || 'Đang cập nhật'} | Học bổng: ${s.scholarship_info || 'Đang cập nhật'} | Website: ${s.website || 'N/A'}`;
+  });
+  return `\n[NGỮ CẢNH TRA CỨU CỤC BỘ (LOCAL RAG - TOP ${matches.length} KẾT QUẢ KHỚP NHẤT)]:\n${lines.join('\n')}\nQUY TẮC RAG: Chỉ trích dẫn đúng số liệu có trong ngữ cảnh trên. Nếu người dùng hỏi về trường hoặc học phí không có trong ngữ cảnh, hãy trả lời trung thực "Chưa có dữ liệu về trường này trong hệ thống".`;
+}
+
+function formatLocalRagCardsReply(matches, rawQuery, c) {
+  if (!Array.isArray(matches) || matches.length === 0) {
+    return `📭 **Chưa có dữ liệu về trường này trong hệ thống.**\n\nHiện tại kho dữ liệu cục bộ (\`schools_vn.json\` & \`schools_global_top1000.json\`) chưa có bản ghi khớp với **"${rawQuery}"**, nên mình không tự ước đoán số liệu.\n\n💡 Bạn thử gõ tên đầy đủ của trường, mã trường (ví dụ: \`BKA\`, \`QHI\`), hoặc tên tỉnh/thành phố (ví dụ: *"Tra cứu điểm chuẩn đại học ở Huế"*) nhé!`;
+  }
+
+  const userScore = c && c.effectiveComboScore != null ? c.effectiveComboScore : null;
+  const header = `🔍 **Kết quả tra cứu Local RAG (${matches.length} trường khớp nhất):**` +
+    (userScore != null ? `\n📌 *Điểm tổ hợp hồ sơ hiện tại của bạn: **${userScore}đ***` : '');
+
+  const cards = matches.map((m, idx) => {
+    const s = m.record;
+    if (m.source === 'vn') {
+      const majors = Array.isArray(s.majors) && s.majors.length ? s.majors.slice(0, 4).join(', ') : 'Đa ngành';
+      const combos = Array.isArray(s.combinations) && s.combinations.length ? s.combinations.join(', ') : 'Đang cập nhật';
+      const methods = Array.isArray(s.admission_methods) && s.admission_methods.length ? s.admission_methods.join(', ') : 'Theo đề án trường';
+      const tuition = s.tuition || s.hoc_phi || 'Chưa có dữ liệu học phí chi tiết trong JSON (xem website trường)';
+      return `🏫 **${idx + 1}. ${s.name}** (${s.code || 'VN'} · ${s.province || 'Việt Nam'} · ${s.type || 'Đại học'})\n` +
+        `• **Điểm chuẩn tham khảo:** ${s.score_range ? `**${s.score_range}đ**` : 'Chưa có dữ liệu'} | **Tổ hợp:** ${combos}\n` +
+        `• **Ngành nổi bật:** ${majors}\n` +
+        `• **Phương thức & Học phí:** ${methods} · *Học phí: ${tuition}*\n` +
+        (s.website ? `• **Website:** ${s.website}` : '');
+    }
+    const strengths = Array.isArray(s.strengths) && s.strengths.length ? s.strengths.slice(0, 4).join(', ') : 'Đa lĩnh vực';
+    return `🌍 **${idx + 1}. ${s.name}** (Top #${s.rank || '1000'} · ${s.city ? `${s.city}, ` : ''}${s.country || 'Quốc tế'})\n` +
+      `• **Thế mạnh đào tạo:** ${strengths}\n` +
+      `• **Yêu cầu & Học bổng:** ${s.requirements || 'Đang cập nhật'} · ${s.scholarship_info || 'Đang cập nhật'}\n` +
+      (s.website ? `• **Website:** ${s.website}` : '');
+  }).join('\n\n');
+
+  return `${header}\n\n${cards}\n\n💬 Bạn muốn mình đối chiếu sâu hơn ngành nào trong các trường trên?`;
+}
+
 function answer(q) {
   const raw = q.trim();
   const s = normalizeQuery(raw);
@@ -3458,7 +3999,53 @@ function answer(q) {
     return buildStudyAbroadAdviceResponse(c, s);
   }
 
-  // 3.5. ĐIỂM CHUẨN / BAO NHIÊU ĐIỂM THÌ ĐỖ
+  // 3.4b. LỘ TRÌNH CẢI THIỆN MÔN YẾU & SO SÁNH 2 NGÀNH TOP ĐẦU (QUICK REPLIES)
+  if (/lộ trình cải thiện môn yếu|cải thiện môn yếu|khắc phục điểm yếu/.test(s)) {
+    recordTopic('weak_subject_roadmap');
+    const scores = (c.p && c.p.scores) ? c.p.scores : {};
+    const validSubs = Object.entries(scores)
+      .filter(([, v]) => v !== '' && v != null && !isNaN(Number(v)))
+      .map(([name, v]) => ({ name, val: Number(v) }))
+      .sort((a, b) => a.val - b.val);
+    const topName = (c.top && c.top.name) ? c.top.name : 'ngành mục tiêu Top 1';
+    const bestCombo = (c.top && c.top.bestCombo) ? c.top.bestCombo : 'tổ hợp xét tuyển chính';
+    if (!validSubs.length) {
+      return `📈 **Lộ trình cải thiện môn yếu cho ${topName}:**\n\nBạn chưa nhập điểm chi tiết ở trang **Điểm số**. Hãy hoàn thiện bảng điểm để mình định vị chính xác môn cần bù đắp và lập kế hoạch 1 – 3 – 6 tháng nhé!`;
+    }
+    const weakest = validSubs[0];
+    const targetVal = Math.min(9.5, Math.max(8.0, Number((weakest.val + 1.5).toFixed(1))));
+    return `📈 **Lộ trình cải thiện môn yếu — Hướng tới ${topName} (${bestCombo}):**\n\n` +
+      `• **Môn cần ưu tiên số 1:** **${weakest.name}** (hiện **${weakest.val.toFixed(1)}đ** → mục tiêu **${targetVal.toFixed(1)}đ**, cần tăng **+${(targetVal - weakest.val).toFixed(1)}đ**).\n` +
+      `• **Ngắn hạn (1 tháng):** Hệ thống lại kiến thức nền SGK GDPT 2018 môn ${weakest.name}, dành 30 phút/ngày luyện câu thông hiểu và ghi nhật ký lỗi sai.\n` +
+      `• **Trung hạn (3 tháng):** Giải đề tổ hợp ${bestCombo} bấm giờ 2 buổi/tuần để tăng tốc độ phản xạ.\n` +
+      `• **Dài hạn (6 tháng):** Hoàn thiện tối thiểu 10 đề thi thử chuẩn cấu trúc để chốt vững mức điểm mục tiêu.`;
+  }
+
+  if (/so sánh 2 ngành top|so sánh hai ngành|so sánh top 2/.test(s)) {
+    recordTopic('compare_top2');
+    const resList = Array.isArray(c.results) ? c.results : [];
+    if (resList.length >= 2) {
+      const n1 = resList[0];
+      const n2 = resList[1];
+      return `⚖️ **So sánh 2 ngành Top đầu phù hợp nhất với bạn:**\n\n` +
+        `1️⃣ **${n1.name}** — **${n1.score}%** (Cosine: **${n1.cosinePercent != null ? n1.cosinePercent : n1.score}%**)\n` +
+        `• **Tổ hợp chính:** ${n1.bestCombo || 'Đa tổ hợp'}\n` +
+        `• **Điểm mạnh XAI:** ${(n1.xaiReasons && n1.xaiReasons[0]) || n1.advice || ''}\n\n` +
+        `2️⃣ **${n2.name}** — **${n2.score}%** (Cosine: **${n2.cosinePercent != null ? n2.cosinePercent : n2.score}%**)\n` +
+        `• **Tổ hợp chính:** ${n2.bestCombo || 'Đa tổ hợp'}\n` +
+        `• **Điểm mạnh XAI:** ${(n2.xaiReasons && n2.xaiReasons[0]) || n2.advice || ''}\n\n` +
+        `💡 **Gợi ý:** ${n1.name} đang nhỉnh hơn **${Math.max(0, n1.score - n2.score)}%** về độ khớp tổng thể, nhưng bạn có thể chọn cả hai làm **NV1 (mục tiêu)** và **NV2 (an toàn)** nếu chung tổ hợp môn!`;
+    }
+  }
+
+  // 3.5. TRA CỨU LOCAL RAG (schools_vn.json & schools_global_top1000.json)
+  if (isSchoolLookupQuery(raw, s)) {
+    recordTopic('local_rag_school');
+    const ragMatches = searchLocalSchoolsRAG(raw, 5);
+    return formatLocalRagCardsReply(ragMatches, raw, c);
+  }
+
+  // 3.5b. ĐIỂM CHUẨN / BAO NHIÊU ĐIỂM THÌ ĐỖ (fallback chung)
   if (/điểm chuẩn|diem chuan|bao nhiêu điểm|bao nhieu diem|điểm đầu vào|ngưỡng điểm|đỗ không|đậu không|cần bao nhiêu điểm|mức điểm an toàn/.test(s)) {
     recordTopic('benchmark');
     if (c.studyPath === 'du-hoc' && !/bách khoa|kinh tế quốc dân|ngoại thương|y hà nội|sư phạm|hà nội|tphcm/.test(s)) {
@@ -4260,15 +4847,14 @@ function getStudentGreetingName() {
         if (rawUser) {
           try {
             const parsedUser = JSON.parse(rawUser);
-            if (parsedUser && typeof parsedUser === 'object') {
-              if (!parsedUser.isGuest && parsedUser.role !== 'guest' && parsedUser.username) {
-                name = String(parsedUser.username).trim();
-              }
-            } else if (typeof parsedUser === 'string' && parsedUser.trim()) {
-              name = parsedUser.trim();
+            const candidateName = (parsedUser && typeof parsedUser === 'object')
+              ? String(parsedUser.username || '').trim()
+              : (typeof parsedUser === 'string' ? parsedUser.trim() : '');
+            if (candidateName && candidateName !== 'Khách') {
+              name = candidateName;
             }
           } catch (e) {
-            if (typeof rawUser === 'string' && rawUser.trim()) name = rawUser.trim();
+            if (typeof rawUser === 'string' && rawUser.trim() && rawUser.trim() !== 'Khách') name = rawUser.trim();
           }
         }
       }
@@ -4586,26 +5172,6 @@ function renderSidebarUserProfile() {
   const loggedUser = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
   const isLogged = Boolean(loggedUser && typeof loggedUser === 'string' && loggedUser.trim());
 
-  let guestName = '';
-  if (!isLogged) {
-    try {
-      const p = (typeof getProfile === 'function') ? getProfile() : null;
-      const candidate = p && p.info && p.info.name ? String(p.info.name).trim() : '';
-      if (candidate && candidate !== 'bạn' && candidate !== 'Học sinh' && !/^Học sinh\s+\d+$/i.test(candidate)) {
-        guestName = candidate;
-      } else {
-        const rawInfo = localStorage.getItem('ns_info');
-        if (rawInfo) {
-          const parsedInfo = JSON.parse(rawInfo);
-          const rawN = parsedInfo && parsedInfo.name ? String(parsedInfo.name).trim() : '';
-          if (rawN && rawN !== 'bạn' && rawN !== 'Học sinh' && !/^Học sinh\s+\d+$/i.test(rawN)) {
-            guestName = rawN;
-          }
-        }
-      }
-    } catch (e) { }
-  }
-
   if (isLogged) {
     const cleanUser = loggedUser.trim();
     if (nameEl) nameEl.textContent = cleanUser;
@@ -4621,11 +5187,11 @@ function renderSidebarUserProfile() {
         `<button type="button" class="sidebar-auth-btn logout" onclick="if(typeof logoutUser==='function') logoutUser();" title="Đăng xuất tài khoản">🚪 Đăng xuất</button>`;
     }
   } else {
-    if (nameEl) nameEl.textContent = guestName || 'Chế độ Khách';
+    if (nameEl) nameEl.textContent = 'Chưa đăng nhập';
     if (avatarEl) avatarEl.textContent = '👤';
     if (subtextEl) {
-      subtextEl.textContent = guestName ? 'Chế độ Khách · Chưa đăng nhập' : 'Chưa đăng nhập';
-      subtextEl.title = subtextEl.textContent;
+      subtextEl.textContent = 'Yêu cầu đăng nhập';
+      subtextEl.title = 'Yêu cầu đăng nhập';
     }
     if (gearEl) gearEl.title = 'Đăng nhập / Đăng ký tài khoản';
     if (authEl) {
@@ -5317,6 +5883,9 @@ ${mbtiCtxLines}
     ? `CHỈ ĐẠO LỘ TRÌNH DU HỌC (goalMode = 'du-hoc'): Tập trung săn học bổng, lộ trình GPA + IELTS/SAT, bài luận (Personal Statement), hồ sơ ngoại khóa, chọn trường quốc tế phù hợp quốc gia/khu vực (kể cả Chương trình quốc tế tại VN) và đối chiếu học phí USD/năm với ngân sách (gắn cờ Đạt chuẩn / Cần bổ sung chứng chỉ / Vượt ngân sách); Khối [4 · MỨC LƯƠNG] tham khảo USD/năm kèm lưu ý chi phí sinh hoạt & thuế.`
     : `CHỈ ĐẠO LỘ TRÌNH HỌC TRONG NƯỚC (goalMode = 'in-nuoc'): Tập trung ôn thi THPT, chọn tổ hợp xét tuyển, học bạ, điểm chuẩn ĐH Việt Nam, ĐGNL/quy đổi IELTS trong nước và mức lương Triệu VNĐ/tháng; tuyệt đối KHÔNG tự lan sang du học.`;
 
+  const ragMatches = searchLocalSchoolsRAG(query, 5);
+  const ragContext = buildRagContextString(ragMatches);
+
   const systemInstruction = `Bạn là NS AI - Chuyên gia hướng nghiệp thực tế, gần gũi như người anh/chị đi trước (Mentor) dành cho học sinh THPT Việt Nam.
 MỤC TIÊU TỐI THƯỢNG: Giúp học sinh KHÔNG CHỌN SAI NGÀNH, nắm rõ thực tế thị trường lao động và chọn đúng lộ trình Trong nước hoặc Du học.
 TÍNH CÁCH & PHONG CÁCH:
@@ -5330,7 +5899,7 @@ TÍNH CÁCH & PHONG CÁCH:
   • **[🔒 CÁI GIÁ PHẢI TRẢ]:** Đúng 3 áp lực thực tế ngăn cách bằng dấu phẩy (≤ 18 chữ).
   • **[4 · MỨC LƯƠNG]:** Mới ra trường vs Sau 5–8 năm theo lộ trình + chỉ tham khảo (≤ 18 chữ).
 - Kết thúc bằng 1 câu hỏi gợi mở sát thực tế.
-- TUYỆT ĐỐI AN TOÀN: Nếu học sinh có biểu hiện khủng hoảng tâm lý, áp lực thi cử trầm trọng, hãy ưu tiên an ủi và giới thiệu Tổng đài Quốc gia 111 và Đường dây Ngày Mai 096 306 1414.${profileContext}`;
+- TUYỆT ĐỐI AN TOÀN: Nếu học sinh có biểu hiện khủng hoảng tâm lý, áp lực thi cử trầm trọng, hãy ưu tiên an ủi và giới thiệu Tổng đài Quốc gia 111 và Đường dây Ngày Mai 096 306 1414.${profileContext}${ragContext}`;
 
   const payload = {
     system_instruction: {
@@ -5451,6 +6020,9 @@ async function send() {
     return;
   }
 
+  // 1b. ĐẢM BẢO DỮ LIỆU LOCAL RAG (schools_vn.json & schools_global_top1000.json) ĐÃ SẴN SÀNG
+  await ensureLocalRagDataLoaded();
+
   // 2. NẾU GEMINI AI ĐƯỢC BẬT VÀ CÓ KEY: GỌI GOOGLE GEMINI API VỚI TỰ ĐỘNG FALLBACK VỀ LOCAL ENGINE
   if (typeof isGeminiEnabled === 'function' && isGeminiEnabled()) {
     try {
@@ -5562,18 +6134,7 @@ function checkUrlPrompt() {
 
 function preloadSchoolsDataIfNeeded() {
   try {
-    if (typeof window === 'undefined' || typeof fetch !== 'function') return;
-    if (window.location && window.location.protocol === 'file:') return;
-    if (!Array.isArray(window.DEFAULT_SCHOOLS_DATA) || window.DEFAULT_SCHOOLS_DATA.length === 0) {
-      fetch('data/schools_vn.json')
-        .then(r => (r.ok ? r.json() : null))
-        .then(data => {
-          if (Array.isArray(data) && data.length > 0) {
-            window.DEFAULT_SCHOOLS_DATA = data;
-          }
-        })
-        .catch(() => { });
-    }
+    ensureLocalRagDataLoaded();
   } catch (e) { }
 }
 
@@ -5585,6 +6146,7 @@ function initAllChatbot() {
   initGeminiModalDOM();
   initGeminiButtonDOM();
   checkWebSpeechSupport();
+  initSpeechSynthesisVoices();
   initChatInput();
   initChatHistory();
   updateChatStartedState();
