@@ -286,7 +286,7 @@ function getStudyPath(overrideProfile = null) {
           if (p && typeof p === 'object' && (hasShareParam || p._isShared === true || (typeof _isSharedModeActive !== 'undefined' && _isSharedModeActive === true))) {
             return resolveStudyPath(p.goals, p.academicProfile, p);
           }
-        } catch (e) {}
+        } catch (e) { }
       }
       if (hasShareParam && window.NS_ShareProfile && typeof window.NS_ShareProfile.decode === 'function') {
         const decoded = window.NS_ShareProfile.decode(window.location.search || window.location.hash);
@@ -319,8 +319,8 @@ function normalizeAcademicProfile(rawObj, fallbackGoals = null) {
     Object.prototype.hasOwnProperty.call(src, 'gpaThpt')
       ? src.gpaThpt
       : (Object.prototype.hasOwnProperty.call(src, 'gpaHocBa')
-          ? src.gpaHocBa
-          : (Object.prototype.hasOwnProperty.call(g, 'gpaThpt') ? g.gpaThpt : g.gpaHocBa))
+        ? src.gpaHocBa
+        : (Object.prototype.hasOwnProperty.call(g, 'gpaThpt') ? g.gpaThpt : g.gpaHocBa))
   );
   const gpaHocBaVal = normalizeNullableNumber(
     Object.prototype.hasOwnProperty.call(src, 'gpaHocBa')
@@ -332,28 +332,28 @@ function normalizeAcademicProfile(rawObj, fallbackGoals = null) {
     Object.prototype.hasOwnProperty.call(src, 'targetCombo')
       ? src.targetCombo
       : (Object.prototype.hasOwnProperty.call(src, 'admissionCombo')
-          ? src.admissionCombo
-          : (Object.prototype.hasOwnProperty.call(g, 'targetCombo') ? g.targetCombo : g.admissionCombo)),
+        ? src.admissionCombo
+        : (Object.prototype.hasOwnProperty.call(g, 'targetCombo') ? g.targetCombo : g.admissionCombo)),
     ''
   );
   const countryVal = safeString(
     Object.prototype.hasOwnProperty.call(src, 'abroadCountry')
       ? src.abroadCountry
       : (Object.prototype.hasOwnProperty.call(src, 'studyAbroadCountry')
-          ? src.studyAbroadCountry
-          : (Object.prototype.hasOwnProperty.call(src, 'country')
-              ? src.country
-              : (g.abroadCountry || g.studyAbroadCountry || detail.country))),
+        ? src.studyAbroadCountry
+        : (Object.prototype.hasOwnProperty.call(src, 'country')
+          ? src.country
+          : (g.abroadCountry || g.studyAbroadCountry || detail.country))),
     ''
   );
   const budgetVal = normalizeNullableNumber(
     Object.prototype.hasOwnProperty.call(src, 'abroadBudget')
       ? src.abroadBudget
       : (Object.prototype.hasOwnProperty.call(src, 'budgetUsdPerYear')
-          ? src.budgetUsdPerYear
-          : (Object.prototype.hasOwnProperty.call(g, 'abroadBudget')
-              ? g.abroadBudget
-              : (Object.prototype.hasOwnProperty.call(g, 'budgetUsdPerYear') ? g.budgetUsdPerYear : detail.budgetUsdPerYear)))
+        ? src.budgetUsdPerYear
+        : (Object.prototype.hasOwnProperty.call(g, 'abroadBudget')
+          ? g.abroadBudget
+          : (Object.prototype.hasOwnProperty.call(g, 'budgetUsdPerYear') ? g.budgetUsdPerYear : detail.budgetUsdPerYear)))
   );
   return {
     goalMode: studyPath,
@@ -451,8 +451,8 @@ function normalizeGoalsSafe(rawGoals, academicFallback = null) {
     Object.prototype.hasOwnProperty.call(src, 'targetCombo')
       ? src.targetCombo
       : (Object.prototype.hasOwnProperty.call(src, 'admissionCombo')
-          ? src.admissionCombo
-          : (ac.targetCombo || ac.admissionCombo)),
+        ? src.admissionCombo
+        : (ac.targetCombo || ac.admissionCombo)),
     ''
   );
   out.targetCombo = resolvedCombo;
@@ -468,43 +468,43 @@ function normalizeGoalsSafe(rawGoals, academicFallback = null) {
   const preservedDetailCountry = safeString(rawDetail.country, '');
   const resolvedCountry = resolvedPath === 'du-hoc'
     ? safeString(
-        Object.prototype.hasOwnProperty.call(src, 'abroadCountry') && src.abroadCountry
-          ? src.abroadCountry
-          : (Object.prototype.hasOwnProperty.call(src, 'studyAbroadCountry') && src.studyAbroadCountry
-              ? src.studyAbroadCountry
-              : (preservedDetailCountry || ac.abroadCountry || ac.country)),
-        ''
-      )
+      Object.prototype.hasOwnProperty.call(src, 'abroadCountry') && src.abroadCountry
+        ? src.abroadCountry
+        : (Object.prototype.hasOwnProperty.call(src, 'studyAbroadCountry') && src.studyAbroadCountry
+          ? src.studyAbroadCountry
+          : (preservedDetailCountry || ac.abroadCountry || ac.country)),
+      ''
+    )
     : safeString(
-        Object.prototype.hasOwnProperty.call(src, 'abroadCountry')
-          ? src.abroadCountry
-          : (Object.prototype.hasOwnProperty.call(src, 'studyAbroadCountry') ? src.studyAbroadCountry : ''),
-        ''
-      );
+      Object.prototype.hasOwnProperty.call(src, 'abroadCountry')
+        ? src.abroadCountry
+        : (Object.prototype.hasOwnProperty.call(src, 'studyAbroadCountry') ? src.studyAbroadCountry : ''),
+      ''
+    );
   out.abroadCountry = resolvedCountry;
   out.studyAbroadCountry = resolvedCountry;
   const resolvedBudget = resolvedPath === 'du-hoc'
     ? normalizeNullableNumber(
-        Object.prototype.hasOwnProperty.call(src, 'abroadBudget')
-          ? src.abroadBudget
-          : (Object.prototype.hasOwnProperty.call(src, 'budgetUsdPerYear')
-              ? src.budgetUsdPerYear
-              : (Object.prototype.hasOwnProperty.call(rawDetail, 'abroadBudget')
-                  ? rawDetail.abroadBudget
-                  : (Object.prototype.hasOwnProperty.call(rawDetail, 'budgetUsdPerYear')
-                      ? rawDetail.budgetUsdPerYear
-                      : (Object.prototype.hasOwnProperty.call(ac, 'abroadBudget') ? ac.abroadBudget : ac.budgetUsdPerYear))))
-      )
+      Object.prototype.hasOwnProperty.call(src, 'abroadBudget')
+        ? src.abroadBudget
+        : (Object.prototype.hasOwnProperty.call(src, 'budgetUsdPerYear')
+          ? src.budgetUsdPerYear
+          : (Object.prototype.hasOwnProperty.call(rawDetail, 'abroadBudget')
+            ? rawDetail.abroadBudget
+            : (Object.prototype.hasOwnProperty.call(rawDetail, 'budgetUsdPerYear')
+              ? rawDetail.budgetUsdPerYear
+              : (Object.prototype.hasOwnProperty.call(ac, 'abroadBudget') ? ac.abroadBudget : ac.budgetUsdPerYear))))
+    )
     : null;
   out.abroadBudget = resolvedBudget;
   out.budgetUsdPerYear = resolvedBudget;
   out.budgetLabel = resolvedPath === 'du-hoc'
     ? safeString(
-        Object.prototype.hasOwnProperty.call(src, 'budgetLabel')
-          ? src.budgetLabel
-          : (rawDetail.budgetLabel || ac.budgetLabel),
-        ''
-      )
+      Object.prototype.hasOwnProperty.call(src, 'budgetLabel')
+        ? src.budgetLabel
+        : (rawDetail.budgetLabel || ac.budgetLabel),
+      ''
+    )
     : '';
   out.studyAbroad = resolvedPath === 'du-hoc'
     ? 'Có'
@@ -512,8 +512,8 @@ function normalizeGoalsSafe(rawGoals, academicFallback = null) {
   const detailBudget = Object.prototype.hasOwnProperty.call(rawDetail, 'abroadBudget')
     ? normalizeNullableNumber(rawDetail.abroadBudget)
     : (Object.prototype.hasOwnProperty.call(rawDetail, 'budgetUsdPerYear')
-        ? normalizeNullableNumber(rawDetail.budgetUsdPerYear)
-        : resolvedBudget);
+      ? normalizeNullableNumber(rawDetail.budgetUsdPerYear)
+      : resolvedBudget);
   const detailCountry = preservedDetailCountry || (resolvedPath === 'du-hoc' ? resolvedCountry : '');
   const detailLabel = safeString(rawDetail.budgetLabel, '') || (resolvedPath === 'du-hoc' ? out.budgetLabel : '');
   out.studyAbroadDetail = Object.assign({
@@ -545,11 +545,11 @@ function readRawAcademicStorage() {
   try {
     const rawC = localStorage.getItem(NS_PREFIX + 'academicProfile');
     if (rawC) camelObj = JSON.parse(rawC);
-  } catch (e) {}
+  } catch (e) { }
   try {
     const rawS = localStorage.getItem(ACADEMIC_PROFILE_SNAKE_KEY);
     if (rawS) snakeObj = JSON.parse(rawS);
-  } catch (e) {}
+  } catch (e) { }
   try {
     const rawU = localStorage.getItem(UNIFIED_PROFILE_KEY) || localStorage.getItem(ALT_PROFILE_KEY);
     if (rawU) {
@@ -558,7 +558,7 @@ function readRawAcademicStorage() {
         unifiedAcad = parsedU.academicProfile;
       }
     }
-  } catch (e) {}
+  } catch (e) { }
 
   const mirrorAll = (norm) => {
     try {
@@ -581,7 +581,7 @@ function readRawAcademicStorage() {
           }
         }
       }
-    } catch (e) {}
+    } catch (e) { }
     return norm;
   };
 
@@ -813,7 +813,7 @@ function getUnifiedProfile() {
         base = parsed;
       }
     }
-  } catch (e) {}
+  } catch (e) { }
 
   const directInfo = read('info');
   const directScores = read('scores');
@@ -888,7 +888,7 @@ function save(key, value, syncToAccount = true) {
         localStorage.setItem(ACADEMIC_PROFILE_SNAKE_KEY, serialized);
       }
     }
-    
+
     // Đồng bộ vào một object JSON thống nhất 'ns_ai_user_profile'
     syncUnifiedProfile(canonicalKey, valToStore);
 
@@ -1096,7 +1096,7 @@ function syncCurrentProfileToAccount() {
       if (rawSpecific !== null && rawSpecific !== undefined) {
         val = JSON.parse(rawSpecific);
       }
-    } catch (e) {}
+    } catch (e) { }
     if (val === null || val === undefined) {
       val = read(k);
     }
@@ -1114,14 +1114,14 @@ function syncCurrentProfileToAccount() {
       const parsedIds = JSON.parse(rawIds);
       if (Array.isArray(parsedIds)) bmIds = parsedIds;
     }
-  } catch (e) {}
+  } catch (e) { }
   try {
     const rawNames = localStorage.getItem('ns_bookmarked_schools');
     if (rawNames) {
       const parsedNames = JSON.parse(rawNames);
       if (Array.isArray(parsedNames)) bmNames = parsedNames;
     }
-  } catch (e) {}
+  } catch (e) { }
   acc.bookmarks = { ids: bmIds, names: bmNames };
 
   // Đồng bộ lịch sử trò chuyện của riêng tài khoản
@@ -1132,7 +1132,7 @@ function syncCurrentProfileToAccount() {
       const parsedSessions = JSON.parse(rawSessions);
       if (Array.isArray(parsedSessions)) chatSessions = parsedSessions;
     }
-  } catch (e) {}
+  } catch (e) { }
   acc.chatSessions = chatSessions;
   acc.currentChatId = localStorage.getItem('ns_current_chat_id') || null;
 
@@ -1277,7 +1277,7 @@ function logoutUser(redirectTo = 'dangnhap.html') {
   if (typeof window !== 'undefined') window.currentUser = null;
   try {
     sessionStorage.removeItem('ns_redirect_after_login');
-  } catch (e) {}
+  } catch (e) { }
   clearActiveSessionData();
 
   if (typeof renderAuthTopbar === 'function') renderAuthTopbar();
@@ -1549,8 +1549,8 @@ function getStepGateStatus() {
 
   const hasHollandCode = Boolean(riasecTopCode || (mbtiData && (mbtiData.riasecTopCode || (mbtiData.riasec && mbtiData.riasec.topCode))));
   const hasMbtiType = Boolean(mbti4) ||
-                      Boolean(normalizeMbti4(mbtiType)) ||
-                      Boolean(mbtiData && (normalizeMbti4(mbtiData.mbti4) || normalizeMbti4(mbtiData.type)));
+    Boolean(normalizeMbti4(mbtiType)) ||
+    Boolean(mbtiData && (normalizeMbti4(mbtiData.mbti4) || normalizeMbti4(mbtiData.type)));
   const hasAnswers = (Array.isArray(personalityAnswers) && personalityAnswers.filter(x => x !== null && x !== undefined).length >= 10);
 
   const step4Done = hasMbtiType || hasHollandCode || Boolean(mbtiData) || Boolean(riasecScores) || hasAnswers;
@@ -1582,8 +1582,8 @@ function getStepGateStatus() {
     goals.abroadBudget !== undefined
       ? goals.abroadBudget
       : (academicProfile.abroadBudget !== undefined
-          ? academicProfile.abroadBudget
-          : (goals.budgetUsdPerYear !== undefined ? goals.budgetUsdPerYear : academicProfile.budgetUsdPerYear))
+        ? academicProfile.abroadBudget
+        : (goals.budgetUsdPerYear !== undefined ? goals.budgetUsdPerYear : academicProfile.budgetUsdPerYear))
   );
   const admissionMethods = Array.isArray(goals.admissionMethods) ? goals.admissionMethods : [];
   const selectedMajors = Array.isArray(goals.selected) ? goals.selected : [];
@@ -1593,14 +1593,14 @@ function getStepGateStatus() {
   const isAbroad = resolvedStudyPath === 'du-hoc';
   const abroadCountry = isAbroad
     ? safeString(
-        goals.abroadCountry ||
-        goals.studyAbroadCountry ||
-        academicProfile.abroadCountry ||
-        academicProfile.studyAbroadCountry ||
-        academicProfile.country ||
-        studyAbroadDetail.country,
-        ''
-      )
+      goals.abroadCountry ||
+      goals.studyAbroadCountry ||
+      academicProfile.abroadCountry ||
+      academicProfile.studyAbroadCountry ||
+      academicProfile.country ||
+      studyAbroadDetail.country,
+      ''
+    )
     : '';
   const gpaThpt = normalizeNullableNumber(academicProfile.gpaThpt != null ? academicProfile.gpaThpt : (goals.gpaThpt != null ? goals.gpaThpt : goals.gpaHocBa));
   const expectedComboScore = normalizeNullableNumber(academicProfile.expectedComboScore != null ? academicProfile.expectedComboScore : goals.expectedComboScore);
@@ -1801,9 +1801,9 @@ function renderStepGateLockedView(containerId = 'stepGateLockedSection', status 
             </div>
             <div class="step-gate-row-btn">
               ${s.completed
-                ? `<a href="${s.url}" class="btn-step-action btn-step-edit" title="Chỉnh sửa lại dữ liệu ${s.title}">✏️ Sửa lại</a>`
-                : `<a href="${s.url}" class="btn-step-action btn-step-start pulse-gate" title="Bấm để hoàn thành ngay ${s.title}">👉 Hoàn thành ngay</a>`
-              }
+      ? `<a href="${s.url}" class="btn-step-action btn-step-edit" title="Chỉnh sửa lại dữ liệu ${s.title}">✏️ Sửa lại</a>`
+      : `<a href="${s.url}" class="btn-step-action btn-step-start pulse-gate" title="Bấm để hoàn thành ngay ${s.title}">👉 Hoàn thành ngay</a>`
+    }
             </div>
           </div>
         `).join('')}
@@ -1913,7 +1913,7 @@ function renderIndexProgressBar() {
   if (!bar) return;
   var status = getStepGateStatus();
   var total = status.totalSteps || 6;
-  var completed = status.steps.filter(function(s) { return s.done || s.completed; }).length;
+  var completed = status.steps.filter(function (s) { return s.done || s.completed; }).length;
   var pct = Math.round((completed / total) * 100);
   bar.style.display = 'block';
   var fillEl = document.getElementById('progressFill');
@@ -1990,7 +1990,7 @@ function updateHomeShareButtonState() {
         localStorage.removeItem(NS_PREFIX + 'mbtiType');
         localStorage.removeItem(NS_PREFIX + 'mbtiData');
         localStorage.removeItem(NS_PREFIX + 'personalityCustomAnswers');
-        
+
         // Dọn dẹp trong object tổng hợp nếu có
         const rawUnified = localStorage.getItem(UNIFIED_PROFILE_KEY);
         if (rawUnified) {
@@ -2005,11 +2005,11 @@ function updateHomeShareButtonState() {
               localStorage.setItem(UNIFIED_PROFILE_KEY, updated);
               localStorage.setItem(ALT_PROFILE_KEY, updated);
             }
-          } catch (e) {}
+          } catch (e) { }
         }
       }
     }
-  } catch (e) {}
+  } catch (e) { }
 })();
 
 // ==========================================================================
@@ -2125,7 +2125,7 @@ function isTopbarCollapsed() {
 function setTopbarCollapsed(collapsed) {
   try {
     localStorage.setItem('ns_topbar_collapsed', collapsed ? 'true' : 'false');
-  } catch (e) {}
+  } catch (e) { }
 }
 
 function updateTopbarUI(collapsed) {
@@ -2294,7 +2294,7 @@ try {
   if (document.querySelector('.topbar')) {
     initCollapsibleTopbar();
   }
-} catch (e) {}
+} catch (e) { }
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initMainComponents);
@@ -2341,22 +2341,22 @@ function analyzeOptionEText(text, currentCounts) {
   // Danh mục từ khóa chuẩn xác theo yêu cầu đề bài KHKT
   const dict = {
     logic: [ // Nhóm A: Kỹ thuật - Logic - Nghiên cứu
-      'code', 'lập trình', 'máy tính', 'toán', 'lý', 'hóa', 'khoa học', 
+      'code', 'lập trình', 'máy tính', 'toán', 'lý', 'hóa', 'khoa học',
       'logic', 'sửa chữa', 'nghiên cứu', 'ai', 'dữ liệu', 'kỹ thuật', 'tự tìm hiểu',
       'phần mềm', 'thuật toán', 'phần cứng', 'công nghệ', 'tự mày mò', 'phân tích', 'tự học'
     ],
     creative: [ // Nhóm B: Sáng tạo - Nghệ thuật - Truyền thông
-      'vẽ', 'thiết kế', 'nhạc', 'hát', 'video', 'quay', 'chụp ảnh', 
-      'sáng tạo', 'viết', 'nghệ thuật', 'màu sắc', 'ý tưởng', 'tự do', 
+      'vẽ', 'thiết kế', 'nhạc', 'hát', 'video', 'quay', 'chụp ảnh',
+      'sáng tạo', 'viết', 'nghệ thuật', 'màu sắc', 'ý tưởng', 'tự do',
       'canva', 'tiktok', 'nội dung', 'đồ họa', 'thẩm mỹ', 'media', 'poster', 'content'
     ],
     people: [ // Nhóm C: Xã hội - Giao tiếp - Hỗ trợ
-      'giúp đỡ', 'bạn bè', 'lắng nghe', 'tâm sự', 'giao tiếp', 'thuyết trình', 
+      'giúp đỡ', 'bạn bè', 'lắng nghe', 'tâm sự', 'giao tiếp', 'thuyết trình',
       'dạy', 'chăm sóc', 'tâm lý', 'y tế', 'cộng đồng', 'mọi người', 'hòa đồng',
       'chia sẻ', 'thấu cảm', 'kết nối', 'yêu thương', 'giáo dục', 'thầy cô', 'bác sĩ'
     ],
     patient: [ // Nhóm D: Quản lý - Kinh doanh - Tổ chức
-      'quản lý', 'lãnh đạo', 'nhóm trưởng', 'kinh doanh', 'bán hàng', 'tiền', 
+      'quản lý', 'lãnh đạo', 'nhóm trưởng', 'kinh doanh', 'bán hàng', 'tiền',
       'tài chính', 'kế hoạch', 'tổ chức', 'điều phối', 'thị trường', 'luật',
       'kinh tế', 'tiến độ', 'phân công', 'chiến lược', 'doanh nghiệp', 'khởi nghiệp', 'ngân sách'
     ]
@@ -2733,7 +2733,7 @@ function getProfile() {
     .filter(v => v !== '' && v != null && !isNaN(Number(v)) && Number(v) > 0)
     .map(Number);
   const avg = values.length
-    ? values.reduce((a,b) => a + b, 0) / values.length
+    ? values.reduce((a, b) => a + b, 0) / values.length
     : null;
 
   // 1. ƯU TIÊN SỐ 1: Sử dụng trực tiếp mbti4 và mbtiData đã lưu từ tinhcach.html
@@ -2758,7 +2758,7 @@ function getProfile() {
   if (savedMbtiData && typeof savedMbtiData === 'object') {
     // Sử dụng trực tiếp kết quả chính thức đã lưu
     mbti = Object.assign({}, savedMbtiData);
-    
+
     // Đảm bảo thông tin RIASEC được bảo toàn nguyên vẹn
     if (savedMbtiData.riasec) {
       riasec = savedMbtiData.riasec;
@@ -2836,7 +2836,7 @@ function getProfile() {
       personality = `[MBTI: ${mbti.type || 'MBTI'}]`;
     }
   } else if (!isLikertAnswers && Array.isArray(answers) && answers.length > 0) {
-    const counts = {logic: 0, people: 0, creative: 0, patient: 0};
+    const counts = { logic: 0, people: 0, creative: 0, patient: 0 };
     answers.forEach(a => {
       if (a === 0) counts.logic++;
       if (a === 1) counts.people++;
@@ -2844,7 +2844,7 @@ function getProfile() {
       if (a === 3) counts.patient++;
     });
 
-    const top = Object.entries(counts).sort((a,b) => b[1] - a[1])[0];
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
     if (top && top[1] > 0) {
       personality = {
         logic: 'thiên về tư duy và phân tích',
@@ -2953,30 +2953,30 @@ const COMPETENCY_AXES = [
 ];
 
 const CAREER_COMPETENCY_BENCHMARKS = {
-  'Công nghệ thông tin & Lập trình phần mềm':        { R: 0.72, I: 0.94, A: 0.42, S: 0.25, E: 0.50, C: 0.80, STEM: 0.90, BIO: 0.35, LANG: 0.65 },
-  'Khoa học máy tính & Trí tuệ nhân tạo (AI)':       { R: 0.65, I: 0.98, A: 0.38, S: 0.25, E: 0.52, C: 0.84, STEM: 0.96, BIO: 0.35, LANG: 0.68 },
-  'Kinh tế / Quản trị kinh doanh & Marketing':       { R: 0.24, I: 0.60, A: 0.55, S: 0.82, E: 0.96, C: 0.72, STEM: 0.68, BIO: 0.25, LANG: 0.84 },
-  'Tài chính - Ngân hàng & Kế toán - Kiểm toán':     { R: 0.22, I: 0.74, A: 0.20, S: 0.42, E: 0.84, C: 0.96, STEM: 0.82, BIO: 0.25, LANG: 0.70 },
-  'Y khoa / Dược học & Khoa học sức khỏe':           { R: 0.62, I: 0.96, A: 0.24, S: 0.88, E: 0.40, C: 0.78, STEM: 0.76, BIO: 0.96, LANG: 0.62 },
-  'Điều dưỡng & Kỹ thuật Y sinh':                    { R: 0.58, I: 0.72, A: 0.25, S: 0.95, E: 0.38, C: 0.76, STEM: 0.64, BIO: 0.88, LANG: 0.64 },
-  'Kỹ thuật / Cơ điện tử & Tự động hóa':             { R: 0.96, I: 0.88, A: 0.30, S: 0.22, E: 0.45, C: 0.75, STEM: 0.92, BIO: 0.40, LANG: 0.52 },
-  'Điện - Điện tử & Năng lượng tái tạo':             { R: 0.92, I: 0.86, A: 0.24, S: 0.25, E: 0.44, C: 0.76, STEM: 0.90, BIO: 0.45, LANG: 0.52 },
-  'Kiến trúc & Thiết kế nội thất':                   { R: 0.74, I: 0.68, A: 0.96, S: 0.45, E: 0.55, C: 0.62, STEM: 0.76, BIO: 0.25, LANG: 0.62 },
-  'Xây dựng & Quản lý dự án':                        { R: 0.90, I: 0.74, A: 0.42, S: 0.45, E: 0.76, C: 0.78, STEM: 0.84, BIO: 0.35, LANG: 0.55 },
+  'Công nghệ thông tin & Lập trình phần mềm': { R: 0.72, I: 0.94, A: 0.42, S: 0.25, E: 0.50, C: 0.80, STEM: 0.90, BIO: 0.35, LANG: 0.65 },
+  'Khoa học máy tính & Trí tuệ nhân tạo (AI)': { R: 0.65, I: 0.98, A: 0.38, S: 0.25, E: 0.52, C: 0.84, STEM: 0.96, BIO: 0.35, LANG: 0.68 },
+  'Kinh tế / Quản trị kinh doanh & Marketing': { R: 0.24, I: 0.60, A: 0.55, S: 0.82, E: 0.96, C: 0.72, STEM: 0.68, BIO: 0.25, LANG: 0.84 },
+  'Tài chính - Ngân hàng & Kế toán - Kiểm toán': { R: 0.22, I: 0.74, A: 0.20, S: 0.42, E: 0.84, C: 0.96, STEM: 0.82, BIO: 0.25, LANG: 0.70 },
+  'Y khoa / Dược học & Khoa học sức khỏe': { R: 0.62, I: 0.96, A: 0.24, S: 0.88, E: 0.40, C: 0.78, STEM: 0.76, BIO: 0.96, LANG: 0.62 },
+  'Điều dưỡng & Kỹ thuật Y sinh': { R: 0.58, I: 0.72, A: 0.25, S: 0.95, E: 0.38, C: 0.76, STEM: 0.64, BIO: 0.88, LANG: 0.64 },
+  'Kỹ thuật / Cơ điện tử & Tự động hóa': { R: 0.96, I: 0.88, A: 0.30, S: 0.22, E: 0.45, C: 0.75, STEM: 0.92, BIO: 0.40, LANG: 0.52 },
+  'Điện - Điện tử & Năng lượng tái tạo': { R: 0.92, I: 0.86, A: 0.24, S: 0.25, E: 0.44, C: 0.76, STEM: 0.90, BIO: 0.45, LANG: 0.52 },
+  'Kiến trúc & Thiết kế nội thất': { R: 0.74, I: 0.68, A: 0.96, S: 0.45, E: 0.55, C: 0.62, STEM: 0.76, BIO: 0.25, LANG: 0.62 },
+  'Xây dựng & Quản lý dự án': { R: 0.90, I: 0.74, A: 0.42, S: 0.45, E: 0.76, C: 0.78, STEM: 0.84, BIO: 0.35, LANG: 0.55 },
   'Nông nghiệp công nghệ cao & Công nghệ thực phẩm': { R: 0.82, I: 0.86, A: 0.25, S: 0.42, E: 0.50, C: 0.70, STEM: 0.66, BIO: 0.92, LANG: 0.50 },
-  'Môi trường & Khoa học bền vững':                  { R: 0.76, I: 0.88, A: 0.32, S: 0.62, E: 0.48, C: 0.66, STEM: 0.65, BIO: 0.88, LANG: 0.62 },
-  'Luật / Ngoại giao & Khoa học xã hội':             { R: 0.18, I: 0.82, A: 0.40, S: 0.84, E: 0.90, C: 0.82, STEM: 0.42, BIO: 0.20, LANG: 0.95 },
-  'Công an & Quân đội':                              { R: 0.86, I: 0.65, A: 0.18, S: 0.68, E: 0.84, C: 0.88, STEM: 0.74, BIO: 0.45, LANG: 0.74 },
-  'Sư phạm & Quản lý giáo dục':                      { R: 0.28, I: 0.76, A: 0.58, S: 0.96, E: 0.60, C: 0.70, STEM: 0.66, BIO: 0.55, LANG: 0.88 },
-  'Tâm lý học & Dịch vụ tham vấn / Xã hội':          { R: 0.18, I: 0.86, A: 0.52, S: 0.98, E: 0.52, C: 0.48, STEM: 0.40, BIO: 0.55, LANG: 0.88 },
+  'Môi trường & Khoa học bền vững': { R: 0.76, I: 0.88, A: 0.32, S: 0.62, E: 0.48, C: 0.66, STEM: 0.65, BIO: 0.88, LANG: 0.62 },
+  'Luật / Ngoại giao & Khoa học xã hội': { R: 0.18, I: 0.82, A: 0.40, S: 0.84, E: 0.90, C: 0.82, STEM: 0.42, BIO: 0.20, LANG: 0.95 },
+  'Công an & Quân đội': { R: 0.86, I: 0.65, A: 0.18, S: 0.68, E: 0.84, C: 0.88, STEM: 0.74, BIO: 0.45, LANG: 0.74 },
+  'Sư phạm & Quản lý giáo dục': { R: 0.28, I: 0.76, A: 0.58, S: 0.96, E: 0.60, C: 0.70, STEM: 0.66, BIO: 0.55, LANG: 0.88 },
+  'Tâm lý học & Dịch vụ tham vấn / Xã hội': { R: 0.18, I: 0.86, A: 0.52, S: 0.98, E: 0.52, C: 0.48, STEM: 0.40, BIO: 0.55, LANG: 0.88 },
   'Truyền thông / Báo chí & Quan hệ công chúng (PR)': { R: 0.25, I: 0.58, A: 0.86, S: 0.90, E: 0.88, C: 0.48, STEM: 0.35, BIO: 0.20, LANG: 0.94 },
-  'Thiết kế đồ họa / Mỹ thuật số & Đa phương tiện':  { R: 0.46, I: 0.45, A: 0.98, S: 0.52, E: 0.54, C: 0.42, STEM: 0.45, BIO: 0.20, LANG: 0.72 },
-  'Âm nhạc, Biểu diễn & Nghệ thuật sân khấu':        { R: 0.35, I: 0.35, A: 0.98, S: 0.74, E: 0.66, C: 0.32, STEM: 0.25, BIO: 0.20, LANG: 0.76 },
-  'Thể thao & Khoa học vận động':                    { R: 0.90, I: 0.55, A: 0.35, S: 0.82, E: 0.72, C: 0.48, STEM: 0.45, BIO: 0.74, LANG: 0.52 },
-  'Du lịch / Quản trị khách sạn & Dịch vụ F&B':      { R: 0.34, I: 0.40, A: 0.58, S: 0.95, E: 0.90, C: 0.64, STEM: 0.38, BIO: 0.25, LANG: 0.86 },
-  'Ngôn ngữ học & Biên phiên dịch quốc tế':          { R: 0.18, I: 0.72, A: 0.68, S: 0.82, E: 0.64, C: 0.62, STEM: 0.35, BIO: 0.20, LANG: 0.98 },
-  'Logistics & Quản trị chuỗi cung ứng':             { R: 0.52, I: 0.74, A: 0.22, S: 0.62, E: 0.90, C: 0.90, STEM: 0.76, BIO: 0.25, LANG: 0.80 },
-  'Hàng không & Hàng hải':                           { R: 0.90, I: 0.78, A: 0.24, S: 0.52, E: 0.72, C: 0.82, STEM: 0.86, BIO: 0.35, LANG: 0.76 }
+  'Thiết kế đồ họa / Mỹ thuật số & Đa phương tiện': { R: 0.46, I: 0.45, A: 0.98, S: 0.52, E: 0.54, C: 0.42, STEM: 0.45, BIO: 0.20, LANG: 0.72 },
+  'Âm nhạc, Biểu diễn & Nghệ thuật sân khấu': { R: 0.35, I: 0.35, A: 0.98, S: 0.74, E: 0.66, C: 0.32, STEM: 0.25, BIO: 0.20, LANG: 0.76 },
+  'Thể thao & Khoa học vận động': { R: 0.90, I: 0.55, A: 0.35, S: 0.82, E: 0.72, C: 0.48, STEM: 0.45, BIO: 0.74, LANG: 0.52 },
+  'Du lịch / Quản trị khách sạn & Dịch vụ F&B': { R: 0.34, I: 0.40, A: 0.58, S: 0.95, E: 0.90, C: 0.64, STEM: 0.38, BIO: 0.25, LANG: 0.86 },
+  'Ngôn ngữ học & Biên phiên dịch quốc tế': { R: 0.18, I: 0.72, A: 0.68, S: 0.82, E: 0.64, C: 0.62, STEM: 0.35, BIO: 0.20, LANG: 0.98 },
+  'Logistics & Quản trị chuỗi cung ứng': { R: 0.52, I: 0.74, A: 0.22, S: 0.62, E: 0.90, C: 0.90, STEM: 0.76, BIO: 0.25, LANG: 0.80 },
+  'Hàng không & Hàng hải': { R: 0.90, I: 0.78, A: 0.24, S: 0.52, E: 0.72, C: 0.82, STEM: 0.86, BIO: 0.35, LANG: 0.76 }
 };
 
 function calculateCosineSimilarity(vecA, vecB, keys = null) {
@@ -3734,62 +3734,62 @@ function analyzeCareer(overrideScores = null, overrideProfile = null) {
       hasSelfReflect: !!hasAnyReflect
     };
 
-    // Giải thích AI (Explainable AI - XAI): 3 lý do cụ thể bằng tiếng Việt
+    // Giải thích AI (Explainable AI - XAI): 3 gạch đầu dòng ngắn gọn (Điểm số · Tính cách · Sở thích)
     const topStrAxes = (x.competencyGaps && x.competencyGaps.topStrengths && x.competencyGaps.topStrengths.length)
       ? x.competencyGaps.topStrengths.map(s => `${s.short} (${s.userScore10}/10)`).slice(0, 2).join(', ')
-      : 'tư duy nền tảng ổn định';
+      : 'nền tảng ổn định';
     const xaiReason1 = relevantSubjects.length
-      ? `Năng lực học thuật: Bạn có điểm thế mạnh ở ${relevantSubjects.join(', ')}, phù hợp xét tuyển tổ hợp ${x.bestCombo}.`
-      : (vals.length
-        ? `Năng lực học thuật: Điểm trung bình ${generalAvg.toFixed(1)}/10 tạo nền tảng tốt để theo đuổi tổ hợp ${x.bestCombo}.`
-        : `Năng lực học thuật: Ngành xét tuyển linh hoạt qua các tổ hợp ${x.bestCombo} (hãy nhập thêm điểm ở Bước 2 để AI chấm chuẩn hơn).`);
+        ? `<strong>Điểm số:</strong> ${relevantSubjects.join(', ')} — hợp tổ hợp <strong>${x.bestCombo}</strong>.`
+        : (vals.length
+        ?`<strong>Điểm số:</strong> TB ${generalAvg.toFixed(1)}/10 — phù hợp tổ hợp <strong>${x.bestCombo}</strong>.`
+        : `<strong>Điểm số:</strong> Xét tuyển tổ hợp <strong>${x.bestCombo}</strong>.`);
 
-    const mbtiTag = (mbti && mbti.type) ? ` kết hợp nhóm tính cách ${mbti.type}` : '';
-    const xaiReason2 = `Độ tương đồng Vector (Cosine ${x.cosinePercent}%): Hồ sơ RIASEC${mbtiTag} của bạn khớp cao với chuẩn ngành ở các trục ${topStrAxes}.`;
+  const mbtiTag = (mbti && mbti.type) ? ` · ${mbti.type}` : '';
+  const xaiReason2 = `<strong>Tính cách:</strong> Cosine <strong>${x.cosinePercent}%</strong>${mbtiTag} — nổi trội ${topStrAxes}.`;
 
-    let xaiReason3 = '';
-    if (x.matchedGoalKeys && x.matchedGoalKeys.length && x.matchedHobbyKeys && x.matchedHobbyKeys.length) {
-      xaiReason3 = `Sở thích & Mục tiêu: Trùng khớp trực tiếp với định hướng "${x.matchedGoalKeys[0]}" và sở thích "${x.matchedHobbyKeys.slice(0, 2).join(', ')}" bạn đã chọn.`;
-    } else if (x.matchedGoalKeys && x.matchedGoalKeys.length) {
-      xaiReason3 = `Mục tiêu định hướng: Ngành này đáp ứng trực tiếp mong muốn "${x.matchedGoalKeys[0]}" bạn đã đặt ra ở bước Mục tiêu.`;
-    } else if (x.matchedHobbyKeys && x.matchedHobbyKeys.length) {
-      xaiReason3 = `Đam mê & Sở thích: Các sở thích "${x.matchedHobbyKeys.slice(0, 2).join(', ')}" giúp bạn có động lực học tập bền bỉ với ngành này.`;
-    } else {
-      xaiReason3 = `Tiềm năng phát triển: Cấu trúc năng lực hiện tại của bạn có độ lệch thấp so với chuẩn đầu vào của ngành ${x.name}.`;
-    }
-    x.xaiReasons = [xaiReason1, xaiReason2, xaiReason3];
+  let xaiReason3 = '';
+  if (x.matchedGoalKeys && x.matchedGoalKeys.length && x.matchedHobbyKeys && x.matchedHobbyKeys.length) {
+    xaiReason3 = `<strong>Sở thích &amp; Mục tiêu:</strong> Khớp "${x.matchedGoalKeys[0]}" &amp; "${x.matchedHobbyKeys.slice(0, 2).join(', ')}".`;
+  } else if (x.matchedGoalKeys && x.matchedGoalKeys.length) {
+    xaiReason3 = `<strong>Mục tiêu:</strong> Đúng định hướng "${x.matchedGoalKeys[0]}".`;
+  } else if (x.matchedHobbyKeys && x.matchedHobbyKeys.length) {
+    xaiReason3 = `<strong>Sở thích:</strong> Hợp "${x.matchedHobbyKeys.slice(0, 2).join(', ')}".`;
+  } else {
+    xaiReason3 = `<strong>Định hướng:</strong> Độ lệch năng lực thấp so với chuẩn ngành.`;
+  }
+  x.xaiReasons = [xaiReason1, xaiReason2, xaiReason3];
 
-    x.reason = `Điểm phù hợp (${x.score}% · Cosine ${x.cosinePercent}%) được tổng hợp minh bạch từ Học thuật (${x.xaiBreakdown.academicPct}%), Tính cách RIASEC/MBTI (${x.xaiBreakdown.personalityPct}%) và Sở thích/Mục tiêu (${x.xaiBreakdown.interestPct}%).`;
-  });
+  x.reason = `Điểm phù hợp (${x.score}% · Cosine ${x.cosinePercent}%) được tổng hợp minh bạch từ Học thuật (${x.xaiBreakdown.academicPct}%), Tính cách RIASEC/MBTI (${x.xaiBreakdown.personalityPct}%) và Sở thích/Mục tiêu (${x.xaiBreakdown.interestPct}%).`;
+});
 
-  const displayGoal = goals.dreamMajor
-    ? goals.dreamMajor
-    : (goals.selected && goals.selected.length
-      ? goals.selected.join(', ')
-      : (goals.dreamCareer
-        || (goals.noGoal === true
-          ? 'Chưa đặt mục tiêu — NS AI gợi ý dựa trên điểm số, sở thích và tính cách'
-          : 'Khám phá ngành nghề')));
+const displayGoal = goals.dreamMajor
+  ? goals.dreamMajor
+  : (goals.selected && goals.selected.length
+    ? goals.selected.join(', ')
+    : (goals.dreamCareer
+      || (goals.noGoal === true
+        ? 'Chưa đặt mục tiêu — NS AI gợi ý dựa trên điểm số, sở thích và tính cách'
+        : 'Khám phá ngành nghề')));
 
-  return {
-    province: info.province,
-    grade: info.grade,
-    goals: goals.selected || [],
-    goalText: displayGoal,
-    selfReflect: selfReflect,
-    isDefaultOverview: isDefaultOverview,
-    algorithm: 'CosineSimilarity-9D-v2',
-    competencyAxes: COMPETENCY_AXES,
-    userVector: userVector,
-    results: result.slice(0, 6)
-  };
+return {
+  province: info.province,
+  grade: info.grade,
+  goals: goals.selected || [],
+  goalText: displayGoal,
+  selfReflect: selfReflect,
+  isDefaultOverview: isDefaultOverview,
+  algorithm: 'CosineSimilarity-9D-v2',
+  competencyAxes: COMPETENCY_AXES,
+  userVector: userVector,
+  results: result.slice(0, 6)
+};
 }
 
 
 
 
 // Tìm tỉnh/thành trong trang Thông tin
-(function setupProvinceSearch(){
+(function setupProvinceSearch() {
   const search = document.getElementById('provinceSearch');
   const select = document.getElementById('province');
   if (!search || !select) return;
@@ -3803,7 +3803,7 @@ function analyzeCareer(overrideScores = null, overrideProfile = null) {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/đ/g, 'd');
 
-  search.addEventListener('input', function(){
+  search.addEventListener('input', function () {
     const keyword = normalize(this.value.trim());
     const current = select.value;
     select.innerHTML = '<option value="">-- Chọn tỉnh/thành --</option>';
@@ -3823,12 +3823,12 @@ function analyzeCareer(overrideScores = null, overrideProfile = null) {
 
 // Sao lưu & Khôi phục hồ sơ người dùng (Export / Import JSON)
 function exportProfile() {
-  const keys = ['ns_current_user','ns_accounts','ns_ai_user_profile','ns_info','ns_scores','ns_hobbies','ns_personalityAnswers','ns_goals','ns_academicProfile','ns_academic_profile','ns_mbtiType','ns_mbti4','ns_mbtiData','ns_riasecScores','ns_riasecTopCode'];
+  const keys = ['ns_current_user', 'ns_accounts', 'ns_ai_user_profile', 'ns_info', 'ns_scores', 'ns_hobbies', 'ns_personalityAnswers', 'ns_goals', 'ns_academicProfile', 'ns_academic_profile', 'ns_mbtiType', 'ns_mbti4', 'ns_mbtiData', 'ns_riasecScores', 'ns_riasecTopCode'];
   const data = {};
-  keys.forEach(function(k) { var v = localStorage.getItem(k); if(v) { try { data[k] = JSON.parse(v); } catch(e) { data[k] = v; } } });
+  keys.forEach(function (k) { var v = localStorage.getItem(k); if (v) { try { data[k] = JSON.parse(v); } catch (e) { data[k] = v; } } });
   data._exported_at = new Date().toISOString();
   data._version = '1.0';
-  var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
   a.href = url; a.download = 'ns_ai_profile_backup.json'; a.click();
@@ -3841,11 +3841,11 @@ function importProfile(event) {
   if (!file) return;
   if (!confirm('Nhập hồ sơ sẽ ghi đè dữ liệu hiện tại. Bạn có chắc không?')) return;
   var reader = new FileReader();
-  reader.onload = function(e) {
+  reader.onload = function (e) {
     try {
       var data = JSON.parse(e.target.result);
-      var keys = ['ns_current_user','ns_accounts','ns_ai_user_profile','ns_info','ns_scores','ns_hobbies','ns_personalityAnswers','ns_goals','ns_academicProfile','ns_academic_profile','ns_mbtiType','ns_mbti4','ns_mbtiData','ns_riasecScores','ns_riasecTopCode'];
-      keys.forEach(function(k) { if(data[k] !== undefined) localStorage.setItem(k, JSON.stringify(data[k])); });
+      var keys = ['ns_current_user', 'ns_accounts', 'ns_ai_user_profile', 'ns_info', 'ns_scores', 'ns_hobbies', 'ns_personalityAnswers', 'ns_goals', 'ns_academicProfile', 'ns_academic_profile', 'ns_mbtiType', 'ns_mbti4', 'ns_mbtiData', 'ns_riasecScores', 'ns_riasecTopCode'];
+      keys.forEach(function (k) { if (data[k] !== undefined) localStorage.setItem(k, JSON.stringify(data[k])); });
       if (data.ns_academic_profile !== undefined && data.ns_academicProfile === undefined) {
         localStorage.setItem('ns_academicProfile', JSON.stringify(data.ns_academic_profile));
       } else if (data.ns_academicProfile !== undefined && data.ns_academic_profile === undefined) {
@@ -3854,7 +3854,7 @@ function importProfile(event) {
       if (typeof syncUnifiedProfile === 'function') syncUnifiedProfile();
       alert('Nhập hồ sơ thành công! Trang sẽ tải lại.');
       location.reload();
-    } catch(err) { alert('File không hợp lệ. Vui lòng chọn file JSON đã xuất từ NS AI.'); }
+    } catch (err) { alert('File không hợp lệ. Vui lòng chọn file JSON đã xuất từ NS AI.'); }
   };
   reader.readAsText(file);
 }
@@ -3880,9 +3880,9 @@ if (typeof window !== 'undefined') {
         }
         return btoa(binary);
       }
-    } catch (e) {}
+    } catch (e) { }
     try {
-      return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function(match, p1) {
+      return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function (match, p1) {
         return String.fromCharCode(parseInt(p1, 16));
       }));
     } catch (e) {
@@ -3908,8 +3908,8 @@ if (typeof window !== 'undefined') {
             }
             return new TextDecoder('utf-8').decode(bytes);
           }
-        } catch (e) {}
-        return decodeURIComponent(Array.prototype.map.call(binary, function(c) {
+        } catch (e) { }
+        return decodeURIComponent(Array.prototype.map.call(binary, function (c) {
           return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
         }).join(''));
       }
@@ -3972,7 +3972,7 @@ if (typeof window !== 'undefined') {
             if (!riasecScores && computed.riasec.scores) riasecScores = computed.riasec.scores;
           }
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     return {
@@ -4047,14 +4047,14 @@ if (typeof window !== 'undefined') {
           if (params.has('share')) {
             b64 = params.get('share');
           }
-        } catch (e) {}
+        } catch (e) { }
       }
 
       if (!b64) return null;
 
       try {
         b64 = decodeURIComponent(b64);
-      } catch (e) {}
+      } catch (e) { }
 
       const jsonStr = safeBase64ToUtf8(b64);
       if (!jsonStr) return null;
@@ -4082,7 +4082,7 @@ if (typeof window !== 'undefined') {
         url.searchParams.set('share', encoded);
         return url.href;
       }
-    } catch (e) {}
+    } catch (e) { }
     return `${targetPage}?share=${encodeURIComponent(encoded)}`;
   }
 
@@ -4305,7 +4305,7 @@ function openShareProfileModal() {
       if (typeof showToast === 'function') {
         showToast('📋 Đã tạo & sao chép link chia sẻ vào bộ nhớ tạm!', 'success');
       }
-    }).catch(() => {});
+    }).catch(() => { });
   }
 
   // Tóm tắt thông tin hồ sơ
@@ -4616,7 +4616,7 @@ function generateShareableUrl(copyToClipboard = true) {
     try {
       const rawBm = localStorage.getItem('ns_bookmarked_schools') || localStorage.getItem('ns_bookmarked_school_ids');
       if (rawBm) bookmarked = JSON.parse(rawBm);
-    } catch (e) {}
+    } catch (e) { }
 
     const userMbti4Info = typeof getUserMBTI4 === 'function' ? getUserMBTI4() : null;
     let mbti4 = userMbti4Info ? userMbti4Info.type : normalizeMbti4(typeof read === 'function' ? read('mbti4') : null);
@@ -4637,7 +4637,7 @@ function generateShareableUrl(copyToClipboard = true) {
           if (!mbti4 && computed.type) mbti4 = normalizeMbti4(computed.type);
           if (!mbtiType && computed.type) mbtiType = computed.type;
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     const summaryData = {
@@ -4797,27 +4797,27 @@ if (typeof window !== 'undefined') {
       </div>
       <div class="ns-flow-steps">
         ${FLOW_STEPS.map((st, idx) => {
-          const isCurrent = idx === currentIdx;
-          const isDone = idx < currentIdx;
-          const cls = isCurrent ? 'is-current' : (isDone ? 'is-done' : 'is-upcoming');
-          return `<a href="${st.file}" class="ns-flow-pill ${cls}" data-step-file="${st.file}" title="Chuyển tới Bước ${st.step}: ${st.title}">
+      const isCurrent = idx === currentIdx;
+      const isDone = idx < currentIdx;
+      const cls = isCurrent ? 'is-current' : (isDone ? 'is-done' : 'is-upcoming');
+      return `<a href="${st.file}" class="ns-flow-pill ${cls}" data-step-file="${st.file}" title="Chuyển tới Bước ${st.step}: ${st.title}">
             <span class="ns-pill-num">${isDone ? '✓' : st.step}</span>
             <span class="ns-pill-text">${st.title}</span>
           </a>`;
-        }).join('')}
+    }).join('')}
       </div>
     `;
 
     // Gắn sự kiện bảo toàn dữ liệu trước khi chuyển bước
     bar.querySelectorAll('.ns-flow-pill').forEach(link => {
-      link.addEventListener('click', function() {
+      link.addEventListener('click', function () {
         try {
           const activeEl = document.activeElement;
           if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT' || activeEl.tagName === 'TEXTAREA')) {
             activeEl.dispatchEvent(new Event('change', { bubbles: true }));
           }
           if (typeof syncUnifiedProfile === 'function') syncUnifiedProfile();
-        } catch (e) {}
+        } catch (e) { }
       });
     });
 
