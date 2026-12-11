@@ -1546,14 +1546,14 @@ function drawRiasecRadar(canvasId, scores, maxScore) {
     ctx.textBaseline = 'middle';
 
     // Badge tên nhóm
-    ctx.font = 'bold 13.5px "Times New Roman", Times, serif';
+    ctx.font = 'bold 13.5px "Be Vietnam Pro", sans-serif';
     ctx.fillStyle = axis.color;
     ctx.fillText(axis.name, lx, ly - 7);
 
     // Điểm số & %
     const scoreVal = scores[axis.code] || 0;
     const pct = Math.round((scoreVal / maxScore) * 100);
-    ctx.font = '12.5px "Times New Roman", Times, serif';
+    ctx.font = '12.5px "Be Vietnam Pro", sans-serif';
     ctx.fillStyle = '#94a3b8';
     ctx.fillText(`${scoreVal}đ (${pct}%)`, lx, ly + 9);
     ctx.restore();

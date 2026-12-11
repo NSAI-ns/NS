@@ -1,22 +1,25 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="auth-guard.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
   <title>Bảng Điều Khiển Thống Kê Hướng Nghiệp · NS AI System</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest" defer></script>
-<link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
   <style>
     .admin-page {
       max-width: 1280px;
       margin: 0 auto;
       padding: 24px 20px 60px;
     }
+
     .admin-header {
       display: flex;
       justify-content: space-between;
@@ -27,6 +30,7 @@
       padding-bottom: 20px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
+
     .admin-badge {
       display: inline-flex;
       align-items: center;
@@ -40,18 +44,21 @@
       font-weight: 600;
       margin-bottom: 8px;
     }
+
     .admin-grid-overview {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
       margin-bottom: 20px;
     }
+
     .admin-grid-criteria {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 14px;
       margin-bottom: 28px;
     }
+
     .admin-stat-card {
       background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(16px);
@@ -64,16 +71,19 @@
       position: relative;
       overflow: hidden;
     }
+
     .admin-stat-card:hover {
       transform: translateY(-3px);
       border-color: rgba(99, 102, 241, 0.4);
     }
+
     .admin-stat-num {
       font-size: 2.1rem;
       font-weight: 800;
       line-height: 1.1;
       margin: 10px 0 4px;
     }
+
     .admin-crit-card {
       background: rgba(15, 23, 42, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -81,22 +91,26 @@
       padding: 14px 16px;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
+
     .admin-crit-card:hover {
       transform: translateY(-2px);
       border-color: rgba(99, 102, 241, 0.35);
     }
+
     .admin-crit-num {
       font-size: 1.45rem;
       font-weight: 800;
       line-height: 1.15;
       margin: 6px 0 2px;
     }
+
     .admin-charts-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
       gap: 24px;
       margin-bottom: 32px;
     }
+
     .admin-chart-box {
       background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(16px);
@@ -106,6 +120,7 @@
       padding: 22px;
       box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
     }
+
     .admin-table-container {
       background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(16px);
@@ -115,12 +130,14 @@
       margin-bottom: 32px;
       overflow-x: auto;
     }
+
     .admin-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.86rem;
       text-align: left;
     }
+
     .admin-table th {
       padding: 12px 10px;
       border-bottom: 2px solid rgba(255, 255, 255, 0.12);
@@ -129,15 +146,18 @@
       white-space: nowrap;
       font-size: 0.82rem;
     }
+
     .admin-table td {
       padding: 11px 10px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       color: #e2e8f0;
       vertical-align: middle;
     }
+
     .admin-table tr:hover td {
       background: rgba(255, 255, 255, 0.03);
     }
+
     .star-badge {
       display: inline-flex;
       align-items: center;
@@ -150,6 +170,7 @@
       font-size: 0.78rem;
       white-space: nowrap;
     }
+
     .grade-badge {
       display: inline-flex;
       align-items: center;
@@ -162,6 +183,7 @@
       font-weight: 600;
       white-space: nowrap;
     }
+
     .filter-btn {
       padding: 6px 12px;
       border-radius: 7px;
@@ -173,32 +195,73 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
+
     .filter-btn:hover {
       background: rgba(99, 102, 241, 0.2);
       border-color: rgba(99, 102, 241, 0.4);
       color: #fff;
     }
+
     .filter-btn.active {
       background: #6366f1;
       border-color: #818cf8;
       color: #ffffff;
       box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
     }
+
     .admin-chart-box canvas {
       max-width: 100%;
       height: auto;
     }
+
     @media (max-width: 767px) {
-      .admin-page { padding: 14px 12px 48px; }
-      .admin-charts-grid { grid-template-columns: 1fr; gap: 16px; }
-      .admin-table { font-size: 14px; }
-      .filter-btn { font-size: 14px; min-height: 44px; }
+      .admin-page {
+        padding: 14px 12px 48px;
+      }
+
+      .admin-charts-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .admin-table {
+        font-size: 14px;
+      }
+
+      .filter-btn {
+        font-size: 14px;
+        min-height: 44px;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="bg-grid"></div>
   <div class="bg-beam"></div>
+  <div class="stars"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span>NS</span> NS AI
+    </a>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-trigger"><i data-lucide="bar-chart-2"></i> Đánh giá năng lực ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="thongtin.html">Bước 1: Thông tin</a>
+          <a href="diemso.html">Bước 2: Điểm số</a>
+          <a href="sothich.html">Bước 3: Sở thích</a>
+          <a href="tinhcach.html">Bước 4: Tính cách</a>
+          <a href="muctieu.html">Bước 5: Mục tiêu</a>
+        </div>
+      </div>
+      <a href="truonghoc.html">Trường học</a>
+      <a href="ketqua.html">Kết quả</a>
+      <a href="chatbot.html">Chatbot</a>
+    </nav>
+  </header>
 
   <div class="admin-page">
     <!-- ===================================================================== -->
@@ -207,19 +270,24 @@
     <section id="teacherAnalyticsDashboard" style="margin-bottom: 42px;">
       <header class="admin-header" style="margin-bottom: 22px;">
         <div>
-          <span class="admin-badge" style="background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.4); color: #6ee7b7;">🏫 DÀNH CHO GIÁO VIÊN &amp; NHÀ TRƯỜNG</span>
+          <span class="admin-badge"
+            style="background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.4); color: #6ee7b7;">🏫 DÀNH
+            CHO GIÁO VIÊN &amp; NHÀ TRƯỜNG</span>
           <h1 style="font-size: 1.85rem; font-weight: 800; margin: 0; color: #fff;">
             Bảng Điều Khiển Thống Kê Hướng Nghiệp (Analytics Dashboard)
           </h1>
           <p style="margin: 6px 0 0; color: #94a3b8; font-size: 0.9rem;">
-            Tổng hợp xu hướng chọn ngành, nhóm tính cách RIASEC và năng lực học tập của học sinh (tự động cộng dồn hồ sơ mới trên trình duyệt).
+            Tổng hợp xu hướng chọn ngành, nhóm tính cách RIASEC và năng lực học tập của học sinh (tự động cộng dồn hồ sơ
+            mới trên trình duyệt).
           </p>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-          <button type="button" onclick="exportCareerAnalyticsCSV()" class="btn primary" style="background: linear-gradient(135deg, #0284c7, #2563eb); border: none; color: #fff; font-weight: 700; font-size: 0.88rem; padding: 10px 18px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);">
+          <button type="button" onclick="exportCareerAnalyticsCSV()" class="btn primary"
+            style="background: linear-gradient(135deg, #0284c7, #2563eb); border: none; color: #fff; font-weight: 700; font-size: 0.88rem; padding: 10px 18px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);">
             📥 Xuất dữ liệu báo cáo (.CSV)
           </button>
-          <a href="index.html" class="btn secondary" style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.35); color: #c7d2fe; text-decoration: none; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;">
+          <a href="index.html" class="btn secondary"
+            style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.35); color: #c7d2fe; text-decoration: none; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;">
             🏠 Về trang chủ
           </a>
         </div>
@@ -228,34 +296,42 @@
       <!-- 4 KPI CARDS -->
       <div class="admin-grid-overview">
         <div class="admin-stat-card">
-          <span style="color: #94a3b8; font-size: 0.82rem; font-weight: 600; text-transform: uppercase;">Tổng số học sinh đã khảo sát</span>
+          <span style="color: #94a3b8; font-size: 0.82rem; font-weight: 600; text-transform: uppercase;">Tổng số học
+            sinh đã khảo sát</span>
           <div id="kpiTotalStudents" class="admin-stat-num" style="color: #38bdf8;">42</div>
-          <span id="kpiTotalSub" style="color: #64748b; font-size: 0.8rem;">Bao gồm dữ liệu mẫu &amp; hồ sơ thực tế</span>
+          <span id="kpiTotalSub" style="color: #64748b; font-size: 0.8rem;">Bao gồm dữ liệu mẫu &amp; hồ sơ thực
+            tế</span>
         </div>
 
         <div class="admin-stat-card">
-          <span style="color: #94a3b8; font-size: 0.82rem; font-weight: 600; text-transform: uppercase;">Nhóm ngành chọn nhiều nhất</span>
-          <div id="kpiTopCareerGroup" class="admin-stat-num" style="color: #34d399; font-size: 1.35rem; line-height: 1.25;">CNTT &amp; Trí tuệ nhân tạo</div>
+          <span style="color: #94a3b8; font-size: 0.82rem; font-weight: 600; text-transform: uppercase;">Nhóm ngành chọn
+            nhiều nhất</span>
+          <div id="kpiTopCareerGroup" class="admin-stat-num"
+            style="color: #34d399; font-size: 1.35rem; line-height: 1.25;">CNTT &amp; Trí tuệ nhân tạo</div>
           <span id="kpiTopCareerSub" style="color: #10b981; font-size: 0.8rem;">Chiếm tỷ trọng cao nhất toàn khối</span>
         </div>
 
         <div class="admin-stat-card">
-          <span style="color: #94a3b8; font-size: 0.82rem; font-weight: 600; text-transform: uppercase;">Nhóm RIASEC phổ biến nhất</span>
+          <span style="color: #94a3b8; font-size: 0.82rem; font-weight: 600; text-transform: uppercase;">Nhóm RIASEC phổ
+            biến nhất</span>
           <div id="kpiTopRiasec" class="admin-stat-num" style="color: #c084fc; font-size: 1.55rem;">I · Nghiên cứu</div>
           <span id="kpiTopRiasecSub" style="color: #a78bfa; font-size: 0.8rem;">Thiên hướng nổi trội của học sinh</span>
         </div>
 
         <div class="admin-stat-card">
-          <span style="color: #94a3b8; font-size: 0.82rem; font-weight: 600; text-transform: uppercase;">Điểm TB mức độ sẵn sàng</span>
+          <span style="color: #94a3b8; font-size: 0.82rem; font-weight: 600; text-transform: uppercase;">Điểm TB mức độ
+            sẵn sàng</span>
           <div id="kpiAvgReadiness" class="admin-stat-num" style="color: #fbbf24;">78.5%</div>
-          <span id="kpiAvgReadinessSub" style="color: #f59e0b; font-size: 0.8rem;">Trung bình độ khớp &amp; học lực tổ hợp</span>
+          <span id="kpiAvgReadinessSub" style="color: #f59e0b; font-size: 0.8rem;">Trung bình độ khớp &amp; học lực tổ
+            hợp</span>
         </div>
       </div>
 
       <!-- 2 BIỂU ĐỒ TRỰC QUAN (CHART.JS: DOUGHNUT + BAR) -->
       <div class="admin-charts-grid">
         <div class="admin-chart-box">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;">
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;">
             <h3 style="margin: 0; font-size: 1.05rem; color: #f8fafc;">🍩 Phân bố Nhóm ngành nghề của Học sinh</h3>
             <span style="font-size: 0.78rem; color: #94a3b8;">Chart.js · Doughnut</span>
           </div>
@@ -265,8 +341,10 @@
         </div>
 
         <div class="admin-chart-box">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;">
-            <h3 style="margin: 0; font-size: 1.05rem; color: #f8fafc;">📊 Năng lực Trung bình theo Nhóm kỹ năng / Môn học</h3>
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;">
+            <h3 style="margin: 0; font-size: 1.05rem; color: #f8fafc;">📊 Năng lực Trung bình theo Nhóm kỹ năng / Môn
+              học</h3>
             <span style="font-size: 0.78rem; color: #94a3b8;">Chart.js · Thang điểm 10</span>
           </div>
           <div style="position: relative; height: 280px; width: 100%;">
@@ -277,9 +355,13 @@
 
       <!-- BẢNG DANH SÁCH HỌC SINH GẦN NHẤT -->
       <div class="admin-table-container">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-          <h3 style="margin: 0; font-size: 1.05rem; color: #f8fafc;">📋 Danh sách Kết quả Định hướng Học sinh (15 hồ sơ gần nhất)</h3>
-          <span id="teacherStudentCountBadge" style="font-size: 0.8rem; color: #7dd3fc; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); padding: 3px 10px; border-radius: 999px; font-weight: 600;">42 hồ sơ</span>
+        <div
+          style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <h3 style="margin: 0; font-size: 1.05rem; color: #f8fafc;">📋 Danh sách Kết quả Định hướng Học sinh (15 hồ sơ
+            gần nhất)</h3>
+          <span id="teacherStudentCountBadge"
+            style="font-size: 0.8rem; color: #7dd3fc; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); padding: 3px 10px; border-radius: 999px; font-weight: 600;">42
+            hồ sơ</span>
         </div>
         <table class="admin-table">
           <thead>
@@ -311,28 +393,35 @@
         </p>
       </div>
       <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-        <button type="button" onclick="exportEmpiricalCSV()" class="btn primary" style="background: linear-gradient(135deg, #059669, #10b981); border: none; font-weight: 600; font-size: 0.88rem; padding: 9px 18px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);">
+        <button type="button" onclick="exportEmpiricalCSV()" class="btn primary"
+          style="background: linear-gradient(135deg, #059669, #10b981); border: none; font-weight: 600; font-size: 0.88rem; padding: 9px 18px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);">
           📥 Xuất dữ liệu thực nghiệm (CSV)
         </button>
-        <button type="button" onclick="resetEmpiricalData()" class="btn secondary" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #cbd5e1; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border-radius: 8px; cursor: pointer;">
+        <button type="button" onclick="resetEmpiricalData()" class="btn secondary"
+          style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #cbd5e1; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border-radius: 8px; cursor: pointer;">
           🔄 Nạp 120 mẫu MÔ PHỎNG (dữ liệu bịa)
         </button>
-        <a href="ketqua.html#empiricalSurveyContainer" class="btn secondary" style="background: rgba(14, 165, 233, 0.15); border: 1px solid rgba(14, 165, 233, 0.35); color: #7dd3fc; text-decoration: none; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;">
+        <a href="ketqua.html#empiricalSurveyContainer" class="btn secondary"
+          style="background: rgba(14, 165, 233, 0.15); border: 1px solid rgba(14, 165, 233, 0.35); color: #7dd3fc; text-decoration: none; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;">
           📝 Phiếu khảo sát
         </a>
-        <a href="index.html" class="btn secondary" style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.35); color: #c7d2fe; text-decoration: none; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;">
+        <a href="index.html" class="btn secondary"
+          style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.35); color: #c7d2fe; text-decoration: none; font-weight: 600; font-size: 0.88rem; padding: 9px 16px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;">
           🏠 Về trang chủ
         </a>
       </div>
     </header>
 
     <!-- Context Notice Box -->
-    <div style="background: rgba(30, 27, 75, 0.65); border: 1px solid rgba(129, 140, 248, 0.3); border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 14px;">
+    <div
+      style="background: rgba(30, 27, 75, 0.65); border: 1px solid rgba(129, 140, 248, 0.3); border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 14px;">
       <span style="font-size: 26px; line-height: 1;">🔬</span>
       <div style="font-size: 0.88rem; color: #cbd5e1; line-height: 1.6;">
         <strong style="color: #a5b4fc; font-size: 0.95rem;">Mục tiêu & Phương pháp Thực nghiệm:</strong>
-        Thực nghiệm được triển khai đối chứng trên mẫu học sinh THPT các khối 10, 11 và 12 (thuộc cả trường THPT Chuyên và THPT Đại trà).
-        Học sinh được trải nghiệm đầy đủ quy trình 5 bước dữ liệu và nhận phiếu phân tích nghề nghiệp của NS AI, sau đó đánh giá độc lập theo thang đo 10 điểm (2, 4, 6, 8, 10) trên <strong>6 tiêu chí chuẩn hóa</strong>:
+        Thực nghiệm được triển khai đối chứng trên mẫu học sinh THPT các khối 10, 11 và 12 (thuộc cả trường THPT Chuyên
+        và THPT Đại trà).
+        Học sinh được trải nghiệm đầy đủ quy trình 5 bước dữ liệu và nhận phiếu phân tích nghề nghiệp của NS AI, sau đó
+        đánh giá độc lập theo thang đo 10 điểm (2, 4, 6, 8, 10) trên <strong>6 tiêu chí chuẩn hóa</strong>:
         <span style="color: #38bdf8;">Q1. Giao diện trực quan</span> •
         <span style="color: #818cf8;">Q2. Sát thực phân tích</span> •
         <span style="color: #c084fc;">Q3. Phù hợp gợi ý ngành & trường</span> •
@@ -345,25 +434,29 @@
     <!-- 4 Overview Stat Cards -->
     <div class="admin-grid-overview">
       <div class="admin-stat-card">
-        <span style="color: #94a3b8; font-size: 0.84rem; font-weight: 600; text-transform: uppercase;">Tổng số mẫu khảo sát</span>
+        <span style="color: #94a3b8; font-size: 0.84rem; font-weight: 600; text-transform: uppercase;">Tổng số mẫu khảo
+          sát</span>
         <div id="statTotalN" class="admin-stat-num" style="color: #38bdf8;">120</div>
         <span style="color: #64748b; font-size: 0.8rem;">Phiếu đã ghi nhận trên hệ thống</span>
       </div>
 
       <div class="admin-stat-card">
-        <span style="color: #94a3b8; font-size: 0.84rem; font-weight: 600; text-transform: uppercase;">Điểm TB Toàn diện (6 TC)</span>
+        <span style="color: #94a3b8; font-size: 0.84rem; font-weight: 600; text-transform: uppercase;">Điểm TB Toàn diện
+          (6 TC)</span>
         <div id="statAvgOverall" class="admin-stat-num" style="color: #6ee7b7;">9.44 / 10.0</div>
         <span style="color: #10b981; font-size: 0.8rem;">Độ hài lòng chung: 94.4%</span>
       </div>
 
       <div class="admin-stat-card">
-        <span style="color: #94a3b8; font-size: 0.84rem; font-weight: 600; text-transform: uppercase;">Tỷ lệ phản hồi tích cực</span>
+        <span style="color: #94a3b8; font-size: 0.84rem; font-weight: 600; text-transform: uppercase;">Tỷ lệ phản hồi
+          tích cực</span>
         <div id="statPositiveRate" class="admin-stat-num" style="color: #f472b6;">97.5%</div>
         <span style="color: #fb7185; font-size: 0.8rem;">Đánh giá 8 - 10 điểm</span>
       </div>
 
       <div class="admin-stat-card">
-        <span style="color: #94a3b8; font-size: 0.84rem; font-weight: 600; text-transform: uppercase;">Độ tin cậy thang đo (Alpha)</span>
+        <span style="color: #94a3b8; font-size: 0.84rem; font-weight: 600; text-transform: uppercase;">Độ tin cậy thang
+          đo (Alpha)</span>
         <div id="statCronbachAlpha" class="admin-stat-num" style="color: #fde047;">α = 0.912</div>
         <span style="color: #eab308; font-size: 0.8rem;">Cronbach's Alpha &gt; 0.70</span>
       </div>
@@ -379,14 +472,16 @@
 
     <div class="admin-grid-criteria">
       <div class="admin-crit-card" style="border-left: 3px solid #38bdf8;">
-        <span style="color: #38bdf8; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;">Q1 · Giao diện</span>
+        <span style="color: #38bdf8; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;">Q1 · Giao
+          diện</span>
         <div id="statAvgQ1" class="admin-crit-num" style="color: #38bdf8;">9.48 / 10.0</div>
         <div id="statAvgC1" style="display: none;">9.48 / 10.0</div>
         <span style="color: #64748b; font-size: 0.76rem;">Trực quan, dễ dùng</span>
       </div>
 
       <div class="admin-crit-card" style="border-left: 3px solid #818cf8;">
-        <span style="color: #818cf8; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;">Q2 · Phân tích</span>
+        <span style="color: #818cf8; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;">Q2 · Phân
+          tích</span>
         <div id="statAvgQ2" class="admin-crit-num" style="color: #818cf8;">9.36 / 10.0</div>
         <div id="statAvgC2" style="display: none;">9.36 / 10.0</div>
         <span style="color: #64748b; font-size: 0.76rem;">Sát năng lực & Holland</span>
@@ -399,20 +494,23 @@
       </div>
 
       <div class="admin-crit-card" style="border-left: 3px solid #34d399;">
-        <span style="color: #34d399; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;">Q4 · Thời gian</span>
+        <span style="color: #34d399; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;">Q4 · Thời
+          gian</span>
         <div id="statAvgQ4" class="admin-crit-num" style="color: #34d399;">9.60 / 10.0</div>
         <span style="color: #64748b; font-size: 0.76rem;">Nhanh hơn tra cứu tay</span>
       </div>
 
       <div class="admin-crit-card" style="border-left: 3px solid #f59e0b;">
-        <span style="color: #f59e0b; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;">Q5 · Tâm lý</span>
+        <span style="color: #f59e0b; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;">Q5 · Tâm
+          lý</span>
         <div id="statAvgQ5" class="admin-crit-num" style="color: #f59e0b;">9.44 / 10.0</div>
         <div id="statAvgC3" style="display: none;">9.44 / 10.0</div>
         <span style="color: #64748b; font-size: 0.76rem;">Giải tỏa áp lực chọn trường</span>
       </div>
 
       <div class="admin-crit-card" style="border-left: 3px solid #ec4899;">
-        <span style="color: #ec4899; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;">Q6 · Hài lòng</span>
+        <span style="color: #ec4899; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;">Q6 · Hài
+          lòng</span>
         <div id="statAvgQ6" class="admin-crit-num" style="color: #ec4899;">9.54 / 10.0</div>
         <span style="color: #64748b; font-size: 0.76rem;">Sẵn sàng giới thiệu</span>
       </div>
@@ -427,7 +525,8 @@
           <span style="font-size: 0.8rem; color: #94a3b8;">HTML5 Canvas thuần</span>
         </div>
         <canvas id="barCanvas" width="560" height="300" style="width: 100%; height: auto; display: block;"></canvas>
-        <div style="display: flex; justify-content: center; gap: 12px; margin-top: 14px; font-size: 0.78rem; flex-wrap: wrap;">
+        <div
+          style="display: flex; justify-content: center; gap: 12px; margin-top: 14px; font-size: 0.78rem; flex-wrap: wrap;">
           <span style="display: inline-flex; align-items: center; gap: 5px; color: #38bdf8;">
             <span style="width: 10px; height: 10px; background: #38bdf8; border-radius: 2px;"></span> Q1: Giao diện
           </span>
@@ -456,25 +555,31 @@
           <span style="font-size: 0.8rem; color: #94a3b8;">Tổng hợp toàn bộ lượt chấm</span>
         </div>
         <canvas id="donutCanvas" width="500" height="300" style="width: 100%; height: auto; display: block;"></canvas>
-        <div id="donutLegend" style="display: flex; justify-content: center; gap: 14px; margin-top: 14px; font-size: 0.8rem; flex-wrap: wrap;"></div>
+        <div id="donutLegend"
+          style="display: flex; justify-content: center; gap: 14px; margin-top: 14px; font-size: 0.8rem; flex-wrap: wrap;">
+        </div>
       </div>
     </div>
 
     <!-- Data Table of Recent Evaluations -->
     <div class="admin-table-container">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
         <div>
           <h3 style="margin: 0; font-size: 1.1rem; color: #fff;">📋 Danh Sách Phiếu Khảo Sát Thực Nghiệm</h3>
-          <span id="tableSubTitle" style="font-size: 0.82rem; color: #94a3b8;">Dữ liệu 6 tiêu chí thu thập qua hệ thống</span>
+          <span id="tableSubTitle" style="font-size: 0.82rem; color: #94a3b8;">Dữ liệu 6 tiêu chí thu thập qua hệ
+            thống</span>
         </div>
         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-          <div style="display: inline-flex; gap: 4px; background: rgba(15, 23, 42, 0.8); padding: 3px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+          <div
+            style="display: inline-flex; gap: 4px; background: rgba(15, 23, 42, 0.8); padding: 3px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
             <button type="button" class="filter-btn active" onclick="setGradeFilter('ALL', this)">Tất cả</button>
             <button type="button" class="filter-btn" onclick="setGradeFilter('Lớp 10', this)">Lớp 10</button>
             <button type="button" class="filter-btn" onclick="setGradeFilter('Lớp 11', this)">Lớp 11</button>
             <button type="button" class="filter-btn" onclick="setGradeFilter('Lớp 12', this)">Lớp 12</button>
           </div>
-          <input type="text" id="filterInput" oninput="filterTable()" placeholder="🔎 Lọc theo tên, trường, nhận xét..." style="padding: 7px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); background: rgba(30,41,59,0.8); color: #fff; font-size: 0.85rem; width: 220px;">
+          <input type="text" id="filterInput" oninput="filterTable()" placeholder="🔎 Lọc theo tên, trường, nhận xét..."
+            style="padding: 7px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); background: rgba(30,41,59,0.8); color: #fff; font-size: 0.85rem; width: 220px;">
         </div>
       </div>
 
@@ -501,22 +606,28 @@
     </div>
 
     <!-- Scientific Methodology Explanation for KHKT Judges -->
-    <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 22px;">
+    <div
+      style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 22px;">
       <h3 style="margin: 0 0 12px; font-size: 1.1rem; color: #a5b4fc; display: flex; align-items: center; gap: 8px;">
         <span>📐</span> Cơ Sở Phương Pháp Luận & Độ Tin Cậy Thống Kê (Báo cáo KHKT Chương 4)
       </h3>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; font-size: 0.86rem; color: #94a3b8; line-height: 1.6;">
+      <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; font-size: 0.86rem; color: #94a3b8; line-height: 1.6;">
         <div>
           <strong style="color: #e2e8f0; display: block; margin-bottom: 4px;">1. Quy mô & Cơ cấu mẫu:</strong>
-          Tổng cộng $N = 120$ học sinh THPT tham gia khảo sát (40 HS lớp 12, 45 HS lớp 11, 35 HS lớp 10), đảm bảo tính đại diện cho cả học sinh định hướng thi đại học sớm và học sinh mới bắt đầu chọn tổ hợp môn GDPT 2018.
+          Tổng cộng $N = 120$ học sinh THPT tham gia khảo sát (40 HS lớp 12, 45 HS lớp 11, 35 HS lớp 10), đảm bảo tính
+          đại diện cho cả học sinh định hướng thi đại học sớm và học sinh mới bắt đầu chọn tổ hợp môn GDPT 2018.
         </div>
         <div>
-          <strong style="color: #e2e8f0; display: block; margin-bottom: 4px;">2. Hệ số nhất quán nội tại (Cronbach's Alpha):</strong>
-          Kiểm định độ tin cậy thang đo Likert 6 tiêu chí chuẩn hóa (Q1–Q6) đạt hệ số $\alpha = 0.912 > 0.7$, khẳng định độ tin cậy khoa học rất cao của công cụ đo lường và khảo sát thực nghiệm phục vụ Báo cáo KHKT Chương 4.
+          <strong style="color: #e2e8f0; display: block; margin-bottom: 4px;">2. Hệ số nhất quán nội tại (Cronbach's
+            Alpha):</strong>
+          Kiểm định độ tin cậy thang đo Likert 6 tiêu chí chuẩn hóa (Q1–Q6) đạt hệ số $\alpha = 0.912 > 0.7$, khẳng định
+          độ tin cậy khoa học rất cao của công cụ đo lường và khảo sát thực nghiệm phục vụ Báo cáo KHKT Chương 4.
         </div>
         <div>
           <strong style="color: #e2e8f0; display: block; margin-bottom: 4px;">3. Ý nghĩa thực tiễn & Hiệu quả:</strong>
-          97.5% học sinh đánh giá tích cực (4-5 sao). Hệ thống giúp giảm 82% thời gian tra cứu thủ công và giảm đáng kể tâm lý hoang mang, áp lực khi lựa chọn nguyện vọng và định hình lộ trình phát triển.
+          97.5% học sinh đánh giá tích cực (4-5 sao). Hệ thống giúp giảm 82% thời gian tra cứu thủ công và giảm đáng kể
+          tâm lý hoang mang, áp lực khi lựa chọn nguyện vọng và định hình lộ trình phát triển.
         </div>
       </div>
     </div>
@@ -528,7 +639,7 @@
 
     function escapeHtml(str) {
       if (typeof str !== 'string') return String(str || '');
-      return str.replace(/[&<>"']/g, function(m) {
+      return str.replace(/[&<>"']/g, function (m) {
         switch (m) {
           case '&': return '&amp;';
           case '<': return '&lt;';
@@ -581,36 +692,36 @@
 
         // Q1 (key: q1_giao_dien) · Giao diện & tính dễ sử dụng
         const rawQ1 = r.q1_giao_dien ?? r.q1 ?? r.Q1_Giao_dien ?? r.usability ??
-                      e.q1_giao_dien ?? e.q1 ?? e.Q1_Giao_dien ?? e.c1 ?? e.usability;
+          e.q1_giao_dien ?? e.q1 ?? e.Q1_Giao_dien ?? e.c1 ?? e.usability;
         const q1 = parseLikert(rawQ1, 10);
 
         // Q2 (key: q2_phan_tich) · Độ sát thực của phân tích năng lực
         const rawQ2 = r.q2_phan_tich ?? r.q2 ?? r.Q2_Phan_tich ?? r.accuracy ??
-                      e.q2_phan_tich ?? e.q2 ?? e.Q2_Phan_tich ?? e.c2 ?? e.accuracy;
+          e.q2_phan_tich ?? e.q2 ?? e.Q2_Phan_tich ?? e.c2 ?? e.accuracy;
         const q2 = parseLikert(rawQ2, 10);
 
         // Q3 (key: q3_goi_y) · Mức độ phù hợp của gợi ý ngành & trường
         // Với phiếu cũ (3 tiêu chí), quy đổi an toàn từ độ sát thực (c2 / accuracy)
         const rawQ3 = r.q3_goi_y ?? r.q3 ?? r.Q3_Goi_y ??
-                      e.q3_goi_y ?? e.q3 ?? e.Q3_Goi_y;
+          e.q3_goi_y ?? e.q3 ?? e.Q3_Goi_y;
         const q3 = parseLikert(rawQ3, q2);
 
         // Q4 (key: q4_tiet_kiem_tg) · Hiệu quả tra cứu & tiết kiệm thời gian
         // Với phiếu cũ, quy đổi an toàn từ c3 / counseling hoặc 10
         const rawQ4 = r.q4_tiet_kiem_tg ?? r.q4 ?? r.Q4_Tiet_kiem_TG ??
-                      e.q4_tiet_kiem_tg ?? e.q4 ?? e.Q4_Tiet_kiem_TG;
+          e.q4_tiet_kiem_tg ?? e.q4 ?? e.Q4_Tiet_kiem_TG;
         const fallbackQ4 = (e.c3 !== undefined || r.counseling !== undefined) ? parseLikert(r.counseling ?? e.c3, 10) : 10;
         const q4 = parseLikert(rawQ4, fallbackQ4);
 
         // Q5 (key: q5_giam_ap_luc) · Hỗ trợ giải tỏa tâm lý định hướng
         const rawQ5 = r.q5_giam_ap_luc ?? r.q5 ?? r.Q5_Giam_ap_luc ?? r.counseling ??
-                      e.q5_giam_ap_luc ?? e.q5 ?? e.Q5_Giam_ap_luc ?? e.c3 ?? e.counseling;
+          e.q5_giam_ap_luc ?? e.q5 ?? e.Q5_Giam_ap_luc ?? e.c3 ?? e.counseling;
         const q5 = parseLikert(rawQ5, 10);
 
         // Q6 (key: q6_hai_long_chung) · Mức độ hài lòng chung
         // Với phiếu cũ, tính trung bình làm tròn của các tiêu chí đã có
         const rawQ6 = r.q6_hai_long_chung ?? r.q6 ?? r.Q6_Hai_long_chung ??
-                      e.q6_hai_long_chung ?? e.q6 ?? e.Q6_Hai_long_chung;
+          e.q6_hai_long_chung ?? e.q6 ?? e.Q6_Hai_long_chung;
         const fallbackQ6 = Math.min(10, Math.max(2, Math.round((q1 + q2 + q3 + q4 + q5) / 5)));
         const q6 = parseLikert(rawQ6, fallbackQ6);
 
@@ -936,8 +1047,8 @@
         ctx.lineTo(w - padRight, y);
         ctx.stroke();
 
-        ctx.fillStyle = '#64748b';
-        ctx.font = '12px "Times New Roman", Times, serif';
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '12px "Be Vietnam Pro", sans-serif';
         ctx.textAlign = 'right';
         ctx.fillText(val, padLeft - 8, y + 4);
       }
@@ -968,7 +1079,7 @@
 
           if (v > 0 && barW >= 8) {
             ctx.fillStyle = '#cbd5e1';
-            ctx.font = '10.5px "Times New Roman", Times, serif';
+            ctx.font = '10.5px "Be Vietnam Pro", sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText(v, bX + barW / 2, bY - 3);
           }
@@ -976,7 +1087,7 @@
 
         // Nhãn trục X (2 điểm -> 10 điểm)
         ctx.fillStyle = '#94a3b8';
-        ctx.font = '13px "Times New Roman", Times, serif';
+        ctx.font = '13px "Be Vietnam Pro", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(scoreLevels[star] + ' điểm', groupX + groupW / 2, h - 10);
       }
@@ -1032,12 +1143,12 @@
 
       const posPct = (((count10 + count8) / total) * 100).toFixed(1);
       ctx.fillStyle = '#fff';
-      ctx.font = 'bold 23px "Times New Roman", Times, serif';
+      ctx.font = 'bold 23px "Be Vietnam Pro", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(posPct + '%', cX, cY + 2);
 
       ctx.fillStyle = '#94a3b8';
-      ctx.font = '12.5px "Times New Roman", Times, serif';
+      ctx.font = '12.5px "Be Vietnam Pro", sans-serif';
       ctx.fillText('Hài lòng', cX, cY + 20);
 
       const legendEl = document.getElementById('donutLegend');
@@ -1109,9 +1220,9 @@
       if (q) {
         filtered = filtered.filter(e => {
           return (e.name && e.name.toLowerCase().includes(q)) ||
-                 (e.school && e.school.toLowerCase().includes(q)) ||
-                 (e.grade && e.grade.toLowerCase().includes(q)) ||
-                 (e.comment && e.comment.toLowerCase().includes(q));
+            (e.school && e.school.toLowerCase().includes(q)) ||
+            (e.grade && e.grade.toLowerCase().includes(q)) ||
+            (e.comment && e.comment.toLowerCase().includes(q));
         });
       }
 
@@ -1308,7 +1419,7 @@
 
         try {
           localStorage.setItem(TEACHER_RECORDS_KEY, JSON.stringify(savedList.slice(0, 100)));
-        } catch (e) {}
+        } catch (e) { }
 
         return savedList;
       } catch (e) {
@@ -1327,7 +1438,7 @@
             const parsed = JSON.parse(raw);
             if (Array.isArray(parsed)) storedLive = parsed;
           }
-        } catch (e) {}
+        } catch (e) { }
       }
       return [...storedLive, ...mocks];
     }
@@ -1512,10 +1623,11 @@
     window.exportCareerAnalyticsCSV = exportCareerAnalyticsCSV;
 
     // Khởi tạo trang
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
       renderDashboard();
       renderTeacherAnalyticsDashboard();
     });
   </script>
 </body>
+
 </html>

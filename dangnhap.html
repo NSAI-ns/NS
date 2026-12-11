@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -27,11 +27,11 @@
         <div class="nav-dropdown">
           <button class="nav-dropdown-trigger"><i data-lucide="bar-chart-2"></i> Đánh giá năng lực ▾</button>
           <div class="nav-dropdown-menu">
-            <a href="thongtin.html">📝 Bước 1: Thông tin</a>
-            <a href="diemso.html">📊 Bước 2: Điểm số</a>
-            <a href="sothich.html">❤️ Bước 3: Sở thích</a>
-            <a href="tinhcach.html">🧠 Bước 4: Tính cách</a>
-            <a href="muctieu.html">🎯 Bước 5: Mục tiêu</a>
+            <a href="thongtin.html">Bước 1: Thông tin</a>
+            <a href="diemso.html">Bước 2: Điểm số</a>
+            <a href="sothich.html">Bước 3: Sở thích</a>
+            <a href="tinhcach.html">Bước 4: Tính cách</a>
+            <a href="muctieu.html">Bước 5: Mục tiêu</a>
           </div>
         </div>
         <a href="truonghoc.html">Trường học</a>
@@ -46,7 +46,7 @@
         <!-- KHUNG KHI ĐÃ ĐĂNG NHẬP -->
         <section id="loggedInSection" class="glass auth-card user-profile-card" style="display: none;">
             <div class="user-profile-header">
-                <div class="user-avatar-big">👤</div>
+                <div class="user-avatar-big"><i data-lucide="user"></i></div>
                 <div>
                     <h2 id="profileUsername">Tài khoản</h2>
                     <p style="display:inline-flex;align-items:center;gap:6px;"><i data-lucide="check-circle-2"></i> Đã đồng bộ hồ sơ</p>
@@ -63,11 +63,11 @@
                     <div class="stat-val" id="statScores">Chưa nhập điểm</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-label">🧠 Tính cách</div>
+                    <div class="stat-label"><i data-lucide="brain"></i> Tính cách</div>
                     <div class="stat-val" id="statPersonality">Chưa trắc nghiệm</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-label">🎯 Mục tiêu & Nguyện vọng</div>
+                    <div class="stat-label"><i data-lucide="target"></i> Mục tiêu &amp; Nguyện vọng</div>
                     <div class="stat-val" id="statGoals">Chưa đặt mục tiêu</div>
                 </div>
             </div>
@@ -81,13 +81,13 @@
                         ✏️ Cập nhật hồ sơ
                     </a>
                     <button type="button" class="btn secondary btn-secondary" onclick="if (typeof logoutUser === 'function') logoutUser();" style="flex: 1; text-align: center; min-height: 44px; color: #ff9d9d; border-color: rgba(255,100,100,0.3);">
-                        🚪 Đăng xuất
+                        <i data-lucide="log-out"></i> Đăng xuất
                     </button>
                 </div>
             </div>
 
             <div class="export-import-section" style="margin-top:20px;padding:16px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(255,255,255,0.1);">
-              <h3 style="color:#a78bfa;margin-bottom:6px;">💾 Sao lưu &amp; Khôi phục</h3>
+              <h3 style="color:#a78bfa;margin-bottom:6px;"><i data-lucide="save"></i> Sao lưu &amp; Khôi phục</h3>
               <p style="color:#94a3b8;font-size:0.85rem;margin-bottom:12px;">Dữ liệu lưu cục bộ trên trình duyệt — xuất JSON để sao lưu an toàn.</p>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button onclick="exportProfile()" style="padding:10px 20px;background:linear-gradient(135deg,#7c3aed,#4f46e5);color:white;border:none;border-radius:8px;cursor:pointer;font-weight:600;">📤 Xuất hồ sơ (JSON)</button>
@@ -131,6 +131,13 @@
                     </div>
                 </div>
 
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -2px 0 12px; font-size: 13px; color: #cbd5e1;">
+                    <label style="display: inline-flex; align-items: center; gap: 7px; cursor: pointer; user-select: none;">
+                        <input type="checkbox" id="rememberMeCheck" checked style="width: 15px; height: 15px; accent-color: #7c3aed; cursor: pointer;">
+                        <span>Ghi nhớ tên đăng nhập sau khi đăng xuất</span>
+                    </label>
+                </div>
+                <div id="savedAccountsBox" style="display: none; margin-bottom: 12px; text-align: left;"></div>
                 <button type="submit" class="btn primary btn-primary auth-btn-full" style="min-height: 44px;">
                     <i data-lucide="rocket"></i> Đăng nhập
                 </button>
@@ -152,7 +159,7 @@
                 </div>
 
                 <div class="auth-hint">
-                    ✨ Chỉ cần tên đăng nhập &amp; mật khẩu — không cần email hay số điện thoại.
+                    <i data-lucide="sparkles"></i> Chỉ cần tên đăng nhập &amp; mật khẩu — không cần email hay số điện thoại.
                 </div>
 
                 <button type="submit" class="btn primary btn-primary auth-btn-full" style="min-height: 44px;">
@@ -268,6 +275,12 @@ function handleLoginSubmit(e) {
     const user = document.getElementById('loginUser').value;
     const pass = document.getElementById('loginPass').value;
 
+    const rememberEl = document.getElementById('rememberMeCheck');
+    const remember = rememberEl ? rememberEl.checked : true;
+    try {
+        localStorage.setItem('ns_remember_username', remember ? 'true' : 'false');
+        if (!remember) localStorage.removeItem('ns_last_username');
+    } catch (err) {}
     const res = loginUser(user, pass);
     if (!res.success) {
         showAlert(res.message, 'error');
@@ -372,6 +385,53 @@ function checkUserSession() {
     } else {
         if (loggedInSec) loggedInSec.style.display = 'none';
         if (authFormSec) authFormSec.style.display = 'block';
+        if (typeof initRememberedAccountUI === 'function') initRememberedAccountUI();
+    }
+}
+
+function initRememberedAccountUI() {
+    const loginUserEl = document.getElementById('loginUser');
+    const rememberEl = document.getElementById('rememberMeCheck');
+    const savedBox = document.getElementById('savedAccountsBox');
+    let rememberPref = true;
+    try {
+        rememberPref = localStorage.getItem('ns_remember_username') !== 'false';
+        if (rememberEl) rememberEl.checked = rememberPref;
+        const lastUser = localStorage.getItem('ns_last_username') || '';
+        if (rememberPref && lastUser && loginUserEl && !loginUserEl.value) {
+            loginUserEl.value = lastUser;
+        }
+    } catch (e) {}
+
+    if (rememberEl && !rememberEl.dataset.bound) {
+        rememberEl.dataset.bound = 'true';
+        rememberEl.addEventListener('change', () => {
+            try {
+                localStorage.setItem('ns_remember_username', rememberEl.checked ? 'true' : 'false');
+                if (!rememberEl.checked) localStorage.removeItem('ns_last_username');
+            } catch (e) {}
+        });
+    }
+
+    if (savedBox && typeof getAllAccounts === 'function') {
+        const accounts = getAllAccounts() || {};
+        const names = Object.keys(accounts);
+        if (names.length > 0) {
+            savedBox.style.display = 'block';
+            savedBox.innerHTML = `
+                <div style="font-size: 12px; color: #94a3b8; margin-bottom: 6px;">Tài khoản đã lưu trên máy này:</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                    ${names.map(u => `
+                        <button type="button" onclick="(function(){var el=document.getElementById('loginUser');if(el){el.value='${u.replace(/'/g, "\\'")}';} var pw=document.getElementById('loginPass');if(pw)pw.focus();})()"
+                            style="padding: 4px 10px; border-radius: 9999px; border: 1px solid rgba(167,139,250,0.35); background: rgba(124,58,237,0.14); color: #e2e8f0; font-size: 12.5px; cursor: pointer;">
+                            👤 ${u}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        } else {
+            savedBox.style.display = 'none';
+        }
     }
 }
 

@@ -355,11 +355,30 @@ function normalizeAcademicProfile(rawObj, fallbackGoals = null) {
           ? g.abroadBudget
           : (Object.prototype.hasOwnProperty.call(g, 'budgetUsdPerYear') ? g.budgetUsdPerYear : detail.budgetUsdPerYear)))
   );
+  const resolvedSubjects = (() => {
+    if (Array.isArray(src.cacMon) && src.cacMon.length) return src.cacMon.slice();
+    if (Array.isArray(g.cacMon) && g.cacMon.length) return g.cacMon.slice();
+    if (comboVal && typeof window !== 'undefined' && typeof window.getCombinationDetails === 'function') {
+      const det = window.getCombinationDetails(comboVal);
+      if (det && Array.isArray(det.subjects) && det.subjects.length) return det.subjects.slice();
+    }
+    try {
+      const savedSubs = localStorage.getItem('ns_cacMon');
+      if (savedSubs) {
+        const parsed = JSON.parse(savedSubs);
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      }
+    } catch (e) { }
+    return [];
+  })();
+
   return {
     goalMode: studyPath,
     studyPath: studyPath,
     targetCombo: comboVal,
     admissionCombo: comboVal,
+    maToHop: comboVal,
+    cacMon: resolvedSubjects,
     gpaThpt: gpaThptVal,
     gpaHocBa: gpaHocBaVal,
     expectedComboScore: normalizeNullableNumber(pick('expectedComboScore')),
@@ -956,7 +975,7 @@ function read(key) {
 }
 
 function resetAllData(showMessage = true) {
-  const preservedKeys = ['ns_accounts', 'ns_current_user', 'ns_chat_sessions', 'ns_current_chat_id', 'ns_topbar_collapsed'];
+  const preservedKeys = ['ns_accounts', 'ns_current_user', 'ns_last_username', 'ns_remember_username', 'ns_chat_sessions', 'ns_current_chat_id', 'ns_topbar_collapsed'];
   Object.keys(localStorage)
     .filter(k => k.startsWith(NS_PREFIX) && !preservedKeys.includes(k))
     .forEach(k => localStorage.removeItem(k));
@@ -1258,6 +1277,9 @@ function loginUser(username, password) {
 
   // Lưu trạng thái đăng nhập chính thức
   localStorage.setItem('ns_current_user', acc.username);
+  if (localStorage.getItem('ns_remember_username') !== 'false') {
+    localStorage.setItem('ns_last_username', acc.username);
+  }
   if (typeof window !== 'undefined') window.currentUser = acc.username;
   if (typeof updateStepGateNavUI === 'function') updateStepGateNavUI();
 
@@ -1270,8 +1292,12 @@ function loginUser(username, password) {
 
 // ĐĂNG XUẤT
 function logoutUser(redirectTo = 'dangnhap.html') {
-  if (getCurrentUser()) {
+  const activeUser = getCurrentUser();
+  if (activeUser) {
     syncCurrentProfileToAccount();
+    if (localStorage.getItem('ns_remember_username') !== 'false') {
+      try { localStorage.setItem('ns_last_username', activeUser); } catch (e) { }
+    }
   }
   localStorage.removeItem('ns_current_user');
   if (typeof window !== 'undefined') window.currentUser = null;
@@ -3739,50 +3765,50 @@ function analyzeCareer(overrideScores = null, overrideProfile = null) {
       ? x.competencyGaps.topStrengths.map(s => `${s.short} (${s.userScore10}/10)`).slice(0, 2).join(', ')
       : 'nền tảng ổn định';
     const xaiReason1 = relevantSubjects.length
-        ? `<strong>Điểm số:</strong> ${relevantSubjects.join(', ')} — hợp tổ hợp <strong>${x.bestCombo}</strong>.`
-        : (vals.length
-        ?`<strong>Điểm số:</strong> TB ${generalAvg.toFixed(1)}/10 — phù hợp tổ hợp <strong>${x.bestCombo}</strong>.`
+      ? `<strong>Điểm số:</strong> ${relevantSubjects.join(', ')} — hợp tổ hợp <strong>${x.bestCombo}</strong>.`
+      : (vals.length
+        ? `<strong>Điểm số:</strong> TB ${generalAvg.toFixed(1)}/10 — phù hợp tổ hợp <strong>${x.bestCombo}</strong>.`
         : `<strong>Điểm số:</strong> Xét tuyển tổ hợp <strong>${x.bestCombo}</strong>.`);
 
-  const mbtiTag = (mbti && mbti.type) ? ` · ${mbti.type}` : '';
-  const xaiReason2 = `<strong>Tính cách:</strong> Cosine <strong>${x.cosinePercent}%</strong>${mbtiTag} — nổi trội ${topStrAxes}.`;
+    const mbtiTag = (mbti && mbti.type) ? ` · ${mbti.type}` : '';
+    const xaiReason2 = `<strong>Tính cách:</strong> Cosine <strong>${x.cosinePercent}%</strong>${mbtiTag} — nổi trội ${topStrAxes}.`;
 
-  let xaiReason3 = '';
-  if (x.matchedGoalKeys && x.matchedGoalKeys.length && x.matchedHobbyKeys && x.matchedHobbyKeys.length) {
-    xaiReason3 = `<strong>Sở thích &amp; Mục tiêu:</strong> Khớp "${x.matchedGoalKeys[0]}" &amp; "${x.matchedHobbyKeys.slice(0, 2).join(', ')}".`;
-  } else if (x.matchedGoalKeys && x.matchedGoalKeys.length) {
-    xaiReason3 = `<strong>Mục tiêu:</strong> Đúng định hướng "${x.matchedGoalKeys[0]}".`;
-  } else if (x.matchedHobbyKeys && x.matchedHobbyKeys.length) {
-    xaiReason3 = `<strong>Sở thích:</strong> Hợp "${x.matchedHobbyKeys.slice(0, 2).join(', ')}".`;
-  } else {
-    xaiReason3 = `<strong>Định hướng:</strong> Độ lệch năng lực thấp so với chuẩn ngành.`;
-  }
-  x.xaiReasons = [xaiReason1, xaiReason2, xaiReason3];
+    let xaiReason3 = '';
+    if (x.matchedGoalKeys && x.matchedGoalKeys.length && x.matchedHobbyKeys && x.matchedHobbyKeys.length) {
+      xaiReason3 = `<strong>Sở thích &amp; Mục tiêu:</strong> Khớp "${x.matchedGoalKeys[0]}" &amp; "${x.matchedHobbyKeys.slice(0, 2).join(', ')}".`;
+    } else if (x.matchedGoalKeys && x.matchedGoalKeys.length) {
+      xaiReason3 = `<strong>Mục tiêu:</strong> Đúng định hướng "${x.matchedGoalKeys[0]}".`;
+    } else if (x.matchedHobbyKeys && x.matchedHobbyKeys.length) {
+      xaiReason3 = `<strong>Sở thích:</strong> Hợp "${x.matchedHobbyKeys.slice(0, 2).join(', ')}".`;
+    } else {
+      xaiReason3 = `<strong>Định hướng:</strong> Độ lệch năng lực thấp so với chuẩn ngành.`;
+    }
+    x.xaiReasons = [xaiReason1, xaiReason2, xaiReason3];
 
-  x.reason = `Điểm phù hợp (${x.score}% · Cosine ${x.cosinePercent}%) được tổng hợp minh bạch từ Học thuật (${x.xaiBreakdown.academicPct}%), Tính cách RIASEC/MBTI (${x.xaiBreakdown.personalityPct}%) và Sở thích/Mục tiêu (${x.xaiBreakdown.interestPct}%).`;
-});
+    x.reason = `Điểm phù hợp (${x.score}% · Cosine ${x.cosinePercent}%) được tổng hợp minh bạch từ Học thuật (${x.xaiBreakdown.academicPct}%), Tính cách RIASEC/MBTI (${x.xaiBreakdown.personalityPct}%) và Sở thích/Mục tiêu (${x.xaiBreakdown.interestPct}%).`;
+  });
 
-const displayGoal = goals.dreamMajor
-  ? goals.dreamMajor
-  : (goals.selected && goals.selected.length
-    ? goals.selected.join(', ')
-    : (goals.dreamCareer
-      || (goals.noGoal === true
-        ? 'Chưa đặt mục tiêu — NS AI gợi ý dựa trên điểm số, sở thích và tính cách'
-        : 'Khám phá ngành nghề')));
+  const displayGoal = goals.dreamMajor
+    ? goals.dreamMajor
+    : (goals.selected && goals.selected.length
+      ? goals.selected.join(', ')
+      : (goals.dreamCareer
+        || (goals.noGoal === true
+          ? 'Chưa đặt mục tiêu — NS AI gợi ý dựa trên điểm số, sở thích và tính cách'
+          : 'Khám phá ngành nghề')));
 
-return {
-  province: info.province,
-  grade: info.grade,
-  goals: goals.selected || [],
-  goalText: displayGoal,
-  selfReflect: selfReflect,
-  isDefaultOverview: isDefaultOverview,
-  algorithm: 'CosineSimilarity-9D-v2',
-  competencyAxes: COMPETENCY_AXES,
-  userVector: userVector,
-  results: result.slice(0, 6)
-};
+  return {
+    province: info.province,
+    grade: info.grade,
+    goals: goals.selected || [],
+    goalText: displayGoal,
+    selfReflect: selfReflect,
+    isDefaultOverview: isDefaultOverview,
+    algorithm: 'CosineSimilarity-9D-v2',
+    competencyAxes: COMPETENCY_AXES,
+    userVector: userVector,
+    results: result.slice(0, 6)
+  };
 }
 
 
@@ -4845,6 +4871,259 @@ if (typeof window !== 'undefined') {
     } else {
       initProgressAndIcons();
     }
+  }
+})();
+
+// ============================================================================
+// HỆ THỐNG LỌC TRƯỜNG ĐÀO TẠO THEO NGÀNH NGHIÊM NGẶT (3 BƯỚC: NGÀNH -> TỔ HỢP -> ĐIỂM CHUẨN)
+// Cấm ghép bừa trường không đào tạo ngành hoặc khác khối chuyên ngành!
+// ============================================================================
+(function initStrictSchoolMajorMatcher() {
+  const CAREER_STRICT_MAJOR_KEYWORDS = {
+    'Hàng không & Hàng hải': ['hàng không', 'hàng hải', 'tàu biển', 'tàu thủy', 'quản lý hoạt động bay', 'kỹ thuật đóng tàu', 'vũ trụ', 'phi công'],
+    'Y khoa / Dược học & Khoa học sức khỏe': ['y khoa', 'y đa khoa', 'dược học', 'răng hàm mặt', 'y học cổ truyền', 'y tế công cộng', 'bác sĩ', 'dược sĩ', 'y dự phòng'],
+    'Điều dưỡng & Kỹ thuật Y sinh': ['điều dưỡng', 'kỹ thuật y sinh', 'hộ sinh', 'phục hồi chức năng', 'xét nghiệm y học', 'hình ảnh y học'],
+    'Luật / Ngoại giao & Khoa học xã hội': ['luật', 'ngoại giao', 'quan hệ quốc tế', 'chính trị học', 'xã hội học', 'hành chính', 'đông phương học'],
+    'Công an & Quân đội': ['công an', 'quân đội', 'an ninh', 'cảnh sát', 'quốc phòng', 'quân sự', 'biên phòng', 'hậu cần', 'phòng cháy'],
+    'Sư phạm & Quản lý giáo dục': ['sư phạm', 'giáo dục tiểu học', 'giáo dục mầm non', 'quản lý giáo dục', 'giáo dục đặc biệt'],
+    'Công nghệ thông tin & Lập trình phần mềm': ['công nghệ thông tin', 'cntt', 'kỹ thuật phần mềm', 'an toàn thông tin', 'hệ thống thông tin', 'mạng máy tính', 'tin học'],
+    'Khoa học máy tính & Trí tuệ nhân tạo (AI)': ['khoa học máy tính', 'trí tuệ nhân tạo', 'khoa học dữ liệu', 'robotics', 'học máy', 'machine learning'],
+    'Kỹ thuật / Cơ điện tử & Tự động hóa': ['cơ điện tử', 'tự động hóa', 'cơ khí', 'chế tạo máy', 'ô tô', 'kỹ thuật điều khiển', 'robot'],
+    'Điện - Điện tử & Năng lượng tái tạo': ['điện - điện tử', 'kỹ thuật điện', 'điện tử viễn thông', 'vi mạch', 'bán dẫn', 'năng lượng tái tạo'],
+    'Kiến trúc & Thiết kế nội thất': ['kiến trúc', 'nội thất', 'quy hoạch đô thị', 'cảnh quan'],
+    'Xây dựng & Quản lý dự án': ['xây dựng', 'cầu đường', 'hạ tầng', 'kinh tế xây dựng', 'quản lý dự án'],
+    'Kinh tế / Quản trị kinh doanh & Marketing': ['kinh tế', 'quản trị kinh doanh', 'marketing', 'thương mại điện tử', 'kinh doanh quốc tế', 'quản trị nhân lực'],
+    'Tài chính - Ngân hàng & Kế toán - Kiểm toán': ['tài chính', 'ngân hàng', 'kế toán', 'kiểm toán', 'bảo hiểm', 'fintech'],
+    'Logistics & Quản trị chuỗi cung ứng': ['logistics', 'chuỗi cung ứng', 'xuất nhập khẩu', 'kinh tế vận tải', 'khai thác vận tải'],
+    'Nông nghiệp công nghệ cao & Công nghệ thực phẩm': ['nông nghiệp', 'công nghệ thực phẩm', 'thú y', 'lâm nghiệp', 'thủy sản', 'chăn nuôi', 'trồng trọt', 'công nghệ sinh học'],
+    'Môi trường & Khoa học bền vững': ['môi trường', 'tài nguyên', 'khí hậu', 'quản lý đất đai'],
+    'Tâm lý học & Dịch vụ tham vấn / Xã hội': ['tâm lý', 'công tác xã hội', 'tham vấn'],
+    'Truyền thông / Báo chí & Quan hệ công chúng (PR)': ['truyền thông', 'báo chí', 'quan hệ công chúng', 'đa phương tiện'],
+    'Thiết kế đồ họa / Mỹ thuật số & Đa phương tiện': ['thiết kế đồ họa', 'mỹ thuật', 'hội họa', 'thiết kế thời trang', 'hoạt hình', 'đồ họa'],
+    'Âm nhạc, Biểu diễn & Nghệ thuật sân khấu': ['âm nhạc', 'thanh nhạc', 'nhạc cụ', 'sân khấu', 'điện ảnh', 'diễn viên', 'biểu diễn'],
+    'Thể thao & Khoa học vận động': ['thể dục', 'thể thao', 'huấn luyện', 'giáo dục thể chất'],
+    'Du lịch / Quản trị khách sạn & Dịch vụ F&B': ['du lịch', 'khách sạn', 'lữ hành', 'nhà hàng', 'ẩm thực'],
+    'Ngôn ngữ học & Biên phiên dịch quốc tế': ['ngôn ngữ anh', 'ngôn ngữ trung', 'ngôn ngữ nhật', 'ngôn ngữ hàn', 'ngôn ngữ pháp', 'ngôn ngữ đức', 'ngôn ngữ nga', 'ngôn ngữ học', 'biên phiên dịch', 'tiếng anh thương mại']
+  };
+
+  function getKeywordsForCareer(careerName) {
+    const cRaw = String(careerName || '').trim();
+    if (!cRaw) return [];
+    if (CAREER_STRICT_MAJOR_KEYWORDS[cRaw]) return CAREER_STRICT_MAJOR_KEYWORDS[cRaw];
+    const cLow = cRaw.toLowerCase();
+    for (const [k, kws] of Object.entries(CAREER_STRICT_MAJOR_KEYWORDS)) {
+      if (k.toLowerCase() === cLow || k.toLowerCase().includes(cLow) || cLow.includes(k.toLowerCase().split('/')[0].trim())) {
+        return kws;
+      }
+    }
+    return cLow.split(/[\/&,()]+/).map(x => x.trim()).filter(x => x.length >= 3);
+  }
+
+  function getMajorName(m) {
+    if (typeof m === 'string') return m.trim();
+    if (m && typeof m === 'object') return String(m.majorName || m.name || '').trim();
+    return '';
+  }
+
+  function strictMatchCareerMajor(majorItem, careerName) {
+    if (majorItem && typeof majorItem === 'object' && majorItem.industryGroup) {
+      const ig = String(majorItem.industryGroup).toLowerCase().trim();
+      const cTarget = String(careerName || '').toLowerCase().trim();
+      if (ig && cTarget && (ig === cTarget || ig.includes(cTarget) || cTarget.includes(ig.split('/')[0].trim()))) {
+        return true;
+      }
+    }
+    const mLow = getMajorName(majorItem).toLowerCase();
+    const cLow = String(careerName || '').toLowerCase().trim();
+    if (!mLow || !cLow) return false;
+    // Loại bỏ các tên ngành quá chung chung không đủ căn cứ định danh
+    if (/^(khoa học|kỹ thuật|kinh tế|công nghệ|xã hội|nghệ thuật)$/i.test(mLow)) return false;
+
+    const kws = getKeywordsForCareer(careerName);
+    return kws.some(kw => mLow.includes(kw));
+  }
+
+  function majorMatchesCombo(m, code, schFallbackCombos) {
+    if (!code || code === 'CUSTOM') return true;
+    if (m && typeof m === 'object' && Array.isArray(m.combinations) && m.combinations.length > 0) {
+      return m.combinations.map(c => String(c).toUpperCase()).includes(code);
+    }
+    if (Array.isArray(schFallbackCombos) && schFallbackCombos.length > 0) {
+      return schFallbackCombos.map(c => String(c).toUpperCase()).includes(code);
+    }
+    return true;
+  }
+
+  function schoolMatchesCombo(sch, comboCode, matchedMajors) {
+    const code = String(comboCode || '').trim().toUpperCase();
+    if (!code || code === 'CUSTOM') return true;
+    const combos = Array.isArray(sch.combinations)
+      ? sch.combinations
+      : (Array.isArray(sch.toHop) ? sch.toHop : (Array.isArray(sch.applicableCombos) ? sch.applicableCombos : null));
+    const benchCombos = (sch.benchmarks && Array.isArray(sch.benchmarks.comboBenchmarks))
+      ? sch.benchmarks.comboBenchmarks.map(b => String(b.combo || '').toUpperCase())
+      : [];
+
+    if (Array.isArray(matchedMajors) && matchedMajors.length > 0) {
+      const hasObjCombos = matchedMajors.some(m => m && typeof m === 'object' && Array.isArray(m.combinations) && m.combinations.length > 0);
+      if (hasObjCombos) {
+        return matchedMajors.some(m => majorMatchesCombo(m, code, combos));
+      }
+    }
+
+    if (combos && combos.length > 0) {
+      const upperCombos = combos.map(c => String(c).toUpperCase());
+      return upperCombos.includes(code) || benchCombos.includes(code);
+    }
+    if (benchCombos.length > 0) {
+      return benchCombos.includes(code);
+    }
+    return true;
+  }
+
+  function extractSchoolBenchmarkForCombo(sch, comboCode, matchedMajors) {
+    const code = String(comboCode || '').trim().toUpperCase();
+    if (Array.isArray(matchedMajors) && matchedMajors.length > 0) {
+      const objMajors = matchedMajors.filter(m => m && typeof m === 'object' && Number.isFinite(Number(m.cutoffScore)));
+      if (objMajors.length > 0) {
+        const comboMatched = (code && code !== 'CUSTOM')
+          ? objMajors.filter(m => Array.isArray(m.combinations) && m.combinations.map(c => String(c).toUpperCase()).includes(code))
+          : objMajors;
+        const pick = comboMatched.length > 0 ? comboMatched : objMajors;
+        const avg = pick.reduce((sum, m) => sum + Number(m.cutoffScore), 0) / pick.length;
+        return Number(avg.toFixed(1));
+      }
+    }
+    if (sch.benchmarks && Array.isArray(sch.benchmarks.comboBenchmarks) && sch.benchmarks.comboBenchmarks.length) {
+      const exact = sch.benchmarks.comboBenchmarks.find(b => String(b.combo || '').toUpperCase() === code);
+      if (exact && Number.isFinite(Number(exact.score))) return Number(exact.score);
+      const firstValid = sch.benchmarks.comboBenchmarks.find(b => Number.isFinite(Number(b.score)));
+      if (firstValid) return Number(firstValid.score);
+    }
+    if (sch.score_range) {
+      const nums = String(sch.score_range).match(/\d+(?:\.\d+)?/g);
+      if (nums && nums.length) {
+        const vals = nums.map(Number).filter(n => n >= 10 && n <= 30.5);
+        if (vals.length) {
+          return Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1));
+        }
+      }
+    }
+    return null;
+  }
+
+  function filterSchoolsForCareerStrict(opts) {
+    const o = opts || {};
+    const careerName = o.careerName || '';
+    const comboCode = o.comboCode || '';
+    const codeUpper = String(comboCode || '').trim().toUpperCase();
+    const userScore = (o.userScore != null && Number.isFinite(Number(o.userScore))) ? Number(o.userScore) : null;
+    const province = String(o.province || '').toLowerCase().trim();
+    const pool = Array.isArray(o.schools) ? o.schools : ((typeof window !== 'undefined' && Array.isArray(window.DEFAULT_SCHOOLS_DATA)) ? window.DEFAULT_SCHOOLS_DATA : []);
+
+    // Bước 1: Lọc cứng theo Ngành đào tạo thực tế (BẮT BUỘC)
+    const step1 = [];
+    pool.forEach(sch => {
+      if (!sch || typeof sch !== 'object') return;
+      const majors = Array.isArray(sch.majors) ? sch.majors : (Array.isArray(sch.nganhDaoTao) ? sch.nganhDaoTao : []);
+      const matchedMajors = majors.filter(m => strictMatchCareerMajor(m, careerName));
+      if (matchedMajors.length > 0) {
+        step1.push({ sch, matchedMajors });
+      }
+    });
+
+    if (step1.length === 0) {
+      return {
+        schools: [],
+        reachList: [],
+        matchList: [],
+        safetyList: [],
+        emptyReason: `Chưa có trường đào tạo ngành "${careerName}" trong dữ liệu hệ thống.`
+      };
+    }
+
+    // Bước 2: Lọc theo Tổ hợp môn xét tuyển của chính ngành đó
+    const step2 = [];
+    step1.forEach(item => {
+      if (!schoolMatchesCombo(item.sch, comboCode, item.matchedMajors)) return;
+      const schCombos = Array.isArray(item.sch.combinations) ? item.sch.combinations : [];
+      const comboMatchedMajors = (codeUpper && codeUpper !== 'CUSTOM')
+        ? item.matchedMajors.filter(m => majorMatchesCombo(m, codeUpper, schCombos))
+        : item.matchedMajors;
+      step2.push({
+        sch: item.sch,
+        matchedMajors: comboMatchedMajors.length > 0 ? comboMatchedMajors : item.matchedMajors
+      });
+    });
+
+    if (step2.length === 0) {
+      return {
+        schools: [],
+        reachList: [],
+        matchList: [],
+        safetyList: [],
+        emptyReason: `Chưa có trường đào tạo ngành "${careerName}" xét tuyển tổ hợp ${comboCode}.`
+      };
+    }
+
+    // Bước 3: So sánh điểm chuẩn (thang 30) & Phân tầng chiến thuật (Mục tiêu / Vừa sức / An toàn)
+    const enriched = step2.map(item => {
+      const sch = item.sch;
+      const benchScore = extractSchoolBenchmarkForCombo(sch, comboCode, item.matchedMajors);
+      const diff = (userScore !== null && benchScore !== null) ? Number((userScore - benchScore).toFixed(1)) : null;
+      let tier = 'match';
+      if (diff !== null) {
+        if (diff < -1.0) tier = 'reach';
+        else if (diff >= 1.5) tier = 'safety';
+        else tier = 'match';
+      } else if (benchScore !== null) {
+        if (benchScore >= 26.5) tier = 'reach';
+        else if (benchScore < 23.0) tier = 'safety';
+        else tier = 'match';
+      }
+
+      const schProv = String(sch.province || sch.region || '').toLowerCase();
+      const isDirectLocal = Boolean(province && schProv && (schProv.includes(province) || province.includes(schProv)));
+      const firstNoteObj = item.matchedMajors.find(m => m && typeof m === 'object' && m.scoreNote);
+      const majorCombos = Array.from(new Set(item.matchedMajors.flatMap(m => (m && typeof m === 'object' && Array.isArray(m.combinations)) ? m.combinations : [])));
+
+      return {
+        ...sch,
+        majors: Array.isArray(sch.majors) ? sch.majors : (sch.nganhDaoTao || []),
+        matchedMajorObjs: item.matchedMajors,
+        matchedMajors: item.matchedMajors.map(getMajorName),
+        majorCombinations: majorCombos.length > 0 ? majorCombos : (Array.isArray(sch.combinations) ? sch.combinations : []),
+        scoreNote: firstNoteObj ? firstNoteObj.scoreNote : '',
+        benchScore: benchScore !== null ? benchScore : 22.5,
+        benchCombo: comboCode || (majorCombos[0]) || (Array.isArray(sch.combinations) && sch.combinations[0]) || 'A00',
+        diff,
+        tier,
+        isDirectLocal,
+        hasMajor: true
+      };
+    });
+
+    enriched.sort((a, b) => {
+      if (a.isDirectLocal !== b.isDirectLocal) return Number(b.isDirectLocal) - Number(a.isDirectLocal);
+      if (a.matchedMajors.length !== b.matchedMajors.length) return b.matchedMajors.length - a.matchedMajors.length;
+      return (b.benchScore || 0) - (a.benchScore || 0);
+    });
+
+    return {
+      schools: enriched,
+      reachList: enriched.filter(s => s.tier === 'reach'),
+      matchList: enriched.filter(s => s.tier === 'match'),
+      safetyList: enriched.filter(s => s.tier === 'safety'),
+      emptyReason: ''
+    };
+  }
+
+  if (typeof window !== 'undefined') {
+    window.getMajorName = getMajorName;
+    window.CAREER_STRICT_MAJOR_KEYWORDS = CAREER_STRICT_MAJOR_KEYWORDS;
+    window.strictMatchCareerMajor = strictMatchCareerMajor;
+    window.schoolMatchesCombo = schoolMatchesCombo;
+    window.filterSchoolsForCareerStrict = filterSchoolsForCareerStrict;
   }
 })();
 

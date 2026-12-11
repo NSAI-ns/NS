@@ -605,6 +605,7 @@
 </main>
 
 
+<script src="combinations.js"></script>
 <script src="main.js"></script>
 
 <script>
@@ -1687,6 +1688,9 @@ function saveGoalsAndContinue(event) {
 
 updateEvaluation();
 renderBookmarkedSchools();
+if (typeof createCombinationPicker === 'function') {
+    window._targetComboPicker = createCombinationPicker({ inputEl: 'targetCombo' });
+}
 
 </script>
 

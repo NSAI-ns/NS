@@ -87,6 +87,7 @@ onclick="saveScores()">Lưu &amp; tiếp tục →</button>
 </main>
 
 
+<script src="combinations.js"></script>
 <script src="main.js"></script>
 
 
@@ -813,8 +814,14 @@ function restorePreviousConversion() {
 }
 
 function initScoreConverter() {
+  if (typeof window !== 'undefined' && window.COMBO_SUBJECTS) {
+    Object.assign(CONV_COMBOS, window.COMBO_SUBJECTS);
+  }
   renderScoreConverterUI();
   restorePreviousConversion();
+  if (typeof createCombinationPicker === 'function') {
+    window._convComboPicker = createCombinationPicker({ inputEl: 'convComboSelect', onSelect: function() { if (typeof runScoreConversion === 'function') runScoreConversion(); } });
+  }
 }
 
 initScoreConverter();

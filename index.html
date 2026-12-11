@@ -25,11 +25,11 @@
       <div class="nav-dropdown">
         <button class="nav-dropdown-trigger"><i data-lucide="bar-chart-2"></i> Đánh giá năng lực ▾</button>
         <div class="nav-dropdown-menu">
-          <a href="dangnhap.html?redirect=thongtin.html" data-target="thongtin.html">📝 Bước 1: Thông tin</a>
-          <a href="dangnhap.html?redirect=diemso.html" data-target="diemso.html">📊 Bước 2: Điểm số</a>
-          <a href="dangnhap.html?redirect=sothich.html" data-target="sothich.html">❤️ Bước 3: Sở thích</a>
-          <a href="dangnhap.html?redirect=tinhcach.html" data-target="tinhcach.html">🧠 Bước 4: Tính cách</a>
-          <a href="dangnhap.html?redirect=muctieu.html" data-target="muctieu.html">🎯 Bước 5: Mục tiêu</a>
+          <a href="dangnhap.html?redirect=thongtin.html" data-target="thongtin.html">Bước 1: Thông tin</a>
+          <a href="dangnhap.html?redirect=diemso.html" data-target="diemso.html">Bước 2: Điểm số</a>
+          <a href="dangnhap.html?redirect=sothich.html" data-target="sothich.html">Bước 3: Sở thích</a>
+          <a href="dangnhap.html?redirect=tinhcach.html" data-target="tinhcach.html">Bước 4: Tính cách</a>
+          <a href="dangnhap.html?redirect=muctieu.html" data-target="muctieu.html">Bước 5: Mục tiêu</a>
         </div>
       </div>
       <a href="dangnhap.html?redirect=truonghoc.html" data-target="truonghoc.html">Trường học</a>
@@ -64,7 +64,7 @@
         <div class="home-auth-left" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
           <div
             style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #7c3aed, #4f46e5); display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4); flex-shrink: 0;">
-            👤
+            <i data-lucide="user"></i>
           </div>
           <div>
             <div style="display: flex; align-items: center; gap: 8px;">
@@ -89,12 +89,12 @@
           <button type="button" onclick="exportProfile()" class="home-auth-btn"
             style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px;"
             title="Xuất file JSON sao lưu hồ sơ">
-            💾 Sao lưu
+            <i data-lucide="save"></i> Sao lưu
           </button>
           <label class="home-auth-btn"
             style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px; margin: 0;"
             title="Nhập file JSON đã lưu">
-            📂 Khôi phục <input type="file" accept=".json" onchange="importProfile(event)" style="display: none;">
+            <i data-lucide="folder-open"></i> Khôi phục <input type="file" accept=".json" onchange="importProfile(event)" style="display: none;">
           </label>
           <button type="button" onclick="confirmResetProfile()" class="home-auth-btn"
             style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px;"
@@ -104,29 +104,29 @@
           <button type="button" onclick="confirmDeleteAllData()" class="home-auth-btn"
             style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fecaca; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px;"
             title="Xóa toàn bộ dữ liệu trên máy này">
-            🗑️ Xóa hết
+            <i data-lucide="trash-2"></i> Xóa hết
           </button>
           <a id="homeLoginBtn" href="dangnhap.html?tab=login" class="home-auth-btn"
             style="min-height: 44px; padding: 0 14px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(99, 102, 241, 0.2); border: 1px solid rgba(129, 140, 248, 0.45); color: #e0e7ff; text-decoration: none; white-space: nowrap; transition: 0.2s; gap: 5px;"
             title="Đăng nhập tài khoản">
-            🔑 Đăng nhập
+            <i data-lucide="key-round"></i> Đăng nhập
           </a>
           <a id="homeRegisterBtn" href="dangnhap.html?tab=register" class="home-auth-btn"
             style="min-height: 44px; padding: 0 14px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: linear-gradient(135deg, #7c3aed, #4f46e5); border: 1px solid rgba(167, 139, 250, 0.45); color: #fff; text-decoration: none; white-space: nowrap; transition: 0.2s; gap: 5px; box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);"
             title="Đăng ký tài khoản mới">
-            ✨ Đăng ký
+            <i data-lucide="sparkles"></i> Đăng ký
           </a>
           <a id="homeAccountBtn" href="dangnhap.html" class="home-auth-btn"
             style="min-height: 44px; padding: 0 14px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: none; align-items: center; justify-content: center; box-sizing: border-box; background: linear-gradient(135deg, #7c3aed, #4f46e5); border: 1px solid rgba(167, 139, 250, 0.4); color: #fff; text-decoration: none; white-space: nowrap; transition: 0.2s; gap: 5px; box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);"
             title="Quản lý tài khoản">
-            👤 Tài khoản
+            <i data-lucide="user"></i> Tài khoản
           </a>
           <button type="button" id="homeLogoutBtn"
             onclick="if(typeof logoutUser==='function') logoutUser();"
             class="home-auth-btn"
             style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: none; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px;"
             title="Đăng xuất khỏi tài khoản">
-            🚪 Đăng xuất
+            <i data-lucide="log-out"></i> Đăng xuất
           </button>
         </div>
       </div>
@@ -216,7 +216,8 @@
     <span class="chat-pulse"></span>
   </a>
 
-  <script src="main.js"></script>
+  <script src="combinations.js"></script>
+<script src="main.js"></script>
 
   <script>
     function syncHomeProtectedLinks(isLoggedIn) {
@@ -284,7 +285,19 @@
       } else {
         nameEl.textContent = current;
         if (badgeEl) {
-          badgeEl.textContent = 'Đã đăng nhập';
+          var savedCombo = '';
+          try {
+            var ap = (typeof read === 'function' ? read('academicProfile') : null) || {};
+            var cCode = ap.maToHop || ap.targetCombo || ap.admissionCombo || localStorage.getItem('ns_maToHop') || '';
+            if (cCode && typeof window.getCombinationDetails === 'function') {
+              var det = window.getCombinationDetails(cCode);
+              if (det && det.subjects && det.subjects.length) savedCombo = ' · ' + det.code + ' (' + det.subjects.join(', ') + ')';
+              else savedCombo = ' · ' + cCode;
+            } else if (cCode) {
+              savedCombo = ' · ' + cCode;
+            }
+          } catch (e) {}
+          badgeEl.textContent = 'Đã đăng nhập' + savedCombo;
           badgeEl.style.color = '#4ade80';
           badgeEl.style.borderColor = 'rgba(74, 222, 128, 0.3)';
           badgeEl.style.background = 'rgba(74, 222, 128, 0.12)';

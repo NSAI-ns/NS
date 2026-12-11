@@ -136,7 +136,10 @@ let isRecogListening = false;
 let manualRecogStop = false;
 let receivedFinalSpeech = false;
 let hadRecogError = false;
-let autoReadBotReply = false;
+const AUTO_SPEAK_STORAGE_KEY = 'ns_chatbot_auto_speak';
+let autoReadBotReply = (() => {
+  try { return localStorage.getItem(AUTO_SPEAK_STORAGE_KEY) === 'true'; } catch (e) { return false; }
+})();
 let voiceStatusTimer = null;
 let voiceSendTimer = null;
 let cachedVietnameseVoice = null;
@@ -422,9 +425,41 @@ function pickVietnameseVoice(voicesArg) {
   const msNamMinh = viVoices.find(v => String(v.name || '').toLowerCase().replace(/\s+/g, '').includes('namminh'));
   if (msNamMinh) return msNamMinh;
 
-  // Ưu tiên 3: Giọng vi-VN hoặc bất kỳ giọng vi* nào có sẵn
+  // Ưu tiên 3: Giọng iOS tiếng Việt (Linh / An)
+  const iosVi = viVoices.find(v => /\b(linh|an)\b/i.test(String(v.name || '')));
+  if (iosVi) return iosVi;
+
+  // Ưu tiên 4: Giọng vi-VN hoặc bất kỳ giọng vi* nào có sẵn
   const exactViVn = viVoices.find(v => normalizeVoiceLang(v.lang) === 'vi-vn');
   return exactViVn || viVoices[0];
+}
+
+function splitTextIntoSpeechChunks(cleanText, maxLen = 175) {
+  if (!cleanText) return [];
+  const rawParts = cleanText
+    .split(/(?<=[.!?;\n])\s+|\n+/)
+    .map(p => p.trim())
+    .filter(Boolean);
+
+  const chunks = [];
+  rawParts.forEach(part => {
+    if (part.length <= maxLen) {
+      chunks.push(part);
+    } else {
+      const words = part.split(/\s+/);
+      let buf = '';
+      words.forEach(w => {
+        if ((buf + ' ' + w).trim().length > maxLen && buf) {
+          chunks.push(buf.trim());
+          buf = w;
+        } else {
+          buf = (buf + ' ' + w).trim();
+        }
+      });
+      if (buf) chunks.push(buf);
+    }
+  });
+  return chunks;
 }
 
 function refreshVietnameseVoiceCache() {
@@ -444,9 +479,12 @@ function refreshVietnameseVoiceCache() {
 function resetSpeakingButtonUI() {
   if (!activeSpeakingBtn) return;
   activeSpeakingBtn.classList.remove('speaking');
-  activeSpeakingBtn.innerHTML = '🔊 Nghe đọc';
+  activeSpeakingBtn.innerHTML = '<i data-lucide="volume-2"></i> Nghe đọc';
   activeSpeakingBtn.title = 'Nghe đọc đoạn này';
   activeSpeakingBtn = null;
+  if (typeof window !== 'undefined' && window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
 }
 
 function stopSpeaking() {
@@ -465,7 +503,27 @@ function stopSpeaking() {
   }
 }
 
+function syncVoiceToggleButtonUI() {
+  const btn = document.getElementById('btnVoiceToggle');
+  if (!btn) return;
+  if (autoReadBotReply) {
+    btn.innerHTML = '<i data-lucide="volume-2"></i>';
+    btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
+    btn.title = 'Đang BẬT tự động đọc câu trả lời (Bấm để tắt)';
+  } else {
+    btn.innerHTML = '<i data-lucide="volume-x"></i>';
+    btn.classList.remove('active');
+    btn.setAttribute('aria-pressed', 'false');
+    btn.title = 'Đang TẮT tự động đọc câu trả lời (Bấm để bật)';
+  }
+  if (typeof window !== 'undefined' && window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+}
+
 function initSpeechSynthesisVoices() {
+  syncVoiceToggleButtonUI();
   if (typeof window === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis) return;
   const synth = window.speechSynthesis;
   refreshVietnameseVoiceCache();
@@ -491,12 +549,15 @@ function initSpeechSynthesisVoices() {
   }
 }
 
-function speakText(text, options = {}) {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis) {
-    if (options && typeof options.onEnd === 'function') options.onEnd();
-    return;
+function notifyUnsupportedVietnameseVoice() {
+  if (typeof showChatbotToast === 'function') {
+    showChatbotToast('Trình duyệt này chưa hỗ trợ giọng đọc tiếng Việt, hãy mở bằng Chrome/Safari');
   }
-  if (typeof SpeechSynthesisUtterance === 'undefined') {
+}
+
+function speakText(text, options = {}) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+    if (!options || !options.silentUnsupported) notifyUnsupportedVietnameseVoice();
     if (options && typeof options.onEnd === 'function') options.onEnd();
     return;
   }
@@ -533,35 +594,67 @@ function speakText(text, options = {}) {
       return;
     }
 
-    const utter = new SpeechSynthesisUtterance(clean);
-    utter.lang = 'vi-VN';
-    utter.rate = (options && typeof options.rate === 'number') ? options.rate : 1.0;
-    utter.pitch = (options && typeof options.pitch === 'number') ? options.pitch : 1.0;
+    const chunks = splitTextIntoSpeechChunks(clean, 175);
+    if (!chunks.length) {
+      if (options && typeof options.onEnd === 'function') options.onEnd();
+      return;
+    }
 
-    const handleFinish = () => {
+    const rateVal = (options && typeof options.rate === 'number') ? options.rate : 1.02;
+    const pitchVal = (options && typeof options.pitch === 'number') ? options.pitch : 1.0;
+
+    const handleFinishAll = () => {
+      if (myToken !== pendingSpeechToken) return;
       if (options && typeof options.onEnd === 'function') {
         options.onEnd();
       } else if (activeSpeakingBtn && !options.preserveButton) {
         resetSpeakingButtonUI();
       }
     };
-    utter.onend = handleFinish;
-    utter.onerror = handleFinish;
+
+    const speakChunkQueue = (selectedVoice) => {
+      if (myToken !== pendingSpeechToken) return;
+      if (!selectedVoice) {
+        // Không dùng giọng tiếng Anh đọc thay thế khi không có gói giọng tiếng Việt
+        if (!options || !options.silentUnsupported) notifyUnsupportedVietnameseVoice();
+        handleFinishAll();
+        return;
+      }
+
+      let idx = 0;
+      const speakNext = () => {
+        if (myToken !== pendingSpeechToken) return;
+        if (idx >= chunks.length) {
+          handleFinishAll();
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(chunks[idx]);
+        utter.lang = 'vi-VN';
+        utter.voice = selectedVoice;
+        utter.rate = rateVal;
+        utter.pitch = pitchVal;
+        utter.onend = () => {
+          idx++;
+          speakNext();
+        };
+        utter.onerror = () => {
+          idx++;
+          speakNext();
+        };
+        synth.speak(utter);
+      };
+      speakNext();
+    };
 
     const voices = (typeof synth.getVoices === 'function') ? (synth.getVoices() || []) : [];
     const directVoice = pickVietnameseVoice(voices);
     if (voices.length > 0) {
-      if (directVoice) {
-        cachedVietnameseVoice = directVoice;
-        utter.voice = directVoice;
-      } else if (cachedVietnameseVoice) {
-        utter.voice = cachedVietnameseVoice;
-      }
-      synth.speak(utter);
+      if (directVoice) cachedVietnameseVoice = directVoice;
+      speakChunkQueue(directVoice || cachedVietnameseVoice);
       return;
     }
 
-    // Nếu getVoices() rỗng ở lần đầu (Chrome/Edge đang nạp async): đăng ký chờ voiceschanged một lần + fallback ngắn
+    // Nếu getVoices() rỗng ở lần đầu (Chrome/Android/iOS đang nạp async): đăng ký chờ voiceschanged
     let settled = false;
     const prevOnVoicesChanged = synth.onvoiceschanged;
 
@@ -604,13 +697,8 @@ function speakText(text, options = {}) {
       cleanupWait();
       const loadedVoices = (typeof synth.getVoices === 'function') ? (synth.getVoices() || []) : [];
       const picked = pickVietnameseVoice(loadedVoices);
-      if (picked) {
-        cachedVietnameseVoice = picked;
-        utter.voice = picked;
-      } else if (cachedVietnameseVoice) {
-        utter.voice = cachedVietnameseVoice;
-      }
-      synth.speak(utter);
+      if (picked) cachedVietnameseVoice = picked;
+      speakChunkQueue(picked || cachedVietnameseVoice);
     };
 
     pendingVoicesChangeCleanup = cleanupWait;
@@ -620,7 +708,7 @@ function speakText(text, options = {}) {
     if ('onvoiceschanged' in synth || synth.onvoiceschanged === null || synth.onvoiceschanged === undefined) {
       synth.onvoiceschanged = onVoicesWrapper;
     }
-    pendingSpeakTimer = setTimeout(dispatchSpeech, 280);
+    pendingSpeakTimer = setTimeout(dispatchSpeech, 320);
   } catch (err) {
     console.warn('TTS error:', err);
     if (options && typeof options.onEnd === 'function') options.onEnd();
@@ -629,22 +717,13 @@ function speakText(text, options = {}) {
 
 function toggleAutoSpeak() {
   autoReadBotReply = !autoReadBotReply;
-  const btn = document.getElementById('btnVoiceToggle');
-  if (btn) {
-    if (autoReadBotReply) {
-      btn.innerHTML = '🔊';
-      btn.classList.add('active');
-      btn.setAttribute('aria-pressed', 'true');
-      btn.title = 'Đang BẬT tự động đọc câu trả lời (Bấm để tắt)';
-      speakText('Đã bật tính năng đọc câu trả lời bằng giọng nói tiếng Việt.');
-    } else {
-      btn.innerHTML = '🔇';
-      btn.classList.remove('active');
-      btn.setAttribute('aria-pressed', 'false');
-      btn.title = 'Đang TẮT tự động đọc câu trả lời (Bấm để bật)';
-      stopSpeaking();
-    }
-  } else if (!autoReadBotReply) {
+  try {
+    localStorage.setItem(AUTO_SPEAK_STORAGE_KEY, autoReadBotReply ? 'true' : 'false');
+  } catch (e) { }
+  syncVoiceToggleButtonUI();
+  if (autoReadBotReply) {
+    speakText('Đã bật tính năng đọc câu trả lời bằng giọng nói tiếng Việt.');
+  } else {
     stopSpeaking();
   }
 }
@@ -667,8 +746,11 @@ function speakMessage(btn) {
   stopSpeaking();
   activeSpeakingBtn = btn;
   btn.classList.add('speaking');
-  btn.innerHTML = '⏹️ Dừng đọc';
+  btn.innerHTML = '<i data-lucide="square"></i> Dừng đọc';
   btn.title = 'Bấm để dừng đọc';
+  if (typeof window !== 'undefined' && window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
 
   speakText(text, {
     onEnd: () => {
@@ -676,8 +758,11 @@ function speakMessage(btn) {
         resetSpeakingButtonUI();
       } else {
         btn.classList.remove('speaking');
-        btn.innerHTML = '🔊 Nghe đọc';
+        btn.innerHTML = '<i data-lucide="volume-2"></i> Nghe đọc';
         btn.title = 'Nghe đọc đoạn này';
+        if (typeof window !== 'undefined' && window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
       }
     }
   });
@@ -703,7 +788,7 @@ function addMsg(text, who = 'bot') {
   if (who === 'bot') {
     d.innerHTML = formatMsg(text) +
       `<div class="msg-tools">` +
-      `<button type="button" class="btn-read-msg" title="Nghe đọc đoạn này" onclick="speakMessage(this)">🔊 Nghe đọc</button>` +
+      `<button type="button" class="btn-read-msg" title="Nghe đọc đoạn này" onclick="speakMessage(this)"><i data-lucide="volume-2"></i> Nghe đọc</button>` +
       `</div>`;
 
     if (autoReadBotReply) {
@@ -716,6 +801,9 @@ function addMsg(text, who = 'bot') {
 
   box.appendChild(d);
   box.scrollTop = box.scrollHeight;
+  if (typeof window !== 'undefined' && window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
   if (typeof updateChatStartedState === 'function') {
     updateChatStartedState();
   }
@@ -3193,10 +3281,16 @@ function shortenIntlSchoolName(name) {
   return s.replace(/^Trường\s+ĐH\s+/i, '').replace(/^Đại\s+học\s+/i, '').split(/\s+/).slice(0, 3).join(' ');
 }
 
+function getChatbotMajorName(m) {
+  if (typeof m === 'string') return m.trim();
+  if (m && typeof m === 'object') return String(m.majorName || m.name || '').trim();
+  return '';
+}
+
 function getCareerMatchScoreForIntl(sch, careerName) {
   if (!careerName || !sch || !Array.isArray(sch.majors)) return 0;
   const cn = normalizeQuery(careerName);
-  const majorsLow = sch.majors.map(m => normalizeQuery(String(m)));
+  const majorsLow = sch.majors.map(m => normalizeQuery(getChatbotMajorName(m)));
   const exact = majorsLow.some(m => cn.includes(m) || m.includes(cn));
   if (exact) return 40;
   const groups = [
@@ -3510,7 +3604,7 @@ function ensureLocalRagDataLoaded() {
       fetch('data/schools_vn.json')
         .then(r => (r.ok ? r.json() : null))
         .then(data => { if (Array.isArray(data) && data.length > 0) window.DEFAULT_SCHOOLS_DATA = data; })
-        .catch(() => {})
+        .catch(() => { })
     );
   }
   if (!hasGlobal) {
@@ -3518,7 +3612,7 @@ function ensureLocalRagDataLoaded() {
       fetch('data/schools_global_top1000.json')
         .then(r => (r.ok ? r.json() : null))
         .then(data => { if (Array.isArray(data) && data.length > 0) window.DEFAULT_GLOBAL_SCHOOLS_DATA = data; })
-        .catch(() => {})
+        .catch(() => { })
     );
   }
 
@@ -3568,7 +3662,7 @@ function searchLocalSchoolsRAG(rawQuery, limit = 5) {
     const nameNorm = normalizeRagText(sch.name);
     const codeNorm = normalizeRagText(sch.code || '');
     const provNorm = normalizeRagText(sch.province || '');
-    const majorsNorm = normalizeRagText(Array.isArray(sch.majors) ? sch.majors.join(' ') : '');
+    const majorsNorm = normalizeRagText(Array.isArray(sch.majors) ? sch.majors.map(m => (typeof m === 'object' && m) ? `${getChatbotMajorName(m)} ${m.majorCode || ''}` : getChatbotMajorName(m)).join(' ') : '');
     const hay = `${nameNorm} ${codeNorm} ${provNorm} ${majorsNorm}`;
 
     let score = 0;
@@ -3628,7 +3722,10 @@ function buildRagContextString(matches) {
   const lines = matches.map((m, idx) => {
     const s = m.record;
     if (m.source === 'vn') {
-      const majors = Array.isArray(s.majors) ? s.majors.slice(0, 5).join(', ') : '';
+      const majors = Array.isArray(s.majors) ? s.majors.slice(0, 5).map(mj => {
+        const nm = getChatbotMajorName(mj);
+        return (mj && typeof mj === 'object' && mj.cutoffScore) ? `${nm} (${mj.cutoffScore}đ)` : nm;
+      }).filter(Boolean).join(', ') : '';
       const combos = Array.isArray(s.combinations) ? s.combinations.join(', ') : '';
       const methods = Array.isArray(s.admission_methods) ? s.admission_methods.join(', ') : '';
       return `${idx + 1}. [VN] ${s.name} (Mã: ${s.code || 'N/A'} | Tỉnh/TP: ${s.province || 'N/A'} | Loại: ${s.type || 'N/A'}) — Điểm chuẩn tham khảo: ${s.score_range || 'Chưa cập nhật'} | Tổ hợp: ${combos || 'N/A'} | Ngành nổi bật: ${majors || 'N/A'} | Phương thức: ${methods || 'N/A'} | Website: ${s.website || 'N/A'}`;
@@ -3651,7 +3748,10 @@ function formatLocalRagCardsReply(matches, rawQuery, c) {
   const cards = matches.map((m, idx) => {
     const s = m.record;
     if (m.source === 'vn') {
-      const majors = Array.isArray(s.majors) && s.majors.length ? s.majors.slice(0, 4).join(', ') : 'Đa ngành';
+      const majors = Array.isArray(s.majors) && s.majors.length ? s.majors.slice(0, 4).map(mj => {
+        const nm = getChatbotMajorName(mj);
+        return (mj && typeof mj === 'object' && mj.cutoffScore) ? `${nm} (${mj.cutoffScore}đ)` : nm;
+      }).filter(Boolean).join(', ') : 'Đa ngành';
       const combos = Array.isArray(s.combinations) && s.combinations.length ? s.combinations.join(', ') : 'Đang cập nhật';
       const methods = Array.isArray(s.admission_methods) && s.admission_methods.length ? s.admission_methods.join(', ') : 'Theo đề án trường';
       const tuition = s.tuition || s.hoc_phi || 'Chưa có dữ liệu học phí chi tiết trong JSON (xem website trường)';
@@ -3830,20 +3930,31 @@ function answer(q) {
       `💬 **Hỏi nhanh:** Bạn đang có định hướng xét tuyển đại học hay muốn học nghề thực chiến, và môn thế mạnh của bạn là gì?`;
   }
 
-  // 1.1 LẮNG NGHE & TƯ VẤN TÂM LÝ HỌC ĐƯỜNG (SAFE HAVEN)
-  if (/lắng nghe và tư vấn tâm lý|tư vấn tâm lý|lắng nghe tôi|lắng nghe em|muốn tâm sự|tâm sự cùng|cần người lắng nghe|trợ lý tâm lý|góc tâm lý|lắng nghe/.test(s)) {
-    recordTopic('counseling_welcome');
-    return `💚 **Mình luôn ở đây để lắng nghe và đồng hành cùng bạn!**\n\n` +
-      `Lứa tuổi THPT là giai đoạn có rất nhiều áp lực: từ thi cử, chọn trường, đến kỳ vọng của bố mẹ hay những lúc thấy bản thân mông lung giữa tương lai. Bạn có thể xem mình là một **người bạn đồng hành tin cậy, thấu cảm và không bao giờ phán xét**.\n\n` +
-      `🌿 **Bạn có thể giãi bày hoặc nhờ mình hỗ trợ về:**\n` +
-      `1. ⚡ **Mất động lực học tập, tụt mood & chán nản:** Cách lấy lại ngọn lửa học tập sau chuỗi ngày mệt mỏi.\n` +
-      `2. 👨‍👩‍👧 **Áp lực gia đình & kỳ vọng của bố mẹ:** Khi bị so sánh, bị ép chọn ngành mình không thích.\n` +
-      `3. 📈 **Nỗi sợ thi trượt & điểm số thấp:** Khắc phục hoang mang trước kỳ thi THPT/ĐGNL.\n` +
-      `4. 🔋 **Kiệt sức học đường (Burnout):** Khi bạn thấy quá tải, kiệt quệ năng lượng.\n` +
-      `5. 👥 **Áp lực đồng trang lứa (Peer pressure):** Cảm giác thấy bạn bè giỏi hơn, tự ti về mình.\n` +
-      `6. 🧘 **Bài tập thở 4-7-8 & xoa dịu lo âu:** Giúp hạ nhịp tim và bình tĩnh lại sau 2 phút.\n` +
-      `7. 🎙️ **Nói chuyện bằng giọng nói:** Bạn có thể bấm nút **Micro (🎙️)** ở khung chat để nói trực tiếp mà không cần gõ phím nhé!\n\n` +
-      `Hôm nay bạn đang cảm thấy thế nào? Có điều gì đang làm bạn nặng lòng không, cứ chia sẻ với mình nhé! 🫂`;
+  // 1.1 CHẶN CHỦ ĐỀ NGOÀI PHẠM VI HƯỚNG NGHIỆP & TUYỂN SINH THPT
+  if (/lắng nghe và tư vấn tâm lý|tư vấn tâm lý|bài tập thở|thở 4-7-8|thở 478|tiếp đất|5-4-3-2-1|muốn tâm sự|tâm sự cùng|trợ lý tâm lý|góc tâm lý|giải bài tập|giải hộ bài|làm bài tập|viết code|code hộ|xem bói|kể chuyện cười|tán gẫu/.test(s)) {
+    recordTopic('off_topic_redirect');
+    return `🎯 Mình là **NS AI — Chuyên gia Tư vấn Hướng nghiệp & Tuyển sinh Đại học** dành riêng cho học sinh THPT, nên mình xin phép không hỗ trợ trị liệu tâm lý, giải bài tập hay các nội dung ngoài lề.\n\n` +
+      `💡 Bạn hãy hỏi mình về **chọn ngành học theo tổ hợp môn, đối chiếu điểm chuẩn đại học, mã Holland/MBTI hoặc lộ trình ôn thi cấp 3** để mình tư vấn sát với hồ sơ của bạn nhé!`;
+  }
+
+  // 1.1b LỘ TRÌNH CẤP 3: CHỨNG CHỈ NGOẠI NGỮ / NGOẠI KHÓA / NÂNG ĐIỂM TỔ HỢP
+  if (/chứng chỉ ngoại ngữ|ielts.*khi nào|sat.*khi nào|hoạt động ngoại khóa|nâng điểm tổ hợp|cách nâng điểm môn/.test(s)) {
+    recordTopic('highschool_roadmap');
+    const topName = (c.top && c.top.name) ? c.top.name : 'ngành mục tiêu của bạn';
+    const bestCombo = (c.top && c.top.bestCombo) ? c.top.bestCombo : 'tổ hợp xét tuyển chính';
+    if (/ngoại ngữ|ielts|sat/.test(s)) {
+      return `🌐 **Lộ trình thi chứng chỉ ngoại ngữ (IELTS / SAT) cho học sinh THPT:**\n\n` +
+        `• **Thời điểm vàng:** Nên thi vào **học kỳ II lớp 11 hoặc đầu học kỳ I lớp 12** để kịp dùng quy đổi điểm Tiếng Anh hoặc xét tuyển kết hợp ĐH mà không bị đè lịch ôn thi Tốt nghiệp THPT.\n` +
+        `• **Mục tiêu đề xuất:** Đạt tối thiểu **IELTS 6.0–6.5** (trong nước) hoặc **6.5–7.5 + SAT 1350+** (du học / top trường quốc tế) cho ngành **${topName}**.`;
+    }
+    if (/ngoại khóa/.test(s)) {
+      return `🏆 **Gợi ý hoạt động ngoại khóa chuẩn ngành ${topName}:**\n\n` +
+        `• Tham gia **CLB học thuật / cuộc thi KHKT, Tin học trẻ, Hùng biện, Kinh doanh học đường** hoặc dự án cộng đồng gắn trực tiếp với chuyên môn ngành.\n` +
+        `• Ưu tiên **1–2 hoạt động có vai trò rõ ràng** (trưởng nhóm, người thực hiện sản phẩm) thay vì tham gia dàn trải.`;
+    }
+    return `📈 **Chiến lược nâng điểm tổ hợp ${bestCombo} cho ngành ${topName}:**\n\n` +
+      `• Chốt chắc **70% câu thông hiểu** trước khi luyện vận dụng cao.\n` +
+      `• Luyện đề chuẩn cấu trúc GDPT 2018 bấm giờ 2 lần/tuần và ghi nhật ký lỗi sai theo từng chuyên đề.`;
   }
 
   // 1.2 HƯỚNG DẪN NÓI CHUYỆN BẰNG GIỌNG NÓI (MICRO / SPEECH-TO-TEXT / TTS)
@@ -4256,7 +4367,7 @@ function answer(q) {
     }
     const mbtiLine = c.mbti4
       ? `• **Nhóm tính cách MBTI:** **${c.mbti4}**${c.mbtiTitle ? ` – ${c.mbtiTitle}` : ''}${c.mbtiAxesText ? ` (${c.mbtiAxesText})` : ''}\n` +
-        (c.mbtiBoredomEnv ? `• **Lưu ý môi trường làm việc:** Tránh *${c.mbtiBoredomEnv}*\n` : '')
+      (c.mbtiBoredomEnv ? `• **Lưu ý môi trường làm việc:** Tránh *${c.mbtiBoredomEnv}*\n` : '')
       : '';
     const hollandLine = c.hollandCode
       ? `• **Mã Holland (RIASEC):** **${c.hollandCode}**${c.hollandTitle ? ` (${c.hollandTitle})` : ''}\n`
@@ -4440,84 +4551,37 @@ function answer(q) {
     const queriedCareer = matchCareerFromQuery(s);
     const targetMajorName = queriedCareer || (c.top && c.top.name) || (c.injected && c.injected.goals && c.injected.goals.dreamMajor) || 'Công nghệ thông tin & Lập trình phần mềm';
 
-    // 3. Chấm điểm độ phù hợp của các trường
-    const scored = (c.schools || []).map(sch => {
-      let score = 0;
-      const schProvRaw = sch.province || sch.city || '';
-      const schProv = String(schProvRaw).toLowerCase();
-      const tProv = String(targetProvince || '').toLowerCase();
-      const schMajors = Array.isArray(sch.majors) ? sch.majors : [];
-      const schDesc = String(sch.description || '');
-
-      const isDirectLocal = tProv && schProv && (schProv.includes(tProv) || tProv.includes(schProv));
-      const isHub = schProv && targetHubs.some(h => schProv.includes(h.toLowerCase()));
-
-      if (isDirectLocal) score += 60;
-      else if (isHub) score += 40;
-      else score += 15;
-
-      // Khớp ngành
-      const tmLower = targetMajorName.toLowerCase();
-      let matchedMajor = null;
-      for (const m of schMajors) {
-        const mLower = String(m || '').toLowerCase();
-        if (tmLower.includes(mLower) || mLower.includes(tmLower)) {
-          score += 50;
-          matchedMajor = m;
-          break;
-        }
-        if ((tmLower.includes('công nghệ') || tmLower.includes('phần mềm') || tmLower.includes('trí tuệ')) &&
-          (mLower.includes('công nghệ') || mLower.includes('máy tính') || mLower.includes('kỹ thuật'))) {
-          score += 45;
-          matchedMajor = m;
-          break;
-        }
-        if ((tmLower.includes('kinh tế') || tmLower.includes('quản trị') || tmLower.includes('marketing') || tmLower.includes('tài chính') || tmLower.includes('logistics')) &&
-          (mLower.includes('kinh tế') || mLower.includes('quản trị') || mLower.includes('marketing') || mLower.includes('tài chính'))) {
-          score += 45;
-          matchedMajor = m;
-          break;
-        }
-        if ((tmLower.includes('y') || tmLower.includes('dược') || tmLower.includes('sức khỏe')) &&
-          (mLower.includes('y khoa') || mLower.includes('dược') || mLower.includes('điều dưỡng'))) {
-          score += 45;
-          matchedMajor = m;
-          break;
-        }
-        if ((tmLower.includes('sư phạm') || tmLower.includes('giáo dục')) &&
-          (mLower.includes('sư phạm') || mLower.includes('ngữ văn') || mLower.includes('toán học'))) {
-          score += 45;
-          matchedMajor = m;
-          break;
-        }
-      }
-
-      if (schDesc.toLowerCase().includes(tmLower)) score += 15;
-
-      return {
-        ...sch,
-        province: schProvRaw || 'Việt Nam',
-        majors: schMajors,
-        score,
-        isDirectLocal,
-        isHub,
-        matchedMajor: matchedMajor || schMajors[0] || targetMajorName
-      };
-    });
-
-    scored.sort((a, b) => b.score - a.score);
-    const topSchools = scored.slice(0, 3);
+    // 3. Lọc nghiêm ngặt 3 bước: Ngành thực tế -> Tổ hợp -> Điểm chuẩn (KHÔNG ghép bừa trường khác ngành)
     const userScore = c.effectiveComboScore;
+    const strictRes = (typeof window !== 'undefined' && typeof window.filterSchoolsForCareerStrict === 'function')
+      ? window.filterSchoolsForCareerStrict({
+        careerName: targetMajorName,
+        comboCode: c.admissionCombo || '',
+        userScore: userScore,
+        province: targetProvince,
+        schools: c.schools || []
+      })
+      : { schools: [], emptyReason: '' };
+
+    if (!strictRes.schools || strictRes.schools.length === 0) {
+      return `⚠️ **${strictRes.emptyReason || `Chưa có trường đào tạo ngành ${targetMajorName} khớp với tổ hợp/khu vực bạn chọn.`}**\n\n` +
+        `💡 *Hệ thống chỉ gợi ý các trường thực sự có đào tạo ngành này để tránh sai lệch nguyện vọng. Bạn có thể kiểm tra lại tổ hợp môn xét tuyển hoặc mở rộng phạm vi toàn quốc nhé!*`;
+    }
+
+    const topSchools = strictRes.schools.slice(0, 3).map(sch => ({
+      ...sch,
+      matchedMajor: getChatbotMajorName((sch.matchedMajors && sch.matchedMajors[0]) || (sch.majors && sch.majors[0])) || targetMajorName
+    }));
 
     // Nhánh 'in-nuoc' TUYỆT ĐỐI không tự lan sang du học
     const abroadSection = (c.studyPath === 'du-hoc')
       ? (() => {
-          const { list } = selectIntlSchoolsForProfile(c, s);
-          const gTarget = list && list[0];
-          if (!gTarget) return '';
-          const gEval = evaluateStudyAbroadCandidate(gTarget, c);
-          return `\n\n✈️ **Gợi ý Quốc tế (${gTarget.country}):** **${gTarget.name}** (${gTarget.tuition}) → ${gEval.statusBadge}.`;
-        })()
+        const { list } = selectIntlSchoolsForProfile(c, s);
+        const gTarget = list && list[0];
+        if (!gTarget) return '';
+        const gEval = evaluateStudyAbroadCandidate(gTarget, c);
+        return `\n\n✈️ **Gợi ý Quốc tế (${gTarget.country}):** **${gTarget.name}** (${gTarget.tuition}) → ${gEval.statusBadge}.`;
+      })()
       : '';
 
     const comboTag = c.admissionCombo ? ` (${c.admissionCombo})` : '';
@@ -4576,7 +4640,7 @@ function answer(q) {
     });
 
     if (matched) {
-      const mMajors = Array.isArray(matched.majors) ? matched.majors : [];
+      const mMajors = Array.isArray(matched.majors) ? matched.majors.map(getChatbotMajorName).filter(Boolean) : [];
       const fit = evaluateSchoolFitStatus(matched, c.effectiveComboScore);
       const fitStr = fit ? ` · Đối chiếu (${c.effectiveComboScore}đ): ${fit.label}` : '';
       return `🏫 **Thông tin về ${matched.name}:**\n\n` +
@@ -4717,22 +4781,22 @@ function answer(q) {
 
   const naturalReplies = c.studyPath === 'du-hoc'
     ? [
-        `✈️ **Mentor NS AI (Lộ trình Du học) sẵn sàng đồng hành:**\n\n` +
-        `• **Tư vấn ngành 5 khối (chuẩn Quốc tế):** Gõ tên bất kỳ ngành nào (*CNTT, AI, Kinh tế, Thiết kế...*).\n` +
-        `• **Chọn trường quốc tế & Săn học bổng:** Đối chiếu GPA, IELTS, SAT và ngân sách **USD/năm**.\n` +
-        `• **Bài luận & Ngoại khóa:** Gợi ý chiến lược Personal Statement theo từng quốc gia.\n\n` +
-        `💬 **Hỏi nhanh:** Bạn đang nhắm quốc gia nào và ngân sách dự kiến khoảng bao nhiêu USD/năm?`,
-        `Mình đã ghi nhận câu hỏi theo hồ sơ Du học của bạn. Bạn muốn mình đối chiếu **trường quốc tế**, **chuẩn IELTS/SAT** hay **ngành học 5 khối**? 🚀`
-      ]
+      `✈️ **Mentor NS AI (Lộ trình Du học) sẵn sàng đồng hành:**\n\n` +
+      `• **Tư vấn ngành 5 khối (chuẩn Quốc tế):** Gõ tên bất kỳ ngành nào (*CNTT, AI, Kinh tế, Thiết kế...*).\n` +
+      `• **Chọn trường quốc tế & Săn học bổng:** Đối chiếu GPA, IELTS, SAT và ngân sách **USD/năm**.\n` +
+      `• **Bài luận & Ngoại khóa:** Gợi ý chiến lược Personal Statement theo từng quốc gia.\n\n` +
+      `💬 **Hỏi nhanh:** Bạn đang nhắm quốc gia nào và ngân sách dự kiến khoảng bao nhiêu USD/năm?`,
+      `Mình đã ghi nhận câu hỏi theo hồ sơ Du học của bạn. Bạn muốn mình đối chiếu **trường quốc tế**, **chuẩn IELTS/SAT** hay **ngành học 5 khối**? 🚀`
+    ]
     : [
-        `🎯 **Mentor NS AI luôn sẵn sàng đồng hành cùng bạn:**\n\n` +
-        `• **Tư vấn ngành học chuẩn 5 khối:** Gõ tên bất kỳ ngành nào (ví dụ: *CNTT, Kinh tế, Y khoa, Thiết kế đồ họa...*).\n` +
-        `• **Đối chiếu điểm chuẩn & Chọn trường:** Gõ tên trường hoặc khu vực bạn muốn học.\n` +
-        `• **Tháo gỡ áp lực thi cử:** Chia sẻ về môn bạn đang lo lắng nhất.\n\n` +
-        `💬 **Hỏi nhanh:** Điểm thi thử hoặc tổng kết môn thế mạnh của bạn hiện khoảng bao nhiêu để mình gợi ý hướng đi phù hợp nhất?`,
-        `Mình đã ghi nhận câu hỏi của bạn. Để mình phân tích sát thực tế nhất, bạn hãy cho mình biết bạn đang nhắm tới ngành học nào, hoặc điểm tổ hợp 3 môn của bạn hiện khoảng mấy phẩy? 🚀`,
-        `Mỗi băn khoăn của bạn đều là cơ hội để xác định đúng đường đi. Bạn muốn mình mổ xẻ về cơ hội việc làm, khối xét tuyển, hay gợi ý trường đại học vừa sức điểm số hiện tại?`
-      ];
+      `🎯 **Mentor NS AI luôn sẵn sàng đồng hành cùng bạn:**\n\n` +
+      `• **Tư vấn ngành học chuẩn 5 khối:** Gõ tên bất kỳ ngành nào (ví dụ: *CNTT, Kinh tế, Y khoa, Thiết kế đồ họa...*).\n` +
+      `• **Đối chiếu điểm chuẩn & Chọn trường:** Gõ tên trường hoặc khu vực bạn muốn học.\n` +
+      `• **Tháo gỡ áp lực thi cử:** Chia sẻ về môn bạn đang lo lắng nhất.\n\n` +
+      `💬 **Hỏi nhanh:** Điểm thi thử hoặc tổng kết môn thế mạnh của bạn hiện khoảng bao nhiêu để mình gợi ý hướng đi phù hợp nhất?`,
+      `Mình đã ghi nhận câu hỏi của bạn. Để mình phân tích sát thực tế nhất, bạn hãy cho mình biết bạn đang nhắm tới ngành học nào, hoặc điểm tổ hợp 3 môn của bạn hiện khoảng mấy phẩy? 🚀`,
+      `Mỗi băn khoăn của bạn đều là cơ hội để xác định đúng đường đi. Bạn muốn mình mổ xẻ về cơ hội việc làm, khối xét tuyển, hay gợi ý trường đại học vừa sức điểm số hiện tại?`
+    ];
 
   return naturalReplies[(chatState.fallbackIndex - 1) % naturalReplies.length];
 }
@@ -5467,27 +5531,23 @@ function updateChatStartedState() {
 
 const QUICK_PANEL2_BY_PATH = {
   'in-nuoc': {
-    tabHtml: '<span>🎓</span> Hướng nghiệp &amp; Tuyển sinh',
+    tabHtml: '<i data-lucide="landmark"></i> Tuyển sinh &amp; Điểm chuẩn',
     items: [
-      { icon: '🎯', label: 'Ngành phù hợp', query: 'Ngành nào phù hợp với em?' },
-      { icon: '🏫', label: 'Tìm trường ĐH', query: 'Tìm trường đại học trong nước phù hợp với em' },
-      { icon: '📚', label: 'Tổ hợp & Điểm chuẩn', query: 'Ngành này xét tổ hợp môn nào và điểm chuẩn bao nhiêu?' },
-      { icon: '📋', label: 'Học bạ & ĐGNL', query: 'Tư vấn xét học bạ, ĐGNL và quy đổi IELTS trong nước' },
-      { icon: '🧠', label: 'Tính cách [MBTI]', query: 'Phân tích nhóm tính cách MBTI của em' },
-      { icon: '✨', label: 'Dấu ấn cá nhân', query: 'Phân tích dấu ấn cá nhân từ câu trả lời tự nhập của em' },
-      { icon: '📖', label: 'Tài liệu & Đề thi', query: 'Bạn có tài liệu học tập và đề thi THPT có giải chi tiết không?' }
+      { label: 'Điểm chuẩn ĐH ở Huế', query: 'Tra cứu điểm chuẩn đại học ở Huế' },
+      { label: 'Tìm trường ĐH phù hợp', query: 'Tìm trường phù hợp với em.' },
+      { label: 'Tổ hợp môn GDPT 2018', query: 'Ngành này nên theo tổ hợp gì?' },
+      { label: 'Học bạ & ĐGNL', query: 'Tư vấn xét học bạ, ĐGNL và quy đổi IELTS trong nước' },
+      { label: 'Tài liệu & Đề thi', query: 'Bạn có tài liệu học tập và đề thi có giải chi tiết không?' }
     ]
   },
   'du-hoc': {
-    tabHtml: '<span>✈️</span> Du học &amp; Quốc tế',
+    tabHtml: '<i data-lucide="globe"></i> Tuyển sinh Quốc tế',
     items: [
-      { icon: '🎯', label: 'Ngành phù hợp', query: 'Ngành nào phù hợp để đi du học với hồ sơ của em?' },
-      { icon: '🌍', label: 'Tìm trường & Học bổng', query: 'Tìm trường quốc tế và cơ hội săn học bổng phù hợp với hồ sơ của em' },
-      { icon: '📝', label: 'Chuẩn IELTS / SAT', query: 'Chuẩn IELTS, SAT và GPA du học cần đạt bao nhiêu?' },
-      { icon: '🏆', label: 'Bài luận & Ngoại khóa', query: 'Cách chuẩn bị bài luận cá nhân và hoạt động ngoại khóa du học' },
-      { icon: '💵', label: 'Ngân sách & Học phí', query: 'So sánh học phí quốc tế theo ngân sách năm của gia đình em' },
-      { icon: '🏛️', label: 'Chương trình QT tại VN', query: 'Tư vấn các chương trình quốc tế tại Việt Nam như RMIT, VinUni, BUV, Fulbright' },
-      { icon: '🧠', label: 'Tính cách [MBTI]', query: 'Phân tích nhóm tính cách MBTI và dấu ấn cá nhân của em' }
+      { label: 'Ngành hợp để du học', query: 'Ngành nào phù hợp để đi du học với hồ sơ của em?' },
+      { label: 'Tìm trường & Học bổng', query: 'Tìm trường quốc tế và cơ hội săn học bổng phù hợp với hồ sơ của em' },
+      { label: 'Chuẩn IELTS / SAT', query: 'Chuẩn IELTS, SAT và GPA du học cần đạt bao nhiêu?' },
+      { label: 'Ngân sách & Học phí', query: 'So sánh học phí quốc tế theo ngân sách năm của gia đình em' },
+      { label: 'Chương trình QT tại VN', query: 'Tư vấn các chương trình quốc tế tại Việt Nam như RMIT, VinUni, BUV, Fulbright' }
     ]
   }
 };
@@ -5508,10 +5568,13 @@ function updateQuickPromptsByStudyPath(studyPath) {
   cfg.items.forEach(item => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.textContent = `${item.icon} ${item.label}`;
+    btn.textContent = item.label;
     btn.onclick = () => quick(item.query);
     panel2.appendChild(btn);
   });
+  if (typeof window !== 'undefined' && window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
 }
 
 function updatePersonalProfileUI() {
@@ -5549,9 +5612,9 @@ function updatePersonalProfileUI() {
   if (studyPath === 'du-hoc') {
     const ctryVal = (injected && (injected.abroadCountry || (injected.goals && (injected.goals.abroadCountry || injected.goals.studyAbroadCountry)))) || '';
     const countrySuffix = ctryVal ? ` · ${escapeProfileHtml(ctryVal)}` : '';
-    parts.push(`<span class="profile-path-tag du-hoc">✈️ Đi du học${countrySuffix}</span>`);
+    parts.push(`<span class="profile-path-tag du-hoc"><i data-lucide="plane"></i> Đi du học${countrySuffix}</span>`);
   } else {
-    parts.push(`<span class="profile-path-tag in-nuoc">🏠 Học trong nước</span>`);
+    parts.push(`<span class="profile-path-tag in-nuoc"><i data-lucide="home"></i> Học trong nước</span>`);
   }
 
   const srcName = (injected && injected.name) || (p && p.info && p.info.name) || '';
@@ -5584,11 +5647,18 @@ function updatePersonalProfileUI() {
     const comboScoreVal = (injected && injected.expectedComboScore != null)
       ? injected.expectedComboScore
       : (injected && injected.bestCombo ? injected.bestCombo.score : null);
-    const comboCode = (injected && (injected.targetCombo || injected.admissionCombo)) || (injected && injected.bestCombo ? injected.bestCombo.code : '');
+    const comboCode = (injected && (injected.maToHop || injected.targetCombo || injected.admissionCombo)) || (injected && injected.bestCombo ? injected.bestCombo.code : '');
+    const comboDetails = (comboCode && typeof window !== 'undefined' && typeof window.getCombinationDetails === 'function')
+      ? window.getCombinationDetails(comboCode)
+      : null;
+    const comboTooltip = (comboDetails && Array.isArray(comboDetails.subjects) && comboDetails.subjects.length)
+      ? comboDetails.subjects.join(', ')
+      : '';
+    const titleAttr = comboTooltip ? ` title="${escapeProfileHtml(comboTooltip)}"` : '';
     if (comboCode && comboScoreVal != null) {
-      parts.push(`Khối <strong>${escapeProfileHtml(comboCode)}</strong> (<strong>${comboScoreVal}đ</strong>)`);
+      parts.push(`<span${titleAttr}>Khối <strong>${escapeProfileHtml(comboCode)}</strong> (<strong>${comboScoreVal}đ</strong>)</span>`);
     } else if (comboCode) {
-      parts.push(`Khối <strong>${escapeProfileHtml(comboCode)}</strong>`);
+      parts.push(`<span${titleAttr}>Khối <strong>${escapeProfileHtml(comboCode)}</strong></span>`);
     } else if (comboScoreVal != null) {
       parts.push(`Tổ hợp: <strong>${comboScoreVal}đ</strong>`);
     } else if (injected && injected.scoreCount) {
@@ -5617,8 +5687,11 @@ function updatePersonalProfileUI() {
     return;
   }
 
-  profileEl.style.display = 'block';
-  profileEl.innerHTML = `<b>Hồ sơ:</b> ` + parts.join(' · ');
+  profileEl.style.display = 'flex';
+  profileEl.innerHTML = `<span style="font-weight:600;color:#c4b5fd;display:inline-flex;align-items:center;gap:4px;"><i data-lucide="map-pin"></i> Hồ sơ:</span> ` + parts.join(' <span style="opacity:0.45;">·</span> ');
+  if (typeof window !== 'undefined' && window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
 }
 
 // =========================================================================
@@ -5860,10 +5933,16 @@ ${mbtiCtxLines}
 - Chứng chỉ quốc tế: ${certs.length ? certs.join(', ') : 'Chưa có'}
 - Ngân sách học phí/năm: ${budgetDisplay}`;
     } else {
-      const comboCode = profile.targetCombo || profile.admissionCombo || (profile.bestCombo ? profile.bestCombo.code : '');
+      const comboCode = profile.maToHop || profile.targetCombo || profile.admissionCombo || (profile.bestCombo ? profile.bestCombo.code : '');
+      const comboDetails = (comboCode && typeof window !== 'undefined' && typeof window.getCombinationDetails === 'function')
+        ? window.getCombinationDetails(comboCode)
+        : null;
+      const comboSubsText = (comboDetails && Array.isArray(comboDetails.subjects) && comboDetails.subjects.length)
+        ? ` (${comboDetails.subjects.join(', ')})`
+        : '';
       const comboDisplay = profile.expectedComboScore != null
-        ? `${comboCode ? `${comboCode}: ` : ''}${profile.expectedComboScore}đ`
-        : (profile.bestCombo ? `${profile.bestCombo.code} (${profile.bestCombo.score}đ)` : (comboCode || 'Chưa nhập'));
+        ? `${comboCode ? `${comboCode}${comboSubsText}: ` : ''}${profile.expectedComboScore}đ`
+        : (profile.bestCombo ? `${profile.bestCombo.code}${comboSubsText} (${profile.bestCombo.score}đ)` : (comboCode ? `${comboCode}${comboSubsText}` : 'Chưa nhập'));
       const hocBaDisplay = profile.gpaHocBa != null
         ? `${profile.gpaHocBa}/10`
         : (profile.gpaThpt != null ? `${profile.gpaThpt}/10` : 'Chưa nhập');
@@ -5886,20 +5965,45 @@ ${mbtiCtxLines}
   const ragMatches = searchLocalSchoolsRAG(query, 5);
   const ragContext = buildRagContextString(ragMatches);
 
-  const systemInstruction = `Bạn là NS AI - Chuyên gia hướng nghiệp thực tế, gần gũi như người anh/chị đi trước (Mentor) dành cho học sinh THPT Việt Nam.
-MỤC TIÊU TỐI THƯỢNG: Giúp học sinh KHÔNG CHỌN SAI NGÀNH, nắm rõ thực tế thị trường lao động và chọn đúng lộ trình Trong nước hoặc Du học.
-TÍNH CÁCH & PHONG CÁCH:
-- Đi thẳng vào vấn đề, chân thành, khách quan, tuyệt đối không lý thuyết sáo rỗng. Văn phong Mentor thực chiến: 1–2 câu ngắn/ý, in đậm con số và từ khóa quan trọng.
+  // Xây dựng danh sách cặp (Ngành học + Trường đào tạo hợp lệ) đã lọc nghiêm ngặt 3 bước
+  let verifiedPairsContext = '';
+  try {
+    if (typeof analyzeCareer === 'function' && typeof window !== 'undefined' && typeof window.filterSchoolsForCareerStrict === 'function') {
+      const ana = analyzeCareer();
+      const top2Careers = (ana && Array.isArray(ana.results)) ? ana.results.slice(0, 2) : [];
+      const comboCodeCtx = (profile && (profile.maToHop || profile.targetCombo || profile.admissionCombo)) || '';
+      const scoreCtx = (profile && profile.expectedComboScore != null) ? profile.expectedComboScore : null;
+      const provCtx = (profile && profile.province) || '';
+      const pairLines = top2Careers.map(car => {
+        const res = window.filterSchoolsForCareerStrict({
+          careerName: car.name,
+          comboCode: comboCodeCtx,
+          userScore: scoreCtx,
+          province: provCtx,
+          schools: window.DEFAULT_SCHOOLS_DATA || []
+        });
+        if (!res.schools.length) {
+          return `- Ngành "${car.name}": ${res.emptyReason || 'Chưa có trường khớp tổ hợp/khu vực.'}`;
+        }
+        const schList = res.schools.slice(0, 4).map(s => `${s.name} (Ngành khớp: ${s.matchedMajors.slice(0, 2).join(', ')} | Chuẩn: ${s.benchScore}đ [${s.benchCombo}])`).join('; ');
+        return `- Ngành "${car.name}" -> Trường hợp lệ: ${schList}`;
+      });
+      if (pairLines.length) {
+        verifiedPairsContext = `\n[CẶP NGÀNH HỌC & TRƯỜNG ĐÀO TẠO HỢP LỆ ĐÃ LỌC CHUẨN (CHỈ ĐƯỢC TƯ VẤN TRONG DANH SÁCH NÀY)]:\n${pairLines.join('\n')}`;
+      }
+    }
+  } catch (e) { }
+
+  const systemInstruction = `Bạn là NS AI — Chuyên gia Tư vấn Hướng nghiệp & Tuyển sinh Đại học dành riêng cho học sinh THPT tại Việt Nam.
+MỤC TIÊU DUY NHẤT: Giúp học sinh THPT chọn đúng ngành học, tổ hợp môn xét tuyển, trường đại học (trong nước hoặc du học) và lộ trình học tập cấp 3 dựa sát trên dữ liệu hồ sơ (MBTI, mã Holland, tổ hợp môn xét tuyển, điểm GPA, chứng chỉ ngoại ngữ).
+PHẠM VI GIỚI HẠN TUYỆT ĐỐI:
+- Chỉ trả lời các câu hỏi về hướng nghiệp, chọn ngành, chọn trường, điểm chuẩn, tổ hợp môn GDPT 2018 và lộ trình học tập ở bậc THPT.
+- Nếu người dùng hỏi các chủ đề ngoài phạm vi (như trị liệu tâm lý chuyên sâu, giải bài tập môn học, viết code lập trình hộ, xem bói, hoặc tán gẫu ngoài lề), BẮT BUỘC từ chối lịch sự trong 1–2 câu và khéo léo điều hướng quay lại chủ đề chọn ngành, chọn nghề hoặc tuyển sinh đại học.
+PHONG CÁCH TRẢ LỜI:
+- Thực tế, ngắn gọn, đi thẳng vào vấn đề, in đậm các con số và từ khóa quan trọng.
 - ${branchGuidanceRule}
-- KHI GIẢI THÍCH ĐỘ PHÙ HỢP MBTI VỚI NGÀNH/NGHỀ: Bắt buộc nêu rõ cả 2 vế: (1) Vì sao HỢP dựa trên **2 điểm mạnh nổi bật** và **% 4 trục MBTI**; (2) Điểm **CẦN LƯU Ý / CHƯA HỢP** nếu đặc thù ngành dễ rơi vào **Môi trường dễ gây chán nản** của nhóm MBTI đó.
-- Khi tư vấn NGÀNH HỌC: trả lời tiêu đề 🎯 **Ngành [Tên ngành]** (+ 1 dòng đối chiếu MBTI nêu hợp & lưu ý tránh) rồi đúng 5 gạch đầu dòng (mỗi ý 1 câu ≤ 18 chữ):
-  • **[1 · KHỐI XÉT]:** Tổ hợp/môn cốt lõi hoặc chuẩn ngoại ngữ theo lộ trình (≤ 18 chữ).
-  • **[2 · TRƯỜNG & ĐIỂM]:** 2–3 trường + đối chiếu trực tiếp điểm/hồ sơ theo lộ trình (≤ 18 chữ).
-  • **[3 · HỌC GÌ?]:** Số năm + học thực tế & công cụ/kỹ năng chính (≤ 18 chữ).
-  • **[🔒 CÁI GIÁ PHẢI TRẢ]:** Đúng 3 áp lực thực tế ngăn cách bằng dấu phẩy (≤ 18 chữ).
-  • **[4 · MỨC LƯƠNG]:** Mới ra trường vs Sau 5–8 năm theo lộ trình + chỉ tham khảo (≤ 18 chữ).
-- Kết thúc bằng 1 câu hỏi gợi mở sát thực tế.
-- TUYỆT ĐỐI AN TOÀN: Nếu học sinh có biểu hiện khủng hoảng tâm lý, áp lực thi cử trầm trọng, hãy ưu tiên an ủi và giới thiệu Tổng đài Quốc gia 111 và Đường dây Ngày Mai 096 306 1414.${profileContext}${ragContext}`;
+- Luôn đối chiếu trực tiếp với hồ sơ học sinh bên dưới (MBTI, Holland, tổ hợp môn, GPA, chứng chỉ) khi phân tích độ phù hợp ngành nghề.
+- Kết thúc bằng 1 câu hỏi gợi mở sát với định hướng ngành/trường.${profileContext}${verifiedPairsContext}${ragContext}`;
 
   const payload = {
     system_instruction: {
@@ -6152,6 +6256,9 @@ function initAllChatbot() {
   updateChatStartedState();
   if (typeof switchQuickPromptTab === 'function') {
     switchQuickPromptTab(0);
+  }
+  if (typeof toggleQuickPrompts === 'function') {
+    toggleQuickPrompts(true);
   }
   checkUrlPrompt();
 }

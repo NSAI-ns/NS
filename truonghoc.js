@@ -1653,11 +1653,15 @@ function renderComparisonModalContent() {
   // Row 6: Các ngành đào tạo mũi nhọn
   const strengthsRowHtml = schools.map(s => {
     const items = s.isGlobal ? (s.strengths || []) : (s.majors || []);
-    const chips = items.slice(0, 6).map(it => `
+    const chips = items.slice(0, 6).map(it => {
+      const label = typeof it === 'string' ? it : (it && (it.majorName || it.name) || '');
+      const scoreTag = (it && typeof it === 'object' && it.cutoffScore) ? ` (${it.cutoffScore}đ)` : '';
+      return `
       <span class="school-bench-chip" style="background:${s.isGlobal ? 'rgba(99,102,241,0.2)' : 'rgba(255,255,255,0.08)'};color:#e2e8f0;font-size:12px;margin:2px 3px 2px 0;padding:3px 8px;">
-        ${it}
+        ${label}${scoreTag}
       </span>
-    `).join('');
+    `;
+    }).join('');
     return `
       <td>
         <div style="display:flex;flex-wrap:wrap;gap:4px;">
@@ -1822,7 +1826,14 @@ function normalizeVNSchool(s, idx) {
   }
 
   const majors = Array.isArray(s.majors) ? s.majors : [];
-  let combinations = Array.isArray(s.combinations) ? s.combinations : [];
+  let combinations = Array.isArray(s.combinations) ? [...s.combinations] : [];
+  majors.forEach(m => {
+    if (m && typeof m === 'object' && Array.isArray(m.combinations)) {
+      m.combinations.forEach(c => {
+        if (c && !combinations.includes(c)) combinations.push(c);
+      });
+    }
+  });
   if (!combinations.length && Array.isArray(s.applicableCombos)) {
     combinations = s.applicableCombos;
   }
@@ -2257,8 +2268,9 @@ function applySchoolFilters() {
     filteredSchoolList = vnSchoolList.filter(s => {
       // 1. Text search
       if (normTerm) {
+        const majorText = (s.majors || []).map(m => typeof m === 'string' ? m : (m && (m.majorName || m.majorCode || m.name) || '')).join(' ');
         const textToSearch = removeVietnameseTones(
-          `${s.name} ${s.code} ${s.province} ${s.region} ${(s.majors||[]).join(' ')} ${s.description}`
+          `${s.name} ${s.code} ${s.province} ${s.region} ${majorText} ${s.description}`
         );
         if (!textToSearch.includes(normTerm)) return false;
       }
@@ -2289,8 +2301,10 @@ function applySchoolFilters() {
 
       // 4. Combination filter
       if (comboVal) {
-        const hasCombo = (s.combinations || []).some(c => c.toUpperCase() === comboVal.toUpperCase());
-        if (!hasCombo) return false;
+        const comboTarget = comboVal.toUpperCase();
+        const hasSchoolCombo = (s.combinations || []).some(c => String(c).toUpperCase() === comboTarget);
+        const hasMajorCombo = (s.majors || []).some(m => m && typeof m === 'object' && Array.isArray(m.combinations) && m.combinations.some(c => String(c).toUpperCase() === comboTarget));
+        if (!hasSchoolCombo && !hasMajorCombo) return false;
       }
 
       // 5. Score range filter
@@ -2429,8 +2443,12 @@ function renderSchoolCardHtml(s) {
 
   if (!s.isGlobal) {
     // Thẻ trường Việt Nam
-    const majorsHtml = (s.majors || []).slice(0, 4).map(m => `<span class="school-bench-chip" style="background:rgba(255,255,255,0.08);color:#e2e8f0;">${m}</span>`).join('');
-    const combosHtml = (s.combinations || []).slice(0, 4).join(', ');
+    const majorsHtml = (s.majors || []).slice(0, 4).map(m => {
+      const mName = typeof m === 'string' ? m : (m && (m.majorName || m.name) || '');
+      const mScore = (m && typeof m === 'object' && m.cutoffScore) ? ` <span style="color:#a78bfa;font-weight:600;">(${m.cutoffScore}đ)</span>` : '';
+      return `<span class="school-bench-chip" style="background:rgba(255,255,255,0.08);color:#e2e8f0;">${mName}${mScore}</span>`;
+    }).join('');
+    const combosHtml = (s.combinations || []).slice(0, 6).join(', ');
     const typeBadge = getVNSchoolTypeBadge(s.type);
 
     return `
@@ -2837,7 +2855,17 @@ async function showSchoolModalById(schoolId, isGlobal) {
 
   if (!isGlobal) {
     // Chi tiết trường Việt Nam
-    const majorsHtml = (s.majors || []).map(m => `<span class="school-bench-chip" style="background:rgba(255,255,255,0.08);color:#f1f5f9;margin:2px 4px 2px 0;">${m}</span>`).join('');
+    const majorsHtml = (s.majors || []).map(m => {
+      if (typeof m === 'string') {
+        return `<span class="school-bench-chip" style="background:rgba(255,255,255,0.08);color:#f1f5f9;margin:2px 4px 2px 0;">${m}</span>`;
+      }
+      const mName = m.majorName || m.name || '';
+      const mCode = m.majorCode ? `<span style="color:#94a3b8;font-size:11px;">[${m.majorCode}]</span> ` : '';
+      const mScore = m.cutoffScore ? `<span style="color:#c4b5fd;font-weight:700;margin-left:6px;">${m.cutoffScore}đ (thang 30)</span>` : '';
+      const mCombos = (Array.isArray(m.combinations) && m.combinations.length) ? `<div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">Tổ hợp: ${m.combinations.join(', ')}</div>` : '';
+      const mNote = m.scoreNote ? `<div style="font-size:11px;color:#fcd34d;margin-top:2px;">📝 ${m.scoreNote}</div>` : '';
+      return `<div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:8px 10px;width:100%;">${mCode}<strong style="color:#f8fafc;">${mName}</strong>${mScore}${mCombos}${mNote}</div>`;
+    }).join('');
     const combosHtml = (s.combinations || []).join(' · ');
     const methodsHtml = (s.admission_methods || []).map(m => `<li>${m}</li>`).join('');
     const typeBadge = getVNSchoolTypeBadge(s.type);
