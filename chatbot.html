@@ -21,28 +21,11 @@
    CSS CHO CHỐT CHẶN AN TOÀN TÂM LÝ & EMERGENCY SUPPORT CARD
    ========================================================================== */
     .emergency-safety-card {
-      background: rgba(239, 68, 68, 0.12) !important;
-      backdrop-filter: blur(10px) !important;
-      -webkit-backdrop-filter: blur(10px) !important;
-      border: 1.5px solid rgba(248, 113, 113, 0.5) !important;
+      background: rgba(127, 29, 29, 0.28) !important;
+      border: 1px solid rgba(248, 113, 113, 0.65) !important;
       color: #fecdd3 !important;
-      box-shadow: 0 8px 30px rgba(239, 68, 68, 0.25) !important;
-      transition: all 0.25s ease-in-out;
-      animation: pulseSafetyCard 3s infinite alternate;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28) !important;
     }
-
-    @keyframes pulseSafetyCard {
-      0% {
-        box-shadow: 0 8px 30px rgba(239, 68, 68, 0.25);
-        border-color: rgba(248, 113, 113, 0.5);
-      }
-
-      100% {
-        box-shadow: 0 12px 42px rgba(239, 68, 68, 0.45);
-        border-color: rgba(248, 113, 113, 0.85);
-      }
-    }
-
     .emergency-safety-card a:hover {
       filter: brightness(1.15);
       transform: translateY(-1px);
@@ -606,6 +589,9 @@
     }
   </style>
 
+
+<link rel="stylesheet" href="soft-ui.css">
+<script src="soft-ui.js"></script>
 </head>
 
 <body class="chat-body">

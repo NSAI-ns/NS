@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 
 <head>
@@ -14,6 +14,9 @@
   <script src="https://unpkg.com/lucide@latest" defer></script>
 <link rel="stylesheet" href="style.css">
 
+
+<link rel="stylesheet" href="soft-ui.css">
+<script src="soft-ui.js"></script>
 </head>
 
 <body>
@@ -69,6 +72,7 @@
 <div id="scoresContainer" style="display: flex; flex-direction: column; gap: 24px;"></div>
 
 <!-- TIỆN ÍCH QUY ĐỔI ĐIỂM XÉT TUYỂN ĐH & CHỨNG CHỈ QUỐC TẾ -->
+<div id="scoreValidationAlert" role="alert" style="display: none; margin-top: 14px; padding: 11px 14px; border-radius: 12px; background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(251, 113, 133, 0.5); color: #fecdd3; font-size: 13.5px; font-weight: 600;"></div>
 <div id="scoreConverterSection" style="margin-top: 28px;"></div>
 
 
@@ -239,46 +243,90 @@ window.addEventListener('pagehide', () => {
   if (scoresAutoSaveTimer) autoSaveScores(true);
 });
 
-function handleScoreInput(input) {
-  if (!input) return;
-  let val = input.value;
-  if (val === '') {
-    runScoreConversion();
-    autoSaveScores(false);
-    return;
-  }
-
-  // Chặn dấu âm và ký tự lạ
-  if (val.includes('-')) {
-    val = val.replace(/-/g, '');
-    input.value = val;
-  }
-
-  let num = parseFloat(val);
-  if (isNaN(num)) {
-    input.value = '';
-    runScoreConversion();
-    autoSaveScores(false);
-    return;
-  }
-
-  // Giới hạn trong khoảng [0.0 - 10.0]
-  if (num < 0) {
-    input.value = 0;
-  } else if (num > 10) {
-    // Hỗ trợ tự động chia 10 nếu học sinh gõ số nguyên 2 chữ số (VD: gõ 85 khi muốn nhập 8.5)
-    if (num > 10 && num <= 100 && !val.includes('.')) {
-      num = num / 10;
-      input.value = num;
+function showScoreValidationWarning(msg) {
+  const el = document.getElementById('scoreValidationAlert');
+  if (el) {
+    if (msg) {
+      el.textContent = msg;
+      el.style.display = 'block';
     } else {
-      input.value = 10;
+      el.textContent = '';
+      el.style.display = 'none';
     }
   }
+}
 
+function handleScoreInput(input) {
+  if (!input) return;
+  const subjName = input.getAttribute('data-subject') || 'môn học';
+  let rawVal = String(input.value || '').trim().replace(/,/g, '.');
+  if (rawVal === '') {
+    input.classList.remove('is-invalid');
+    input.style.borderColor = '';
+    if (input.validity && input.validity.badInput) {
+      input.value = '';
+      input.classList.add('is-invalid');
+      input.style.borderColor = '#fb7185';
+      showScoreValidationWarning(`⚠️ Giá trị không hợp lệ: Điểm môn ${subjName} chỉ chấp nhận số trong thang 0 – 10.`);
+    } else {
+      showScoreValidationWarning('');
+    }
+    runScoreConversion();
+    autoSaveScores(false);
+    return;
+  }
+
+  // Không cho nhập số âm hoặc ký tự chữ
+  if (rawVal.includes('-') || !/^\d+(\.\d*)?$/.test(rawVal)) {
+    input.value = '';
+    input.classList.add('is-invalid');
+    input.style.borderColor = '#fb7185';
+    showScoreValidationWarning(`⚠️ Không cho phép số âm hoặc ký tự chữ ở môn ${subjName} (chỉ nhập 0 – 10).`);
+    runScoreConversion();
+    autoSaveScores(false);
+    return;
+  }
+
+  let num = parseFloat(rawVal);
+  if (isNaN(num) || num < 0) {
+    input.value = '';
+    input.classList.add('is-invalid');
+    input.style.borderColor = '#fb7185';
+    showScoreValidationWarning(`⚠️ Điểm môn ${subjName} phải nằm trong khoảng 0 – 10.`);
+    runScoreConversion();
+    autoSaveScores(false);
+    return;
+  }
+
+  // Tự động thêm dấu chấm nếu nhập 2-3 chữ số không dấu (VD: 85 -> 8.5, 92 -> 9.2, 100 -> 10)
+  if (num > 10 && num <= 100 && !rawVal.includes('.')) {
+    num = Number((num / 10).toFixed(1));
+    input.value = num;
+    input.classList.remove('is-invalid');
+    input.style.borderColor = '';
+    showScoreValidationWarning('');
+    runScoreConversion();
+    autoSaveScores(false);
+    return;
+  }
+
+  // Chặn mọi giá trị > 10 (VD: 10.5, 11.2, 150)
+  if (num > 10) {
+    input.value = '';
+    input.classList.add('is-invalid');
+    input.style.borderColor = '#fb7185';
+    showScoreValidationWarning(`⚠️ Điểm "${rawVal}" vượt quá 10: Vui lòng nhập điểm ≤ 10 cho môn ${subjName}.`);
+    runScoreConversion();
+    autoSaveScores(false);
+    return;
+  }
+
+  input.classList.remove('is-invalid');
+  input.style.borderColor = '';
+  showScoreValidationWarning('');
   runScoreConversion();
   autoSaveScores(false);
 }
-
 function handleScoreBlur(input) {
   if (!input) return;
   if (input.value === '') {
@@ -679,7 +727,25 @@ function runScoreConversion() {
   });
 
   const certType = document.getElementById('convCertType') ? document.getElementById('convCertType').value : 'NONE';
-  const certVal = document.getElementById('convCertVal') ? document.getElementById('convCertVal').value : '';
+  const certValEl = document.getElementById('convCertVal');
+  let certVal = certValEl ? certValEl.value : '';
+  if (certType !== 'NONE' && certVal !== '') {
+    const cNum = parseFloat(certVal);
+    const maxMap = { IELTS: 9.0, TOEFL: 120, SAT: 1600, JLPT: 4, TOPIK: 6 };
+    const maxAllowed = maxMap[certType] || 100;
+    if (isNaN(cNum) || cNum < 0 || cNum > maxAllowed) {
+      if (certValEl) {
+        certValEl.value = '';
+        certValEl.classList.add('is-invalid');
+        certValEl.style.borderColor = '#fb7185';
+      }
+      showScoreValidationWarning(`⚠️ Điểm chứng chỉ ${certType} ("${certVal}") không hợp lệ (tối đa ${maxAllowed}).`);
+      certVal = '';
+    } else if (certValEl) {
+      certValEl.classList.remove('is-invalid');
+      certValEl.style.borderColor = '';
+    }
+  }
   const convertedCertScore = convertCertToScore(certType, certVal);
 
   const subBreakdown = [];

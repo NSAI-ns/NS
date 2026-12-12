@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -235,6 +235,9 @@
     }
   }
 </style>
+
+<link rel="stylesheet" href="soft-ui.css">
+<script src="soft-ui.js"></script>
 </head>
 
 <body>
@@ -526,55 +529,11 @@
         </div>
     </section>
 
-    <!-- ================= MỤC TIÊU ĐỊNH HƯỚNG CHUNG ================= -->
-
-    <div class="goal-profile">
-
-        <h2>🎯 Mục tiêu định hướng chung <span style="font-size:12px;font-weight:600;color:#38bdf8;border:1px solid rgba(56,189,248,.4);border-radius:999px;padding:2px 10px;vertical-align:middle;">tùy chọn</span></h2>
-
-        <div class="goal-fields-grid">
-            <div class="goal-field-full">
-                <label>
-                    🏫 Trường bạn mong muốn
-                    <input
-                        type="text"
-                        id="dreamSchool"
-                        placeholder="Ví dụ: ĐH Bách khoa Hà Nội / RMIT / NUS..."
-                    >
-                </label>
-                <!-- Danh sách trường đã đánh dấu sao ⭐ từ Tra cứu trường học -->
-                <div id="bookmarkedSchoolsContainer" style="margin-top: 8px;"></div>
-            </div>
-
-            <label>
-                🎓 Ngành bạn mong muốn
-                <input
-                    type="text"
-                    id="dreamMajor"
-                    placeholder="Ví dụ: Công nghệ thông tin"
-                >
-            </label>
-
-            <label>
-                💼 Nghề nghiệp bạn mơ ước
-                <input
-                    type="text"
-                    id="dreamCareer"
-                    placeholder="Ví dụ: Kỹ sư AI, Bác sĩ, Chuyên viên tài chính..."
-                >
-            </label>
-
-            <label class="goal-field-full">
-                🌟 Ước mơ / mục tiêu tương lai
-                <textarea
-                    id="dreamGoal"
-                    rows="2"
-                    placeholder="Ví dụ: Em muốn trở thành kỹ sư AI và phát triển sản phẩm công nghệ..."
-                ></textarea>
-            </label>
-        </div>
-
-    </div>
+    <!-- Giữ các field ẩn để bảo toàn tương thích dữ liệu localStorage & không lỗi JS -->
+    <input type="hidden" id="dreamSchool" value="">
+    <input type="hidden" id="dreamMajor" value="">
+    <input type="hidden" id="dreamCareer" value="">
+    <input type="hidden" id="dreamGoal" value="">
 
 
     <!-- ================= ĐÁNH GIÁ ================= -->

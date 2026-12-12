@@ -10,6 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest" defer></script>
 <link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="soft-ui.css">
+<script src="soft-ui.js"></script>
 </head>
 <body>
 
@@ -268,6 +271,29 @@ function renderRedirectNotice() {
     notice.style.display = 'block';
 }
 
+function transitionAuthToWorkspace(targetUrl, message) {
+    const authSec = document.getElementById('authFormSection');
+    if (authSec) {
+        authSec.style.transition = 'transform 0.25s cubic-bezier(0.16,1,0.3,1), opacity 0.22s ease';
+        authSec.style.transform = 'scale(0.96)';
+        authSec.style.opacity = '0.9';
+        setTimeout(() => {
+            authSec.innerHTML = `
+                <div class="auth-loading-state">
+                    <div class="ns-spinner-ring"></div>
+                    <div style="font-size:15px;font-weight:700;color:var(--ns-text);">Đang mở không gian NS AI...</div>
+                    <div style="font-size:12.5px;color:var(--ns-text-muted);">${message || 'Đã đồng bộ hồ sơ cá nhân'}</div>
+                </div>
+            `;
+            authSec.style.transform = 'scale(1)';
+            authSec.style.opacity = '1';
+        }, 160);
+    }
+    setTimeout(() => {
+        window.location.replace(targetUrl || 'index.html');
+    }, 620);
+}
+
 function handleLoginSubmit(e) {
     e.preventDefault();
     clearAlert();
@@ -293,7 +319,7 @@ function handleLoginSubmit(e) {
     try { sessionStorage.removeItem('ns_redirect_after_login'); } catch (err) {}
     showAlert(`${res.message} Đang chuyển hướng...`, 'success');
     if (typeof renderAuthTopbar === 'function') renderAuthTopbar();
-    window.location.replace(targetUrl || 'index.html');
+    transitionAuthToWorkspace(targetUrl || 'index.html', res.message);
 }
 
 function handleRegisterSubmit(e) {
@@ -315,7 +341,7 @@ function handleRegisterSubmit(e) {
     try { sessionStorage.removeItem('ns_redirect_after_login'); } catch (err) {}
     showAlert(`${res.message} Đang chuyển hướng...`, 'success');
     if (typeof renderAuthTopbar === 'function') renderAuthTopbar();
-    window.location.replace(targetUrl || 'index.html');
+    transitionAuthToWorkspace(targetUrl || 'index.html', res.message);
 }
 
 function checkUserSession() {

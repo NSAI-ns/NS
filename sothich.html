@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 
 <head>
@@ -13,6 +13,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest" defer></script>
 <link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="soft-ui.css">
+<script src="soft-ui.js"></script>
 </head>
 
 <body>
@@ -594,6 +597,8 @@ function addCustomHobby() {
   customHobbies.push(val);
   input.value = '';
   renderCustomChips();
+  if (typeof renderPassionMap === 'function') renderPassionMap();
+  if (typeof updateCounter === 'function') updateCounter();
   persistHobbiesQuietly();
 
   if (typeof showToast === 'function') {
@@ -604,6 +609,8 @@ function addCustomHobby() {
 function removeCustomHobby(index) {
   customHobbies.splice(index, 1);
   renderCustomChips();
+  if (typeof renderPassionMap === 'function') renderPassionMap();
+  if (typeof updateCounter === 'function') updateCounter();
   persistHobbiesQuietly();
 }
 
@@ -635,7 +642,7 @@ function renderPassionMap() {
 
   if (!mapContainer || !barWrap || !legendGrid) return;
 
-  if (selectedHobbies.length === 0) {
+  if (selectedHobbies.length === 0 && customHobbies.length === 0) {
     mapContainer.style.display = 'none';
     return;
   }
@@ -650,7 +657,8 @@ function renderPassionMap() {
     counts[cat] = (counts[cat] || 0) + 1;
   });
 
-  const total = selectedHobbies.length;
+  if (customHobbies.length > 0) { counts['custom'] = customHobbies.length; }
+  const total = selectedHobbies.length + customHobbies.length;
   let barHtml = '';
   let legendHtml = '';
 
@@ -708,6 +716,13 @@ function updateWorkStyleUI() {
 // LƯU HỒ SƠ & CHUYỂN BƯỚC
 // ========================================================
 function saveHobbies() {
+  const pendingCustomEl = document.getElementById('customHobbyInput');
+  if (pendingCustomEl && pendingCustomEl.value.trim()) {
+    const pv = pendingCustomEl.value.trim();
+    if (!customHobbies.includes(pv)) customHobbies.push(pv);
+    pendingCustomEl.value = '';
+    renderCustomChips();
+  }
   if (selectedHobbies.length === 0 && customHobbies.length === 0) {
     if (typeof showToast === 'function') {
       showToast('Vui lòng chọn ít nhất 1 sở thích (khuyên chọn từ 3 đến 10) để AI có dữ liệu phân tích!', 'error');

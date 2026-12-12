@@ -1,0 +1,766 @@
+/* ==========================================================================
+   NS AI — SOFT UI / MINIMALIST BENTO DASHBOARD THEME SYSTEM
+   Supports Deep Dark Mode (default) & Soft Light Mode ([data-theme="light"])
+   ========================================================================== */
+
+:root {
+  --ns-font: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ns-bg: #0F1115;
+  --ns-bg-elevated: #14171D;
+  --ns-card: #171A21;
+  --ns-card-hover: #1D212A;
+  --ns-border: rgba(255, 255, 255, 0.08);
+  --ns-border-strong: rgba(255, 255, 255, 0.14);
+  --ns-text: #F3F4F6;
+  --ns-text-muted: #9CA3AF;
+  --ns-accent: #7C3AED;
+  --ns-accent-strong: #6D28D9;
+  --ns-accent-soft: rgba(124, 58, 237, 0.16);
+  --ns-accent-text: #C4B5FD;
+  --ns-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+  --ns-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --ns-dock-w: 64px;
+  --ns-drawer-w: 224px;
+  --ns-sidebar-gap: 12px;
+  --ns-radius: 16px;
+}
+
+[data-theme="light"] {
+  --ns-bg: #F4F5F7;
+  --ns-bg-elevated: #ECEEF2;
+  --ns-card: #FFFFFF;
+  --ns-card-hover: #F8F9FB;
+  --ns-border: rgba(0, 0, 0, 0.07);
+  --ns-border-strong: rgba(0, 0, 0, 0.14);
+  --ns-text: #111827;
+  --ns-text-muted: #4B5563;
+  --ns-accent: #6D28D9;
+  --ns-accent-strong: #5B21B6;
+  --ns-accent-soft: rgba(109, 40, 217, 0.09);
+  --ns-accent-text: #5B21B6;
+  --ns-shadow: 0 10px 28px -12px rgba(17, 24, 39, 0.14);
+  --ns-shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.06);
+}
+
+/* Smooth fade-up animation (200ms) for page/tab transitions */
+@keyframes nsFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ns-fade-up {
+  animation: nsFadeUp 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth theme transition — giữ nền tinh hà trong suốt như chatbot.html ở Dark Mode */
+html {
+  font-family: var(--ns-font);
+  background-color: var(--ns-bg) !important;
+  color: var(--ns-text) !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body {
+  font-family: var(--ns-font);
+  background: transparent !important;
+  color: var(--ns-text) !important;
+  transition: color 0.2s ease;
+}
+
+[data-theme="light"] body {
+  background-color: var(--ns-bg) !important;
+}
+
+[data-theme="dark"] body::before {
+  opacity: 1 !important;
+}
+
+[data-theme="dark"] .stars {
+  opacity: 0.85 !important;
+}
+
+[data-theme="dark"] .ns-icon-dock,
+[data-theme="dark"] .ns-drawer {
+  background: rgba(17, 20, 38, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Soft Light Mode base surface overrides */
+[data-theme="light"] body::before,
+[data-theme="light"] .stars,
+[data-theme="light"] .bg-grid,
+[data-theme="light"] .bg-beam {
+  opacity: 0.04 !important;
+  filter: invert(1);
+}
+
+[data-theme="light"] .topbar {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-bottom: 1px solid var(--ns-border) !important;
+  box-shadow: var(--ns-shadow-sm) !important;
+}
+
+[data-theme="light"] .topbar .brand,
+[data-theme="light"] .topbar nav > a,
+[data-theme="light"] .nav-dropdown-trigger {
+  color: var(--ns-text) !important;
+}
+
+[data-theme="light"] .topbar nav > a.active,
+[data-theme="light"] .topbar nav > a:hover,
+[data-theme="light"] .nav-dropdown-trigger:hover {
+  color: var(--ns-accent) !important;
+}
+
+[data-theme="light"] .nav-dropdown-menu {
+  background: #FFFFFF !important;
+  border: 1px solid var(--ns-border-strong) !important;
+  box-shadow: var(--ns-shadow) !important;
+}
+
+[data-theme="light"] .nav-dropdown-menu a {
+  color: var(--ns-text) !important;
+}
+
+[data-theme="light"] .nav-dropdown-menu a:hover {
+  background: var(--ns-accent-soft) !important;
+  color: var(--ns-accent) !important;
+}
+
+[data-theme="light"] .card,
+[data-theme="light"] .glass,
+[data-theme="light"] .panel,
+[data-theme="light"] .school-card,
+[data-theme="light"] .career-v2-card,
+[data-theme="light"] .admin-stat-card,
+[data-theme="light"] .admin-crit-card,
+[data-theme="light"] .admin-chart-box,
+[data-theme="light"] .admin-table-box,
+[data-theme="light"] .alignment-score-card,
+[data-theme="light"] .expectation-gap-card,
+[data-theme="light"] .study-abroad-card,
+[data-theme="light"] .auth-card,
+[data-theme="light"] .profile-hub-card,
+[data-theme="light"] .steps-card {
+  background: var(--ns-card) !important;
+  border-color: var(--ns-border) !important;
+  color: var(--ns-text) !important;
+  box-shadow: var(--ns-shadow-sm) !important;
+}
+
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4,
+[data-theme="light"] strong,
+[data-theme="light"] .school-card h3,
+[data-theme="light"] .career-v2-title {
+  color: #111827 !important;
+}
+
+[data-theme="light"] p,
+[data-theme="light"] .muted,
+[data-theme="light"] .tiny,
+[data-theme="light"] .admin-table td,
+[data-theme="light"] .admin-table th {
+  color: #374151 !important;
+}
+
+[data-theme="light"] input,
+[data-theme="light"] select,
+[data-theme="light"] textarea {
+  background: #F9FAFB !important;
+  color: #111827 !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+}
+
+[data-theme="light"] input:focus,
+[data-theme="light"] select:focus,
+[data-theme="light"] textarea:focus {
+  border-color: var(--ns-accent) !important;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.14) !important;
+}
+
+[data-theme="light"] .btn-secondary,
+[data-theme="light"] .btn.secondary {
+  background: #FFFFFF !important;
+  color: #111827 !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+}
+
+[data-theme="light"] .btn-secondary:hover,
+[data-theme="light"] .btn.secondary:hover {
+  background: #F3F4F6 !important;
+  border-color: rgba(109, 40, 217, 0.35) !important;
+}
+
+[data-theme="light"] .admin-table tr:hover td {
+  background: #F3F4F6 !important;
+}
+
+[data-theme="light"] .chat-main-panel,
+[data-theme="light"] .chat-sidebar,
+[data-theme="light"] .chat-header-bar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #111827 !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme="light"] .msg.bot {
+  background: #F3F4F6 !important;
+  color: #111827 !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+[data-theme="light"] .msg.user {
+  background: var(--ns-accent) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="light"] .quick-tab-btn,
+[data-theme="light"] .quick-tab-panel button,
+[data-theme="light"] .quick-replies-bar button {
+  background: #FFFFFF !important;
+  color: #111827 !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+}
+
+[data-theme="light"] .quick-tab-btn.active {
+  background: var(--ns-accent-soft) !important;
+  color: var(--ns-accent) !important;
+  border-color: rgba(109, 40, 217, 0.35) !important;
+}
+
+[data-theme="light"] #personalProfile,
+[data-theme="light"] .profile-mini {
+  background: #FFFFFF !important;
+  color: #111827 !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Soft Deep Dark accent tuning for Bento consistency */
+[data-theme="dark"] .card,
+[data-theme="dark"] .glass,
+[data-theme="dark"] .admin-stat-card,
+[data-theme="dark"] .admin-crit-card,
+[data-theme="dark"] .admin-chart-box,
+[data-theme="dark"] .admin-table-box {
+  background: var(--ns-card);
+  border-color: var(--ns-border);
+  border-radius: var(--ns-radius);
+}
+
+/* ==========================================================================
+   1. FLOATING DUAL-SIDEBAR NAVIGATION
+   ========================================================================== */
+.ns-dual-sidebar {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  bottom: 12px;
+  z-index: 950;
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+  font-family: var(--ns-font);
+}
+
+.ns-icon-dock,
+.ns-drawer {
+  pointer-events: auto;
+  background: var(--ns-card);
+  border: 1px solid var(--ns-border);
+  border-radius: var(--ns-radius);
+  box-shadow: var(--ns-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.ns-icon-dock {
+  width: var(--ns-dock-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ns-dock-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7C3AED, #4F46E5);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  margin-bottom: 6px;
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.35);
+}
+
+.ns-dock-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ns-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.ns-dock-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ns-dock-btn:hover {
+  background: var(--ns-accent-soft);
+  color: var(--ns-text);
+  transform: translateY(-1px);
+}
+
+.ns-dock-btn.active {
+  background: var(--ns-accent-soft);
+  color: var(--ns-accent-text);
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+.ns-dock-spacer {
+  flex: 1;
+}
+
+.ns-drawer {
+  width: var(--ns-drawer-w);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, border-width 0.2s ease;
+}
+
+.ns-drawer.is-collapsed {
+  width: 0;
+  opacity: 0;
+  border-width: 0;
+  pointer-events: none;
+}
+
+.ns-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid var(--ns-border);
+  white-space: nowrap;
+}
+
+.ns-drawer-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ns-text);
+  letter-spacing: -0.01em;
+}
+
+.ns-drawer-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--ns-border);
+  background: transparent;
+  color: var(--ns-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ns-drawer-toggle:hover {
+  background: var(--ns-accent-soft);
+  color: var(--ns-accent-text);
+}
+
+.ns-cmd-trigger {
+  margin: 10px 12px 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--ns-border);
+  background: var(--ns-bg-elevated);
+  color: var(--ns-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.ns-cmd-trigger:hover {
+  border-color: var(--ns-accent);
+  color: var(--ns-text);
+}
+
+.ns-cmd-trigger kbd {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--ns-card);
+  border: 1px solid var(--ns-border);
+  color: var(--ns-text-muted);
+  font-family: inherit;
+}
+
+.ns-drawer-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ns-drawer-group {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ns-text-muted);
+  padding: 10px 8px 4px;
+  white-space: nowrap;
+}
+
+.ns-drawer-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: var(--ns-text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.ns-drawer-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.ns-drawer-link:hover {
+  background: var(--ns-accent-soft);
+  color: var(--ns-text);
+}
+
+.ns-drawer-link.active {
+  background: var(--ns-accent-soft);
+  color: var(--ns-accent-text);
+  font-weight: 600;
+}
+
+/* Ẩn thanh ngang topbar cũ khi đã dùng Floating Dual-Sidebar */
+body.ns-has-sidebar .topbar,
+body.ns-has-sidebar > header.topbar {
+  display: none !important;
+}
+
+body.ns-has-sidebar .chat-page-wrapper {
+  height: 100vh !important;
+  height: 100dvh !important;
+}
+
+/* Desktop page offset when Floating Dual-Sidebar is active */
+@media (min-width: 960px) {
+  body.ns-has-sidebar {
+    padding-left: calc(var(--ns-dock-w) + var(--ns-drawer-w) + 28px);
+    transition: padding-left 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  body.ns-has-sidebar.ns-sidebar-collapsed {
+    padding-left: calc(var(--ns-dock-w) + 24px);
+  }
+  body.ns-has-sidebar .topbar {
+    margin-left: 0;
+  }
+}
+
+/* Mobile Floating Trigger & Slide-Over Drawer */
+.ns-mobile-fab {
+  display: none;
+  position: fixed;
+  left: 12px;
+  bottom: 76px;
+  z-index: 940;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--ns-border-strong);
+  background: var(--ns-card);
+  color: var(--ns-text);
+  box-shadow: var(--ns-shadow);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ns-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 945;
+}
+
+.ns-sidebar-backdrop.open {
+  display: block;
+}
+
+@media (max-width: 959px) {
+  .ns-mobile-fab {
+    display: inline-flex;
+  }
+  .ns-dual-sidebar {
+    transform: translateX(calc(-100% - 24px));
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ns-dual-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  .ns-drawer.is-collapsed {
+    width: var(--ns-drawer-w);
+    opacity: 1;
+    border-width: 1px;
+    pointer-events: auto;
+  }
+}
+
+/* ==========================================================================
+   2. COMMAND PALETTE (CTRL + K / CMD + K)
+   ========================================================================== */
+#nsCmdPaletteOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 16px 24px;
+  background: rgba(5, 7, 15, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#nsCmdPaletteOverlay.open {
+  display: flex;
+  animation: nsFadeUp 160ms ease-out both;
+}
+
+.ns-cmd-modal {
+  width: 100%;
+  max-width: 560px;
+  background: var(--ns-card);
+  border: 1px solid var(--ns-border-strong);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  font-family: var(--ns-font);
+}
+
+.ns-cmd-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ns-border);
+}
+
+.ns-cmd-search-row svg {
+  width: 18px;
+  height: 18px;
+  color: var(--ns-text-muted);
+  flex-shrink: 0;
+}
+
+#nsCmdInput {
+  flex: 1;
+  min-width: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  font-size: 15px;
+  color: var(--ns-text) !important;
+  font-family: inherit;
+  padding: 0;
+}
+
+.ns-cmd-list {
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.ns-cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ns-text);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ns-cmd-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ns-cmd-item-left svg {
+  width: 17px;
+  height: 17px;
+  color: var(--ns-accent-text);
+  flex-shrink: 0;
+}
+
+.ns-cmd-item.active,
+.ns-cmd-item:hover {
+  background: var(--ns-accent-soft);
+  border-color: rgba(124, 58, 237, 0.28);
+}
+
+.ns-cmd-tag {
+  font-size: 11px;
+  color: var(--ns-text-muted);
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--ns-border);
+  white-space: nowrap;
+}
+
+.ns-cmd-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--ns-border);
+  font-size: 11.5px;
+  color: var(--ns-text-muted);
+}
+
+/* ==========================================================================
+   3. BENTO GRID & MINIMALIST METRIC CARDS
+   ========================================================================== */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.bento-card {
+  background: var(--ns-card);
+  border: 1px solid var(--ns-border);
+  border-radius: var(--ns-radius);
+  padding: 18px 20px;
+  box-shadow: var(--ns-shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+.admin-table-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.admin-table-filter-input {
+  min-width: 220px;
+  max-width: 320px;
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ns-border-strong);
+  background: var(--ns-bg-elevated);
+  color: var(--ns-text);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+
+.admin-table-filter-input:focus {
+  border-color: var(--ns-accent);
+}
+
+/* Print hides Floating Dual-Sidebar and Command Palette */
+@media print {
+  .ns-dual-sidebar,
+  .ns-mobile-fab,
+  .ns-sidebar-backdrop,
+  #nsCmdPaletteOverlay {
+    display: none !important;
+  }
+  body.ns-has-sidebar {
+    padding-left: 0 !important;
+  }
+}
+
+/* Login form smooth collapse to spinner */
+.auth-loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 16px;
+  animation: nsFadeUp 200ms ease-out both;
+}
+
+.ns-spinner-ring {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3.5px solid var(--ns-accent-soft);
+  border-top-color: var(--ns-accent);
+  animation: nsSpin 0.75s linear infinite;
+}
+
+@keyframes nsSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

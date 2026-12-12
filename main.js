@@ -1553,7 +1553,8 @@ function getStepGateStatus() {
   // 3. Bước 3 - Sở thích & Đam mê (sothich.html)
   const hobbies = (typeof read === 'function' ? read('hobbies') : null) || {};
   const selectedHobbies = Array.isArray(hobbies.selected) ? hobbies.selected : [];
-  const customHobby = typeof hobbies.custom === 'string' ? hobbies.custom.trim() : '';
+  const customList = Array.isArray(hobbies.customList) ? hobbies.customList.filter(Boolean) : [];
+  const customHobby = (typeof hobbies.custom === 'string' && hobbies.custom.trim()) ? hobbies.custom.trim() : customList.join(', ');
   const step3Done = selectedHobbies.length > 0 || customHobby.length > 0;
   let step3Detail = 'Chưa chọn sở thích';
   if (step3Done) {
@@ -3143,7 +3144,7 @@ function analyzeCareer(overrideScores = null, overrideProfile = null) {
   const vals = Object.values(scores).filter(v => v !== '' && v != null && !isNaN(v)).map(Number);
   const generalAvg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
 
-  const allHobbyText = normalizeVi((hobbies.selected || []).join(' ') + ' ' + (hobbies.custom || ''));
+  const allHobbyText = normalizeVi((hobbies.selected || []).join(' ') + ' ' + (hobbies.custom || '') + ' ' + (Array.isArray(hobbies.customList) ? hobbies.customList.join(' ') : ''));
   const customValues = Object.values(customAnswers).filter(Boolean);
   const openText = (
     (selfReflect.strengths || '') + ' ' +
@@ -3174,7 +3175,7 @@ function analyzeCareer(overrideScores = null, overrideProfile = null) {
 
   // Kiểm tra xem người dùng đã thực sự cung cấp dữ liệu định hướng chưa
   const hasUserScores = vals.length > 0;
-  const hasUserHobbies = (hobbies.selected && hobbies.selected.length > 0) || !!(hobbies.custom && hobbies.custom.trim());
+  const hasUserHobbies = (hobbies.selected && hobbies.selected.length > 0) || !!(hobbies.custom && hobbies.custom.trim()) || (Array.isArray(hobbies.customList) && hobbies.customList.length > 0);
   const hasUserGoals = (goals.selected && goals.selected.length > 0) || !!(goals.dreamMajor && goals.dreamMajor.trim()) || !!(goals.dreamCareer && goals.dreamCareer.trim()) || !!(goals.dreamGoal && goals.dreamGoal.trim());
   const hasUserRiasec = Boolean(rawRiasec && Object.values(rawRiasec).some(v => Number(v) > 0)) || Boolean(riasecTopCode);
   const userMbti4 = getUserMBTI4(profileToUse);
