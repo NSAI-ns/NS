@@ -6,14 +6,256 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="auth-guard.js"></script>
   <title>NS AI</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest" defer></script>
-<link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="soft-ui.css">
+  <script src="soft-ui.js"></script>
+  <style>
+    .home-auth-section {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto 24px;
+    }
+    .home-auth-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--ns-border);
+      background: var(--ns-card);
+      box-shadow: var(--ns-shadow-sm);
+      box-sizing: border-box;
+      position: relative;
+    }
+    .home-auth-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .home-auth-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--ns-accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .home-auth-eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ns-accent-text);
+      font-weight: 700;
+    }
+    .home-auth-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-weight: 500;
+    }
+    .home-auth-username {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ns-text);
+      white-space: nowrap;
+    }
+    .home-rename-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--ns-text-muted);
+      font-size: 0.82rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .home-rename-btn:hover { color: var(--ns-text); }
+    .home-auth-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .home-auth-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-sizing: border-box;
+      background: var(--ns-bg-elevated);
+      border: 1px solid var(--ns-border-strong);
+      color: var(--ns-text);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      margin: 0;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+    .home-auth-btn svg { width: 15px; height: 15px; }
+    .home-auth-btn:hover { border-color: var(--ns-accent); }
+    .home-auth-btn--accent {
+      background: var(--ns-accent);
+      border-color: transparent;
+      color: #fff;
+    }
+    .home-auth-btn--accent:hover { background: var(--ns-accent-strong); }
+    .home-auth-btn--soft {
+      background: var(--ns-accent-soft);
+      border-color: rgba(124, 58, 237, 0.35);
+      color: var(--ns-accent-text);
+    }
+    .home-auth-btn--danger {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.32);
+      color: #fca5a5;
+    }
+    [data-theme="light"] .home-auth-btn--danger { color: #b91c1c; }
 
-<link rel="stylesheet" href="soft-ui.css">
-<script src="soft-ui.js"></script>
+    /* Dropdown Popover: Quản lý dữ liệu & Demo cho Giám khảo */
+    .ns-popover-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+    .ns-popover-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      min-width: 220px;
+      padding: 6px;
+      border-radius: 12px;
+      background: var(--ns-card);
+      border: 1px solid var(--ns-border-strong);
+      box-shadow: var(--ns-shadow);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ns-popover-menu.open {
+      display: flex;
+      animation: nsFadeUp 150ms ease-out both;
+    }
+    .ns-popover-item {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--ns-text);
+      font-size: 0.83rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    .ns-popover-item svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .ns-popover-item:hover { background: var(--ns-accent-soft); }
+    .ns-popover-item--danger { color: #fca5a5; }
+    [data-theme="light"] .ns-popover-item--danger { color: #b91c1c; }
+
+    /* Progress & Step 6 Unlock Guide */
+    .home-progress-wrap {
+      max-width: 800px;
+      margin: 0 auto 20px;
+      padding: 0 4px;
+      display: none;
+    }
+    .home-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .home-progress-track {
+      background: var(--ns-border-strong);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+    }
+    .home-progress-fill {
+      height: 100%;
+      background: var(--ns-accent);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.45s ease;
+    }
+    .step6-unlock-guide {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--ns-border);
+      background: var(--ns-bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--ns-text-muted);
+    }
+    .step6-req-list {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .step6-req-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--ns-border-strong);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--ns-text-muted);
+    }
+    .step6-req-pill.done {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+    }
+    [data-theme="light"] .step6-req-pill.done { color: #047857; }
+    .floating-chat-btn .chat-pulse { display: none !important; }
+    .floating-chat-btn {
+      background: var(--ns-accent) !important;
+      box-shadow: var(--ns-shadow) !important;
+    }
+    @media (max-width: 480px) {
+      .home-auth-toolbar { padding: 14px; }
+      .home-auth-right { width: 100%; }
+      .ns-popover-menu { left: 0; right: auto; }
+    }
+  </style>
 </head>
 
 <body>
@@ -26,23 +268,18 @@
     <nav>
       <a class="active" href="index.html">Trang chủ</a>
       <div class="nav-dropdown">
-        <button class="nav-dropdown-trigger"><i data-lucide="bar-chart-2"></i> Đánh giá năng lực ▾</button>
+        <button class="nav-dropdown-trigger"><i data-lucide="bar-chart-2"></i> Đánh giá năng lực</button>
         <div class="nav-dropdown-menu">
-          <a href="dangnhap.html?redirect=thongtin.html" data-target="thongtin.html">Bước 1: Thông tin</a>
-          <a href="dangnhap.html?redirect=diemso.html" data-target="diemso.html">Bước 2: Điểm số</a>
-          <a href="dangnhap.html?redirect=sothich.html" data-target="sothich.html">Bước 3: Sở thích</a>
-          <a href="dangnhap.html?redirect=tinhcach.html" data-target="tinhcach.html">Bước 4: Tính cách</a>
-          <a href="dangnhap.html?redirect=muctieu.html" data-target="muctieu.html">Bước 5: Mục tiêu</a>
+          <a href="thongtin.html">Bước 1: Thông tin</a>
+          <a href="diemso.html">Bước 2: Điểm số</a>
+          <a href="sothich.html">Bước 3: Sở thích</a>
+          <a href="tinhcach.html">Bước 4: Tính cách</a>
+          <a href="muctieu.html">Bước 5: Mục tiêu</a>
         </div>
       </div>
-      <a href="dangnhap.html?redirect=truonghoc.html" data-target="truonghoc.html">Trường học</a>
-      <a href="dangnhap.html?redirect=ketqua.html" data-target="ketqua.html">Kết quả</a>
-      <a href="dangnhap.html?redirect=chatbot.html" data-target="chatbot.html">Chatbot</a>
-      <div class="nav-auth-static auth-nav-item">
-        <a href="dangnhap.html?tab=login" class="auth-login-link"><i data-lucide="key-round"></i> Đăng nhập</a>
-        <a href="dangnhap.html?tab=register" class="auth-register-link"><i data-lucide="sparkles"></i> Đăng ký</a>
-      </div>
-
+      <a href="truonghoc.html">Trường học</a>
+      <a href="ketqua.html">Kết quả</a>
+      <a href="chatbot.html">Chatbot</a>
     </nav>
   </header>
 
@@ -51,84 +288,79 @@
       <div class="logo-big">NS</div>
       <h1>Khám phá bản thân.<br><span>Định hướng tương lai.</span></h1>
       <p class="lead">Phân tích điểm số, sở thích và tính cách để gợi ý ngành, trường đại học phù hợp nhất.</p>
-
       <div class="actions">
-        <a class="btn primary btn-primary" href="dangnhap.html?redirect=thongtin.html" data-target="thongtin.html"><i data-lucide="rocket"></i> Bắt đầu định hướng</a>
-        <a class="btn secondary btn-secondary" href="dangnhap.html?redirect=ketqua.html" data-target="ketqua.html"><i data-lucide="bar-chart-2"></i> Xem kết quả</a>
-        <a class="btn secondary btn-secondary" href="dangnhap.html?redirect=truonghoc.html" data-target="truonghoc.html"><i data-lucide="school"></i> Tìm trường</a>
+        <a class="btn primary btn-primary" href="thongtin.html"><i data-lucide="rocket"></i> Bắt đầu định hướng</a>
+        <a class="btn secondary btn-secondary" href="ketqua.html"><i data-lucide="bar-chart-2"></i> Xem kết quả</a>
+        <a class="btn secondary btn-secondary" href="truonghoc.html"><i data-lucide="school"></i> Tìm trường</a>
       </div>
     </section>
 
-    <!-- THANH CÔNG CỤ HỒ SƠ & TÀI KHOẢN GỌN NHẸ (COMPACT AUTH TOOLBAR) -->
-    <section class="home-auth-section" id="homeAuthSection" style="width: 100%; max-width: 960px; margin: 0 auto 32px;">
-      <div class="glass home-auth-toolbar"
-        style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; width: 100%; padding: 16px 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12); background: rgba(15, 23, 42, 0.65); box-shadow: 0 4px 16px rgba(0,0,0,0.2); box-sizing: border-box;">
-        <!-- Left: User Profile Info -->
-        <div class="home-auth-left" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-          <div
-            style="width: 44px; height: 44px; border-radius: 50%; background: #6D28D9; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;">
-            <i data-lucide="user"></i>
-          </div>
+    <section class="home-auth-section" id="homeAuthSection">
+      <div class="home-auth-toolbar">
+        <div class="home-auth-left">
+          <div class="home-auth-avatar"><i data-lucide="user"></i></div>
           <div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <span
-                style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #a78bfa; font-weight: 600;">Hồ sơ</span>
-              <span id="homeUserBadge"
-                style="font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); font-weight: 500;">Lưu cục bộ • Chưa đồng bộ</span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="home-auth-eyebrow">Hồ sơ</span>
+              <span id="homeUserBadge" class="home-auth-badge">Khách • Lưu cục bộ</span>
             </div>
-            <div style="display: flex; align-items: center; gap: 8px; margin-top: 3px;">
-              <h3 id="homeProfileUsername"
-                style="font-size: 1.05rem; font-weight: 700; margin: 0; color: #fff; white-space: nowrap;">Chưa đăng nhập</h3>
-              <button type="button" id="homeRenameBtn" onclick="quickRenameProfile()" title="Đổi tên hiển thị hồ sơ"
-                style="background: none; border: none; cursor: pointer; color: #94a3b8; font-size: 0.84rem; padding: 2px 6px; border-radius: 6px; transition: 0.2s; display: none; align-items: center; gap: 3px;">
-                ✏️ Đổi tên
+            <div style="display:flex;align-items:center;gap:8px;margin-top:3px;">
+              <h3 id="homeProfileUsername" class="home-auth-username">Khách</h3>
+              <button type="button" id="homeRenameBtn" onclick="renameGuestOrUser()" class="home-rename-btn" title="Đổi tên hiển thị hồ sơ" aria-label="Đổi tên hiển thị hồ sơ">
+                <i data-lucide="pencil" style="width:13px;height:13px;"></i> Đổi tên
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Right: Action Buttons -->
-        <div class="home-auth-right" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <button type="button" onclick="exportProfile()" class="home-auth-btn"
-            style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px;"
-            title="Xuất file JSON sao lưu hồ sơ">
-            <i data-lucide="save"></i> Sao lưu
-          </button>
-          <label class="home-auth-btn"
-            style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px; margin: 0;"
-            title="Nhập file JSON đã lưu">
-            <i data-lucide="folder-open"></i> Khôi phục <input type="file" accept=".json" onchange="importProfile(event)" style="display: none;">
-          </label>
-          <button type="button" onclick="confirmResetProfile()" class="home-auth-btn"
-            style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px;"
-            title="Đặt lại hồ sơ làm lại từ đầu">
-            ↻ Đặt lại
-          </button>
-          <button type="button" onclick="confirmDeleteAllData()" class="home-auth-btn"
-            style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fecaca; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px;"
-            title="Xóa toàn bộ dữ liệu trên máy này">
-            <i data-lucide="trash-2"></i> Xóa hết
-          </button>
-          <a id="homeLoginBtn" href="dangnhap.html?tab=login" class="home-auth-btn"
-            style="min-height: 44px; padding: 0 14px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(99, 102, 241, 0.2); border: 1px solid rgba(129, 140, 248, 0.45); color: #e0e7ff; text-decoration: none; white-space: nowrap; transition: 0.2s; gap: 5px;"
-            title="Đăng nhập tài khoản">
+        <div class="home-auth-right">
+          <!-- Menu Nạp dữ liệu mẫu (Demo cho Giám khảo) -->
+          <div class="ns-popover-wrap">
+            <button type="button" id="demoMenuBtn" class="home-auth-btn home-auth-btn--soft" onclick="toggleHomePopover('demoMenuPopover', event)" aria-expanded="false" aria-haspopup="true">
+              <i data-lucide="flask-conical"></i> Dữ liệu mẫu
+            </button>
+            <div id="demoMenuPopover" class="ns-popover-menu" role="menu">
+              <button type="button" class="ns-popover-item" onclick="loadDemoScenario('balanced')">
+                <i data-lucide="check-circle-2"></i> Hồ sơ cân bằng (CNTT / Kỹ thuật)
+              </button>
+              <button type="button" class="ns-popover-item" onclick="loadDemoScenario('mismatch')">
+                <i data-lucide="alert-triangle"></i> Hồ sơ "vùng lệch" (Thích Y, điểm &lt; 5,5)
+              </button>
+            </div>
+          </div>
+
+          <!-- Dropdown gom 4 tác vụ phụ: Sao lưu, Khôi phục, Đặt lại, Xóa hết -->
+          <div class="ns-popover-wrap">
+            <button type="button" id="dataMenuBtn" class="home-auth-btn" onclick="toggleHomePopover('dataMenuPopover', event)" aria-expanded="false" aria-haspopup="true">
+              <i data-lucide="settings"></i> Quản lý dữ liệu
+            </button>
+            <div id="dataMenuPopover" class="ns-popover-menu" role="menu">
+              <button type="button" class="ns-popover-item" onclick="exportProfile(); closeAllHomePopovers();">
+                <i data-lucide="save"></i> Sao lưu (JSON)
+              </button>
+              <label class="ns-popover-item">
+                <i data-lucide="folder-open"></i> Khôi phục (JSON)
+                <input type="file" accept=".json" onchange="importProfile(event); closeAllHomePopovers();" style="display:none;">
+              </label>
+              <button type="button" class="ns-popover-item ns-popover-item--danger" onclick="confirmResetProfile(); closeAllHomePopovers();">
+                <i data-lucide="rotate-ccw"></i> Đặt lại hồ sơ
+              </button>
+              <button type="button" class="ns-popover-item ns-popover-item--danger" onclick="confirmDeleteAllData(); closeAllHomePopovers();">
+                <i data-lucide="trash-2"></i> Xóa hết dữ liệu
+              </button>
+            </div>
+          </div>
+
+          <a id="homeLoginBtn" href="dangnhap.html?tab=login" class="home-auth-btn home-auth-btn--soft" title="Đăng nhập tài khoản">
             <i data-lucide="key-round"></i> Đăng nhập
           </a>
-          <a id="homeRegisterBtn" href="dangnhap.html?tab=register" class="home-auth-btn"
-            style="min-height: 44px; padding: 0 14px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: #6D28D9; border: 1px solid rgba(167, 139, 250, 0.35); color: #fff; text-decoration: none; white-space: nowrap; transition: 0.2s; gap: 5px;"
-            title="Đăng ký tài khoản mới">
-            <i data-lucide="sparkles"></i> Đăng ký
+          <a id="homeRegisterBtn" href="dangnhap.html?tab=register" class="home-auth-btn home-auth-btn--accent" title="Đăng ký tài khoản mới">
+            <i data-lucide="user-plus"></i> Đăng ký
           </a>
-          <a id="homeAccountBtn" href="dangnhap.html" class="home-auth-btn"
-            style="min-height: 44px; padding: 0 14px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: none; align-items: center; justify-content: center; box-sizing: border-box; background: linear-gradient(135deg, #7c3aed, #4f46e5); border: 1px solid rgba(167, 139, 250, 0.4); color: #fff; text-decoration: none; white-space: nowrap; transition: 0.2s; gap: 5px; box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);"
-            title="Quản lý tài khoản">
+          <a id="homeAccountBtn" href="dangnhap.html" class="home-auth-btn home-auth-btn--accent" style="display:none;" title="Quản lý tài khoản">
             <i data-lucide="user"></i> Tài khoản
           </a>
-          <button type="button" id="homeLogoutBtn"
-            onclick="if(typeof logoutUser==='function') logoutUser();"
-            class="home-auth-btn"
-            style="min-height: 44px; padding: 0 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; display: none; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; cursor: pointer; white-space: nowrap; transition: 0.2s; gap: 5px;"
-            title="Đăng xuất khỏi tài khoản">
+          <button type="button" id="homeLogoutBtn" onclick="if(typeof logoutUser==='function') logoutUser();" class="home-auth-btn home-auth-btn--danger" style="display:none;" title="Đăng xuất khỏi tài khoản">
             <i data-lucide="log-out"></i> Đăng xuất
           </button>
         </div>
@@ -138,44 +370,139 @@
     <section class="glass process">
       <h2>6 bước định hướng</h2>
 
-      <!-- Overall Progress Bar -->
-      <div id="overallProgressBar" style="max-width:800px;margin:0 auto 24px;padding:0 20px;display:none;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <span style="color:#a78bfa;font-weight:600;font-size:0.95rem;display:inline-flex;align-items:center;gap:6px;"><i data-lucide="bar-chart-2"></i> Tiến độ hồ sơ</span>
-          <span id="progressPercent" style="color:#7c3aed;font-weight:700;font-size:1.1rem;">0%</span>
+      <div id="overallProgressBar" class="home-progress-wrap">
+        <div class="home-progress-head">
+          <span style="color:var(--ns-accent-text);font-weight:600;font-size:0.9rem;display:inline-flex;align-items:center;gap:6px;"><i data-lucide="bar-chart-2" style="width:16px;height:16px;"></i> Tiến độ hồ sơ</span>
+          <span id="progressPercent" style="color:var(--ns-accent-text);font-weight:700;font-size:1rem;">0%</span>
         </div>
-        <div style="background:rgba(255,255,255,0.1);border-radius:50px;height:12px;overflow:hidden;">
-          <div id="progressFill"
-            style="height:100%;background:linear-gradient(90deg,#7c3aed,#06b6d4);border-radius:50px;width:0%;transition:width 0.6s ease;">
-          </div>
+        <div class="home-progress-track">
+          <div id="progressFill" class="home-progress-fill"></div>
         </div>
-        <p id="progressNote" style="color:#94a3b8;font-size:0.8rem;margin-top:6px;text-align:center;"></p>
+        <p id="progressNote" style="color:var(--ns-text-muted);font-size:0.8rem;margin-top:6px;text-align:center;"></p>
       </div>
 
       <div class="process-grid">
-        <a href="dangnhap.html?redirect=thongtin.html" data-target="thongtin.html"><strong>01</strong><span>Thông tin</span></a>
-        <a href="dangnhap.html?redirect=diemso.html" data-target="diemso.html"><strong>02</strong><span>Điểm số</span></a>
-        <a href="dangnhap.html?redirect=sothich.html" data-target="sothich.html"><strong>03</strong><span>Sở thích</span></a>
-        <a href="dangnhap.html?redirect=tinhcach.html" data-target="tinhcach.html"><strong>04</strong><span>Tính cách</span></a>
-        <a href="dangnhap.html?redirect=muctieu.html" data-target="muctieu.html"><strong>05</strong><span>Mục tiêu</span></a>
-        <a href="dangnhap.html?redirect=ketqua.html" data-target="ketqua.html"><strong>06</strong><span>Kết quả AI</span></a>
+        <a href="thongtin.html"><strong>01</strong><span>Thông tin</span></a>
+        <a href="diemso.html"><strong>02</strong><span>Điểm số</span></a>
+        <a href="sothich.html"><strong>03</strong><span>Sở thích</span></a>
+        <a href="tinhcach.html"><strong>04</strong><span>Tính cách</span></a>
+        <a href="muctieu.html"><strong>05</strong><span>Mục tiêu</span></a>
+        <a href="ketqua.html"><strong>06</strong><span>Kết quả AI</span></a>
+      </div>
+
+      <!-- Hiển thị rõ 3 bước bắt buộc để mở khóa Bước 6 (Kết quả AI) -->
+      <div id="step6UnlockGuide" class="step6-unlock-guide">
+        <div class="step6-req-list" id="step6ReqList">
+          <strong style="color:var(--ns-text);">Mở khóa Bước 6 (cần 3 bước):</strong>
+          <a href="thongtin.html" class="step6-req-pill" id="reqInfoPill">1. Thông tin</a>
+          <a href="diemso.html" class="step6-req-pill" id="reqScorePill">2. Điểm số</a>
+          <a href="tinhcach.html" class="step6-req-pill" id="reqTraitPill">4. Tính cách</a>
+        </div>
+        <button type="button" class="home-auth-btn home-auth-btn--soft" style="min-height:34px;font-size:0.78rem;" onclick="loadDemoScenario('balanced')">
+          <i data-lucide="flask-conical" style="width:14px;height:14px;"></i> Thử nhanh hồ sơ mẫu
+        </button>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-content">
-      <p class="footer-disclaimer">
-        <strong>NS AI</strong> — Kết quả mang tính tham khảo, không thay thế tư vấn chuyên gia.
-      </p>
-      <p class="footer-disclaimer">
-        <i data-lucide="lock"></i> Dữ liệu được lưu cục bộ trên trình duyệt của bạn, không gửi lên máy chủ.
-      </p>
+      <p class="footer-disclaimer"><strong>NS AI</strong> — Kết quả mang tính tham khảo, không thay thế tư vấn chuyên gia.</p>
+      <p class="footer-disclaimer"><i data-lucide="lock"></i> Dữ liệu được lưu cục bộ trên trình duyệt của bạn, không gửi lên máy chủ.</p>
     </div>
   </footer>
 
+  <a href="chatbot.html" class="floating-chat-btn" aria-label="Hỏi NS AI" title="Hỏi NS AI">
+    <span class="chat-icon"><i data-lucide="message-square"></i></span>
+    <span class="chat-label">Hỏi NS AI</span>
+  </a>
+
+  <script src="combinations.js"></script>
+  <script src="main.js"></script>
+
   <script>
-    // Xóa toàn bộ dữ liệu NS AI lưu trên máy này (dùng chung cho trang chủ)
+    // Điều khiển popover dropdown trên trang chủ
+    function closeAllHomePopovers() {
+      document.querySelectorAll('.ns-popover-menu.open').forEach(el => el.classList.remove('open'));
+      document.querySelectorAll('[aria-expanded="true"]').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+    }
+    function toggleHomePopover(id, ev) {
+      if (ev) ev.stopPropagation();
+      const target = document.getElementById(id);
+      if (!target) return;
+      const willOpen = !target.classList.contains('open');
+      closeAllHomePopovers();
+      if (willOpen) {
+        target.classList.add('open');
+        const btn = ev && ev.currentTarget ? ev.currentTarget : null;
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.ns-popover-wrap')) closeAllHomePopovers();
+    });
+
+    // Đổi tên hiển thị cho cả chế độ Khách và Tài khoản đăng nhập
+    function renameGuestOrUser() {
+      if (typeof getCurrentUser === 'function' && getCurrentUser() && typeof quickRenameProfile === 'function') {
+        quickRenameProfile();
+        return;
+      }
+      const oldName = localStorage.getItem('ns_guest_name') || 'Khách';
+      const next = window.prompt('Nhập tên hiển thị của bạn (lưu cục bộ trên máy này):', oldName);
+      if (next && next.trim()) {
+        const clean = next.trim();
+        localStorage.setItem('ns_guest_name', clean);
+        try {
+          const info = (typeof read === 'function' ? read('info') : null) || {};
+          info.name = clean;
+          if (typeof save === 'function') save('info', info);
+          else localStorage.setItem('ns_info', JSON.stringify(info));
+        } catch (e) {}
+        renderHomeAuthState();
+      }
+    }
+
+    // Nạp nhanh 2 kịch bản Demo cho Giám khảo (lưu 100% cục bộ trong localStorage)
+    function loadDemoScenario(kind) {
+      closeAllHomePopovers();
+      const isMismatch = kind === 'mismatch';
+      const info = isMismatch
+        ? { name: 'Học sinh Demo (Vùng lệch)', province: 'Hà Nội', grade: '12' }
+        : { name: 'Học sinh Demo (Cân bằng)', province: 'Hà Nội', grade: '12' };
+      const scores = isMismatch
+        ? { 'Toán': 4.5, 'Vật lý': 4.2, 'Hóa học': 4.8, 'Sinh học': 4.5, 'Ngữ văn': 8.5, 'Lịch sử': 8.2, 'Địa lý': 8.0, 'Tiếng Anh': 7.5 }
+        : { 'Toán': 9.0, 'Vật lý': 8.6, 'Hóa học': 8.2, 'Tin học': 9.2, 'Ngữ văn': 7.5, 'Tiếng Anh': 8.5 };
+      const hobbies = isMismatch
+        ? ['Y khoa & Chăm sóc sức khỏe', 'Nghiên cứu khoa học']
+        : ['Công nghệ & Lập trình', 'Nghiên cứu khoa học'];
+      const mbtiData = isMismatch
+        ? { type: 'ISTJ', riasec: { scores: { R: 6, I: 9, A: 3, S: 8, E: 4, C: 6 } } }
+        : { type: 'INTJ', riasec: { scores: { R: 7, I: 10, A: 4, S: 5, E: 6, C: 7 } } };
+      const goals = isMismatch
+        ? { studyPath: 'in-nuoc', targetCombo: 'B00', dreamMajor: 'Y khoa / Dược học & Khoa học sức khỏe' }
+        : { studyPath: 'in-nuoc', targetCombo: 'A01', dreamMajor: 'Công nghệ thông tin & Lập trình phần mềm' };
+
+      if (typeof save === 'function') {
+        save('info', info);
+        save('scores', scores);
+        save('hobbies', hobbies);
+        save('mbtiType', mbtiData.type);
+        save('mbtiData', mbtiData);
+        save('goals', goals);
+      } else {
+        localStorage.setItem('ns_info', JSON.stringify(info));
+        localStorage.setItem('ns_scores', JSON.stringify(scores));
+        localStorage.setItem('ns_hobbies', JSON.stringify(hobbies));
+        localStorage.setItem('ns_mbtiType', mbtiData.type);
+        localStorage.setItem('ns_mbtiData', JSON.stringify(mbtiData));
+        localStorage.setItem('ns_goals', JSON.stringify(goals));
+      }
+      localStorage.setItem('ns_guest_name', info.name);
+      window.location.href = 'ketqua.html';
+    }
+    window.loadDemoScenario = loadDemoScenario;
+
     function confirmDeleteAllData() {
       const ok = window.confirm(
         'Xóa toàn bộ dữ liệu định hướng của bạn trên MÁY NÀY?\n\n' +
@@ -189,50 +516,34 @@
         if (k && k.indexOf('ns_') === 0) keys.push(k);
       }
       keys.forEach(k => localStorage.removeItem(k));
-      try { sessionStorage.clear(); } catch (e) { }
+      try { sessionStorage.clear(); } catch (e) {}
       if (typeof showToast === 'function') showToast('Đã xóa toàn bộ dữ liệu trên máy này.', 'success');
-      setTimeout(() => location.reload(), 1000);
+      setTimeout(() => location.reload(), 600);
     }
 
-    // ==========================================
-    // NÚT CON MẮT: HIỆN / ẨN MẬT KHẨU
-    // ==========================================
-    document.querySelectorAll('.pass-toggle').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const input = document.getElementById(btn.dataset.target);
-        if (!input) return;
-        const showing = input.type === 'text';
-        input.type = showing ? 'password' : 'text';
-        btn.textContent = showing ? '👁️' : '🙈';
-        btn.classList.toggle('is-showing', !showing);
-        btn.setAttribute('aria-pressed', String(!showing));
-        input.focus();
-      });
-    });
-  </script>
+    // Cập nhật trạng thái tick xanh/xám cho 3 bước bắt buộc mở khóa Bước 6
+    function updateStep6UnlockGuide() {
+      const info = (typeof read === 'function' ? read('info') : null) || {};
+      const scores = (typeof read === 'function' ? read('scores') : null) || {};
+      const mbtiType = (typeof read === 'function' ? read('mbtiType') : null) || localStorage.getItem('ns_mbtiType') || '';
+      const hasInfo = Boolean(info && (info.name || info.province || info.grade));
+      const hasScore = Boolean(scores && Object.keys(scores).length > 0);
+      const hasTrait = Boolean(mbtiType && String(mbtiType).trim().length >= 3);
 
-  <!-- NÚT CHATBOT NỔI (FLOATING ACTION BUTTON) -->
-  <a href="dangnhap.html?redirect=chatbot.html" data-target="chatbot.html" class="floating-chat-btn" aria-label="Hỏi NS AI"
-    title="Hỏi NS AI">
-    <span class="chat-icon">🤖</span>
-    <span class="chat-label">Hỏi NS AI</span>
-    <span class="chat-pulse"></span>
-  </a>
+      const mark = (id, ok, text) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle('done', ok);
+        el.textContent = (ok ? '✓ ' : '○ ') + text;
+      };
+      mark('reqInfoPill', hasInfo, '1. Thông tin');
+      mark('reqScorePill', hasScore, '2. Điểm số');
+      mark('reqTraitPill', hasTrait, '4. Tính cách');
 
-  <script src="combinations.js"></script>
-<script src="main.js"></script>
-
-  <script>
-    function syncHomeProtectedLinks(isLoggedIn) {
-      document.querySelectorAll('a[data-target]').forEach(function (link) {
-        const target = link.getAttribute('data-target');
-        if (!target) return;
-        if (isLoggedIn) {
-          link.setAttribute('href', target);
-        } else {
-          link.setAttribute('href', 'dangnhap.html?redirect=' + encodeURIComponent(target));
-        }
-      });
+      const guide = document.getElementById('step6UnlockGuide');
+      if (guide && hasInfo && hasScore && hasTrait) {
+        guide.style.borderColor = 'rgba(52, 211, 153, 0.35)';
+      }
     }
 
     function renderHomeAuthState() {
@@ -247,19 +558,18 @@
 
       if (window._currentSharedProfile) {
         const sharedName = (window._currentSharedProfile.name || (window._currentSharedProfile.info && window._currentSharedProfile.info.name) || 'Hồ sơ chia sẻ').trim();
-        nameEl.innerHTML = `${escapeHtml(sharedName)} <span style="font-size: 0.75rem; font-weight: normal; color: #38bdf8;">(Hồ sơ chia sẻ)</span>`;
+        nameEl.innerHTML = `${escapeHtml(sharedName)} <span style="font-size:0.75rem;font-weight:normal;color:#38bdf8;">(Hồ sơ chia sẻ)</span>`;
         if (badgeEl) {
-          badgeEl.textContent = '🔗 Xem qua link';
+          badgeEl.textContent = 'Xem qua link';
           badgeEl.style.color = '#38bdf8';
           badgeEl.style.borderColor = 'rgba(56, 189, 248, 0.4)';
-          badgeEl.style.background = 'rgba(56, 189, 248, 0.15)';
+          badgeEl.style.background = 'rgba(56, 189, 248, 0.14)';
         }
         if (renameBtn) renameBtn.style.display = 'none';
         if (loginBtn) loginBtn.style.display = 'inline-flex';
         if (registerBtn) registerBtn.style.display = 'inline-flex';
         if (accountBtn) accountBtn.style.display = 'none';
         if (logoutBtn) logoutBtn.style.display = 'none';
-        syncHomeProtectedLinks(false);
         return;
       }
 
@@ -267,24 +577,23 @@
       const accounts = typeof getAllAccounts === 'function' ? getAllAccounts() : {};
       if (current) {
         const lower = String(current).trim().toLowerCase();
-        const matchedKey = Object.keys(accounts || {}).find(k => k.toLowerCase() === lower);
-        current = matchedKey || null;
+        current = Object.keys(accounts || {}).find(k => k.toLowerCase() === lower) || null;
       }
 
       if (!current) {
-        nameEl.textContent = 'Chưa đăng nhập';
+        const guestName = localStorage.getItem('ns_guest_name') || 'Khách';
+        nameEl.textContent = guestName;
         if (badgeEl) {
-          badgeEl.textContent = 'Lưu cục bộ • Chưa đồng bộ';
+          badgeEl.textContent = 'Chế độ Khách • Lưu cục bộ';
           badgeEl.style.color = '#fbbf24';
           badgeEl.style.borderColor = 'rgba(245, 158, 11, 0.35)';
           badgeEl.style.background = 'rgba(245, 158, 11, 0.14)';
         }
-        if (renameBtn) renameBtn.style.display = 'none';
+        if (renameBtn) renameBtn.style.display = 'inline-flex';
         if (loginBtn) loginBtn.style.display = 'inline-flex';
         if (registerBtn) registerBtn.style.display = 'inline-flex';
         if (accountBtn) accountBtn.style.display = 'none';
         if (logoutBtn) logoutBtn.style.display = 'none';
-        syncHomeProtectedLinks(false);
       } else {
         nameEl.textContent = current;
         if (badgeEl) {
@@ -294,8 +603,9 @@
             var cCode = ap.maToHop || ap.targetCombo || ap.admissionCombo || localStorage.getItem('ns_maToHop') || '';
             if (cCode && typeof window.getCombinationDetails === 'function') {
               var det = window.getCombinationDetails(cCode);
-              if (det && det.subjects && det.subjects.length) savedCombo = ' · ' + det.code + ' (' + det.subjects.join(', ') + ')';
-              else savedCombo = ' · ' + cCode;
+              savedCombo = (det && det.subjects && det.subjects.length)
+                ? ' · ' + det.code + ' (' + det.subjects.join(', ') + ')'
+                : ' · ' + cCode;
             } else if (cCode) {
               savedCombo = ' · ' + cCode;
             }
@@ -310,19 +620,19 @@
         if (registerBtn) registerBtn.style.display = 'none';
         if (accountBtn) accountBtn.style.display = 'inline-flex';
         if (logoutBtn) logoutBtn.style.display = 'inline-flex';
-        syncHomeProtectedLinks(true);
       }
+
+      updateStep6UnlockGuide();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
     }
 
     window.renderHomeAuthState = renderHomeAuthState;
-
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', renderHomeAuthState);
     } else {
       renderHomeAuthState();
     }
   </script>
-
 </body>
 
 </html>

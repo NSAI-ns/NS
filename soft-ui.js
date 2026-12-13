@@ -82,27 +82,33 @@
 
     aside.innerHTML = `
       <div class="ns-icon-dock">
-        <a href="index.html" class="ns-dock-logo" title="NS AI Trang chủ">NS</a>
-        <a href="index.html" class="ns-dock-btn ${isActive(['index.html', 'thongtin.html', 'sothich.html', 'muctieu.html', 'ketqua.html'])}" title="Trang chủ / Lộ trình 6 bước">
+        <a href="index.html" class="ns-dock-logo" title="NS AI Trang chủ" aria-label="NS AI Trang chủ">NS</a>
+        <a href="index.html" class="ns-dock-btn ${isActive(['index.html', 'thongtin.html', 'sothich.html', 'muctieu.html', 'ketqua.html'])}" title="Trang chủ / Lộ trình 6 bước" aria-label="Trang chủ">
           <i data-lucide="layout-dashboard"></i>
+          <span class="ns-dock-label">Trang chủ</span>
         </a>
-        <a href="diemso.html" class="ns-dock-btn ${isActive(['diemso.html'])}" title="Nhập điểm &amp; Tổ hợp GDPT 2018">
+        <a href="diemso.html" class="ns-dock-btn ${isActive(['diemso.html'])}" title="Nhập điểm &amp; Tổ hợp GDPT 2018" aria-label="Điểm số">
           <i data-lucide="calculator"></i>
+          <span class="ns-dock-label">Điểm số</span>
         </a>
-        <a href="tinhcach.html" class="ns-dock-btn ${isActive(['tinhcach.html'])}" title="Trắc nghiệm Holland &amp; MBTI">
+        <a href="tinhcach.html" class="ns-dock-btn ${isActive(['tinhcach.html'])}" title="Trắc nghiệm Holland &amp; MBTI" aria-label="Tính cách">
           <i data-lucide="compass"></i>
+          <span class="ns-dock-label">Tính cách</span>
         </a>
-        <a href="truonghoc.html" class="ns-dock-btn ${isActive(['truonghoc.html'])}" title="Tra cứu 1.250 trường">
+        <a href="truonghoc.html" class="ns-dock-btn ${isActive(['truonghoc.html'])}" title="Tra cứu 1.250 trường" aria-label="Trường học">
           <i data-lucide="school"></i>
+          <span class="ns-dock-label">Trường học</span>
         </a>
-        <a href="chatbot.html" class="ns-dock-btn ${isActive(['chatbot.html'])}" title="Chatbot NS AI">
+        <a href="chatbot.html" class="ns-dock-btn ${isActive(['chatbot.html'])}" title="Chatbot NS AI" aria-label="Chatbot">
           <i data-lucide="message-square"></i>
+          <span class="ns-dock-label">Chatbot</span>
         </a>
         <div class="ns-dock-spacer"></div>
         <button type="button" class="ns-dock-btn" onclick="openNsCommandPalette()" title="Tìm kiếm nhanh (Ctrl + K)" aria-label="Tìm kiếm nhanh">
           <i data-lucide="search"></i>
+          <span class="ns-dock-label">Tìm</span>
         </button>
-        <button type="button" class="ns-dock-btn ns-theme-toggle-btn" onclick="toggleNsTheme()" title="Chuyển giao diện Sáng / Tối">
+        <button type="button" class="ns-dock-btn ns-theme-toggle-btn" onclick="toggleNsTheme()" title="Chuyển giao diện Sáng / Tối" aria-label="Chuyển giao diện Sáng hoặc Tối">
           <i data-lucide="sun"></i>
         </button>
       </div>

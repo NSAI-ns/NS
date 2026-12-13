@@ -187,47 +187,13 @@
     return;
   }
 
-  if (currentPage === 'index.html') {
-    // Trang chủ công khai: cho xem giới thiệu, chặn click sang trang chức năng nếu chưa đăng nhập
-    document.addEventListener('click', function (ev) {
-      if (getValidAuthenticatedUser()) return;
-      var targetEl = ev.target && ev.target.closest
-        ? ev.target.closest('a[href], [data-auth-target]')
-        : null;
-      if (!targetEl) return;
-
-      var rawTarget = targetEl.getAttribute('data-auth-target') || targetEl.getAttribute('href') || '';
-      if (!rawTarget || rawTarget.charAt(0) === '#' || /^(?:javascript:|mailto:|tel:)/i.test(rawTarget)) return;
-
-      var destBase = extractPageName(rawTarget);
-      if (PROTECTED_PAGES.indexOf(destBase) !== -1) {
-        var safeDest = sanitizeAuthRedirectUrl(rawTarget) || destBase;
-        ev.preventDefault();
-        ev.stopPropagation();
-        if (typeof ev.stopImmediatePropagation === 'function') {
-          ev.stopImmediatePropagation();
-        }
-        try {
-          sessionStorage.setItem(REDIRECT_STORAGE_KEY, safeDest);
-        } catch (e) {}
-        window.location.href = 'dangnhap.html?redirect=' + encodeURIComponent(safeDest);
-      }
-    }, true);
-    return;
-  }
-
-  // Tất cả các trang chức năng còn lại: bắt buộc phải có phiên đăng nhập hợp lệ
-  if (!validUser && PUBLIC_PAGES.indexOf(currentPage) === -1) {
-    var currentUrl = currentPage + (window.location.search || '') + (window.location.hash || '');
-    var safeReturn = sanitizeAuthRedirectUrl(currentUrl) || currentPage;
-    try {
-      sessionStorage.setItem(REDIRECT_STORAGE_KEY, safeReturn);
-    } catch (e) {}
-    try {
-      if (document.documentElement) {
-        document.documentElement.style.display = 'none';
-      }
-    } catch (e2) {}
-    window.location.replace('dangnhap.html?redirect=' + encodeURIComponent(safeReturn));
-  }
+  // Chế độ Local-First (Khách mặc định): KHÔNG chặn đăng nhập bắt buộc.
+  // Cho phép sử dụng toàn bộ 6 bước, kết quả, tra cứu trường và chatbot ngay bằng dữ liệu cục bộ.
+  try {
+    if (!validUser) {
+      localStorage.setItem('ns_guest_mode', 'true');
+    } else {
+      localStorage.removeItem('ns_guest_mode');
+    }
+  } catch (e) {}
 })();
