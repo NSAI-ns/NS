@@ -5,24 +5,26 @@
 
 :root {
   --ns-font: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-  --ns-bg: #0F1115;
-  --ns-bg-elevated: #14171D;
-  --ns-card: #171A21;
-  --ns-card-hover: #1D212A;
-  --ns-border: rgba(255, 255, 255, 0.08);
-  --ns-border-strong: rgba(255, 255, 255, 0.14);
+  --ns-bg: #10132A;
+  --ns-bg-elevated: rgba(14, 16, 36, 0.75);
+  --ns-card: #1B1E3D;
+  --ns-card-3d: linear-gradient(145deg, rgba(31, 34, 68, 0.85), rgba(21, 23, 48, 0.92));
+  --ns-card-hover: #22264D;
+  --ns-border: rgba(139, 148, 242, 0.14);
+  --ns-border-strong: rgba(139, 148, 242, 0.24);
   --ns-text: #F3F4F6;
-  --ns-text-muted: #9CA3AF;
+  --ns-text-muted: #A5B0D1;
   --ns-accent: #7C3AED;
   --ns-accent-strong: #6D28D9;
-  --ns-accent-soft: rgba(124, 58, 237, 0.16);
+  --ns-accent-soft: rgba(124, 58, 237, 0.18);
   --ns-accent-text: #C4B5FD;
-  --ns-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
-  --ns-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --ns-shadow: 10px 10px 24px rgba(7, 8, 20, 0.78), -6px -6px 18px rgba(68, 74, 145, 0.16), inset 1px 1px 1px rgba(255, 255, 255, 0.12), inset -1px -1px 2px rgba(6, 7, 18, 0.65);
+  --ns-shadow-sm: 6px 6px 14px rgba(7, 8, 20, 0.68), -4px -4px 12px rgba(68, 74, 145, 0.14), inset 1px 1px 1px rgba(255, 255, 255, 0.1);
+  --ns-shadow-inset: inset 4px 4px 10px rgba(6, 7, 18, 0.85), inset -3px -3px 8px rgba(64, 70, 138, 0.14);
   --ns-dock-w: 64px;
   --ns-drawer-w: 224px;
   --ns-sidebar-gap: 12px;
-  --ns-radius: 16px;
+  --ns-radius: 18px;
 }
 
 [data-theme="light"] {
@@ -844,4 +846,213 @@ body.ns-has-sidebar .chat-page-wrapper {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ==========================================================================
+   PRO VISUAL POLISH — OPTICAL TYPOGRAPHY, TABULAR NUMS & TACTILE HOVER
+   ========================================================================== */
+h1, .hero-card h1 {
+  letter-spacing: -0.028em;
+  line-height: 1.16;
+}
+
+h2, .process h2 {
+  letter-spacing: -0.02em;
+}
+
+.career-v2-score-num,
+#progressPercent,
+.pillar-score-badge,
+.process-grid strong,
+.school-bench-chip {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle top specular edge for dark Bento cards */
+[data-theme="dark"] .glass,
+[data-theme="dark"] .home-auth-toolbar,
+[data-theme="dark"] .ns-icon-dock,
+[data-theme="dark"] .ns-drawer,
+[data-theme="dark"] .career-v2-card,
+[data-theme="dark"] .school-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--ns-shadow-sm) !important;
+}
+
+/* Tactile lift on interactive Bento cards */
+.process-grid a,
+.school-card,
+.career-v2-card {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, background-color 180ms ease !important;
+}
+
+.process-grid a:hover,
+.school-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(124, 58, 237, 0.45) !important;
+}
+
+/* Minimalist thin scrollbars synced to theme */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ns-border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ns-accent);
+}
+
+/* Clean mobile tap-highlight & spacing rhythm */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 640px) {
+  .hero-card {
+    padding: 24px 18px !important;
+  }
+  .process {
+    padding: 22px 14px !important;
+  }
+  .process-grid {
+    gap: 10px !important;
+  }
+}
+
+/* ==========================================================================
+   SAME-COLOR 3D NEUMORPHISM — PURE LIGHT/SHADOW ON TRANSPARENT SURFACE
+   Scoped strictly to Dark Mode; Light Mode ([data-theme="light"]) untouched.
+   ========================================================================== */
+:root:not([data-theme="light"]) .glass,
+:root:not([data-theme="light"]) .card,
+:root:not([data-theme="light"]) .panel,
+:root:not([data-theme="light"]) .hero-card,
+:root:not([data-theme="light"]) .process,
+:root:not([data-theme="light"]) .home-auth-toolbar,
+:root:not([data-theme="light"]) .auth-card,
+:root:not([data-theme="light"]) .school-card,
+:root:not([data-theme="light"]) .career-v2-card,
+:root:not([data-theme="light"]) .alignment-score-card,
+:root:not([data-theme="light"]) .expectation-gap-card,
+:root:not([data-theme="light"]) .study-abroad-card,
+:root:not([data-theme="light"]) .admin-table-container,
+:root:not([data-theme="light"]) .ns-icon-dock,
+:root:not([data-theme="light"]) .ns-drawer,
+:root:not([data-theme="light"]) .ns-cmd-modal,
+:root:not([data-theme="light"]) .ns-popover-menu,
+:root:not([data-theme="light"]) .chat-sidebar,
+:root:not([data-theme="light"]) .chat-main-panel,
+:root:not([data-theme="light"]) .school-modal-content,
+:root:not([data-theme="light"]) .share-modal-content {
+  background: rgba(255, 255, 255, 0.015) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 20px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-right: 1px solid rgba(6, 7, 20, 0.45) !important;
+  border-bottom: 1px solid rgba(6, 7, 20, 0.55) !important;
+  box-shadow:
+    12px 14px 28px rgba(5, 6, 18, 0.72),
+    -6px -6px 18px rgba(88, 92, 185, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Raised 3D step cards (01–06) */
+:root:not([data-theme="light"]) .process-grid a {
+  background: rgba(255, 255, 255, 0.015) !important;
+  border-radius: 20px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-right: 1px solid rgba(6, 7, 20, 0.45) !important;
+  border-bottom: 1px solid rgba(6, 7, 20, 0.55) !important;
+  box-shadow:
+    10px 12px 22px rgba(5, 6, 18, 0.68),
+    -5px -5px 14px rgba(88, 92, 185, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 3D Hover lift */
+:root:not([data-theme="light"]) .process-grid a:hover,
+:root:not([data-theme="light"]) .school-card:hover,
+:root:not([data-theme="light"]) .career-v2-card:hover {
+  transform: translateY(-3px) !important;
+  border-top-color: rgba(255, 255, 255, 0.28) !important;
+  border-left-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Inset / Pressed 3D surfaces inside cards */
+:root:not([data-theme="light"]) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+:root:not([data-theme="light"]) select,
+:root:not([data-theme="light"]) textarea,
+:root:not([data-theme="light"]) .home-progress-track,
+:root:not([data-theme="light"]) .pillar-progress-track,
+:root:not([data-theme="light"]) .step6-unlock-guide,
+:root:not([data-theme="light"]) .ns-cmd-trigger,
+:root:not([data-theme="light"]) .career-xai-box,
+:root:not([data-theme="light"]) .school-tier-card,
+:root:not([data-theme="light"]) .pillar-card {
+  background: rgba(255, 255, 255, 0.01) !important;
+  box-shadow:
+    inset 4px 4px 10px rgba(5, 6, 18, 0.72),
+    inset -3px -3px 8px rgba(88, 92, 185, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Same-color 3D Raised Secondary Buttons */
+:root:not([data-theme="light"]) .btn-secondary,
+:root:not([data-theme="light"]) .btn.secondary,
+:root:not([data-theme="light"]) .home-auth-btn:not(.home-auth-btn--accent):not(.home-auth-btn--danger) {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-right: 1px solid rgba(6, 7, 20, 0.45) !important;
+  border-bottom: 1px solid rgba(6, 7, 20, 0.55) !important;
+  box-shadow:
+    6px 8px 16px rgba(5, 6, 18, 0.62),
+    -4px -4px 10px rgba(88, 92, 185, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1) !important;
+}
+
+:root:not([data-theme="light"]) .btn-secondary:hover,
+:root:not([data-theme="light"]) .btn.secondary:hover,
+:root:not([data-theme="light"]) .home-auth-btn:not(.home-auth-btn--accent):not(.home-auth-btn--danger):hover {
+  transform: translateY(-2px);
+  border-top-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Subtle transparent overlays for popover/modal readability */
+:root:not([data-theme="light"]) .ns-cmd-modal,
+:root:not([data-theme="light"]) .ns-popover-menu {
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+}
+
+:root:not([data-theme="light"]) .chat-header-bar {
+  background: rgba(255, 255, 255, 0.015) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+:root:not([data-theme="light"]) .msg.bot {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-right: 1px solid rgba(6, 7, 20, 0.4) !important;
+  border-bottom: 1px solid rgba(6, 7, 20, 0.5) !important;
+  box-shadow:
+    6px 6px 14px rgba(5, 6, 18, 0.55),
+    -3px -3px 10px rgba(88, 92, 185, 0.1) !important;
+}
+
+:root:not([data-theme="light"]) .chat-main-panel,
+:root:not([data-theme="light"]) .chat-sidebar {
+  border-radius: 0 !important;
 }
