@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="style.css">
 <style>
   .mbti4-card {
-    background: rgba(15, 23, 42, 0.90);
+    background: rgba(255, 255, 255, 0.015);
     border: 1px solid rgba(129, 140, 248, 0.28);
     border-radius: 18px;
     padding: 18px 20px;
@@ -95,7 +95,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
-    background: rgba(0, 0, 0, 0.26);
+    background: rgba(255, 255, 255, 0.015);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 14px;
     padding: 5px;
@@ -219,7 +219,7 @@
     flex-wrap: wrap;
     padding: 10px 12px;
     border-radius: 12px;
-    background: rgba(0, 0, 0, 0.24);
+    background: rgba(255, 255, 255, 0.015);
     border: 1px solid rgba(255, 255, 255, 0.08);
     margin-bottom: 12px;
   }
@@ -266,7 +266,7 @@
     margin-top: 14px;
     padding: 16px 18px;
     border-radius: 16px;
-    background: linear-gradient(145deg, rgba(30, 41, 59, 0.94), rgba(15, 23, 42, 0.96));
+    background: rgba(255, 255, 255, 0.015);
     border: 1px solid rgba(52, 211, 153, 0.38);
     box-shadow: 0 10px 26px rgba(2, 6, 23, 0.32);
   }
@@ -481,7 +481,7 @@
     padding: 8px 12px;
     border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(15, 23, 42, 0.55);
+    background: rgba(255, 255, 255, 0.015);
     color: #cbd5e1;
     font-size: 12.5px;
     line-height: 1.35;
@@ -611,20 +611,20 @@
 <section class="glass form-card wide">
 
   <p class="eyebrow">BƯỚC 4</p>
-  <h1>Trắc nghiệm tính cách Holland (RIASEC)</h1>
+  <h1>Trắc nghiệm tính cách kép: Holland (RIASEC) &amp; MBTI</h1>
   
-  <p class="muted">Chọn MBTI và mức độ phù hợp RIASEC để AI gợi ý ngành chuẩn xác.</p>
+  <p class="muted">Đánh giá song song sở thích nghề nghiệp Holland (RIASEC) và phong cách làm việc MBTI để AI đối chiếu với điểm số học tập.</p>
 
   <!-- DÒNG THÔNG BÁO GHI NHẬN ĐIỂM SỐ TỪ BƯỚC TRƯỚC -->
   <div id="scoreNotifBanner" class="score-context-banner" style="display: none;">
-    <span style="font-size: 18px;">💡</span>
+    <i data-lucide="lightbulb" style="width:18px;height:18px;flex-shrink:0;"></i>
     <span>Đã ghi nhận điểm Bước 2 — kết quả sẽ kết nối với năng lực học tập.</span>
   </div>
 
   <!-- KHỐI TÍNH CÁCH MBTI (4 CHỮ CÁI) -->
   <section id="mbti4Section" class="mbti4-card" aria-label="Tính cách MBTI 4 chữ cái">
     <div class="mbti4-header">
-      <h2 class="mbti4-title">🧠 Tính cách MBTI (4 chữ cái)</h2>
+      <h2 class="mbti4-title"><i data-lucide="brain" style="width:19px;height:19px;vertical-align:-3px;margin-right:4px;"></i> Tính cách MBTI (4 chữ cái)</h2>
       <div class="mbti4-header-actions">
         <span id="mbti4HeaderBadge" class="mbti4-status-pill">Chưa chọn</span>
         <button type="button" id="btnClearMbti4" class="mbti4-clear-btn" onclick="clearMbti4Selection()" style="display: none;" title="Xóa lựa chọn MBTI hiện tại">✕ Xóa</button>
@@ -637,10 +637,10 @@
 
     <div class="mbti4-tabs" role="tablist">
       <button type="button" class="mbti4-tab-btn active" id="btnMbtiTabQuiz" onclick="switchMbti4Tab('quiz')" role="tab" aria-selected="true">
-        🧭 Trắc nghiệm 12 câu MBTI
+        <i data-lucide="compass" style="width:15px;height:15px;vertical-align:-2px;margin-right:4px;"></i> Trắc nghiệm 12 câu MBTI
       </button>
       <button type="button" class="mbti4-tab-btn mbti4-tab-secondary" id="btnMbtiTabQuick" onclick="switchMbti4Tab('quick')" role="tab" aria-selected="false">
-        ⚡ Đã biết sẵn mã MBTI
+        <i data-lucide="zap" style="width:15px;height:15px;vertical-align:-2px;margin-right:4px;"></i> Đã biết sẵn mã MBTI
       </button>
     </div>
 
@@ -648,7 +648,7 @@
     <div id="mbti4QuizPanel">
       <div class="mbti4-axes-bar">
         <div style="font-size: 13px; font-weight: 700; color: #e2e8f0;">
-          📊 Tiến độ: <span id="mbti4QuizProgress" style="color: #fbbf24;">Câu 0/12</span>
+          <i data-lucide="bar-chart-2" style="width:15px;height:15px;vertical-align:-2px;margin-right:4px;"></i> Tiến độ: <span id="mbti4QuizProgress" style="color: #fbbf24;">Câu 0/12</span>
         </div>
         <div id="mbti4AxesPills" class="mbti4-axes-pills"></div>
       </div>
@@ -1933,7 +1933,7 @@ function renderMbti4QuizResultBox() {
     box.classList.add('completed');
     box.innerHTML = `
       <div class="mbti4-quiz-result-head">
-        <span>✅ Đã hoàn thành ${totalQuestions}/${totalQuestions} câu — Kết quả:</span>
+        <span><i data-lucide="check-circle-2" style="width:14px;height:14px;vertical-align:-2px;"></i> Đã hoàn thành ${totalQuestions}/${totalQuestions} câu — Kết quả:</span>
         <span class="mbti4-quiz-result-badge">${outcome.code}</span>
         <span>${meta.title}</span>
       </div>
@@ -1951,7 +1951,7 @@ function renderMbti4QuizResultBox() {
     box.classList.add('completed');
     box.innerHTML = `
       <div class="mbti4-quiz-result-head">
-        <span>✅ Mã MBTI hiện tại:</span>
+        <span><i data-lucide="check-circle-2" style="width:14px;height:14px;vertical-align:-2px;"></i> Mã MBTI hiện tại:</span>
         <span class="mbti4-quiz-result-badge">${currentMbti4Code}</span>
         <span>${meta.title}</span>
       </div>
@@ -2039,7 +2039,7 @@ function updateMbti4SummaryUI() {
     if (clearBtn) clearBtn.style.display = 'inline-flex';
     if (summaryEl) {
       summaryEl.classList.add('selected');
-      summaryEl.innerHTML = `✅ <strong>${currentMbti4Code} · ${meta.title}</strong> — ${meta.desc}`;
+      summaryEl.innerHTML = `<i data-lucide="check-circle-2" style="width:14px;height:14px;vertical-align:-2px;"></i> <strong>${currentMbti4Code} · ${meta.title}</strong> — ${meta.desc}`;
     }
   } else {
     if (badgeEl) {
@@ -2224,5 +2224,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 </script>
 
+<script>if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();</script>
 </body>
 </html>

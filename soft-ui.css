@@ -951,7 +951,13 @@ h2, .process h2 {
 :root:not([data-theme="light"]) .chat-sidebar,
 :root:not([data-theme="light"]) .chat-main-panel,
 :root:not([data-theme="light"]) .school-modal-content,
-:root:not([data-theme="light"]) .share-modal-content {
+:root:not([data-theme="light"]) .share-modal-content,
+:root:not([data-theme="light"]) .mbti4-card,
+:root:not([data-theme="light"]) .mbti4-axes-bar,
+:root:not([data-theme="light"]) .mbti4-quiz-item,
+:root:not([data-theme="light"]) .mbti4-quiz-result,
+:root:not([data-theme="light"]) .score-context-banner,
+:root:not([data-theme="light"]) .custom-hobbies-section {
   background: rgba(255, 255, 255, 0.015) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;

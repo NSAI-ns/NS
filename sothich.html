@@ -113,15 +113,13 @@
     </div>
   </div>
 
-  <!-- KHUNG HIỂN THỊ CÁC THẺ SỞ THÍCH -->
-  <div id="chips" class="chips hobby-chips-grid"></div>
-
   <!-- Ô NHẬP SỞ THÍCH ĐẶC THÙ RIÊNG DẠNG CHIPS TAGS -->
-  <div class="custom-hobbies-section">
-    <label style="font-size: 14px; font-weight: 700; color: #e2e8f0; display: block; margin-bottom: 4px;">
-      ✍️ Thêm sở thích riêng (nếu chưa có ở trên)
+  <div class="custom-hobbies-section glass" style="margin-bottom: 20px; padding: 16px 18px;">
+    <label for="customHobbyInput" style="font-size: 14px; font-weight: 700; color: var(--ns-text); display: flex; align-items: center; gap: 7px; margin-bottom: 4px;">
+      <i data-lucide="pen-line" style="width: 16px; height: 16px;"></i>
+      <span>Thêm sở thích riêng (nếu chưa có ở dưới)</span>
     </label>
-    <p style="font-size: 12.5px; color: #94a3b8; margin: 0 0 10px;">Nhập sở thích cá nhân và nhấn Enter để gắn thẻ.</p>
+    <p style="font-size: 12.5px; color: var(--ns-text-muted); margin: 0 0 10px;">Nhập sở thích cá nhân và nhấn Enter để gắn thẻ.</p>
     <div class="custom-hobby-input-wrap">
       <input
         type="text"
@@ -136,6 +134,8 @@
     </div>
     <div id="customChipsList" class="custom-hobby-chips-list"></div>
   </div>
+  <!-- KHUNG HIỂN THỊ CÁC THẺ SỞ THÍCH -->
+  <div id="chips" class="chips hobby-chips-grid"></div>
 
   <!-- KHỐI BẢN ĐỒ ĐAM MÊ (PASSION MAP) -->
   <div class="passion-map-container" id="passionMapContainer" style="display: none;">
@@ -759,6 +759,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
+<script>if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();</script>
 </body>
 
 </html>
